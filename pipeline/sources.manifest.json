@@ -1,0 +1,17 @@
+[
+  { "file": "module-baseline.lua", "url": "https://en.wikipedia.org/w/index.php?oldid=1177924901&action=raw", "licence": "CC BY-SA 4.0 (Wikipedia, Module:Syrian Civil War overview map, rev 1177924901, Sep 2023)" },
+  { "file": "module-2024-11-28.lua", "url": "https://en.wikipedia.org/w/index.php?oldid=1259977811&action=raw", "licence": "CC BY-SA 4.0" },
+  { "file": "module-2024-11-29.lua", "url": "https://en.wikipedia.org/w/index.php?oldid=1260243226&action=raw", "licence": "CC BY-SA 4.0" },
+  { "file": "module-2024-11-30.lua", "url": "https://en.wikipedia.org/w/index.php?oldid=1260475747&action=raw", "licence": "CC BY-SA 4.0" },
+  { "file": "module-2024-12-01.lua", "url": "https://en.wikipedia.org/w/index.php?oldid=1260656130&action=raw", "licence": "CC BY-SA 4.0" },
+  { "file": "module-2024-12-02.lua", "url": "https://en.wikipedia.org/w/index.php?oldid=1260858829&action=raw", "licence": "CC BY-SA 4.0" },
+  { "file": "module-2024-12-03.lua", "url": "https://en.wikipedia.org/w/index.php?oldid=1261051719&action=raw", "licence": "CC BY-SA 4.0" },
+  { "file": "module-2024-12-04.lua", "url": "https://en.wikipedia.org/w/index.php?oldid=1261176837&action=raw", "licence": "CC BY-SA 4.0" },
+  { "file": "module-2024-12-05.lua", "url": "https://en.wikipedia.org/w/index.php?oldid=1261412047&action=raw", "licence": "CC BY-SA 4.0" },
+  { "file": "module-2024-12-06.lua", "url": "https://en.wikipedia.org/w/index.php?oldid=1261598214&action=raw", "licence": "CC BY-SA 4.0" },
+  { "file": "module-2024-12-07.lua", "url": "https://en.wikipedia.org/w/index.php?oldid=1261789958&action=raw", "licence": "CC BY-SA 4.0" },
+  { "file": "module-2024-12-08.lua", "url": "https://en.wikipedia.org/w/index.php?oldid=1261967632&action=raw", "licence": "CC BY-SA 4.0" },
+  { "file": "syria-adm0.geojson", "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/SYR/ADM0/geoBoundaries-SYR-ADM0_simplified.geojson", "licence": "ODbL 1.0 (geoBoundaries gbOpen, source OpenStreetMap)" },
+  { "file": "syria-adm1.geojson", "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/SYR/ADM1/geoBoundaries-SYR-ADM1_simplified.geojson", "licence": "CC BY 3.0 IGO (geoBoundaries gbOpen, source UNCS/OCHA)" },
+  { "file": "ne_rivers.geojson", "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_rivers_lake_centerlines.geojson", "licence": "Public domain (Natural Earth)" }
+]
