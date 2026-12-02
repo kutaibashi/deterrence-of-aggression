@@ -14,3 +14,5 @@ research/videos/speech/*/*
 !research/videos/speech/*/transcript.md
 pipeline/out/*.png
 pipeline/out/*.svg
+preview/fonts
+.playwright-mcp/

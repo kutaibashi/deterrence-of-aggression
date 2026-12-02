@@ -1,0 +1,7 @@
+{
+  "extends": "../syrianzone/tsconfig.json",
+  "compilerOptions": {
+    "paths": { "@/*": ["../syrianzone/resources/js/*"] }
+  },
+  "include": ["main.tsx", "../syrianzone/resources/js/**/*.d.ts"]
+}
