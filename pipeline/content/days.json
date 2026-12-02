@@ -161,8 +161,7 @@
           { "nameAr": "حريتان", "lat": 36.285, "lon": 37.086, "actor": "liberated", "kind": "town" }
         ],
         "arrows": [{ "from": [36.86, 35.8], "to": [37.0, 35.74] }],
-        "sources": ["series-d4", "wp-ar-offensive"],
-        "disputed": "تذكر ويكيبيديا الإنجليزية سقوط أبو الظهور في 29 تشرين الثاني." },
+        "sources": ["series-d4", "wp-ar-offensive"] },
       { "id": "d4s3", "time": "14:00", "labelAr": "تحرير مدينة معرة النعمان",
         "places": [{ "nameAr": "معرة النعمان", "lat": 35.648, "lon": 36.675, "actor": "liberated", "kind": "city", "radiusKm": 6 }],
         "arrows": [{ "from": [36.72, 35.78], "to": [36.68, 35.66] }],
@@ -189,8 +188,7 @@
           { "nameAr": "مطار كويرس", "lat": 36.185, "lon": 37.584, "actor": "liberated", "kind": "airport", "radiusKm": 4 }
         ],
         "arrows": [{ "from": [37.3, 36.25], "to": [37.5, 36.33] }],
-        "sources": ["series-d4", "wp-offensives", "wp-dawn"],
-        "disputed": "تؤرّخ ويكيبيديا السيطرة على مطار كويرس بيوم 1 كانون الأول، على يد الجيش الوطني ضمن عملية فجر الحرية." },
+        "sources": ["series-d4", "wp-offensives", "wp-dawn"] },
       { "id": "d4s8", "time": null, "labelAr": "قسد تنتشر في نبل والزهراء ودير حافر بعد انسحاب النظام السابق",
         "places": [
           { "nameAr": "نبل", "lat": 36.375, "lon": 36.994, "actor": "sdf", "kind": "town", "radiusKm": 3 },
@@ -210,8 +208,7 @@
       { "id": "d5s1", "time": "10:30", "labelAr": "خناصر وطريق الإمداد إلى حلب",
         "places": [{ "nameAr": "خناصر", "lat": 35.782, "lon": 37.499, "actor": "liberated", "kind": "town", "radiusKm": 6 }],
         "arrows": [{ "from": [37.35, 35.95], "to": [37.48, 35.8] }],
-        "sources": ["series-d5", "wp-dawn"],
-        "disputed": "تؤرّخ بعض المصادر السيطرة على خناصر بيوم 2 كانون الأول." },
+        "sources": ["series-d5", "wp-dawn"] },
       { "id": "d5s2", "time": "13:30", "labelAr": "تحرير السفيرة وجبل عزان",
         "places": [
           { "nameAr": "السفيرة", "lat": 36.076, "lon": 37.372, "actor": "liberated", "kind": "city", "radiusKm": 6 },
