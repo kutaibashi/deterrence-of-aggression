@@ -170,3 +170,27 @@ export function gainedArea(prev, cur, actor) {
     const diff = snap(prev[actor] ? polygonClipping.difference(cur[actor], prev[actor]) : cur[actor]).filter((poly) => ringArea(poly[0]) >= SLIVER);
     return diff.length ? diff : null;
 }
+
+/** Ground area of a polygon-clipping MultiPolygon in square degrees of latitude, each longitude scaled by cos(lat). */
+function groundArea(multi) {
+    let total = 0;
+    for (const poly of multi ?? []) {
+        poly.forEach((ring, i) => {
+            let a = 0;
+            for (let k = 0; k + 1 < ring.length; k++) {
+                const [x1, y1] = ring[k];
+                const [x2, y2] = ring[k + 1];
+                a += x1 * Math.cos((y1 * Math.PI) / 180) * y2 - x2 * Math.cos((y2 * Math.PI) / 180) * y1;
+            }
+            total += (i === 0 ? 1 : -1) * Math.abs(a / 2);
+        });
+    }
+    return total;
+}
+
+/** Percentage (one decimal) of all the ground in `areas` that `actor` holds. */
+export function shareOf(areas, actor) {
+    const all = Object.values(areas).reduce((n, m) => n + groundArea(m), 0);
+    if (!all) return 0;
+    return Math.round((groundArea(areas[actor]) / all) * 1000) / 10;
+}

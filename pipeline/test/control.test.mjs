@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import polygonClipping from 'polygon-clipping';
-import { controlAreas, applyFlips, gainedArea } from '../lib/control.mjs';
+import { controlAreas, applyFlips, gainedArea, shareOf } from '../lib/control.mjs';
 import { makeProjection, toPath } from '../lib/project.mjs';
 
 // A 2°×2° square "country" and a regime/liberated split down the middle.
@@ -207,4 +207,16 @@ test('gainedArea is the ground an actor holds now and did not hold before', () =
     assert.ok(Math.abs(area(gain) - area(subMp)) < 1e-6, `gain ${area(gain)}`);
     assert.equal(gainedArea(after, after, 'liberated'), null);
     assert.equal(gainedArea(null, after, 'liberated'), null);
+});
+
+test('shareOf is the percentage of the country an actor holds, by ground area', () => {
+    const areas = controlAreas(points, adm0);
+    const lib = shareOf(areas, 'liberated');
+    const reg = shareOf(areas, 'regime');
+    assert.ok(lib > 0 && lib < 100, `liberated ${lib}`);
+    assert.ok(Math.abs(lib + reg - 100) < 0.2, `liberated ${lib} + regime ${reg}`);
+    assert.equal(shareOf(areas, 'idf'), 0);
+    // A degree of longitude is shorter further north: the same 1°×1° square counts for less at 60°N than at 30°N.
+    const sq = (lat) => ({ x: [[[[36, lat], [37, lat], [37, lat + 1], [36, lat + 1], [36, lat]]]], y: [[[[37, lat], [38, lat], [38, lat + 1], [37, lat + 1], [37, lat]]]] });
+    assert.equal(shareOf(sq(30), 'x'), 50);
 });

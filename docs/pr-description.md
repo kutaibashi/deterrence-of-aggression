@@ -48,8 +48,9 @@ A variant that follows the site theme is not offered: `--success`, `--sz-externa
 
 - Baseline control: Wikipedia, *Module:Syrian Civil War overview map* (rev. 1177924901) and detailed map (rev. 1177925227), **CC BY-SA 4.0**. Areas are Voronoi cells of the module's points, clipped to the country outline, so they are approximate. The page says so.
 - Outline and governorates: **geoBoundaries** SYR ADM0/ADM1, **ODbL 1.0 / CC BY 3.0 IGO**.
-- Euphrates: **Natural Earth**, public domain.
-- Events: 35 cited news, Wikipedia and army-series sources, listed with URL and date in `sources.json` and linked from each step.
+- Euphrates, neighbouring countries: **Natural Earth**, public domain.
+- Subdistricts: **geoBoundaries** SYR ADM3 (UN OCHA), **CC BY 3.0 IGO**.
+- Events: 42 cited news, ISW/CTP, Wikipedia and army-series sources, listed with URL and date in `sources.json` and linked from each step.
 
 Attribution for the map data is printed under the board.
 

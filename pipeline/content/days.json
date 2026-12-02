@@ -390,10 +390,12 @@
           { "nameAr": "قطنا", "lat": 33.433, "lon": 36.082, "actor": "liberated", "kind": "town", "radiusKm": 5 },
           { "nameAr": "الكسوة", "lat": 33.358, "lon": 36.238, "actor": "liberated", "kind": "town", "radiusKm": 5 },
           { "nameAr": "الضمير", "lat": 33.644, "lon": 36.694, "actor": "liberated", "kind": "town", "radiusKm": 6 },
-          { "nameAr": "يبرود", "lat": 33.967, "lon": 36.657, "actor": "liberated", "kind": "town", "radiusKm": 6 }
+          { "nameAr": "يبرود", "lat": 33.967, "lon": 36.657, "actor": "liberated", "kind": "town", "radiusKm": 6 },
+          { "nameAr": "المعضمية", "lat": 33.462, "lon": 36.193, "actor": "liberated", "kind": "town", "radiusKm": 3 },
+          { "nameAr": "جرمانا", "lat": 33.486, "lon": 36.346, "actor": "liberated", "kind": "town", "radiusKm": 3 }
         ],
         "arrows": [{ "from": [36.2, 33.1], "to": [36.235, 33.34] }],
-        "sources": ["wp-damascus"] },
+        "sources": ["wp-damascus", "isw-1207"] },
       { "id": "d11s3", "time": null, "labelAr": "دخول حمص من الشمال والشرق",
         "places": [{ "nameAr": "أحياء حمص الشمالية", "lat": 34.755, "lon": 36.725, "actor": "liberated", "kind": "area", "radiusKm": 3, "approx": true }],
         "arrows": [{ "from": [36.73, 34.84], "to": [36.725, 34.765] }],
@@ -422,17 +424,19 @@
       { "id": "d12s2", "time": null, "labelAr": "دخول دمشق وفتح سجن صيدنايا",
         "places": [
           { "nameAr": "دمشق", "lat": 33.509, "lon": 36.2906, "actor": "liberated", "kind": "city", "radiusKm": 14 },
-          { "nameAr": "سجن صيدنايا", "lat": 33.666, "lon": 36.33, "actor": "liberated", "kind": "base", "radiusKm": 3, "approx": true }
+          { "nameAr": "سجن صيدنايا", "lat": 33.666, "lon": 36.33, "actor": "liberated", "kind": "base", "radiusKm": 3, "approx": true },
+          { "nameAr": "السيدة زينب", "lat": 33.444, "lon": 36.341, "actor": "liberated", "kind": "town", "radiusKm": 3 }
         ],
         "arrows": [{ "from": [36.24, 33.36], "to": [36.285, 33.49] }, { "from": [36.7, 34.6], "to": [36.35, 33.6] }],
-        "sources": ["wp-damascus", "aj-damascus-1208", "reuters-assad-1208"] },
+        "sources": ["wp-damascus", "aj-damascus-1208", "reuters-assad-1208", "isw-1208"] },
       { "id": "d12s3", "time": null, "labelAr": "إعلان سقوط النظام، ودخول مدن الساحل",
         "places": [
           { "nameAr": "اللاذقية", "lat": 35.525, "lon": 35.793, "actor": "liberated", "kind": "city" },
-          { "nameAr": "طرطوس", "lat": 34.893, "lon": 35.887, "actor": "liberated", "kind": "city" }
+          { "nameAr": "طرطوس", "lat": 34.893, "lon": 35.887, "actor": "liberated", "kind": "city" },
+          { "nameAr": "جبلة", "lat": 35.361, "lon": 35.926, "actor": "liberated", "kind": "town" }
         ],
         "flips": [{ "all": "regime", "actor": "liberated" }],
-        "arrows": [], "sources": ["wp-damascus", "voa-timeline"],
+        "arrows": [], "sources": ["wp-damascus", "voa-timeline", "isw-1208"],
         "disputed": "تؤرّخ بعض المصادر اكتمال السيطرة على اللاذقية وطرطوس بيوم 9 كانون الأول." },
       { "id": "d12s4", "time": null, "labelAr": "توغّل إسرائيلي في المنطقة العازلة وجبل الشيخ",
         "places": [{ "nameAr": "جبل الشيخ", "lat": 33.36, "lon": 35.88, "actor": "idf", "kind": "area", "radiusKm": 6, "approx": true }],

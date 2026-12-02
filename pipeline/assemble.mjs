@@ -8,7 +8,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { parseModule } from './lib/parseModule.mjs';
-import { ACTORS, applyFlips, controlAreas, gainedArea, inGeometry } from './lib/control.mjs';
+import { ACTORS, applyFlips, controlAreas, gainedArea, inGeometry, shareOf } from './lib/control.mjs';
 import { makeProjection, projectPoint, toPath } from './lib/project.mjs';
 import { validate } from './lib/validate.mjs';
 import { simplifyGeometry, OUTLINE_TOLERANCE } from './lib/simplify.mjs';
@@ -77,13 +77,16 @@ function arrowPath({ from, to, kind }) {
 const baseline = parseModule(await readFile(join(here, POINTS_FILE), 'utf8')).filter((p) => p.actor);
 let points = baseline;
 let lastControlKey = null;
-let lastAreas = null;
+// The ground held before the first step, so day 1 knows its starting share.
+let lastAreas = controlAreas(baseline, country);
+let lastShare = shareOf(lastAreas, 'liberated');
 const control = {};
 const outDays = [];
 const dayEnds = [];
 
 for (const day of days) {
     const steps = [];
+    const shareStart = lastShare;
     for (const step of day.steps) {
         const flips = stepFlips(step);
         if (flips.length || lastControlKey === null) {
@@ -91,10 +94,11 @@ for (const day of days) {
             const areas = controlAreas(points, country);
             control[step.id] = Object.fromEntries(ACTORS.map((a) => [a, toPath(areas[a], proj)]));
             // The ground the liberating forces took in this step (the board flashes it once); lazy, with the snapshot.
-            const gain = toPath(gainedArea(lastAreas, areas, 'liberated'), proj);
+            const gain = lastControlKey === null ? '' : toPath(gainedArea(lastAreas, areas, 'liberated'), proj);
             if (gain) control[step.id].gain = gain;
             lastControlKey = step.id;
             lastAreas = areas;
+            lastShare = shareOf(areas, 'liberated');
         }
         steps.push({
             id: step.id,
@@ -114,13 +118,15 @@ for (const day of days) {
             }),
             arrows: step.arrows.map(arrowPath),
             control: lastControlKey,
+            // Percentage of Syria's ground held by the liberating forces after this step.
+            share: lastShare,
             sources: step.sources,
             ...(step.disputed ? { disputed: step.disputed } : {}),
         });
     }
     dayEnds.push({ day: day.day, date: day.date, points });
     const { steps: _authored, ...meta } = day;
-    outDays.push({ ...meta, steps });
+    outDays.push({ ...meta, shareStart, steps });
 }
 
 // Cross-check: each module point's actor in the Wikipedia revision vs. the area it falls in on our board at that day's end.
