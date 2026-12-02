@@ -406,7 +406,7 @@
           { "nameAr": "السخنة", "lat": 34.884, "lon": 38.874, "actor": "sfa", "kind": "town", "radiusKm": 15 },
           { "nameAr": "القريتين", "lat": 34.228, "lon": 37.239, "actor": "sfa", "kind": "town", "radiusKm": 15 }
         ],
-        "arrows": [{ "from": [38.6, 33.6], "to": [38.3, 34.5] }], "sources": ["wp-damascus", "newarab-palmyra-1207", "isw-1208"] }
+        "arrows": [{ "from": [38.6, 33.6], "to": [38.3, 34.5] }], "sources": ["wp-damascus", "isw-1208"] }
     ]
   },
   {

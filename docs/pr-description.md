@@ -50,7 +50,7 @@ A variant that follows the site theme is not offered: `--success`, `--sz-externa
 - Outline and governorates: **geoBoundaries** SYR ADM0/ADM1, **ODbL 1.0 / CC BY 3.0 IGO**.
 - Euphrates, neighbouring countries: **Natural Earth**, public domain.
 - Subdistricts: **geoBoundaries** SYR ADM3 (UN OCHA), **CC BY 3.0 IGO**.
-- Events: 30 cited news, ISW/CTP, Wikipedia and army-series sources, listed with URL and date in `sources.json` and linked from each step.
+- Events: 29 cited news, ISW/CTP, Wikipedia and army-series sources, listed with URL and date in `sources.json` and linked from each step.
 
 Attribution for the map data is printed under the board.
 
