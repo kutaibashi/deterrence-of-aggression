@@ -8,7 +8,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { parseModule } from './lib/parseModule.mjs';
-import { ACTORS, applyFlips, controlAreas, inGeometry } from './lib/control.mjs';
+import { ACTORS, applyFlips, controlAreas, gainedArea, inGeometry } from './lib/control.mjs';
 import { makeProjection, projectPoint, toPath } from './lib/project.mjs';
 import { validate } from './lib/validate.mjs';
 import { simplifyGeometry, OUTLINE_TOLERANCE } from './lib/simplify.mjs';
@@ -70,13 +70,14 @@ function stepFlips(step) {
 }
 
 /** The step's arrow from `from` to `to` (lon/lat); see lib/arrow.mjs for the curve and minimum length. */
-function arrowPath({ from, to }) {
-    return { d: arrowD(projectPoint(proj, ...from), projectPoint(proj, ...to)) };
+function arrowPath({ from, to, kind }) {
+    return { d: arrowD(projectPoint(proj, ...from), projectPoint(proj, ...to)), ...(kind ? { kind } : {}) };
 }
 
 const baseline = parseModule(await readFile(join(here, POINTS_FILE), 'utf8')).filter((p) => p.actor);
 let points = baseline;
 let lastControlKey = null;
+let lastAreas = null;
 const control = {};
 const outDays = [];
 const dayEnds = [];
@@ -89,7 +90,11 @@ for (const day of days) {
             points = applyFlips(points, flips);
             const areas = controlAreas(points, country);
             control[step.id] = Object.fromEntries(ACTORS.map((a) => [a, toPath(areas[a], proj)]));
+            // The ground the liberating forces took in this step (the board flashes it once); lazy, with the snapshot.
+            const gain = toPath(gainedArea(lastAreas, areas, 'liberated'), proj);
+            if (gain) control[step.id].gain = gain;
             lastControlKey = step.id;
+            lastAreas = areas;
         }
         steps.push({
             id: step.id,

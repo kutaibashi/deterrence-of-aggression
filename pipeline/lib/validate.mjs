@@ -2,6 +2,8 @@
 import { ACTORS } from './control.mjs';
 
 export const KINDS = ['city', 'town', 'base', 'airport', 'crossing', 'road', 'area'];
+/** Arrow kinds: none is an advance; `strike` is a drone strike's flight path (from the front, not a known launch site). */
+export const ARROW_KINDS = ['strike'];
 const BBOX = { minLat: 32.3, maxLat: 37.4, minLon: 35.6, maxLon: 42.4 };
 const LATIN = /[A-Za-z]/;
 
@@ -39,6 +41,15 @@ export function validate(days, sources) {
             if (step.disputed) arabicOnly(step.disputed, `step ${step.id} disputed`, errs);
             if (!step.sources?.length) errs.push(`step ${step.id}: no sources`);
             for (const s of step.sources ?? []) if (!sourceIds.has(s)) errs.push(`step ${step.id}: unknown source "${s}"`);
+            (step.arrows ?? []).forEach((a, i) => {
+                const where = `step ${step.id} arrow ${i + 1}`;
+                if (a.kind !== undefined && !ARROW_KINDS.includes(a.kind)) errs.push(`${where}: kind "${a.kind}"`);
+                for (const end of ['from', 'to']) {
+                    const v = a[end];
+                    if (!Array.isArray(v) || v.length !== 2) errs.push(`${where}: ${end} missing`);
+                    else if (!(v[1] >= BBOX.minLat && v[1] <= BBOX.maxLat && v[0] >= BBOX.minLon && v[0] <= BBOX.maxLon)) errs.push(`${where}: ${end} outside Syria [${v}]`);
+                }
+            });
             for (const p of step.places ?? []) {
                 arabicOnly(p.nameAr, `step ${step.id} place`, errs);
                 if (!ACTORS.includes(p.actor)) errs.push(`step ${step.id} ${p.nameAr}: actor "${p.actor}"`);

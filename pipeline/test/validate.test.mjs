@@ -73,3 +73,14 @@ test('actors and kinds come from the fixed lists', () => {
     assert.match(errs, /actor "rebels"/);
     assert.match(errs, /kind "village"/);
 });
+
+test('an arrow needs from and to as [lon, lat] inside Syria, and a known kind', () => {
+    const d = days();
+    d[0].steps[0].arrows = [{ from: [36.9, 36.2], to: [37.2, 36.2] }, { from: [36.9, 36.2], to: [37.2, 36.2], kind: 'strike' }];
+    assert.deepEqual(validate(d, sources), []);
+    d[0].steps[0].arrows = [{ from: [30.5, 36.2], to: [37.2, 36.2], kind: 'missile' }, { to: [37.2, 36.2] }];
+    const errs = validate(d, sources).join('\n');
+    assert.match(errs, /arrow 1: kind "missile"/);
+    assert.match(errs, /arrow 1: from outside Syria/);
+    assert.match(errs, /arrow 2: from missing/);
+});

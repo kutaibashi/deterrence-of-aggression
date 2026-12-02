@@ -151,3 +151,22 @@ export function controlAreas(points, adm0, flips) {
     }
     return result;
 }
+
+const ringArea = (ring) => {
+    let s = 0;
+    for (let k = 0; k < ring.length - 1; k++) s += ring[k][0] * ring[k + 1][1] - ring[k + 1][0] * ring[k][1];
+    return Math.abs(s / 2);
+};
+
+/** Polygons under this size (deg², about 0.25 km²) are slivers left by two snapshots' rounding, not ground. */
+const SLIVER = 2e-5;
+
+/**
+ * The ground `actor` holds in `cur` and did not hold in `prev` (MultiPolygon, slivers dropped), or null.
+ * `prev` null (the first snapshot) has no gain: the opening map is the baseline, not a capture.
+ */
+export function gainedArea(prev, cur, actor) {
+    if (!prev || !cur?.[actor]) return null;
+    const diff = snap(prev[actor] ? polygonClipping.difference(cur[actor], prev[actor]) : cur[actor]).filter((poly) => ringArea(poly[0]) >= SLIVER);
+    return diff.length ? diff : null;
+}

@@ -30,7 +30,7 @@
         "sources": ["series-d1", "wp-offensives", "reuters-1127"] },
       { "id": "d1s4", "time": "22:33", "labelAr": "مسيّرات تستهدف مطار النيرب العسكري",
         "places": [{ "nameAr": "مطار النيرب", "lat": 36.185, "lon": 37.235, "actor": "regime", "kind": "airport", "capture": false, "approx": true }],
-        "arrows": [],
+        "arrows": [{ "from": [36.93, 36.16], "to": [37.235, 36.185], "kind": "strike" }],
         "sources": ["series-d1"] }
     ]
   },
@@ -249,7 +249,7 @@
           { "nameAr": "جبل زين العابدين", "lat": 35.203, "lon": 36.767, "actor": "regime", "kind": "base", "capture": false },
           { "nameAr": "مطار حماة العسكري", "lat": 35.119, "lon": 36.711, "actor": "regime", "kind": "airport", "capture": false }
         ],
-        "arrows": [], "sources": ["series-d6"] },
+        "arrows": [{ "from": [36.62, 35.32], "to": [36.767, 35.203], "kind": "strike" }, { "from": [36.62, 35.32], "to": [36.711, 35.119], "kind": "strike" }], "sources": ["series-d6"] },
       { "id": "d6s2", "time": "14:00", "labelAr": "ترتيبات أمنية وخدمية في مدينة حلب",
         "places": [{ "nameAr": "حلب", "lat": 36.202, "lon": 37.134, "actor": "liberated", "kind": "city", "capture": false }],
         "arrows": [], "sources": ["series-d6"] },

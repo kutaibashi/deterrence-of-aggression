@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import polygonClipping from 'polygon-clipping';
-import { controlAreas, applyFlips } from '../lib/control.mjs';
+import { controlAreas, applyFlips, gainedArea } from '../lib/control.mjs';
 import { makeProjection, toPath } from '../lib/project.mjs';
 
 // A 2°×2° square "country" and a regime/liberated split down the middle.
@@ -198,4 +198,13 @@ test('a stamp with a quorum applies once most towns in its subdistrict are held'
         { stamp: sub, lat: 33.8, lon: 37.4, actor: 'liberated', quorum: 0.6 },
     ]);
     assert.equal(most.filter((p) => p.stamp).length, 1);
+});
+
+test('gainedArea is the ground an actor holds now and did not hold before', () => {
+    const before = controlAreas(points, adm0);
+    const after = controlAreas(applyFlips(points, [{ stamp: sub, lat: 33.8, lon: 37.4, actor: 'liberated' }]), adm0);
+    const gain = gainedArea(before, after, 'liberated');
+    assert.ok(Math.abs(area(gain) - area(subMp)) < 1e-6, `gain ${area(gain)}`);
+    assert.equal(gainedArea(after, after, 'liberated'), null);
+    assert.equal(gainedArea(null, after, 'liberated'), null);
 });
