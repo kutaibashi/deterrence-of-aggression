@@ -275,34 +275,35 @@
   {
     "day": 7, "date": "2024-12-03", "weekdayAr": "الثلاثاء",
     "headlineAr": "على أبواب حماة",
-    "narrativeAr": "بعد صدّ الهجوم المعاكس استعادت القوات زمام المبادرة شمال حماة، فسيطرت على طيبة الإمام وحلفايا وصوران ومعردس، ووصلت إلى أطراف المدينة.",
+    "narrativeAr": "بعد صدّ الهجوم المعاكس استعادت القوات زمام المبادرة شمال حماة، فسيطرت على طيبة الإمام وحلفايا وصوران ومعردس وجبل كفراع، ووصلت إلى أطراف المدينة.",
     "steps": [
-      { "id": "d7s1", "time": null, "labelAr": "تحرير طيبة الإمام وحلفايا وصوران ومعردس",
+      { "id": "d7s1", "time": null, "labelAr": "تحرير طيبة الإمام وحلفايا وصوران ومعردس وكفراع",
         "places": [
           { "nameAr": "طيبة الإمام", "lat": 35.267, "lon": 36.711, "actor": "liberated", "kind": "town", "radiusKm": 4 },
           { "nameAr": "حلفايا", "lat": 35.261, "lon": 36.606, "actor": "liberated", "kind": "town", "radiusKm": 4 },
           { "nameAr": "صوران", "lat": 35.291, "lon": 36.747, "actor": "liberated", "kind": "town", "radiusKm": 3 },
-          { "nameAr": "معردس", "lat": 35.258, "lon": 36.7558, "actor": "liberated", "kind": "town", "radiusKm": 3 }
+          { "nameAr": "معردس", "lat": 35.258, "lon": 36.7558, "actor": "liberated", "kind": "town", "radiusKm": 3 },
+          { "nameAr": "كفراع", "lat": 35.2184, "lon": 36.8075, "actor": "liberated", "kind": "town", "radiusKm": 2 }
         ],
         "arrows": [{ "from": [36.7, 35.34], "to": [36.74, 35.22] }],
-        "sources": ["wp-hama"],
+        "sources": ["wp-hama", "isw-1203"],
         "disputed": "تذكر ويكيبيديا دخول هذه البلدات في 30 تشرين الثاني، ثم استعادتها قوات النظام السابق في هجوم معاكس." }
     ]
   },
   {
     "day": 8, "date": "2024-12-04", "weekdayAr": "الأربعاء",
     "headlineAr": "حماة محاصرة من ثلاث جهات",
-    "narrativeAr": "استعادت قوات النظام السابق كفراع لساعات، ثم قطعت القوات طريقي حماة الرقة وحماة حلب، وأصبحت على بعد نحو أربعة كيلومترات من المدينة.",
+    "narrativeAr": "شنّت قوات النظام السابق هجوماً معاكساً على كفراع، ثم قطعت القوات طريقي حماة الرقة وحماة حلب، وأصبحت على بعد نحو أربعة كيلومترات من المدينة.",
     "steps": [
       { "id": "d8s1", "time": null, "labelAr": "هجوم معاكس لقوات النظام السابق على كفراع",
-        "places": [{ "nameAr": "كفراع", "lat": 35.2184, "lon": 36.8075, "actor": "regime", "kind": "town", "radiusKm": 2 }],
-        "arrows": [], "sources": ["wp-hama"] },
+        "places": [{ "nameAr": "كفراع", "lat": 35.2184, "lon": 36.8075, "actor": "regime", "kind": "town", "capture": false }],
+        "arrows": [], "sources": ["wp-hama"],
+        "disputed": "تذكر ويكيبيديا أن قوات النظام السابق استعادت كفراع لساعات، ولم نجد ذلك في مصدر آخر." },
       { "id": "d8s2", "time": null, "labelAr": "قطع طريقي حماة الرقة وحماة حلب",
         "places": [
           { "nameAr": "الشيخ هلال", "lat": 35.249, "lon": 37.503, "actor": "liberated", "kind": "town", "radiusKm": 5 },
           { "nameAr": "خطاب", "lat": 35.197, "lon": 36.667, "actor": "liberated", "kind": "town", "radiusKm": 3 },
-          { "nameAr": "المباركات", "lat": 35.122, "lon": 36.862, "actor": "liberated", "kind": "town", "radiusKm": 3 },
-          { "nameAr": "كفراع", "lat": 35.2184, "lon": 36.8075, "actor": "liberated", "kind": "town", "radiusKm": 2 }
+          { "nameAr": "المباركات", "lat": 35.122, "lon": 36.862, "actor": "liberated", "kind": "town", "radiusKm": 3 }
         ],
         "flips": [{ "lat": 35.1735, "lon": 36.835, "radiusKm": 2, "actor": "liberated" }],
         "arrows": [{ "from": [37.0, 35.33], "to": [36.88, 35.14] }, { "from": [36.62, 35.25], "to": [36.67, 35.2] }],
@@ -368,12 +369,7 @@
           { "enclave": "regime", "of": "sdf", "actor": "sdf", "min": 3 },
           { "adm1": "Al-Hasakeh", "from": "regime", "actor": "sdf" }
         ],
-        "arrows": [], "sources": ["reuters-dez-1206", "wp-dez", "aa-euphrates"] },
-      { "id": "d10s5", "time": null, "labelAr": "جيش سوريا الحرة يدخل تدمر",
-        "places": [{ "nameAr": "تدمر", "lat": 34.56, "lon": 38.267, "actor": "sfa", "kind": "city", "radiusKm": 15 }],
-        "arrows": [{ "from": [38.6, 33.6], "to": [38.3, 34.5] }],
-        "sources": ["wp-offensives", "wp-homs"],
-        "disputed": "تؤرّخ بعض المصادر دخول تدمر بيوم 7 كانون الأول." }
+        "arrows": [], "sources": ["reuters-dez-1206", "wp-dez", "aa-euphrates"] }
     ]
   },
   {
@@ -402,12 +398,13 @@
         "places": [{ "nameAr": "أحياء حمص الشمالية", "lat": 34.755, "lon": 36.725, "actor": "liberated", "kind": "area", "radiusKm": 3, "approx": true }],
         "arrows": [{ "from": [36.73, 34.84], "to": [36.725, 34.765] }],
         "sources": ["reuters-homs-1207", "wp-homs"] },
-      { "id": "d11s4", "time": null, "labelAr": "جيش سوريا الحرة في السخنة والقريتين",
+      { "id": "d11s4", "time": null, "labelAr": "جيش سوريا الحرة يدخل تدمر والسخنة والقريتين",
         "places": [
+          { "nameAr": "تدمر", "lat": 34.56, "lon": 38.267, "actor": "sfa", "kind": "city", "radiusKm": 15 },
           { "nameAr": "السخنة", "lat": 34.884, "lon": 38.874, "actor": "sfa", "kind": "town", "radiusKm": 15 },
           { "nameAr": "القريتين", "lat": 34.228, "lon": 37.239, "actor": "sfa", "kind": "town", "radiusKm": 15 }
         ],
-        "arrows": [], "sources": ["wp-damascus"] }
+        "arrows": [{ "from": [38.6, 33.6], "to": [38.3, 34.5] }], "sources": ["wp-damascus", "newarab-palmyra-1207", "isw-1208"] }
     ]
   },
   {
