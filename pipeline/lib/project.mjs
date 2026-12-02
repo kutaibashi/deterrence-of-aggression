@@ -24,15 +24,29 @@ export function projectPoint(projection, lon, lat) {
     return [r1(x), r1(y)];
 }
 
-/** MultiPolygon (polygon-clipping format, lon/lat) → SVG path d. Empty string for null/empty. */
+const pair = (x, y) => `${x}${y < 0 ? '' : ' '}${y}`;
+
+/**
+ * MultiPolygon (polygon-clipping format, lon/lat) → SVG path d. Empty string for null/empty.
+ * Each ring starts with an absolute M; later vertices are relative moves between rounded positions.
+ */
 export function toPath(multi, projection) {
     if (!multi || multi.length === 0) return '';
     let d = '';
     for (const poly of multi) {
         for (const ring of poly) {
+            let px = 0;
+            let py = 0;
             ring.forEach(([lon, lat], i) => {
                 const [x, y] = projectPoint(projection, lon, lat);
-                d += `${i === 0 ? 'M' : 'L'}${x} ${y}`;
+                if (i === 0) d += `M${pair(x, y)}`;
+                else {
+                    const dx = r1(x - px);
+                    const dy = r1(y - py);
+                    if (dx !== 0 || dy !== 0) d += `l${pair(dx, dy)}`;
+                }
+                px = x;
+                py = y;
             });
             d += 'Z';
         }

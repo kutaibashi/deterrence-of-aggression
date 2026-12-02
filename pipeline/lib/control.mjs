@@ -30,15 +30,28 @@ export function inGeometry(lon, lat, geometry) {
 /**
  * Applies flips in order and returns new points (input untouched).
  * Flip kinds:
- *  - { lat, lon, actor, radiusKm? }  points within radiusKm (default 3) take the actor; if none within 3 km, the point is added
+ *  - { lat, lon, actor, radiusKm?, from? }  points within radiusKm (default 3), optionally only those of actor `from`, take the actor;
+ *    if no point lies within 3 km, the point is added
  *  - { region: GeoJSON geometry, actor, from? }  points inside the region (optionally only those of actor `from`) take the actor
  *  - { all: fromActor, actor }  every point of fromActor takes the actor
+ *  - { enclave: fromActor, of: aroundActor, actor, min?, k?, region? }  every point of fromActor (inside region, if given)
+ *    with at least `min` (default 4) points of aroundActor among its k (default 8) nearest neighbours takes the actor;
+ *    decided on the state before this flip, in one pass, so pockets do not spread
  */
 export function applyFlips(points, flips = []) {
     const out = points.map((p) => ({ ...p }));
     for (const f of flips) {
         if (f.all) {
             for (const p of out) if (p.actor === f.all) p.actor = f.actor;
+        } else if (f.enclave) {
+            const k = f.k ?? 8;
+            const min = f.min ?? 4;
+            const pocket = out.filter((p) => p.actor === f.enclave && (!f.region || inGeometry(p.lon, p.lat, f.region)))
+                .filter((p) => {
+                    const near = out.filter((q) => q !== p).sort((a, b) => distanceKm(p, a) - distanceKm(p, b)).slice(0, k);
+                    return near.filter((q) => q.actor === f.of).length >= min;
+                });
+            for (const p of pocket) p.actor = f.actor;
         } else if (f.region) {
             for (const p of out) {
                 if ((!f.from || p.actor === f.from) && inGeometry(p.lon, p.lat, f.region)) p.actor = f.actor;
@@ -48,7 +61,7 @@ export function applyFlips(points, flips = []) {
             let hit = false;
             for (const p of out) {
                 const d = distanceKm(p, f);
-                if (d <= r) p.actor = f.actor;
+                if (d <= r && (!f.from || p.actor === f.from)) p.actor = f.actor;
                 if (d <= 3) hit = true;
             }
             if (!hit) out.push({ lat: f.lat, lon: f.lon, actor: f.actor, name: f.name ?? '' });

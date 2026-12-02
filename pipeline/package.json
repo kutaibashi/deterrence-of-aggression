@@ -6,7 +6,7 @@
     "test": "node --test test/*.test.mjs",
     "fetch": "node fetch.mjs",
     "basemap": "node build-basemap.mjs",
-    "assemble": "node assemble.mjs"
+    "assemble": "node assemble.mjs --overview"
   },
   "dependencies": {
     "d3-delaunay": "^6.0.4",

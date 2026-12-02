@@ -3,6 +3,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { inGeometry } from './lib/control.mjs';
+import { simplifyGeometry, OUTLINE_TOLERANCE } from './lib/simplify.mjs';
 import { makeProjection, projectPoint, toPath, lineToPath, VIEWBOX } from './lib/project.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -15,9 +16,10 @@ const cities = await read('content/cities.json');
 const proj = makeProjection(adm0);
 
 const asMulti = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates);
-const outline = toPath(asMulti(adm0.features[0].geometry), proj);
+// The same simplified outline clips the control areas in assemble.mjs, so fills meet the border exactly.
+const outline = toPath(asMulti(simplifyGeometry(adm0.features[0].geometry, OUTLINE_TOLERANCE)), proj);
 // Governorate borders: every ADM1 ring as an outline (shared edges overlap, which is fine for a hairline).
-const governorates = adm1.features.map((f) => toPath(asMulti(f.geometry), proj)).join('');
+const governorates = adm1.features.map((f) => toPath(asMulti(simplifyGeometry(f.geometry, OUTLINE_TOLERANCE)), proj)).join('');
 
 // Euphrates: Natural Earth centreline, kept only inside the country.
 const euphratesLines = rivers.features

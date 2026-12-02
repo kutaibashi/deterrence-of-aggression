@@ -86,3 +86,38 @@ test('projection fits a counter-clockwise country to the board regardless of win
     assert.ok(Math.abs(Math.min(x0, x1) - 20) < 1 || Math.abs(Math.min(y0, y1) - 20) < 1, `corner ${x0},${y0}`);
     assert.ok(x1 - x0 > 500, `width ${x1 - x0}`);
 });
+
+test('a point flip with from only takes points of that actor', () => {
+    const pts = [
+        { lat: 36.2, lon: 37.13, actor: 'regime' },
+        { lat: 36.21, lon: 37.15, actor: 'sdf' },
+    ];
+    const out = applyFlips(pts, [{ lat: 36.2, lon: 37.14, actor: 'liberated', radiusKm: 10, from: 'regime' }]);
+    assert.deepEqual(out.map((p) => p.actor), ['liberated', 'sdf']);
+});
+
+test('toPath writes relative moves from rounded positions, so error does not accumulate', () => {
+    const identity = (pt) => pt;
+    const d = toPath([[[[10, 10], [20.04, 10], [20.04, 20.06], [10, 10]]]], identity);
+    assert.equal(d, 'M10 10l10 0l0 10.1l-10-10.1Z');
+});
+
+test('an enclave flip turns points of one actor surrounded by another, in one pass', () => {
+    const ring = (lat, lon, actor) => [0, 1, 2, 3, 4, 5].map((i) => ({ lat: lat + 0.05 * Math.cos(i), lon: lon + 0.05 * Math.sin(i), actor }));
+    const pts = [
+        { lat: 36.5, lon: 40.7, actor: 'regime', name: 'pocket' },
+        ...ring(36.5, 40.7, 'sdf'),
+        { lat: 33.5, lon: 36.3, actor: 'regime', name: 'far' },
+        ...ring(33.5, 36.3, 'regime'),
+    ];
+    const out = applyFlips(pts, [{ enclave: 'regime', of: 'sdf', actor: 'sdf', min: 3 }]);
+    assert.equal(out.find((p) => p.name === 'pocket').actor, 'sdf');
+    assert.equal(out.find((p) => p.name === 'far').actor, 'regime');
+});
+
+test('an enclave flip can be limited to a region', () => {
+    const pts = [{ lat: 0.5, lon: 0.5, actor: 'regime', name: 'in' }, { lat: 0.51, lon: 0.51, actor: 'sdf' }, { lat: 0.49, lon: 0.49, actor: 'sdf' }, { lat: 0.5, lon: 0.52, actor: 'sdf' }];
+    const region = { type: 'Polygon', coordinates: [[[1, 1], [2, 1], [2, 2], [1, 2], [1, 1]]] };
+    const out = applyFlips(pts, [{ enclave: 'regime', of: 'sdf', actor: 'sdf', min: 3, region }]);
+    assert.equal(out[0].actor, 'regime');
+});
