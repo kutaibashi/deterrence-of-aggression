@@ -1,0 +1,14 @@
+syrianzone/
+research/videos/media/
+research/videos/proxies/
+.superpowers/brainstorm/
+pipeline/node_modules/
+pipeline/raw/
+preview/node_modules/
+preview/dist/
+.remember/
+.directory
+research/videos/*
+!research/videos/speech/
+research/videos/speech/*/*
+!research/videos/speech/*/transcript.md
