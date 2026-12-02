@@ -78,5 +78,10 @@
     "file": "gazetteer-detailed.lua",
     "url": "https://en.wikipedia.org/w/index.php?oldid=1177925227&action=raw",
     "licence": "CC BY-SA 4.0 (Wikipedia, Module:Syrian Civil War detailed map, rev 1177925227) — used only as a gazetteer of village coordinates"
+  },
+  {
+    "file": "syria-adm3.geojson",
+    "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/SYR/ADM3/geoBoundaries-SYR-ADM3_simplified.geojson",
+    "licence": "CC BY 3.0 IGO (geoBoundaries SYR ADM3, from UNCS and UN OCHA ROSC)"
   }
 ]

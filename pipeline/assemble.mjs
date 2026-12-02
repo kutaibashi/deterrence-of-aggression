@@ -13,6 +13,7 @@ import { makeProjection, projectPoint, toPath } from './lib/project.mjs';
 import { validate } from './lib/validate.mjs';
 import { simplifyGeometry, OUTLINE_TOLERANCE } from './lib/simplify.mjs';
 import { arrowD } from './lib/arrow.mjs';
+import { planStamps } from './lib/stamps.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = join(here, '../syrianzone/resources/data/war-room');
@@ -27,6 +28,7 @@ const sources = await readJson('content/sources.json');
 const basemap = await readJson('out/basemap.json');
 const adm0 = await readJson('raw/syria-adm0.geojson');
 const adm1 = await readJson('raw/syria-adm1.geojson');
+const adm3 = await readJson('raw/syria-adm3.geojson');
 
 const errors = validate(days, sources);
 if (errors.length) {
@@ -43,18 +45,28 @@ const governorate = (name) => {
     return f.geometry;
 };
 
+// Subdistricts (ADM3), simplified like the outline: a capture that closes a subdistrict paints it whole (lib/stamps.mjs).
+const subdistricts = adm3.features.map((f) => ({ name: f.properties.shapeName, geometry: simplifyGeometry(f.geometry, OUTLINE_TOLERANCE) }));
+const stamps = planStamps(days, subdistricts);
+/** Share of a subdistrict's towns that must be held before the whole subdistrict is painted. */
+const STAMP_QUORUM = 0.6;
+
 /** Authored step → control flips, in order: places that change hands first, then step-level flips. */
 function stepFlips(step) {
     const flips = [];
+    // Stamps go last, so their quorum sees every change the step makes.
+    const stampFlips = [];
     for (const p of step.places) {
         if (p.capture === false) continue;
         flips.push({ lat: p.lat, lon: p.lon, actor: p.actor, radiusKm: p.radiusKm ?? 3, from: p.from, name: p.nameAr });
+        const sub = stamps.get(`${step.id}|${p.nameAr}`);
+        if (sub) stampFlips.push({ stamp: sub.geometry, lat: p.lat, lon: p.lon, actor: p.actor, from: p.from ?? 'regime', name: p.nameAr, quorum: STAMP_QUORUM });
     }
     for (const f of step.flips ?? []) {
         const { adm1, ...rest } = f;
         flips.push(adm1 ? { ...rest, region: governorate(adm1) } : rest);
     }
-    return flips;
+    return [...flips, ...stampFlips];
 }
 
 /** The step's arrow from `from` to `to` (lon/lat); see lib/arrow.mjs for the curve and minimum length. */

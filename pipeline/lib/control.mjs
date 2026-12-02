@@ -37,6 +37,11 @@ export function inGeometry(lon, lat, geometry) {
  *  - { enclave: fromActor, of: aroundActor, actor, min?, k?, region? }  every point of fromActor (inside region, if given)
  *    with at least `min` (default 4) points of aroundActor among its k (default 8) nearest neighbours takes the actor;
  *    decided on the state before this flip, in one pass, so pockets do not spread
+ *  - { stamp: GeoJSON geometry, lat, lon, actor, from? }  a place's whole subdistrict changes hands: points inside it held by
+ *    `from` (default: the holder of the point nearest the place) take the actor, and an anchor point carrying the stamp is
+ *    added. controlAreas paints the stamp exactly, in the anchor's actor, so later flips that move the anchor move the stamp.
+ *    With `quorum` (0–1), the stamp applies only if that share of the towns inside the subdistrict already hold the actor
+ *    (a subdistrict falls when most of its towns have, not when one village on its edge does)
  */
 export function applyFlips(points, flips = []) {
     const out = points.map((p) => ({ ...p }));
@@ -52,6 +57,14 @@ export function applyFlips(points, flips = []) {
                     return near.filter((q) => q.actor === f.of).length >= min;
                 });
             for (const p of pocket) p.actor = f.actor;
+        } else if (f.stamp) {
+            if (f.quorum) {
+                const towns = out.filter((p) => !p.stamp && inGeometry(p.lon, p.lat, f.stamp));
+                if (!towns.length || towns.filter((p) => p.actor === f.actor).length / towns.length < f.quorum) continue;
+            }
+            const holder = f.from ?? out.reduce((best, p) => (distanceKm(p, f) < distanceKm(best, f) ? p : best), out[0])?.actor;
+            for (const p of out) if (p.actor === holder && inGeometry(p.lon, p.lat, f.stamp)) p.actor = f.actor;
+            out.push({ lat: f.lat, lon: f.lon, actor: f.actor, name: f.name ?? '', stamp: f.stamp });
         } else if (f.region) {
             for (const p of out) {
                 if ((!f.from || p.actor === f.from) && inGeometry(p.lon, p.lat, f.region)) p.actor = f.actor;
@@ -66,6 +79,27 @@ export function applyFlips(points, flips = []) {
             }
             if (!hit) out.push({ lat: f.lat, lon: f.lon, actor: f.actor, name: f.name ?? '' });
         }
+    }
+    return out;
+}
+
+/** Rounds a MultiPolygon to a 1e-5° grid (about 1 m) and drops repeated points and collapsed rings: polygon-clipping
+ *  fails on edges that nearly coincide (a simplified subdistrict against the simplified outline), not on shared ones. */
+export function snap(mp) {
+    const out = [];
+    for (const poly of mp ?? []) {
+        const rings = [];
+        for (const ring of poly) {
+            const r = [];
+            for (const [x, y] of ring) {
+                const q = [Math.round(x * 1e5) / 1e5, Math.round(y * 1e5) / 1e5];
+                const prev = r[r.length - 1];
+                if (!prev || prev[0] !== q[0] || prev[1] !== q[1]) r.push(q);
+            }
+            if (r.length >= 4) rings.push(r);
+            else if (rings.length === 0) break;
+        }
+        if (rings.length) out.push(rings);
     }
     return out;
 }
@@ -99,8 +133,21 @@ export function controlAreas(points, adm0, flips) {
             continue;
         }
         const merged = polygonClipping.union(...cells[actor]);
-        const clipped = polygonClipping.intersection(merged, country);
+        const clipped = snap(polygonClipping.intersection(merged, country));
         result[actor] = clipped.length ? clipped : null;
+    }
+    // Stamps, oldest first: each paints its subdistrict in its anchor's current actor, over the Voronoi cells.
+    for (const p of pts) {
+        if (!p.stamp) continue;
+        const shape = snap(polygonClipping.intersection(snap(p.stamp.type === 'Polygon' ? [p.stamp.coordinates] : p.stamp.coordinates), country));
+        if (!shape.length) continue;
+        for (const actor of ACTORS) {
+            if (!result[actor]) continue;
+            const rest = snap(polygonClipping.difference(result[actor], shape));
+            result[actor] = rest.length ? rest : null;
+        }
+        const own = result[p.actor] ? snap(polygonClipping.union(result[p.actor], shape)) : shape;
+        result[p.actor] = own.length ? own : null;
     }
     return result;
 }

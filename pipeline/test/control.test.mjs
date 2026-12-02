@@ -121,3 +121,81 @@ test('an enclave flip can be limited to a region', () => {
     const out = applyFlips(pts, [{ enclave: 'regime', of: 'sdf', actor: 'sdf', min: 3, region }]);
     assert.equal(out[0].actor, 'regime');
 });
+
+// A subdistrict-sized square inside the regime half: 37.2–37.6 lon, 33.6–34.0 lat.
+const sub = { type: 'Polygon', coordinates: [[[37.2, 33.6], [37.6, 33.6], [37.6, 34.0], [37.2, 34.0], [37.2, 33.6]]] };
+const subMp = [sub.coordinates];
+const inside = (mp, lon, lat) => (mp ?? []).some((poly) => {
+    const ring = poly[0];
+    let c = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i];
+        const [xj, yj] = ring[j];
+        if (yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+});
+
+test('a stamp flip turns the holder\'s points in the subdistrict and adds an anchor carrying the stamp', () => {
+    const out = applyFlips(points, [{ stamp: sub, lat: 33.8, lon: 37.4, actor: 'liberated' }]);
+    const within = out.filter((p) => p.lon > 37.2 && p.lon < 37.6 && p.lat > 33.6 && p.lat < 34.0 && !p.stamp);
+    assert.ok(within.length > 0);
+    assert.ok(within.every((p) => p.actor === 'liberated'));
+    const anchors = out.filter((p) => p.stamp);
+    assert.equal(anchors.length, 1);
+    assert.equal(anchors[0].actor, 'liberated');
+});
+
+test('a stamp gives its actor the whole subdistrict, exactly, and takes it from every other actor', () => {
+    const areas = controlAreas(applyFlips(points, [{ stamp: sub, lat: 33.8, lon: 37.4, actor: 'liberated' }]), adm0);
+    const lib = area(polygonClipping.intersection(areas.liberated, subMp));
+    assert.ok(Math.abs(lib - area(subMp)) < 1e-9, `liberated covers ${lib} of ${area(subMp)}`);
+    assert.equal(area(polygonClipping.intersection(areas.regime ?? [], subMp)), 0);
+});
+
+test('a stamp outside its subdistrict leaves Voronoi areas alone (no spill past the boundary)', () => {
+    const areas = controlAreas(applyFlips(points, [{ stamp: sub, lat: 33.8, lon: 37.4, actor: 'liberated' }]), adm0);
+    // 0.15° east of the subdistrict's edge is still regime.
+    assert.ok(inside(areas.regime, 37.75, 33.8));
+});
+
+test('a stamp follows its anchor through later flips', () => {
+    const flips = [{ stamp: sub, lat: 33.8, lon: 37.4, actor: 'sdf' }, { all: 'sdf', actor: 'liberated' }];
+    const areas = controlAreas(applyFlips(points, flips), adm0);
+    assert.ok(inside(areas.liberated, 37.4, 33.8));
+    assert.equal(areas.sdf, null);
+});
+
+test('a stamp only takes the holder\'s points: another actor inside the subdistrict keeps its points', () => {
+    const mixed = points.map((p) => (Math.abs(p.lon - 37.3) < 0.01 && Math.abs(p.lat - 33.7) < 0.01 ? { ...p, actor: 'sdf' } : p));
+    const out = applyFlips(mixed, [{ stamp: sub, lat: 33.8, lon: 37.4, actor: 'liberated' }]);
+    assert.ok(out.some((p) => p.actor === 'sdf'));
+});
+
+test('stamps survive nearly coincident edges (snapped to a 1e-5 grid before clipping)', () => {
+    // A stamp whose edge runs a hair (1e-9°) inside the country edge: the shape that broke polygon-clipping in assemble.
+    const edge = { type: 'Polygon', coordinates: [[[36.0 + 1e-9, 33.0 + 1e-9], [36.3, 33.0 + 1e-9], [36.3, 33.3], [36.0 + 1e-9, 33.3], [36.0 + 1e-9, 33.0 + 1e-9]]] };
+    const flips = [{ stamp: edge, lat: 33.15, lon: 36.15, actor: 'sdf' }, { stamp: sub, lat: 33.8, lon: 37.4, actor: 'liberated' }];
+    const areas = controlAreas(applyFlips(points, flips), adm0);
+    const total = Object.values(areas).reduce((s, mp) => s + area(mp), 0);
+    assert.ok(Math.abs(total - 4) / 4 < 0.005, `total ${total}`);
+    for (const mp of Object.values(areas)) for (const poly of mp ?? []) for (const ring of poly) for (const [x, y] of ring) {
+        assert.equal(Math.round(x * 1e5) / 1e5, x);
+        assert.equal(Math.round(y * 1e5) / 1e5, y);
+    }
+});
+
+test('a stamp with a quorum is skipped while most towns in its subdistrict are still held by the other side', () => {
+    // The regime half's grid points inside `sub`: one flipped by a 3 km circle is far below 60%.
+    const one = applyFlips(points, [{ lat: 33.7, lon: 37.3, actor: 'liberated', radiusKm: 3 }, { stamp: sub, lat: 33.7, lon: 37.3, actor: 'liberated', quorum: 0.6 }]);
+    assert.equal(one.filter((p) => p.stamp).length, 0);
+    assert.ok(one.some((p) => p.actor === 'regime' && p.lon > 37.2 && p.lon < 37.6 && p.lat > 33.6 && p.lat < 34.0));
+});
+
+test('a stamp with a quorum applies once most towns in its subdistrict are held', () => {
+    const most = applyFlips(points, [
+        { lat: 33.8, lon: 37.4, actor: 'liberated', radiusKm: 25 },
+        { stamp: sub, lat: 33.8, lon: 37.4, actor: 'liberated', quorum: 0.6 },
+    ]);
+    assert.equal(most.filter((p) => p.stamp).length, 1);
+});
