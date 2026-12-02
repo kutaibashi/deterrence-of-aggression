@@ -24,7 +24,7 @@
           { "nameAr": "الفوج 46", "lat": 36.125, "lon": 36.889, "actor": "liberated", "kind": "base", "radiusKm": 3 },
           { "nameAr": "أورم الكبرى", "lat": 36.1478, "lon": 36.944, "actor": "liberated", "kind": "town" },
           { "nameAr": "عويجل", "lat": 36.178, "lon": 36.9547, "actor": "liberated", "kind": "town" },
-          { "nameAr": "الحوطة", "lat": 36.2038, "lon": 36.957, "actor": "liberated", "kind": "town" }
+          { "nameAr": "الهوتة", "lat": 36.2038, "lon": 36.957, "actor": "liberated", "kind": "town" }
         ],
         "arrows": [{ "from": [36.84, 36.15], "to": [36.885, 36.128] }],
         "sources": ["series-d1", "wp-offensives"] },
@@ -50,7 +50,7 @@
       { "id": "d2s2", "time": "08:01", "labelAr": "محور جديد في ريف إدلب الشرقي: داديخ وكفر بطيخ",
         "places": [
           { "nameAr": "داديخ", "lat": 35.801, "lon": 36.733, "actor": "liberated", "kind": "town" },
-          { "nameAr": "كفر بطيخ", "lat": 35.812, "lon": 36.758, "actor": "liberated", "kind": "town", "approx": true }
+          { "nameAr": "كفر بطيخ", "lat": 35.781, "lon": 36.727, "actor": "liberated", "kind": "town" }
         ],
         "arrows": [{ "from": [36.68, 35.79], "to": [36.73, 35.80] }],
         "sources": ["series-d2", "wp-nw"] },
@@ -60,8 +60,8 @@
           { "nameAr": "الشيخ علي", "lat": 36.0975, "lon": 36.915, "actor": "liberated", "kind": "town" }
         ],
         "arrows": [], "sources": ["series-d2"] },
-      { "id": "d2s4", "time": "12:51", "labelAr": "تحرير كفرناها بعد 51 دقيقة من الاقتحام",
-        "places": [{ "nameAr": "كفرناها", "lat": 36.1657, "lon": 36.977, "actor": "liberated", "kind": "town" }],
+      { "id": "d2s4", "time": "12:51", "labelAr": "تحرير كفر ناها بعد 51 دقيقة من الاقتحام",
+        "places": [{ "nameAr": "كفر ناها", "lat": 36.1657, "lon": 36.977, "actor": "liberated", "kind": "town" }],
         "arrows": [{ "from": [36.95, 36.17], "to": [36.975, 36.166] }],
         "sources": ["series-d2"] },
       { "id": "d2s5", "time": "15:00", "labelAr": "تحرير الزربة وقطع الطريق M5",
