@@ -12,6 +12,7 @@ import { ACTORS, applyFlips, controlAreas, inGeometry } from './lib/control.mjs'
 import { makeProjection, projectPoint, toPath } from './lib/project.mjs';
 import { validate } from './lib/validate.mjs';
 import { simplifyGeometry, OUTLINE_TOLERANCE } from './lib/simplify.mjs';
+import { arrowD } from './lib/arrow.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = join(here, '../syrianzone/resources/data/war-room');
@@ -56,13 +57,9 @@ function stepFlips(step) {
     return flips;
 }
 
-/** A gentle curve from `from` to `to` (lon/lat), bowed to one side by 12% of its length. */
+/** The step's arrow from `from` to `to` (lon/lat); see lib/arrow.mjs for the curve and minimum length. */
 function arrowPath({ from, to }) {
-    const [x1, y1] = projectPoint(proj, ...from);
-    const [x2, y2] = projectPoint(proj, ...to);
-    const cx = Math.round(((x1 + x2) / 2 - (y2 - y1) * 0.12) * 10) / 10;
-    const cy = Math.round(((y1 + y2) / 2 + (x2 - x1) * 0.12) * 10) / 10;
-    return { d: `M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}` };
+    return { d: arrowD(projectPoint(proj, ...from), projectPoint(proj, ...to)) };
 }
 
 const baseline = parseModule(await readFile(join(here, POINTS_FILE), 'utf8')).filter((p) => p.actor);
