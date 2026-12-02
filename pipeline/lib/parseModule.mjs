@@ -43,14 +43,19 @@ export function parseModule(lua, opts = {}) {
     for (const m of lua.matchAll(LINE)) {
         const mark = m[3] ?? m[4];
         const label = LABEL.exec(m[5]);
-        const actor = markToActor(mark, opts);
+        // Local forces: the southern factions (Daraa, Suwayda) were opposition; the one eastern point (Diban) sits in the SDF zone.
+        const lat = Number(m[1]);
+        const name = label ? label[1] : '';
+        // Turkish observation posts sat inside other forces' territory: bases, not control.
+        const isPost = /^TSK\b/.test(name);
+        const actor = isPost ? null : markToActor(mark, { lcl: lat < 34 ? 'liberated' : 'sdf', ...opts });
         out.push({
-            name: label ? label[1] : '',
+            name,
             lat: Number(m[1]),
             lon: Number(m[2]),
             mark,
             actor,
-            unknown: actor === null && !DECORATION.test(mark),
+            unknown: actor === null && !isPost && !DECORATION.test(mark),
         });
     }
     return out;

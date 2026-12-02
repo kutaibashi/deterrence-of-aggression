@@ -47,3 +47,15 @@ test('unknownMarks lists marks that are neither actors nor known decorations', (
     assert.equal(pts[0].actor, null);
     assert.equal(pts[0].unknown, true);
 });
+
+test('local-forces marks in the south (lat < 34) are liberated, elsewhere sdf', () => {
+    const pts = parseModule('{lat= 32.62, long= 36.10, mark= m.lcl_base, marksize=4, label= "[[Daraa]]"},\n{lat= 35.02, long= 40.511, mark= m.lcl, marksize=8, label= "[[Diban]]"},');
+    assert.equal(pts[0].actor, 'liberated');
+    assert.equal(pts[1].actor, 'sdf');
+});
+
+test('Turkish observation posts (TSK) are not territory: actor null', () => {
+    const pts = parseModule('{lat= 35.5969, long= 36.8657, mark= m.opp_base, marksize=6, label= "[[TSK military observation base at Surman grain silos]]"},');
+    assert.equal(pts[0].actor, null);
+    assert.equal(pts[0].unknown, false);
+});
