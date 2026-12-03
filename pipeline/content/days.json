@@ -32,7 +32,8 @@
           { "kind": "airstrike", "by": "russia", "lat": 36.282, "lon": 36.851, "nameAr": "دارة عزة", "sources": ["wp-offensives"] },
           { "kind": "shelling", "by": "regime", "lat": 35.931, "lon": 36.634, "nameAr": "مدينة إدلب", "sources": ["wp-offensives", "aj-ar-launch"] },
           { "kind": "shelling", "by": "regime", "lat": 35.814, "lon": 36.609, "nameAr": "أريحا", "sources": ["wp-offensives"] },
-          { "kind": "shelling", "by": "regime", "lat": 36.186, "lon": 36.723, "nameAr": "سرمدا", "sources": ["wp-offensives"] }
+          { "kind": "shelling", "by": "regime", "lat": 36.186, "lon": 36.723, "nameAr": "سرمدا", "sources": ["wp-offensives"] },
+          { "kind": "shelling", "by": "regime", "lat": 35.904, "lon": 36.726, "nameAr": "سرمين", "sources": ["airwars-rs4922"] }
         ],
         "sources": ["series-d1", "wp-offensives"] },
       { "id": "d1s4", "time": "22:33", "labelAr": "مسيّرات تستهدف مطار النيرب العسكري",
@@ -257,8 +258,8 @@
         "flips": [{ "lat": 35.38, "lon": 36.923, "radiusKm": 2, "actor": "liberated" }],
         "arrows": [], "sources": ["series-d5"] },
       { "id": "d5s5", "time": null, "labelAr": "الجيش الوطني يسيطر على تل رفعت ومطار منغ بعد انسحاب قسد منهما",
-        "places": [{ "nameAr": "تل رفعت", "lat": 36.473, "lon": 37.097, "actor": "liberated", "kind": "town", "radiusKm": 10, "approx": true, "how": "fought", "quiet": true },
-          { "nameAr": "مطار منغ", "lat": 36.52, "lon": 37.04, "actor": "liberated", "kind": "airport", "radiusKm": 3, "how": "fought", "quiet": true }],
+        "places": [{ "nameAr": "تل رفعت", "lat": 36.473, "lon": 37.097, "actor": "liberated", "kind": "town", "radiusKm": 10, "approx": true, "how": "fought", "quiet": true, "sources": ["aa-minnigh", "shafaq-tellrifaat", "rudaw-0112"] },
+          { "nameAr": "مطار منغ", "lat": 36.52, "lon": 37.04, "actor": "liberated", "kind": "airport", "radiusKm": 3, "how": "fought", "quiet": true, "sources": ["aa-minnigh", "shafaq-tellrifaat", "rudaw-0112"] }],
         "arrows": [], "sources": ["wp-dawn"] }
     ]
   },

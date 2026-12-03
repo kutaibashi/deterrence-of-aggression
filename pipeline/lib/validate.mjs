@@ -16,9 +16,17 @@ function arabicOnly(text, where, errs) {
     if (LATIN.test(text.replace(/\bM[45]\b/g, ''))) errs.push(`${where}: Latin letters in an Arabic field`);
 }
 
-export function validate(days, sources) {
+/**
+ * @param dioramaSources optional list from content/sources-diorama.json (diorama-only sources; assemble.mjs never
+ *   reads it). When given, event and place source ids must exist in sources ∪ dioramaSources. When omitted (the
+ *   assemble path), event and place ids are not resolved; step sources always come from sources.json alone.
+ */
+export function validate(days, sources, dioramaSources) {
     const errs = [];
     const sourceIds = new Set(sources.map((s) => s.id));
+    const extraIds = dioramaSources ? new Set(dioramaSources.map((s) => s.id)) : null;
+    for (const id of extraIds ?? []) if (sourceIds.has(id)) errs.push(`source id "${id}" in both sources.json and sources-diorama.json`);
+    const knownExtra = (id) => !extraIds || sourceIds.has(id) || extraIds.has(id);
     const seen = new Set();
 
     if (days.length !== 12) errs.push(`expected 12 days, found ${days.length}`);
@@ -64,7 +72,7 @@ export function validate(days, sources) {
                 if (typeof e.nameAr !== 'string' || !e.nameAr.trim()) errs.push(`${where}: nameAr missing`);
                 else arabicOnly(e.nameAr, `${where} name`, errs);
                 if (!e.sources?.length) errs.push(`${where}: no sources`);
-                for (const s of e.sources ?? []) if (!sourceIds.has(s)) errs.push(`${where}: unknown source "${s}"`);
+                for (const s of e.sources ?? []) if (!knownExtra(s)) errs.push(`${where}: unknown source "${s}"`);
             });
             for (const p of step.places ?? []) {
                 arabicOnly(p.nameAr, `step ${step.id} place`, errs);
@@ -73,6 +81,10 @@ export function validate(days, sources) {
                 if (p.how !== undefined) {
                     if (!HOW.includes(p.how)) errs.push(`step ${step.id} ${p.nameAr}: how "${p.how}"`);
                     else if (p.capture === false) errs.push(`step ${step.id} ${p.nameAr}: how on a place that is not a capture`);
+                }
+                if (p.sources !== undefined) {
+                    if (!Array.isArray(p.sources) || !p.sources.length) errs.push(`step ${step.id} ${p.nameAr}: sources must be a non-empty list`);
+                    else for (const s of p.sources) if (!knownExtra(s)) errs.push(`step ${step.id} ${p.nameAr}: unknown source "${s}"`);
                 }
                 if (p.quiet !== undefined && p.quiet !== true) errs.push(`step ${step.id} ${p.nameAr}: quiet must be true`);
                 if (!(p.lat >= BBOX.minLat && p.lat <= BBOX.maxLat && p.lon >= BBOX.minLon && p.lon <= BBOX.maxLon)) {

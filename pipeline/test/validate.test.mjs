@@ -126,7 +126,7 @@ test('rejects an event without sources', () => {
 });
 
 test('rejects an event citing an unknown source id', () => {
-    assert.match(validate(withEvents([event({ sources: ['nope'] })]), sources).join('\n'), /event 1: unknown source "nope"/);
+    assert.match(validate(withEvents([event({ sources: ['nope'] })]), sources, []).join('\n'), /event 1: unknown source "nope"/);
 });
 
 test('rejects an event outside lat 32-37.5 / lon 35.5-42.5', () => {
@@ -145,4 +145,37 @@ test('rejects an event with unknown kind, by or Latin nameAr', () => {
 test('rejects an event without a string nameAr', () => {
     assert.match(validate(withEvents([event({ nameAr: undefined })]), sources).join('\n'), /d1s1 event 1: nameAr missing/);
     assert.match(validate(withEvents([event({ nameAr: 42 })]), sources).join('\n'), /event 1: nameAr missing/);
+});
+
+// Diorama-only sources (content/sources-diorama.json) are passed as a third argument; assemble.mjs never reads them.
+const dioramaSources = [{ id: 'aa-minnigh', title: 't', publisher: 'Anadolu', url: 'https://aa.com.tr/x', date: '2024-12-01' }];
+
+test('accepts an event citing an id only in the diorama list', () => {
+    assert.deepEqual(validate(withEvents([event({ sources: ['aa-minnigh'] })]), sources, dioramaSources), []);
+});
+
+test('still rejects an event id found in neither list', () => {
+    assert.match(validate(withEvents([event({ sources: ['nope'] })]), sources, dioramaSources).join('\n'), /event 1: unknown source "nope"/);
+});
+
+test('rejects an id that is in both source lists', () => {
+    const dup = [...dioramaSources, { id: 'series-d1', title: 't', publisher: 'p', url: 'https://x', date: '2026-11-27' }];
+    assert.match(validate(days(), sources, dup).join('\n'), /source id "series-d1" in both/);
+});
+
+test('step sources must still come from sources.json, not the diorama list', () => {
+    const d = days();
+    d[0].steps[0].sources = ['aa-minnigh'];
+    assert.match(validate(d, sources, dioramaSources).join('\n'), /step d1s1: unknown source "aa-minnigh"/);
+});
+
+test('place sources: ids from either list, unknown ids rejected', () => {
+    assert.deepEqual(validate(withPlace({ sources: ['aa-minnigh', 'series-d1'] }), sources, dioramaSources), []);
+    assert.match(validate(withPlace({ sources: ['nope'] }), sources, dioramaSources).join('\n'), /d1s1 قبتان الجبل: unknown source "nope"/);
+    assert.match(validate(withPlace({ sources: [] }), sources, dioramaSources).join('\n'), /d1s1 قبتان الجبل: sources must be a non-empty list/);
+});
+
+test('without the diorama list (assemble path) event and place ids are not resolved', () => {
+    assert.deepEqual(validate(withEvents([event({ sources: ['aa-minnigh'] })]), sources), []);
+    assert.deepEqual(validate(withPlace({ sources: ['aa-minnigh'] }), sources), []);
 });

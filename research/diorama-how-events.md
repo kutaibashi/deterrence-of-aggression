@@ -7,7 +7,7 @@ Research pass of 2026-12-03 (Task 2). The values are in `pipeline/content/days.j
 - Captures (places without `capture: false`): 118. That is 108 liberated, 6 SDF, 3 SFA and 1 IDF.
 - `how`: **fought 15**, **withdrawal 24**, **entered 7**, **unset 72**. The diorama draws unset as `entered`, so no fighting is shown without a source.
 - `quiet: true`: 2 (d5s5 Tal Rifaat and Menagh).
-- Events: 15 in total. **airstrike 8** (all `russia`), **shelling 3** (`regime`), **drone 4** (`liberated`).
+- Events: 16 in total. **airstrike 8** (all `russia`), **shelling 4** (`regime`), **drone 4** (`liberated`).
 
 ## Rules used
 
@@ -15,7 +15,7 @@ Research pass of 2026-12-03 (Task 2). The values are in `pipeline/content/days.j
 - `withdrawal`: a source says the regime (or, for Qusayr, Hezbollah) withdrew or pulled out of that place.
 - `entered`: a source says the place was taken without fighting (or the brief fixes the value: Salamiyah, the SFA places).
 - A statement about a whole region, such as "retreated from most of Idlib Governorate", is **not** used for the single towns in it. Those towns stay unset and are listed under Candidates below.
-- Only sources already in `sources.json` are used. Adding a source there would change `syrianzone/resources/data/war-room/sources.json`, because `assemble.mjs` copies that file whole (see the report). So some quotes come from a source that is in `sources.json` but not in the step's own source list. Those rows are marked *(not in step sources)*.
+- Step sources come only from `sources.json`. Adding to that file would change `syrianzone/resources/data/war-room/sources.json`, because `assemble.mjs` copies it whole. Sources used only by the diorama are therefore kept in `pipeline/content/sources-diorama.json`, which assemble never reads; places and events may cite them. Some quotes come from a source that is in `sources.json` but not in the step's own source list. Those rows are marked *(not in step sources)*.
 - ASR spellings in the army series quotes are kept as transcribed, with the right name in brackets.
 
 ## How each capture changed hands
@@ -35,8 +35,8 @@ Research pass of 2026-12-03 (Task 2). The values are in `pipeline/content/days.j
 | d4s8 | نبل | withdrawal | wp-offensives | "the SDF captured Aleppo International Airport and the towns of Nubbul and Al-Zahraa, following the withdrawal of pro-government forces." |
 | d4s8 | الزهراء | withdrawal | wp-offensives | same sentence |
 | d4s8 | دير حافر | withdrawal | wp-offensives | "the Syrian Democratic Forces (SDF) entered the towns of Dayr Hafir, Tell Aran, Tell Hasel, and the Shaykh Najjar district of Aleppo city, taking over from pro-government forces." |
-| d5s5 | تل رفعت | fought + quiet | wp-dawn (value set by the brief: Anadolu / SOHR) | "the SNA launched an offensive on the SDF-held town of Tell Rifaat, capturing the town along with several surrounding villages, including Shwargha, Menagh, …" |
-| d5s5 | مطار منغ | fought + quiet | wp-dawn (value set by the brief) | same sentence |
+| d5s5 | تل رفعت | fought + quiet | aa-minnigh, shafaq-tellrifaat, rudaw-0112 (diorama sources, in the place's `sources`); wp-dawn | "Fierce clashes between SNA forces and PKK/YPG terrorists are ongoing along the northern, northeastern, eastern, and southern fronts of Tel Rifat." (Anadolu, 1 Dec; Anadolu's wording) / "On Sunday, SOHR director Rami Abdulrahman described "intense clashes" in Tel Rifaat, noting battles between Turkiye-aligned factions and SDF forces along the frontlines" (Shafaq News) / "Media affiliated with the Kurdish-led Rojava administration on Sunday reported fierce clashes between the SDF and Turkish-backed militants in northern Aleppo province, near the Kurdish-held town of Tal Rifaat" (Rudaw) |
+| d5s5 | مطار منغ | fought + quiet | aa-minnigh, shafaq-tellrifaat, rudaw-0112; wp-dawn | "The Syrian National Army (SNA) has taken control of the strategically significant Minnigh Airbase as part of "Operation Dawn of Freedom."" The clashes quoted above are reported around Tel Rifaat; none of these sources names clashes at the airbase itself. The value was set by the brief. |
 | d6s4 | كرناز | fought | wp-hama | "clashes between opposition and pro-government forces intensified in Hama Governorate, particularly near the towns of Karnaz and Suran." |
 | d7s1 | صوران | fought | wp-hama | the same sentence (2 Dec); Soran was taken on 3 Dec ("capturing the towns of Taybat al-Imam, Halfaya, Soran, and Maardis. Fighting intensified in the evening") |
 | d8s2 | خطاب | fought | wp-hama (also wp-ar-offensive) | "Heavy clashes continued into the night with the rebels capturing the towns of Khitab and Mubarakat" / «ذروة المعارك المحتدمة لاسيما في رحبة الدبابات قرب خطاب» |
@@ -88,6 +88,7 @@ d1s2 قبتان الجبل، القاسمية، عنجارة · d1s3 أورم ا
 | d1s3 | shelling | regime | مدينة إدلب 35.931, 36.634 | wp-offensives, aj-ar-launch | same sentence / «واستهدفت قوات النظام بالصواريخ اليوم المنطقة الصناعية وطريقا رئيسيا بأطراف مدينة إدلب» |
 | d1s3 | shelling | regime | أريحا 35.814, 36.609 | wp-offensives | same sentence |
 | d1s3 | shelling | regime | سرمدا 36.186, 36.723 | wp-offensives | same sentence |
+| d1s3 | shelling | regime | سرمين 35.904, 36.726 | airwars-rs4922 (diorama source) | "On Wednesday, 27 November 2024, a 54-year-old woman named Rose Ismail al-Ali was seriously injured when an artillery shell struck an olive press in the city of Sarmin … The shelling had contested responsibility and was attributed to the Syrian regime forces, Russian military and/or Iranian militia." (Syria Civil Defence named "regime forces", then "regime forces and Russia".) |
 | d1s4 | drone | liberated | مطار النيرب 36.185, 37.235 | series-d1 | «العاشرة وثلاث وثلاثون دقيقة مساء أعلنت إدارة العمليات العسكرية استهداف مطار النيرة بالعسكري [النيرب العسكري] بطائرات مسيرة» |
 | d2s5 | airstrike | russia | الأتارب 36.133, 36.817 | wp-offensives, wp-nw | "A Russian airstrike killed fifteen civilians in Atarib in the western Aleppo countryside." (28 Nov) |
 | d4s1 | airstrike | russia | دوار الباسل في حلب 36.202, 37.134 (city point) | wp-ar-offensive, wp-aleppo | «في 30 نوفمبر/ تشرين الثاني، أفاد المرصد الأورومتوسطي لحقوق الإنسان بمقتل ما لا يقل عن 16 مواطن … في قصف طائرات حربية رجح أنها روسية لحشد بشري عند دوار الباسل في مدينة حلب» / "An airstrike, reportedly carried out by Russian aircraft, killed 16 civilians" |
@@ -101,7 +102,7 @@ d1s2 قبتان الجبل، القاسمية، عنجارة · d1s3 أورم ا
 
 ### Not added
 
-- **Shelling of Saraqib**: the brief asks for it, but no source already in `sources.json` reports it, and adding a new source would change syrianzone (see the report).
+- **Shelling of Saraqib**: not found in any readable source for 27 Nov – 8 Dec 2024. I checked Wikipedia (EN and AR), Al Jazeera, Airwars incidents RS4905–RS4985, Anadolu, Shafaq, and web searches in English and Arabic. ISW/CTP, ReliefWeb, Enab Baladi and SOHR return 403. What the sources do report: fighting around Saraqib (used for `how`), opposition shelling *during* the assault (SOHR, per a search snippet only), and regime shelling of Sarmin, 5 km northwest (added above, Airwars RS4922). Saraqib was not given a substitute value.
 - **Opposition shelling** of al-Hamdaniya, Aleppo (29 Nov) and of Hama city (2 and 3 Dec), which killed civilians (wp-offensives, wp-hama): sourced, but outside the brief's list. The owner decides.
 - **Other sourced strikes not added**: Russian strikes on Morek, Khan Shaykhun, Kafranbel, Hazarin and Tal Kawkaba (30 Nov, wp-ar-offensive); the Russian strike on an SNA headquarters in Mare' (29 Nov); the 1 Dec rebel drone strike that killed the Military Security commander in Hama (wp-hama, place not given); the "more than 45 airstrikes" over northern Hama on 2 Dec (region only); the Russian strike on the Rastan bridge (5 Dec, wp-homs, wp-offensives; exact point not sourced); air strikes on Homs eastern suburbs (6 Dec); and army shelling of Talbiseh and of Daraa (6–7 Dec).
 - **Day 1 strikes on command posts** (series-d1: «مقر قيادة عمليات الفوج السابع والأربعين في حور ومقر قيادة عمليات الفوج مئة واثنين في الهوتا»): the narration does not say clearly that these were drone strikes.
