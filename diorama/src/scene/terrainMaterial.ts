@@ -4,7 +4,7 @@
 // ground, and a fine painterly breakup so no large area is one flat colour. Neighbours stay raw plaster (a faint
 // trowel grain only); the sea and rivers are glossy resin (gloss from the base canvas alpha).
 
-import { Color, MeshStandardMaterial, ObjectSpaceNormalMap, type Texture } from 'three';
+import { Color, DataTexture, MeshStandardMaterial, ObjectSpaceNormalMap, RGBAFormat, type Texture } from 'three';
 import type { TerrainMeta } from '../data/types';
 import { metresPerUnit, VERTICAL_EXAGGERATION } from '../geo/world';
 import { GLOSS_ALPHA } from './basePaint';
@@ -17,11 +17,42 @@ export interface TerrainMaterialOptions {
     regionTexture: Texture;
     /** Object-space normals from the full-resolution heightmap. */
     normalTexture: Texture;
-    /** Control wash (Task 7); rgb tint, a = strength. */
-    washTexture?: Texture | null;
 }
 
-export function createTerrainMaterial({ meta, baseTexture, regionTexture, normalTexture, washTexture }: TerrainMaterialOptions) {
+/** A 1x1 transparent texture for empty wash and glow slots. */
+const BLANK = new DataTexture(new Uint8Array(4), 1, 1, RGBAFormat);
+BLANK.needsUpdate = true;
+
+/** The glow on ground taken in a step: warm, bright enough to catch the bloom on the high tier. */
+const GLOW_COLOUR = new Color('#f4e7a6').multiplyScalar(1.4);
+
+/**
+ * The control wash as the terrain shader sees it (see wash.ts, Wash.tsx). `from` and `to` are premultiplied RGBA
+ * wash textures cross-faded by `progress` (0 = from, 1 = to); `glow` is the glow texture of the ground taken
+ * (alpha only), lit at `glowAmount` (0..1).
+ */
+export interface WashUniforms {
+    from: Texture | null;
+    to: Texture | null;
+    progress: number;
+    glow: Texture | null;
+    glowAmount: number;
+}
+
+type Uniforms = Record<string, { value: unknown }>;
+
+/** Points the terrain material's wash uniforms at the given textures and amounts; takes effect next frame. */
+export function setWash(material: MeshStandardMaterial, wash: WashUniforms) {
+    const u = material.userData.washUniforms as Uniforms;
+    u.uWashA.value = wash.from ?? BLANK;
+    u.uWashB.value = wash.to ?? BLANK;
+    u.uWashMix.value = Math.min(Math.max(wash.progress, 0), 1);
+    u.uHasWash.value = wash.from || wash.to ? 1 : 0;
+    u.uGlow.value = wash.glow ?? BLANK;
+    u.uGlowAmt.value = wash.glow ? Math.min(Math.max(wash.glowAmount, 0), 1) : 0;
+}
+
+export function createTerrainMaterial({ meta, baseTexture, regionTexture, normalTexture }: TerrainMaterialOptions) {
     const material = new MeshStandardMaterial({
         map: baseTexture,
         normalMap: normalTexture,
@@ -33,8 +64,13 @@ export function createTerrainMaterial({ meta, baseTexture, regionTexture, normal
     const [west, south, east, north] = meta.bbox;
     const uniforms = {
         uRegion: { value: regionTexture },
-        uWash: { value: washTexture ?? null },
-        uHasWash: { value: washTexture ? 1 : 0 },
+        uWashA: { value: BLANK as Texture },
+        uWashB: { value: BLANK as Texture },
+        uWashMix: { value: 1 },
+        uHasWash: { value: 0 },
+        uGlow: { value: BLANK as Texture },
+        uGlowAmt: { value: 0 },
+        uGlowColour: { value: GLOW_COLOUR },
         // world y -> metres of true elevation
         uMetresPerY: { value: metresPerUnit(meta) / VERTICAL_EXAGGERATION },
         uBBox: { value: [west, south, east, north] },
@@ -70,8 +106,10 @@ vWorldNormal = normalize(mat3(modelMatrix) * objectNormal);`,
 varying vec3 vWorldPos;
 varying vec3 vWorldNormal;
 uniform sampler2D uRegion;
-uniform sampler2D uWash;
-uniform float uHasWash;
+uniform sampler2D uWashA, uWashB, uGlow;
+uniform float uHasWash, uWashMix, uGlowAmt;
+uniform vec3 uGlowColour;
+float tGlow;
 uniform float uMetresPerY;
 uniform float uBBox[4];
 uniform vec3 uSandLight, uSand, uScrub, uOlive, uRock, uKhaki;
@@ -142,12 +180,21 @@ float fbm(vec2 p) {
     vec3 plaster = base.rgb * (0.97 + 0.04 * n2);
     vec3 col = mix(plaster, painted, syria * (1.0 - sea));
     col = mix(col, base.rgb, max(sea, tGloss));
+    // Control wash: premultiplied coats cross-faded between two steps, over Syria only; resin keeps some gloss colour.
+    tGlow = 0.0;
     if (uHasWash > 0.5) {
-        vec4 wash = texture2D(uWash, vMapUv);
-        col = mix(col, col * wash.rgb * 1.6, wash.a * syria);
+        vec4 wash = mix(texture2D(uWashA, vMapUv), texture2D(uWashB, vMapUv), uWashMix);
+        float k = syria * (1.0 - sea) * (1.0 - 0.4 * tGloss);
+        col = col * (1.0 - wash.a * k) + wash.rgb * k;
+        tGlow = texture2D(uGlow, vMapUv).a * uGlowAmt * syria;
     }
     diffuseColor.rgb = col;
 }`,
+            )
+            .replace(
+                '#include <emissivemap_fragment>',
+                `#include <emissivemap_fragment>
+totalEmissiveRadiance += uGlowColour * tGlow;`,
             )
             .replace(
                 '#include <roughnessmap_fragment>',
@@ -155,6 +202,7 @@ float fbm(vec2 p) {
 roughnessFactor = mix(roughnessFactor, 0.07, tGloss);`,
             );
     };
-    material.customProgramCacheKey = () => 'terrain-v1';
+    material.userData.washUniforms = uniforms;
+    material.customProgramCacheKey = () => 'terrain-v2';
     return material;
 }

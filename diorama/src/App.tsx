@@ -17,7 +17,7 @@ function Board({ data, tier }: { data: Loaded; tier: Tier }) {
     const step = day?.steps[p.step - 1];
     return (
         <>
-            <TableScene data={data} tier={tier} />
+            <TableScene data={data} tier={tier} control={step?.control ?? null} />
             {step && <p className="step-label">{step.labelAr}</p>}
         </>
     );

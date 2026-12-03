@@ -11,6 +11,7 @@ import type { Basemap, TerrainMeta } from '../data/types';
 import { fitView, type Vec3 } from './framing';
 import { Room, tableRailCorners, type BoardSize, type Tier } from './Room';
 import { BLOCK_BASE, boardDepth, CityPins, Terrain, useTerrainAssets } from './Terrain';
+import { StepWash, useWashPainter } from './Wash';
 
 /** Centre of Syria on the table, where the lamp points and the camera looks. */
 const FOCUS_LONLAT: [number, number] = [38.6, 34.9];
@@ -90,7 +91,7 @@ function Effects({ focus }: { focus: Vector3 }) {
     );
 }
 
-function Scene({ data, tier }: { data: Loaded; tier: Tier }) {
+function Scene({ data, tier, control }: { data: Loaded; tier: Tier; control: string | null }) {
     const { basemap } = data;
     const { meta } = data.terrain;
     const assets = useTerrainAssets(basemap, data.terrain.field, meta, tier);
@@ -101,11 +102,14 @@ function Scene({ data, tier }: { data: Loaded; tier: Tier }) {
     const focusArr = useMemo<[number, number, number]>(() => [focus.x, 0, focus.z], [focus]);
     const board = useMemo(() => ({ width: WORLD_WIDTH, depth: boardDepth(meta), base: BLOCK_BASE }), [meta]);
     const reducedMotion = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
+    const painter = useWashPainter(data.control, meta, tier === 'high' ? 2048 : 1024);
     return (
         <>
             <CameraRig board={board} meta={meta} basemap={basemap} />
             <Room board={board} tier={tier} focus={focusArr} reducedMotion={reducedMotion} />
-            <Terrain field={assets.field} meta={meta} baseTexture={assets.baseTexture} regionTexture={assets.regionTexture} normalTexture={assets.normalTexture} tier={tier} />
+            <Terrain field={assets.field} meta={meta} baseTexture={assets.baseTexture} regionTexture={assets.regionTexture} normalTexture={assets.normalTexture} tier={tier}>
+                <StepWash painter={painter} control={control} reducedMotion={reducedMotion} />
+            </Terrain>
             <CityPins basemap={basemap} field={assets.field} meta={meta} tier={tier} />
             {tier === 'high' && <Effects focus={focus} />}
             <ReadyFlag />
@@ -113,7 +117,8 @@ function Scene({ data, tier }: { data: Loaded; tier: Tier }) {
     );
 }
 
-export function TableScene({ data, tier = 'high' }: { data: Loaded; tier?: Tier }) {
+/** `control` is the current step's key into control.json; the terrain wash follows it. */
+export function TableScene({ data, tier = 'high', control = null }: { data: Loaded; tier?: Tier; control?: string | null }) {
     return (
         <Canvas
             shadows="percentage"
@@ -123,7 +128,7 @@ export function TableScene({ data, tier = 'high' }: { data: Loaded; tier?: Tier 
             style={{ position: 'fixed', inset: 0 }}
         >
             <Suspense fallback={null}>
-                <Scene data={data} tier={tier} />
+                <Scene data={data} tier={tier} control={control} />
             </Suspense>
         </Canvas>
     );

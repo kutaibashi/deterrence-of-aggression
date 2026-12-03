@@ -3,7 +3,7 @@
 
 import { Html } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import {
     BufferAttribute,
     BufferGeometry,
@@ -23,6 +23,7 @@ import { clampSea, paintBase, paintRegions, waterMasks } from './basePaint';
 import { PALETTE } from './palette';
 import type { Tier } from './Room';
 import { createTerrainMaterial } from './terrainMaterial';
+import { TerrainMaterialContext } from './Wash';
 
 /** World depth (north-south) of the bbox. */
 export function boardDepth(meta: TerrainMeta): number {
@@ -151,17 +152,18 @@ export interface TerrainProps {
     baseTexture: Texture;
     regionTexture: Texture;
     normalTexture: Texture;
-    washTexture?: Texture | null;
     tier: Tier;
+    /** The control wash (<Wash> or <StepWash>), which paints into this terrain's material. */
+    children?: ReactNode;
 }
 
-export function Terrain({ field, meta, baseTexture, regionTexture, normalTexture, washTexture = null, tier }: TerrainProps) {
+export function Terrain({ field, meta, baseTexture, regionTexture, normalTexture, tier, children }: TerrainProps) {
     const segments = tier === 'high' ? 512 : 256;
     const surface = useMemo(() => buildSurface(field, meta, segments), [field, meta, segments]);
     const skirt = useMemo(() => buildSkirt(field, meta, segments), [field, meta, segments]);
     const material = useMemo(
-        () => createTerrainMaterial({ meta, baseTexture, regionTexture, normalTexture, washTexture }),
-        [meta, baseTexture, regionTexture, normalTexture, washTexture],
+        () => createTerrainMaterial({ meta, baseTexture, regionTexture, normalTexture }),
+        [meta, baseTexture, regionTexture, normalTexture],
     );
     useEffect(
         () => () => {
@@ -177,6 +179,7 @@ export function Terrain({ field, meta, baseTexture, regionTexture, normalTexture
             <mesh geometry={skirt} castShadow receiveShadow>
                 <meshStandardMaterial color={PALETTE.plaster} roughness={0.95} side={DoubleSide} />
             </mesh>
+            <TerrainMaterialContext value={material}>{children}</TerrainMaterialContext>
         </group>
     );
 }

@@ -17,6 +17,8 @@ const args = process.argv.slice(2);
 const swiftshader = args.includes('--swiftshader');
 const qi = args.indexOf('--query');
 const extraQuery = qi >= 0 ? args[qi + 1] : '';
+/** Shots taken with --query get it in their file name, e.g. desktop-1920x1080--day1-step1.png. */
+const suffix = extraQuery ? `--${extraQuery.replace(/[=&]/g, (c) => (c === '&' ? '-' : '')).replace(/[^\w-]/g, '')}` : '';
 
 const SHOTS = [
     { name: 'desktop-1920x1080', width: 1920, height: 1080, scale: 1, mobile: false, query: '' },
@@ -132,11 +134,12 @@ try {
         if (tabs.misaligned.length) errors.push(`city tabs not centred on their pins: ${tabs.misaligned.join(', ')}`);
         if (tabs.overlaps.length) errors.push(`city tabs overlap: ${tabs.overlaps.join(', ')}`);
         const renderer = await page.evaluate(() => document.body.dataset.renderer || 'unknown');
-        const file = join(outDir, `${shot.name}.png`);
+        const washMs = await page.evaluate(() => document.body.dataset.washMs || '-');
+        const file = join(outDir, `${shot.name}${suffix}.png`);
         const png = await page.screenshot({ path: file });
         const b = brightness(png);
         const black = b.lit < 0.08;
-        console.log(`${shot.name}: ${file}  lit ${(b.lit * 100).toFixed(1)}%  mean ${b.mean.toFixed(1)}  tabs ${tabs.visible} shown / ${tabs.hidden} decluttered  renderer ${renderer}`);
+        console.log(`${shot.name}: ${file}  lit ${(b.lit * 100).toFixed(1)}%  mean ${b.mean.toFixed(1)}  tabs ${tabs.visible} shown / ${tabs.hidden} decluttered  wash paint ${washMs} ms  renderer ${renderer}`);
         if (black) errors.push(`canvas looks black (${(b.lit * 100).toFixed(1)}% lit pixels)`);
         for (const e of errors) problems.push(`${shot.name}: ${e}`);
         await context.close();
