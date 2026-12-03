@@ -5,8 +5,10 @@ Research pass of 2026-12-03 (Task 2). The values are in `pipeline/content/days.j
 ## Counts
 
 - Captures (places without `capture: false`): 118. That is 108 liberated, 6 SDF, 3 SFA and 1 IDF.
-- `how`: **fought 15**, **withdrawal 24**, **entered 7**, **unset 72**. The diorama draws unset as `entered`, so no fighting is shown without a source.
-- `quiet: true`: 2 (d5s5 Tal Rifaat and Menagh).
+- `how` after round 2 (2026-12-03): **fought 47**, **withdrawal 32**, **entered 9**, **unset 30**. Round 1 had fought 15, withdrawal 24, entered 7, unset 72. The diorama draws unset as `entered`, so no fighting is shown without a source.
+- `quiet: true`: 2 (d5s5 Tal Rifaat and Menagh). No round-2 capture needed it: every newly set `fought` is between the liberating forces and the regime.
+- `retreatTo` (new): 15 captures. `abandoned: true` (new): 2 (Aleppo, Nayrab airbase). See round 2 below.
+- Diorama-only control overlay (new): the SDF pocket at Tal Rifaat and Menagh, held from the start until d5s5 (`pipeline/content/control-diorama.json`).
 - Events: 15 in total. **airstrike 8** (all `russia`), **shelling 3** (`regime`), **drone 4** (`liberated`).
 
 ## Rules used
@@ -61,7 +63,13 @@ Research pass of 2026-12-03 (Task 2). The values are in `pipeline/content/days.j
 | d12s2 | دمشق | withdrawal | wp-ar-offensive *(not in step sources)*, wp-damascus | «انسحبت قوات النظام السوري من العاصمة دمشق» / "The Republican Guard … did not organize any defenses of Damascus and offered no resistance" |
 | d12s3 | اللاذقية, طرطوس | entered | wp-offensives *(not in step sources)* | "On 8 December, the HTS began advancing on both cities, capturing them without a battle." |
 
-### Left unset (72): no source says how
+### Round 1 left 72 unset; round 2 set 42 of them
+
+The full round-2 table, quotes and candidates are in `research/diorama-how-events-round2.md`. The round-1 list below is kept for the record; the 30 still unset after round 2 are:
+
+d1s3 أورم الكبرى، عويجل · d2s1 أرناز، كفر بسين · d2s2 كفر بطيخ · d2s3 بسرطون · d2s7 كفر حلب · d3s2 جب كاس، الطلحية، البوابية · d3s3 الحاضر، السابقية، حوير العيس · d3s5 الترنبة · d4s2 جرجناز، تلمنس، حريتان · d4s6 كفرزيتا، مورك، اللطامنة · d5s2 جبل عزان · d5s3 جبل شحشبو، معان، الكبارية، كوكب · d5s4 طيبة الاسم · d6s3 الحماميات · d6s4 بريديج · d7s1 كفراع · d9s1 اللواء 66
+
+Round-1 list:
 
 d1s2 قبتان الجبل، القاسمية، عنجارة · d1s3 أورم الكبرى، عويجل، الهوتة · d2s1 أرناز، كفر بسين · d2s2 داديخ، كفر بطيخ · d2s3 بسرطون، الشيخ علي · d2s5 الزربة · d2s6 خان العسل · d2s7 كفر حلب · d3s1 ميزناز، كفر داعل، بابيص، بشقاتين، بشنطرة، الأربيخ · d3s2 خان طومان، جب كاس، الطلحية، البوابية، زيتان · d3s3 الحاضر، السابقية، حوير العيس · d3s5 خان السبل، الترنبة · d4s2 أبو الظهور، جرجناز، تلمنس، عندان، حريتان · d4s3 معرة النعمان · d4s4 كفرنبل · d4s6 كفرزيتا، مورك، اللطامنة · d4s7 تادف، مطار كويرس · d5s1 خناصر · d5s2 السفيرة، معامل الدفاع، جبل عزان · d5s3 جبل شحشبو، معان، الكبارية، كوكب · d5s4 طيبة الاسم · d6s3 الكركات، الحماميات، قصر أبو سمرة · d6s4 الجبين، تل ملح، بريديج · d7s1 طيبة الإمام، حلفايا، معردس، كفراع · d8s2 الشيخ هلال · d9s1 اللواء 66 · d10s2 معبر نصيب، إزرع، إنخل · d11s1 الصنمين · d12s2 سجن صيدنايا، السيدة زينب · d12s3 جبلة · d12s4 جبل الشيخ (IDF: the diorama draws no Israeli miniatures, see spec 5.3.1)
 
@@ -78,6 +86,16 @@ d1s2 قبتان الجبل، القاسمية، عنجارة · d1s3 أورم ا
 | d7s1 | طيبة الإمام، حلفايا، معردس | fought | wp-hama: "At least 17 SAA soldiers and 8 HTS fighters were killed in heavy clashes north of Hama." This is region-level. |
 | d7s1 | كفراع | fought | wp-ar-offensive names «جبل كفراع» (the hill, not the town) among the peaks of the fighting. |
 | d10s2 | معبر نصيب، إزرع، إنخل | withdrawal | Region-level: "90% of the province, as pro-government forces withdrew". For Inkhil, wp-south says opposition forces "besieged the State Security Center" on 29 Nov. |
+
+## Round 2 method (2026-12-03)
+
+- **Where the sources were.** Syria TV (تلفزيون سوريا) ran a live page for each day of the battle, made of short dated items quoting the Military Operations Command. These items often say «بعد معارك» or «بعد اشتباكات» for a single named town, which the army series and Wikipedia do not. Syria TV's anniversary recaps (one per day, Nov–Dec 2025) supplied most of the withdrawal directions. Al Jazeera Net, Asharq Al-Awsat and Shafaq News filled the gaps. Enab Baladi, SOHR and ISW/CTP still refuse scripted reads (403), so they are not cited.
+- **Rule refinement.** `fought` now also covers clashes tied to the capture of a **short list (six names or fewer)** that names the place, e.g. «السيطرة على قريتي بشقاتين وباشنطرة … بعد معارك عنيفة». Long lists (Anadolu's 32 villages, Syria TV's 20 villages of eastern Idlib) and whole regions are still not enough; those places stay unset and appear as candidates. A clash on a hill (جبل كفراع) is not used for the village of the same name.
+- **`withdrawal`** also covers non-army regime-side forces that left before the attackers arrived (السيدة زينب: the Iranian militias emptied their bases; Qusayr: Hezbollah, as in round 1), and guards who fled (صيدنايا).
+- **`entered`** covers a surrender (معبر نصيب) and the IDF's entry onto Jabal al-Sheikh after the Syrian troops had left (Al Jazeera relaying Israeli Army Radio; the diorama draws no Israeli miniatures).
+- **New fields.** `retreatTo: [lon, lat]` records where a source says the regime pulled back to; the destination is a city or base centre. `abandoned: true` records equipment a source says the regime **left behind** (or abandoned in a disorderly flight); equipment "seized" (اغتنام) in or after a fight is not enough and is listed as a candidate. Both need the place's own `sources`.
+- **SDF pocket.** Outline from the villages the Wikipedia detailed map (Module:Syrian Civil War detailed map rev 1177925227, 30 Sep 2023, the module's last revision before 27 Nov 2024) marks SDF around Tal Rifaat, merged Voronoi cells (`pipeline/build-overlay-shahba.mjs`). Applied by `export-diorama.mjs` to the diorama's snapshots only; the first board is unchanged.
+- The diorama-only sources now use Arabic publisher names (round-1 entries changed to الأناضول، شفق نيوز، روداو).
 
 ## Events (air strikes, shelling, drone strikes)
 
