@@ -244,8 +244,8 @@ describe('About', () => {
         expect(t).toContain('Poly Haven');
         expect(t).toContain('SIL OFL 1.1');
         expect(t).toContain('بالرخصة نفسها');
-        expect(t).toContain('شفق نيوز (نقلاً عن المرصد السوري لحقوق الإنسان)');
-        expect(t).not.toContain('citing SOHR');
+        expect(t).toContain('الأناضول');
+        for (const gone of ['شفق نيوز', 'روداو', 'الشرق الأوسط', 'سكاي نيوز']) expect(t).not.toContain(gone);
         const licence = within(screen.getByTestId('about')).getByRole('link', { name: /CC BY-SA 4\.0/ });
         expect(licence.getAttribute('href')).toBe('https://creativecommons.org/licenses/by-sa/4.0/');
         for (const banned of ['Reuters', 'رويترز', 'France 24', 'فرانس 24', 'AP ', 'The New Arab', 'العربي الجديد', 'VOA']) expect(t).not.toContain(banned);

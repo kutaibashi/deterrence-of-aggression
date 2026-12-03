@@ -19,7 +19,7 @@ const TOLERANCE = 0.002;
 // The detailed module draws the overview module's towns too (its secondaryModules): Tal Rifaat, Deir Jamal, Shaykh Issa,
 // and the regime-held Ahras and Kafr Naya are only there. One overview point is left out: it marks Menagh Airbase
 // regime, while the detailed module marks Menagh and every village around the base SDF, and the SNA took the base from
-// the SDF (aa-minnigh, shafaq-tellrifaat).
+// the SDF (aa-minnigh).
 const read = async (f) => parseModule(await readFile(join(here, f), 'utf8')).filter((p) => p.actor);
 const points = [...(await read('raw/gazetteer-detailed.lua')), ...(await read('raw/module-baseline.lua')).filter((p) => !/Menagh Airbase/.test(p.name))];
 const inBox = (p) => p.lon >= POCKET_BOX.west && p.lon <= POCKET_BOX.east && p.lat >= POCKET_BOX.south && p.lat <= POCKET_BOX.north;

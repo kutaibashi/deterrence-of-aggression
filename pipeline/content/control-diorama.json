@@ -5,7 +5,6 @@
   "until": "d5s5",
   "sources": [
    "data-wiki-module",
-   "shafaq-tellrifaat",
    "aa-minnigh"
   ],
   "note": "The SDF pocket at Tal Rifaat and Menagh airbase (Shahba), held from before the offensive until the SNA took it on 1-2 Dec 2024 (d5s5). Outline: the villages marked SDF in Module:Syrian Civil War detailed map rev 1177925227 (30 Sep 2023, the module's last revision before 27 Nov 2024), merged Voronoi cells; built by build-overlay-shahba.mjs.",

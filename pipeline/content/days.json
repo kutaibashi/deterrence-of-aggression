@@ -231,7 +231,7 @@
     "stats": [{ "labelAr": "كم² دخلت السيطرة", "value": 5174 }],
     "steps": [
       { "id": "d5s1", "time": "10:30", "labelAr": "خناصر وطريق الإمداد إلى حلب",
-        "places": [{ "nameAr": "خناصر", "lat": 35.782, "lon": 37.499, "actor": "liberated", "kind": "town", "radiusKm": 6, "how": "withdrawal", "sources": ["aawsat-1205-east-aleppo"] }],
+        "places": [{ "nameAr": "خناصر", "lat": 35.782, "lon": 37.499, "actor": "liberated", "kind": "town", "radiusKm": 6, "how": "withdrawal" }],
         "arrows": [{ "from": [37.35, 35.95], "to": [37.48, 35.8] }],
         "sources": ["series-d5", "wp-dawn"] },
       { "id": "d5s2", "time": "13:30", "labelAr": "تحرير السفيرة وجبل عزان",
@@ -263,8 +263,8 @@
         "flips": [{ "lat": 35.38, "lon": 36.923, "radiusKm": 2, "actor": "liberated" }],
         "arrows": [], "sources": ["series-d5"] },
       { "id": "d5s5", "time": "18:34", "labelAr": "الجيش الوطني يسيطر على تل رفعت ومطار منغ بعد انسحاب قسد منهما",
-        "places": [{ "nameAr": "تل رفعت", "lat": 36.473, "lon": 37.097, "actor": "liberated", "kind": "town", "radiusKm": 10, "approx": true, "how": "fought", "quiet": true, "sources": ["aa-minnigh", "shafaq-tellrifaat", "rudaw-0112", "stv-live-1202"] },
-          { "nameAr": "مطار منغ", "lat": 36.52, "lon": 37.04, "actor": "liberated", "kind": "airport", "radiusKm": 3, "how": "fought", "quiet": true, "sources": ["aa-minnigh", "shafaq-tellrifaat", "rudaw-0112", "stv-live-1202"] }],
+        "places": [{ "nameAr": "تل رفعت", "lat": 36.473, "lon": 37.097, "actor": "liberated", "kind": "town", "radiusKm": 10, "approx": true, "how": "fought", "quiet": true, "sources": ["aa-minnigh", "stv-live-1202"] },
+          { "nameAr": "مطار منغ", "lat": 36.52, "lon": 37.04, "actor": "liberated", "kind": "airport", "radiusKm": 3, "how": "fought", "quiet": true, "sources": ["aa-minnigh", "stv-live-1202"] }],
         "arrows": [], "sources": ["wp-dawn"] }
     ]
   },
@@ -334,7 +334,7 @@
     "narrativeAr": "أفاد المرصد السوري بهجوم معاكس لقوات النظام السابق على كفراع، ثم قطعت القوات طريقي حماة الرقة وحماة حلب، وأصبحت على بعد نحو أربعة كيلومترات من المدينة.",
     "steps": [
       { "id": "d8s1", "time": null, "labelAr": "هجوم معاكس لقوات النظام السابق على كفراع",
-        "places": [{ "nameAr": "كفراع", "lat": 35.2184, "lon": 36.8075, "actor": "regime", "kind": "town", "capture": false, "sources": ["skynews-ar-1204", "stv-live-1203"] }],
+        "places": [{ "nameAr": "كفراع", "lat": 35.2184, "lon": 36.8075, "actor": "regime", "kind": "town", "capture": false, "sources": ["stv-live-1203"] }],
         "arrows": [], "sources": ["wp-offensives"],
         "disputed": "ذكر المرصد السوري أن قوات النظام السابق استعادت كفراع ومعرشحور في هجوم معاكس بعد منتصف ليل 3 كانون الأول، ونفت إدارة العمليات العسكرية ذلك." },
       { "id": "d8s2", "time": "15:51", "labelAr": "قطع طريقي حماة الرقة وحماة حلب",
@@ -417,7 +417,7 @@
       { "id": "d11s1", "time": "11:50", "labelAr": "تحرير القنيطرة والصنمين",
         "places": [
           { "nameAr": "القنيطرة", "lat": 33.125, "lon": 35.825, "actor": "liberated", "kind": "city", "how": "withdrawal", "retreatTo": [36.039, 33.302], "sources": ["stv-day11-recap", "stv-live-1207"] },
-          { "nameAr": "الصنمين", "lat": 33.072, "lon": 36.184, "actor": "liberated", "kind": "town", "radiusKm": 5, "how": "withdrawal", "sources": ["shafaq-sanamayn"] }
+          { "nameAr": "الصنمين", "lat": 33.072, "lon": 36.184, "actor": "liberated", "kind": "town", "radiusKm": 5, "how": "withdrawal" }
         ],
         "flips": [{ "adm1": "Quneitra", "from": "regime", "actor": "liberated" }],
         "arrows": [], "sources": ["wp-damascus", "wp-south"] },
@@ -461,7 +461,7 @@
         "places": [
           { "nameAr": "دمشق", "lat": 33.509, "lon": 36.2906, "actor": "liberated", "kind": "city", "radiusKm": 14, "how": "withdrawal", "sources": ["stv-day12-recap", "stv-live-1207"] },
           { "nameAr": "سجن صيدنايا", "lat": 33.666, "lon": 36.33, "actor": "liberated", "kind": "base", "radiusKm": 3, "approx": true, "how": "withdrawal", "sources": ["aj-ar-saydnaya"] },
-          { "nameAr": "السيدة زينب", "lat": 33.444, "lon": 36.341, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "withdrawal", "sources": ["aawsat-zainab"] }
+          { "nameAr": "السيدة زينب", "lat": 33.444, "lon": 36.341, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "withdrawal" }
         ],
         "arrows": [{ "from": [36.24, 33.36], "to": [36.285, 33.49] }, { "from": [36.7, 34.6], "to": [36.35, 33.6] }],
         "sources": ["wp-damascus", "aj-damascus-1208", "isw-1208"] },

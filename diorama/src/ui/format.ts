@@ -31,10 +31,6 @@ const PUBLISHER_AR: Record<string, string> = {
     Anadolu: 'الأناضول',
     'Enab Baladi': 'عنب بلدي',
     'Syria TV': 'تلفزيون سوريا',
-    'Shafaq News': 'شفق نيوز',
-    'Shafaq News (citing SOHR)': 'شفق نيوز (نقلاً عن المرصد السوري لحقوق الإنسان)',
-    Rudaw: 'روداو',
-    'Asharq Al-Awsat': 'الشرق الأوسط',
     SOHR: 'المرصد السوري لحقوق الإنسان',
 };
 export const publisherName = (publisher: string) => PUBLISHER_AR[publisher] ?? publisher;
