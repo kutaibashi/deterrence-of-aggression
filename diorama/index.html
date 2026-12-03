@@ -28,6 +28,10 @@
       .city-tab--r1 { font-size: 13px; font-weight: 700; }
       .city-tab--r3 { font-size: 10px; opacity: 0.92; }
       .city-tab--base { bottom: auto; top: 2px; font-size: 9px; padding: 0 4px 1px; background: rgb(233 223 196 / 0.78); color: #3d3226; box-shadow: 0 1px 1px rgb(0 0 0 / 0.4); }
+      /* A tab the declutter hides fades out (and back in when it has room again); it is then visibility: hidden. */
+      .tab-layer .city-tab { transition: opacity 160ms ease-out; }
+      .tab-layer .city-tab--off { opacity: 0; visibility: hidden; transition: opacity 160ms ease-out, visibility 0s linear 160ms; }
+      @media (prefers-reduced-motion: reduce) { .tab-layer .city-tab, .tab-layer .city-tab--off { transition: none; } }
       .city-tab--quiet { background: rgb(233 223 196 / 0.5); color: rgb(61 50 38 / 0.8); box-shadow: none; }
       @media (max-width: 600px) { .city-tab { font-size: 9px; padding: 0 4px 1px; } .city-tab--r1 { font-size: 10px; } .city-tab--r3 { font-size: 8px; } .city-tab--base { font-size: 7.5px; padding: 0 3px; } }
     </style>

@@ -242,7 +242,7 @@ function Scene({ data, tier, assetTier, playback, onReady, onShown, onOpened }: 
                     <PostFx focus={focus} />
                 </Suspense>
             )}
-            <TabPlacer />
+            <TabPlacer reduced={reducedMotion} />
             <ReadyFlag tier={tier} onReady={ready} />
         </>
     );

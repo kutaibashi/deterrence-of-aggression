@@ -104,11 +104,15 @@ export function placeLabels(labels: LabelIn[], obstacles: Obstacle[], { reach = 
                 continue;
             }
         }
-        // A label that was hidden needs the margin to come back; a new one or one that lost its place does not.
+        // A label that was hidden needs the margin to come back; a new one or one that lost its place does not. One
+        // that lost its place takes the clear place nearest the old one (it slides on, rather than jumping across).
         const extra = last && !last.visible ? HYSTERESIS : 0;
-        for (const [mx, my] of moves) {
-            const dx = mx;
-            const dy = my === 0 ? 0 : my * l.push;
+        const cands = moves.map(([mx, my]): [number, number] => [mx, my === 0 ? 0 : my * l.push]);
+        if (last?.visible) {
+            const d = (c: [number, number]) => Math.hypot(c[0] - last.dx, c[1] - last.dy);
+            cands.sort((a, b) => d(a) - d(b));
+        }
+        for (const [dx, dy] of cands) {
             if (!clear(dx, dy, extra)) continue;
             take(dx, dy);
             break;

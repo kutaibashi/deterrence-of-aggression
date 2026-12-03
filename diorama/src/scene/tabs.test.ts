@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Matrix4, PerspectiveCamera } from 'three';
-import { projectAnchor, tabBox } from './tabs';
+import { projectAnchor, slideOffset, tabBox } from './tabs';
 
 /** A camera at (0, 0, 10) looking down -z, as the page's would be after its frame update. */
 function viewProjection(aspect = 2) {
@@ -69,6 +69,23 @@ describe('projectAnchor', () => {
         const out = { x: 0, y: 0, on: true };
         projectAnchor(viewProjection(), 0, 0, -200, W, H, 40, out);
         expect(out.on).toBe(false);
+    });
+});
+
+describe('slideOffset', () => {
+    it('slides a push toward its new value quickly, frame-rate independent, and lands exactly', () => {
+        const a = slideOffset(0, 40, 1 / 60);
+        expect(a).toBeGreaterThan(0);
+        expect(a).toBeLessThan(40);
+        // Two half frames go as far as one whole one.
+        expect(slideOffset(slideOffset(0, 40, 1 / 120), 40, 1 / 120)).toBeCloseTo(a, 6);
+        let v = 0;
+        for (let i = 0; i < 12; i++) v = slideOffset(v, 40, 1 / 60);
+        expect(v).toBe(40);
+        expect(slideOffset(39.8, 40, 1 / 60)).toBe(40);
+    });
+    it('jumps at once with reduced motion', () => {
+        expect(slideOffset(0, 40, 1 / 60, true)).toBe(40);
     });
 });
 

@@ -16,7 +16,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { Matrix4, type Camera, type Vector3 } from 'three';
 import { placeLabels, screenBox, type Box, type LabelIn, type Obstacle, type Placement } from './labels';
-import { projectAnchor, tabBox, type ScreenPoint } from './tabs';
+import { projectAnchor, slideOffset, tabBox, type ScreenPoint } from './tabs';
 
 export interface TabSpec {
     /** Unique among all tabs (e.g. `city:<name>`, `base:<position id>`). */
@@ -48,6 +48,9 @@ interface Node {
     y: number;
     rel: Box | null;
     last: Placement | undefined;
+    /** The push as drawn: it slides to the declutter's (slideOffset), so a push stepping on its grid moves smoothly. */
+    sx: number;
+    sy: number;
 }
 
 /** The tabs on show and their elements; React reads the list (useSyncExternalStore), the placer the elements. */
@@ -111,7 +114,7 @@ function refFor(key: string, id: string) {
         ref = (anchorEl) => {
             if (!anchorEl) return;
             const tabEl = anchorEl.firstElementChild as HTMLSpanElement;
-            tabRegistry.nodes.set(id, { anchorEl, tabEl, shown: false, x: NaN, y: NaN, rel: null, last: undefined });
+            tabRegistry.nodes.set(id, { anchorEl, tabEl, shown: false, x: NaN, y: NaN, rel: null, last: undefined, sx: 0, sy: 0 });
             return () => {
                 if (tabRegistry.nodes.get(id)?.anchorEl === anchorEl) tabRegistry.nodes.delete(id);
             };
@@ -155,7 +158,7 @@ const _vp = new Matrix4();
 const _pt: ScreenPoint = { x: 0, y: 0, on: false };
 
 /** One frame of placement: project, measure what is new, declutter, write. */
-function placeTabs(camera: Camera, width: number, height: number) {
+function placeTabs(camera: Camera, width: number, height: number, dt: number, reduced: boolean) {
     const m = _vp.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).elements;
     const live: { id: string; node: Node; spec: TabSpec; x: number; y: number }[] = [];
     const fresh: Node[] = [];
@@ -171,7 +174,7 @@ function placeTabs(camera: Camera, width: number, height: number) {
                 node.anchorEl.style.display = 'none';
                 // It comes back clean: no old push, decided afresh.
                 node.last = undefined;
-                writePlacement(node, { visible: true, dx: 0, dy: 0 });
+                writePlacement(node, { visible: true, dx: 0, dy: 0 }, 0, true);
             }
             continue;
         }
@@ -185,9 +188,7 @@ function placeTabs(camera: Camera, width: number, height: number) {
     for (const node of fresh) {
         const r = node.tabEl.getBoundingClientRect();
         const o = node.anchorEl.getBoundingClientRect();
-        const dx = Number(node.tabEl.dataset.dx ?? 0);
-        const dy = Number(node.tabEl.dataset.dy ?? 0);
-        node.rel = { left: r.left - o.left - dx, right: r.right - o.left - dx, top: r.top - o.top - dy, bottom: r.bottom - o.top - dy };
+        node.rel = { left: r.left - o.left - node.sx, right: r.right - o.left - node.sx, top: r.top - o.top - node.sy, bottom: r.bottom - o.top - node.sy };
     }
     const labels: LabelIn[] = live.map(({ node, spec, x, y }) => ({ box: tabBox(x, y, node.rel!), rank: spec.rank, push: spec.push, owner: spec.owner, last: node.last }));
     const obstacles: Obstacle[] = [];
@@ -209,23 +210,34 @@ function placeTabs(camera: Camera, width: number, height: number) {
             node.y = y;
             node.anchorEl.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
         }
+        // A tab coming back (or new) appears where it is placed; one already on show slides to its new push.
+        const snap = reduced || !node.last?.visible;
         node.last = places[i];
-        writePlacement(node, places[i]);
+        writePlacement(node, places[i], dt, snap);
     });
 }
 
-/** The declutter's decision on the tab element, written only when it changed. */
-function writePlacement(node: Node, { visible, dx, dy }: Placement) {
+/**
+ * The declutter's decision on the tab element: shown or hidden (`city-tab--off`, which fades it out; see index.html),
+ * and its push, drawn sliding toward the decided one (`snap` jumps). data-dx / data-dy carry the decided push.
+ * Written only when something changed.
+ */
+function writePlacement(node: Node, { visible, dx, dy }: Placement, dt: number, snap: boolean) {
     const el = node.tabEl;
-    const vis = visible ? 'visible' : 'hidden';
-    if (el.style.visibility !== vis) el.style.visibility = vis;
-    const moved = visible && (dx !== 0 || dy !== 0);
-    const sx = String(moved ? dx : 0);
-    const sy = String(moved ? dy : 0);
-    if (el.dataset.dx === sx && el.dataset.dy === sy) return;
-    el.style.transform = moved ? `translate(calc(-50% + ${dx}px), ${dy}px)` : '';
-    el.dataset.dx = sx;
-    el.dataset.dy = sy;
+    if (el.classList.contains('city-tab--off') === visible) el.classList.toggle('city-tab--off', !visible);
+    if (!visible) return;
+    const sx = String(dx);
+    const sy = String(dy);
+    if (el.dataset.dx !== sx || el.dataset.dy !== sy) {
+        el.dataset.dx = sx;
+        el.dataset.dy = sy;
+    }
+    const nx = snap ? dx : slideOffset(node.sx, dx, dt);
+    const ny = snap ? dy : slideOffset(node.sy, dy, dt);
+    if (nx === node.sx && ny === node.sy) return;
+    node.sx = nx;
+    node.sy = ny;
+    el.style.transform = nx !== 0 || ny !== 0 ? `translate(calc(-50% + ${nx.toFixed(2)}px), ${ny.toFixed(2)}px)` : '';
 }
 
 /**
@@ -233,13 +245,17 @@ function writePlacement(node: Node, { visible, dx, dy }: Placement) {
  * renderer.render, after the scene's and the camera's matrices are updated for this frame, whether R3F draws it or
  * the post effects' composer, into its own buffer). A frame that draws the scene more than once places only once.
  */
-export function TabPlacer() {
+export function TabPlacer({ reduced = false }: { reduced?: boolean }) {
     const scene = useThree((s) => s.scene);
     const camera = useThree((s) => s.camera);
     const size = useThree((s) => s.size);
     const due = useRef(false);
-    useFrame(() => {
+    const dt = useRef(0);
+    const still = useRef(reduced);
+    still.current = reduced;
+    useFrame((_, delta) => {
         due.current = true;
+        dt.current = Math.min(delta, 0.1);
     });
     useEffect(() => {
         tabRegistry.remeasure();
@@ -251,7 +267,7 @@ export function TabPlacer() {
             const cam = args[2];
             if (!due.current || cam !== camera) return;
             due.current = false;
-            placeTabs(cam, size.width, size.height);
+            placeTabs(cam, size.width, size.height, dt.current, still.current);
         };
         return () => {
             scene.onBeforeRender = before;

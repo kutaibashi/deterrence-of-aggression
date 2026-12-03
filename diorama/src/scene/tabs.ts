@@ -31,6 +31,20 @@ export function projectAnchor(m: ArrayLike<number>, x: number, y: number, z: num
     return out;
 }
 
+/** How fast a drawn push closes on the declutter's new one: the gap shrinks by this factor per second. */
+const SLIDE_RATE = 1e-10;
+
+/**
+ * One frame (`dt` seconds) of a tab's drawn push sliding to the declutter's latest (`target`, px): the declutter moves
+ * pushes on a 4 px grid as the camera moves, and a slide of about a tenth of a second turns those steps into motion.
+ * Lands exactly within half a pixel; jumps at once with reduced motion.
+ */
+export function slideOffset(current: number, target: number, dt: number, reduced = false): number {
+    if (reduced) return target;
+    const next = target + (current - target) * Math.pow(SLIDE_RATE, dt);
+    return Math.abs(next - target) < 0.5 ? target : next;
+}
+
 /** The tab's box on screen: `rel` (its box measured against its anchor, unpushed) carried to the anchor at (x, y). */
 export function tabBox(x: number, y: number, rel: Box): Box {
     return { left: x + rel.left, top: y + rel.top, right: x + rel.right, bottom: y + rel.bottom };

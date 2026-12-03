@@ -87,6 +87,20 @@ describe('placeLabels with the last placement (stable while the camera moves)', 
         expect(p).toEqual(last);
     });
 
+    it('a push that no longer clears moves to the nearest clear place, not the cheapest one far away', () => {
+        // Pushed well left; the model widens a little to the left, so the old push now just touches it. The cheapest
+        // fresh move is down; the nearest is a little further left.
+        const box0 = box(0, 0, 40, 16);
+        const last = { visible: true, dx: -36, dy: 0 };
+        const m = box(-1, 4, 60, 30);
+        const fresh = placeLabels([{ box: box0, rank: 10, push: 1 }], [{ box: m }], { reach: 60 });
+        const [p] = placeLabels([{ box: box0, rank: 10, push: 1, last }], [{ box: m }], { reach: 60 });
+        expect(p.visible).toBe(true);
+        expect(overlaps(moved(box0, p.dx, p.dy), m)).toBe(false);
+        expect(Math.hypot(p.dx - last.dx, p.dy - last.dy)).toBeLessThan(Math.hypot(fresh[0].dx - last.dx, fresh[0].dy - last.dy));
+        expect(Math.hypot(p.dx - last.dx, p.dy - last.dy)).toBeLessThanOrEqual(8);
+    });
+
     it('drops a push once the label is clearly free where it stands', () => {
         const last = { visible: true, dx: 0, dy: 24 };
         const [p] = placeLabels([{ box: tab, rank: 10, push: 1, last }], [{ box: box(300, 300, 20, 20) }]);
