@@ -1,5 +1,6 @@
 // Every day and step as text: for screen readers and search, and the page itself when the table cannot be drawn.
-// Visually hidden while the table runs; shown under the still otherwise.
+// Visually hidden while the table runs; shown under the still otherwise. While hidden its links leave the tab order
+// (a focus nobody can see, WCAG 2.4.7) but stay in the accessibility tree, so screen readers still read the record.
 import type { GeoDay, Source } from '../data/types';
 import { formatDateAr, hourOf } from './format';
 import { SourceList } from './PaperCard';
@@ -22,7 +23,7 @@ export function TextRecord({ days, sources, visible }: { days: GeoDay[]; sources
                                     {' · '}
                                     {s.labelAr}
                                     {s.disputed && <span className="record__disputed">مختلف عليه: {s.disputed}</span>}
-                                    <SourceList ids={s.sources} sources={sources} />
+                                    <SourceList ids={s.sources} sources={sources} tabbable={visible} />
                                 </li>
                             ))}
                         </ul>

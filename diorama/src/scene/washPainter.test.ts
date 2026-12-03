@@ -4,7 +4,7 @@ import type { Texture } from 'three';
 import { describe, expect, it } from 'vitest';
 import type { ControlFile, TerrainMeta } from '../data/types';
 import type { CreateCanvas } from './basePaint';
-import { createWashPainter, type Schedule } from './washPainter';
+import { createWashPainter, WARM_MAX, type Schedule } from './washPainter';
 
 const meta = JSON.parse(readFileSync('public/terrain/terrain.json', 'utf8')) as TerrainMeta;
 const control = JSON.parse(readFileSync('public/data/control.json', 'utf8')) as ControlFile;
@@ -65,5 +65,34 @@ describe('createWashPainter', () => {
         queue.shift()!();
         expect(painter.paints).toBe(1);
         expect(disposed).toEqual(['t0']);
+    });
+    it('keeps warm targets, the next and previous steps and both washes on show all at once (no eviction)', async () => {
+        const { painter, queue } = setup();
+        const keys = Object.keys(control).slice(0, WARM_MAX + 4); // warm targets + next + previous + from + to
+        expect(keys.length).toBe(WARM_MAX + 4);
+        const [from, to, ...ahead] = keys;
+        painter.get(from);
+        painter.get(to);
+        for (const k of ahead) painter.prewarm(k);
+        while (queue.length) queue.shift()!();
+        const painted = painter.paints;
+        for (const k of keys) painter.get(k);
+        expect(painter.paints).toBe(painted);
+    });
+
+    it('prewarm resolves once the key is painted, and at once when it is cached or unknown', async () => {
+        const { painter, queue } = setup();
+        let done = false;
+        const p = painter.prewarm('d1s2').then(() => {
+            done = true;
+        });
+        await Promise.resolve();
+        expect(done).toBe(false);
+        queue.shift()!();
+        await p;
+        expect(done).toBe(true);
+        await painter.prewarm('d1s2');
+        await painter.prewarm('nope');
+        await painter.prewarm(null);
     });
 });

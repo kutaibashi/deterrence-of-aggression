@@ -1,13 +1,33 @@
 // "About the data" (spec 5.5, 5.8): the miniatures are illustrative, where the events, map, terrain, wood and type
 // come from, with their licences. Publishers of the event sources are read from the data, so the list never drifts.
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, type KeyboardEvent } from 'react';
 import type { Source } from '../data/types';
+import { publisherName } from './format';
 
-/** Map and terrain data are credited one by one below; these are the event sources. */
+/** Publishers this panel credits in their own lines (the army series first, the map data under «الخريطة»), so they
+ * are left out of the list of other event sources. */
 const NOT_EVENTS = new Set(['الجيش العربي السوري', 'Wikipedia contributors', 'Natural Earth']);
 const isMapData = (p: string) => p.startsWith('geoBoundaries') || NOT_EVENTS.has(p);
 /** One name per publisher in the list: the Latin spelling where the data also has the Arabic one. */
 const ALIAS: Record<string, string> = { Wikipedia: 'ويكيبيديا', 'Al Jazeera': 'الجزيرة نت' };
+const FOCUSABLE = 'a[href], button:not([disabled])';
+
+/** Tab and Shift+Tab wrap inside the dialog (it is modal: aria-modal). */
+function trapTab(e: KeyboardEvent<HTMLDivElement>) {
+    if (e.key !== 'Tab') return;
+    const items = [...e.currentTarget.querySelectorAll<HTMLElement>(FOCUSABLE)];
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    const at = document.activeElement;
+    if (e.shiftKey && (at === first || at === e.currentTarget)) {
+        e.preventDefault();
+        last.focus();
+    } else if (!e.shiftKey && at === last) {
+        e.preventDefault();
+        first.focus();
+    }
+}
 
 const TERRAIN_ATTRIBUTION = [
     'Mapzen',
@@ -28,15 +48,15 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
 export function About({ sources, open, onClose }: { sources: Source[]; open: boolean; onClose: () => void }) {
     const panel = useRef<HTMLDivElement>(null);
-    const publishers = useMemo(() => [...new Set(sources.map((s) => ALIAS[s.publisher] ?? s.publisher))].filter((p) => !isMapData(p)), [sources]);
+    const publishers = useMemo(() => [...new Set(sources.map((s) => ALIAS[s.publisher] ?? s.publisher))].filter((p) => !isMapData(p)).map(publisherName), [sources]);
     useEffect(() => {
         if (open) panel.current?.focus();
     }, [open]);
     if (!open) return null;
     return (
-        <div className="about" role="dialog" aria-labelledby="about-title" data-testid="about" ref={panel} tabIndex={-1}>
+        <div className="about" role="dialog" aria-modal="true" aria-labelledby="about-title" data-testid="about" ref={panel} tabIndex={-1} onKeyDown={trapTab}>
             <div className="about__head">
-                <h2 id="about-title">عن هذه الصفحة</h2>
+                <h2 id="about-title">عن البيانات والمصادر</h2>
                 <button type="button" className="btn btn--paper btn--small" onClick={onClose}>
                     إغلاق
                 </button>
@@ -54,15 +74,19 @@ export function About({ sources, open, onClose }: { sources: Source[]; open: boo
                         <bdi>{p}</bdi>
                     </span>
                 ))}
-                . التواريخ المختلف عليها معلّمة على بطاقة الخطوة.
+                . التواريخ المختلف عليها مُشار إليها في بطاقة الخطوة.
             </p>
             <h3>الخريطة</h3>
             <p>
-                بيانات السيطرة مبنية على{' '}
+                بيانات السيطرة مأخوذة عن{' '}
                 <a href="https://en.wikipedia.org/wiki/Module:Syrian_Civil_War_overview_map" {...ext}>
                     خريطة الحرب السورية في ويكيبيديا
                 </a>{' '}
-                (<bdi>CC BY-SA 4.0</bdi>) مع تعديلات يومية من المصادر المذكورة، والحدود من{' '}
+                (
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/" {...ext}>
+                    <bdi>CC BY-SA 4.0</bdi>
+                </a>
+                ) مع تعديلات يومية من المصادر المذكورة، وتُتاح بيانات السيطرة المشتقّة منها بالرخصة نفسها. أما الحدود فمن{' '}
                 <a href="https://www.geoboundaries.org/" {...ext}>
                     <bdi>geoBoundaries</bdi>
                 </a>{' '}
@@ -70,22 +94,22 @@ export function About({ sources, open, onClose }: { sources: Source[]; open: boo
                 <a href="https://www.naturalearthdata.com/" {...ext}>
                     <bdi>Natural Earth</bdi>
                 </a>{' '}
-                (ملكية عامة). الخطوط تقريبية، والتوقيت من سلسلة الجيش العربي السوري حيث توفّر.
+                (ملكية عامة). خطوط الجبهة تقريبية، والتوقيت من سلسلة الجيش العربي السوري حيثما توفّر.
             </p>
             <h3>التضاريس</h3>
             <p>
-                التضاريس من بلاطات الارتفاع التي نشرتها <bdi>Mapzen</bdi> على{' '}
+                التضاريس من بيانات الارتفاع التي نشرتها <bdi>Mapzen</bdi> على{' '}
                 <a href="https://registry.opendata.aws/terrain-tiles/" {...ext}>
                     <bdi>AWS Open Data</bdi>
                 </a>
-                ، والارتفاعات فيها مضاعفة <bdi className="num">7</bdi> مرات لتبدو واضحة. نصّ الإسناد المطلوب:
+                ، والارتفاعات فيها مكبَّرة <bdi className="num">7</bdi> أضعاف لتبدو واضحة. نصّ الإسناد المطلوب:
             </p>
             <ul className="about__attribution" lang="en" dir="ltr">
                 {TERRAIN_ATTRIBUTION.map((line) => (
                     <li key={line}>{line}</li>
                 ))}
             </ul>
-            <h3>المجسّمات والطاولة والخطوط</h3>
+            <h3>المجسّمات والطاولة وأنواع الخطّ</h3>
             <p>
                 صُنعت المجسّمات كلّها لهذه الصفحة في برنامج <bdi>Blender</bdi>. خشب الطاولة من{' '}
                 <a href="https://polyhaven.com/a/black_walnut_veneer_02" {...ext}>

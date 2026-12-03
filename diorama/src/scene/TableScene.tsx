@@ -19,7 +19,7 @@ import { useWashPainter } from './Wash';
 const FOCUS_LONLAT: [number, number] = [38.6, 34.9];
 
 /** Marks body[data-scene-ready] after a few drawn frames (for scripts/shot.mjs) and records the GL renderer. */
-function ReadyFlag({ tier }: { tier: Tier }) {
+function ReadyFlag({ tier, onReady }: { tier: Tier; onReady?: () => void }) {
     const frames = useRef(0);
     const gl = useThree((s) => s.gl);
     useEffect(() => {
@@ -31,6 +31,7 @@ function ReadyFlag({ tier }: { tier: Tier }) {
         const ext = ctx.getExtension('WEBGL_debug_renderer_info');
         document.body.dataset.renderer = String(ext ? ctx.getParameter(ext.UNMASKED_RENDERER_WEBGL) : ctx.getParameter(ctx.RENDERER));
         document.body.dataset.sceneReady = '1';
+        onReady?.();
     });
     return null;
 }
@@ -76,11 +77,18 @@ export interface Playback {
     freezeAt?: number | null;
     /** Override prefers-reduced-motion (test-only ?motion=reduce). */
     reduced?: boolean;
-    /** Control keys of jump targets (e.g. the timeline's day starts) to paint ahead; Task 11 fills it. */
+    /** Control keys of jump targets (e.g. the timeline's day starts) to paint ahead. */
     warm?: (string | null)[];
+    /** The page's handle on the wash painter: the scene fills `prewarm`, the page awaits it before a jump. */
+    warmer?: Warmer;
 }
 
-function Scene({ data, tier, playback }: { data: Loaded; tier: Tier; playback: Playback }) {
+/** Filled by the scene once its wash painter exists; prewarm resolves when the key's wash is painted. */
+export interface Warmer {
+    prewarm: ((key: string) => Promise<void>) | null;
+}
+
+function Scene({ data, tier, playback, onReady }: { data: Loaded; tier: Tier; playback: Playback; onReady?: () => void }) {
     const { basemap } = data;
     const { meta } = data.terrain;
     const assets = useTerrainAssets(basemap, data.terrain.field, meta, tier);
@@ -114,6 +122,14 @@ function Scene({ data, tier, playback }: { data: Loaded; tier: Tier; playback: P
         return cam && cam.type === 'camera' ? { target: cam.target, distance: cam.distance, dur: cam.dur } : null;
     }, [where, reducedMotion, meta]);
     const painter = useWashPainter(data.control, meta, tier === 'high' ? 2048 : 1024);
+    const { warmer } = playback;
+    useEffect(() => {
+        if (!warmer) return;
+        warmer.prewarm = (key) => painter.prewarm(key);
+        return () => {
+            warmer.prewarm = null;
+        };
+    }, [warmer, painter]);
     return (
         <>
             <CameraRig
@@ -149,7 +165,7 @@ function Scene({ data, tier, playback }: { data: Loaded; tier: Tier; playback: P
             </Terrain>
             <CityPins basemap={basemap} field={assets.field} meta={meta} tier={tier} focus={focus} />
             {tier === 'high' && <PostFx focus={focus} />}
-            <ReadyFlag tier={tier} />
+            <ReadyFlag tier={tier} onReady={onReady} />
         </>
     );
 }
@@ -157,8 +173,9 @@ function Scene({ data, tier, playback }: { data: Loaded; tier: Tier; playback: P
 /**
  * `playback.index` is the flat step index (positionOf); the Director plays that step's actions from t = 0.
  * `onLowFps` (when given) is called once if the frame rate stays under 40 fps for 3 s; the caller drops to `low`.
+ * `onReady` is called once the scene has drawn its first frames (presentation mode starts its clock then).
  */
-export function TableScene({ data, tier = 'high', playback, onLowFps }: { data: Loaded; tier?: Tier; playback: Playback; onLowFps?: () => void }) {
+export function TableScene({ data, tier = 'high', playback, onLowFps, onReady }: { data: Loaded; tier?: Tier; playback: Playback; onLowFps?: () => void; onReady?: () => void }) {
     return (
         <Canvas
             shadows="percentage"
@@ -168,7 +185,7 @@ export function TableScene({ data, tier = 'high', playback, onLowFps }: { data: 
             style={{ position: 'fixed', inset: 0 }}
         >
             <Suspense fallback={null}>
-                <Scene data={data} tier={tier} playback={playback} />
+                <Scene data={data} tier={tier} playback={playback} onReady={onReady} />
             </Suspense>
             {tier === 'high' && onLowFps && <FpsWatch onLow={onLowFps} />}
         </Canvas>

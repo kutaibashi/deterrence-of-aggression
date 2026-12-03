@@ -15,10 +15,18 @@ const STEPS = DAYS.flatMap((d) => d.steps);
 
 /** Every playback the (mocked) table was given, in order. */
 const seen: Playback[] = [];
+/** The table's first-frame callback, and the prewarms it was asked for (resolved by the test). */
+const table: { onReady?: () => void; warms: { key: string; resolve: () => void }[] } = { warms: [] };
 
 vi.mock('../scene/TableScene', () => ({
-    TableScene: ({ playback }: { playback: Playback }) => {
+    TableScene: ({ playback, onReady }: { playback: Playback; onReady?: () => void }) => {
         seen.push(playback);
+        table.onReady = onReady;
+        if (playback.warmer)
+            playback.warmer.prewarm = (key: string) =>
+                new Promise<void>((resolve) => {
+                    table.warms.push({ key, resolve });
+                });
         return <canvas data-testid="scene" />;
     },
 }));
@@ -61,6 +69,11 @@ async function mount(query = '') {
     return r;
 }
 
+/** The Canvas has drawn its first frames. */
+function sceneDrawn() {
+    act(() => table.onReady?.());
+}
+
 function setHidden(hidden: boolean) {
     Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden });
     Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => (hidden ? 'hidden' : 'visible') });
@@ -71,6 +84,8 @@ function setHidden(hidden: boolean) {
 
 beforeEach(() => {
     seen.length = 0;
+    table.onReady = undefined;
+    table.warms.length = 0;
     withWebGL();
 });
 afterEach(() => {
@@ -156,6 +171,11 @@ describe('About', () => {
         expect(t).toContain('Blender');
         expect(t).toContain('Poly Haven');
         expect(t).toContain('SIL OFL 1.1');
+        expect(t).toContain('بالرخصة نفسها');
+        expect(t).toContain('شفق نيوز (نقلاً عن المرصد السوري لحقوق الإنسان)');
+        expect(t).not.toContain('citing SOHR');
+        const licence = within(screen.getByTestId('about')).getByRole('link', { name: /CC BY-SA 4\.0/ });
+        expect(licence.getAttribute('href')).toBe('https://creativecommons.org/licenses/by-sa/4.0/');
         for (const banned of ['Reuters', 'رويترز', 'France 24', 'فرانس 24', 'AP ', 'The New Arab', 'العربي الجديد', 'VOA']) expect(t).not.toContain(banned);
     });
 });
@@ -186,6 +206,7 @@ describe('App', () => {
     it('?present=1 hides the controls and the timeline and plays on its own', async () => {
         vi.useFakeTimers();
         await mount('?present=1&day=1&step=1');
+        sceneDrawn();
         expect(screen.queryByRole('button', { name: /تشغيل|إيقاف مؤقت/ })).toBeNull();
         expect(screen.queryByRole('navigation', { name: 'أيام المعركة' })).toBeNull();
         expect(screen.getByTestId('card')).toBeTruthy();
@@ -198,6 +219,7 @@ describe('App', () => {
     it('a hidden tab stops the timer; coming back continues from the same step', async () => {
         vi.useFakeTimers();
         await mount('?present=1&day=1&step=1');
+        sceneDrawn();
         act(() => {
             vi.advanceTimersByTime(4000);
         });
@@ -264,9 +286,18 @@ describe('App', () => {
         const nav = screen.getByRole('navigation', { name: 'أيام المعركة' });
         const target = DAYS[4].steps[0].control;
         const targetIndex = DAYS.slice(0, 4).reduce((n, d) => n + d.steps.length, 0);
-        fireEvent.click(within(nav).getByRole('button', { name: new RegExp(`^اليوم 5:`) }));
+        fireEvent.click(within(nav).getByRole('button', { name: /^1 كانون الأول، اليوم 5:/ }));
         act(() => {
             vi.advanceTimersByTime(50);
+        });
+        // Not before the target's wash is painted.
+        expect(day()).toBe('1');
+        const w = table.warms.find((x) => x.key === target);
+        expect(w).toBeTruthy();
+        await act(async () => {
+            w!.resolve();
+            await Promise.resolve();
+            await Promise.resolve();
         });
         expect(day()).toBe('5');
         const firstAtTarget = seen.findIndex((p) => p.index === targetIndex);
@@ -277,9 +308,88 @@ describe('App', () => {
 
     it('About opens from its button and closes with Escape', async () => {
         await mount('?day=1&step=1');
-        fireEvent.click(screen.getByRole('button', { name: 'عن البيانات' }));
+        fireEvent.click(screen.getByRole('button', { name: 'عن البيانات والمصادر' }));
         expect(screen.getByTestId('about').textContent).toContain('المجسّمات توضيحية');
         fireEvent.keyDown(window, { key: 'Escape' });
         expect(screen.queryByRole('dialog')).toBeNull();
+    });
+
+    it('a timeline jump never feels dead: it switches after 300 ms even if the paint is slow', async () => {
+        vi.useFakeTimers();
+        await mount('?day=1&step=1');
+        const nav = screen.getByRole('navigation', { name: 'أيام المعركة' });
+        fireEvent.click(within(nav).getByRole('button', { name: /^1 كانون الأول، اليوم 5:/ }));
+        act(() => {
+            vi.advanceTimersByTime(250);
+        });
+        expect(day()).toBe('1');
+        await act(async () => {
+            vi.advanceTimersByTime(100);
+            await Promise.resolve();
+            await Promise.resolve();
+        });
+        expect(day()).toBe('5');
+    });
+
+    it('?present=1 waits for the table: no step moves until the canvas has drawn', async () => {
+        vi.useFakeTimers();
+        await mount('?present=1&day=1&step=1');
+        act(() => {
+            vi.advanceTimersByTime(20000);
+        });
+        expect(step()).toBe('1');
+        sceneDrawn();
+        act(() => {
+            vi.advanceTimersByTime(6100);
+        });
+        expect(step()).toBe('2');
+    });
+
+    it('?present=1 without WebGL starts at once', async () => {
+        vi.useFakeTimers();
+        withoutWebGL();
+        await mount('?present=1&day=1&step=1');
+        act(() => {
+            vi.advanceTimersByTime(6100);
+        });
+        expect(step()).toBe('2');
+    });
+
+    it('the hidden text record keeps its links out of the tab order; the fallback puts them back', async () => {
+        await mount('?day=1&step=1');
+        const links = within(screen.getByTestId('text-record')).getAllByRole('link');
+        expect(links.length).toBeGreaterThan(50);
+        expect(links.every((a) => a.getAttribute('tabindex') === '-1')).toBe(true);
+        cleanup();
+        withoutWebGL();
+        await mount('?day=1&step=1');
+        const shown = within(screen.getByTestId('text-record')).getAllByRole('link');
+        expect(shown.every((a) => a.getAttribute('tabindex') !== '-1')).toBe(true);
+    });
+
+    it('About is modal: Tab and Shift+Tab wrap inside it, and only Escape reaches the page keys', async () => {
+        await mount('?day=1&step=1');
+        fireEvent.click(screen.getByRole('button', { name: 'عن البيانات والمصادر' }));
+        const dialog = screen.getByRole('dialog', { name: 'عن البيانات والمصادر' });
+        expect(dialog.getAttribute('aria-modal')).toBe('true');
+        const focusable = [...dialog.querySelectorAll<HTMLElement>('a[href], button')];
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        last.focus();
+        fireEvent.keyDown(last, { key: 'Tab' });
+        expect(document.activeElement).toBe(first);
+        fireEvent.keyDown(first, { key: 'Tab', shiftKey: true });
+        expect(document.activeElement).toBe(last);
+        fireEvent.keyDown(window, { key: 'ArrowLeft' });
+        fireEvent.keyDown(window, { key: ' ' });
+        expect(step()).toBe('1');
+        expect(screen.queryByRole('button', { name: 'إيقاف مؤقت' })).toBeNull();
+        fireEvent.keyDown(window, { key: 'Escape' });
+        expect(screen.queryByRole('dialog')).toBeNull();
+    });
+
+    it('names the play button by its visible text, «من البداية» on the memorial', async () => {
+        await mount(`?day=${DAYS.length + 1}&step=1`);
+        expect(screen.getByRole('button', { name: /من البداية/ })).toBeTruthy();
     });
 });

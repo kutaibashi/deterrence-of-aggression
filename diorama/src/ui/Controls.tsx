@@ -17,13 +17,14 @@ export function Controls({ playing, atStart, atEnd, onPlay, onPause, onPrev, onN
             <button type="button" className="btn btn--icon" onClick={atStart ? undefined : onPrev} aria-disabled={atStart || undefined} aria-label="السابق">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
             </button>
-            <button ref={playRef} type="button" className="btn btn--play" onClick={playing ? onPause : onPlay} aria-label={playing ? 'إيقاف مؤقت' : 'تشغيل'}>
+            {/* Named by its visible text (WCAG 2.5.3), «من البداية» included. */}
+            <button ref={playRef} type="button" className="btn btn--play" onClick={playing ? onPause : onPlay}>
                 {playing ? (
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
                 ) : (
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 12L7 5v14z" className="fill" /></svg>
                 )}
-                <span aria-hidden="true">{playing ? 'إيقاف مؤقت' : atEnd ? 'من البداية' : 'تشغيل'}</span>
+                <span>{playing ? 'إيقاف مؤقت' : atEnd ? 'من البداية' : 'تشغيل'}</span>
             </button>
             <button type="button" className="btn btn--icon" onClick={atEnd ? undefined : onNext} aria-disabled={atEnd || undefined} aria-label="التالي">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>

@@ -27,7 +27,7 @@ export interface WaterMasks {
 const SEA_SEED: LonLat = [34.5, 34.5];
 
 /**
- * Lakes are grown on the heightmap from a seed on each water surface: GLO-90 flattens water to one level, so
+ * Lakes are grown on the heightmap from a seed on each water surface: the Terrarium tiles flatten water to one level, so
  * pixels within LAKE_TOLERANCE_M of the seed and connected to it are the lake's real shape.
  */
 const LAKE_SEEDS: { name: string; at: LonLat }[] = [

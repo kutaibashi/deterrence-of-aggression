@@ -1,15 +1,14 @@
 // The memorial after the last step (spec 2): the fighting has stopped; «دمشق حرّة», the dedication and the share of
 // Syria liberated on the first morning and on 8 December. Copy reused from the first board's closing frame.
-import type { Ref } from 'react';
 import { formatDateAr, percent } from './format';
 
-export function Memorial({ shareStart, shareEnd, onReplay, headingRef }: { shareStart: number; shareEnd: number; onReplay: () => void; headingRef?: Ref<HTMLHeadingElement> }) {
+export function Memorial({ shareStart, shareEnd, onReplay }: { shareStart: number; shareEnd: number; onReplay: () => void }) {
     return (
         <article className="memorial" data-testid="memorial" aria-labelledby="memorial-title">
             <p className="memorial__date">
                 اليوم الثاني عشر · <bdi className="num">{formatDateAr('2024-12-08')}</bdi>
             </p>
-            <h2 id="memorial-title" className="memorial__title" ref={headingRef} tabIndex={-1}>
+            <h2 id="memorial-title" className="memorial__title">
                 دمشق حرّة
             </h2>
             <p className="memorial__dedication">إلى من قاتلوا واستشهدوا في هذه الأيام الاثني عشر، وإلى كل سوري انتظر هذا الصباح نحو أربعة عشر عاماً.</p>

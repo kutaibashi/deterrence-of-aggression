@@ -20,11 +20,16 @@ export const hourOf = (time: string | null) => time ?? 'خلال اليوم';
 export type SourceIndex = Record<string, Source>;
 export const indexSources = (sources: Source[]): SourceIndex => Object.fromEntries(sources.map((s) => [s.id, s]));
 
+/** Publishers shown under an Arabic name where the data keeps the English one. */
+const PUBLISHER_AR: Record<string, string> = { 'Shafaq News (citing SOHR)': 'شفق نيوز (نقلاً عن المرصد السوري لحقوق الإنسان)' };
+export const publisherName = (publisher: string) => PUBLISHER_AR[publisher] ?? publisher;
+
 /** Link text for a source: the army series in the first board's citation format; others by their publisher. */
 export function citation(id: string, index: SourceIndex): string {
     const m = /^series-d(\d+)$/.exec(id);
     if (m) return `سلسلة #هكذا_تحررت_سوريا — الجيش العربي السوري، اليوم ${m[1]}`;
-    return index[id]?.publisher ?? id;
+    const s = index[id];
+    return s ? publisherName(s.publisher) : id;
 }
 
 /** A share of Syria, rounded, as «63%». */

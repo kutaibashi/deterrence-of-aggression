@@ -4,7 +4,8 @@ import type { GeoDay, Source } from './data/types';
 import { indexOf, positionOf } from './playback/playback';
 import { useUrlStep } from './playback/useUrlStep';
 import type { Tier } from './scene/Room';
-import { TableScene, type Playback } from './scene/TableScene';
+import { TableScene, type Playback, type Warmer } from './scene/TableScene';
+import { WARM_MAX } from './scene/washPainter';
 import { detectTier } from './scene/tier';
 import { About } from './ui/About';
 import { BrassPlate } from './ui/BrassPlate';
@@ -34,6 +35,8 @@ const watchFps = () => {
 };
 
 const query = () => new URLSearchParams(window.location.search);
+/** Longest a timeline jump waits for its target's wash to be painted. */
+const JUMP_WAIT_MS = 300;
 
 interface PageProps {
     days: GeoDay[];
@@ -48,7 +51,10 @@ function Page({ days, sources, scene, webgl, initialTier }: PageProps) {
     const [hud] = useState(() => query().get('hud') !== '0');
     const [tier, setTier] = useState(initialTier);
     const toLow = useCallback(() => setTier('low'), []);
-    const { state, dispatch, hidden } = useUrlStep(days, { autoplay: present });
+    // Presentation mode starts its clock only once the table has drawn (at once without WebGL).
+    const [drawn, setDrawn] = useState(false);
+    const onReady = useCallback(() => setDrawn(true), []);
+    const { state, dispatch, hidden } = useUrlStep(days, { autoplay: present, hold: present && webgl && !drawn });
     const [aboutOpen, setAboutOpen] = useState(false);
     const aboutButton = useRef<HTMLButtonElement>(null);
     const playRef = useRef<HTMLButtonElement>(null);
@@ -59,8 +65,10 @@ function Page({ days, sources, scene, webgl, initialTier }: PageProps) {
     const lastStep = days[days.length - 1].steps[days[days.length - 1].steps.length - 1];
 
     // Jump targets painted ahead (Director prewarms them): a day button warms its first step's wash when pointed at
-    // or focused; a click on one not yet warm warms it first and switches on the next task.
+    // or focused; a click switches once that wash is painted (the scene's painter, through `warmer`), or after
+    // JUMP_WAIT_MS at the latest so a click never feels dead.
     const [warm, setWarm] = useState<string[]>([]);
+    const warmer = useMemo<Warmer>(() => ({ prewarm: null }), []);
     const warmRef = useRef(warm);
     warmRef.current = warm;
     const warmDay = useCallback(
@@ -68,7 +76,7 @@ function Page({ days, sources, scene, webgl, initialTier }: PageProps) {
             const key = days[d - 1]?.steps[0]?.control;
             if (!key || warmRef.current.includes(key)) return;
             // A few at most: each is a painted texture.
-            const next = [...warmRef.current.slice(-3), key];
+            const next = [...warmRef.current.slice(-(WARM_MAX - 1)), key];
             warmRef.current = next;
             setWarm(next);
         },
@@ -77,15 +85,21 @@ function Page({ days, sources, scene, webgl, initialTier }: PageProps) {
     const jumpDay = useCallback(
         (d: number) => {
             const key = days[d - 1]?.steps[0]?.control;
-            const go = () => dispatch({ type: 'goto', index: indexOf(d, 1, days) });
-            if (!key || warmRef.current.includes(key)) return go();
+            let gone = false;
+            const go = () => {
+                if (gone) return;
+                gone = true;
+                dispatch({ type: 'goto', index: indexOf(d, 1, days) });
+            };
+            if (!key) return go();
             warmDay(d);
-            window.setTimeout(go, 0);
+            (warmer.prewarm?.(key) ?? Promise.resolve()).then(go);
+            window.setTimeout(go, JUMP_WAIT_MS);
         },
-        [days, dispatch, warmDay],
+        [days, dispatch, warmDay, warmer],
     );
 
-    const playback = useMemo<Playback>(() => ({ index: state.index, paused: hidden, warm, ...testPlayback() }), [state.index, hidden, warm]);
+    const playback = useMemo<Playback>(() => ({ index: state.index, paused: hidden, warm, warmer, ...testPlayback() }), [state.index, hidden, warm, warmer]);
 
     const closeAbout = useCallback(() => {
         setAboutOpen(false);
@@ -100,6 +114,8 @@ function Page({ days, sources, scene, webgl, initialTier }: PageProps) {
                 if (aboutOpen) closeAbout();
                 return;
             }
+            // The About dialog is modal: the page keys wait until it is closed.
+            if (aboutOpen) return;
             if (t?.closest('input, textarea, select, [contenteditable="true"]')) return;
             if (e.key === 'ArrowLeft') dispatch({ type: 'next' });
             else if (e.key === 'ArrowRight') dispatch({ type: 'prev' });
@@ -112,16 +128,17 @@ function Page({ days, sources, scene, webgl, initialTier }: PageProps) {
     }, [dispatch, state.playing, aboutOpen, closeAbout]);
 
     const progress = p.memorial ? 1 : (p.day - 1 + (p.step - 1) / day.steps.length) / Math.max(days.length - 1, 1);
+    // Deliberately silent while playing: announcing every step every 6 s would talk over the reader.
     const live = state.playing ? '' : p.memorial ? 'دمشق حرّة' : `اليوم ${day.day}، ${hourOf(step.time)}: ${step.labelAr}`;
 
     return (
         <div className={`page ${webgl ? 'page--live' : 'page--fallback'}${present ? ' page--present' : ''}${hud ? '' : ' page--bare'}${p.memorial ? ' page--memorial' : ''}`}>
-            {webgl && scene && <TableScene data={scene} tier={tier} playback={playback} onLowFps={watchFps() ? toLow : undefined} />}
-            <h1 className="sr-only">ردع العدوان: مجسّم المعركة من 27 تشرين الثاني إلى 8 كانون الأول 2024</h1>
+            {webgl && scene && <TableScene data={scene} tier={tier} playback={playback} onLowFps={watchFps() ? toLow : undefined} onReady={onReady} />}
+            <h1 className="sr-only">ردع العدوان: مجسّم المعركة</h1>
             {!webgl && (
                 <figure className="still">
                     <img data-testid="still" src="./still.webp" width={1600} height={900} alt="طاولة غرفة العمليات: مجسّم بارز لسوريا يُظهر خريطة السيطرة في 8 كانون الأول 2024" />
-                    <figcaption>تعذّر عرض المجسّم ثلاثيّ الأبعاد في هذا المتصفح، فهذه صورة ثابتة للطاولة، والأحداث كلّها مكتوبة أدناه كنص.</figcaption>
+                    <figcaption>تعذّر عرض المجسّم ثلاثيّ الأبعاد في هذا المتصفح، فهذه صورة ثابتة للطاولة، والأحداث كلّها مكتوبة أدناه.</figcaption>
                 </figure>
             )}
             <div className="hud">
@@ -147,7 +164,7 @@ function Page({ days, sources, scene, webgl, initialTier }: PageProps) {
                     {!present && (
                         <div className="hud__aside">
                             <button ref={aboutButton} type="button" className="btn btn--dark" aria-expanded={aboutOpen} onClick={() => (aboutOpen ? closeAbout() : setAboutOpen(true))}>
-                                عن البيانات
+                                عن البيانات والمصادر
                             </button>
                             {webgl && !scene && <p className="hud__loading">جارٍ تحميل الطاولة…</p>}
                         </div>
@@ -173,7 +190,7 @@ function Page({ days, sources, scene, webgl, initialTier }: PageProps) {
                 </div>
             </div>
             <About sources={sources} open={aboutOpen} onClose={closeAbout} />
-            <p className="sr-only">السهم الأيسر للخطوة التالية، والأيمن للسابقة، والمسافة للتشغيل أو الإيقاف.</p>
+            <p className="sr-only">السهم الأيسر للخطوة التالية، والأيمن للسابقة، ومفتاح المسافة للتشغيل أو الإيقاف المؤقت.</p>
             <p aria-live="polite" className="sr-only">
                 {live}
             </p>
@@ -194,7 +211,11 @@ export function App({ tier: forced }: { tier?: Tier }) {
         loadText().then(setText, (e: Error) => setError(e.message));
     }, []);
     useEffect(() => {
-        if (!webgl) return;
+        // Fallback: drop the scene data (the heightmap and control snapshots are large).
+        if (!webgl) {
+            setScene(null);
+            return;
+        }
         let live = true;
         loadAll(tier === 'high' ? 'height-2k.png' : 'height-1k.png').then(
             (d) => live && setScene(d),
@@ -215,7 +236,7 @@ export function App({ tier: forced }: { tier?: Tier }) {
         return () => document.removeEventListener('webglcontextlost', onLost, true);
     }, []);
 
-    if (error) return <p className="page-error">تعذّر تحميل البيانات. أعد تحميل الصفحة.</p>;
+    if (error) return <p className="page-error">تعذّر تحميل البيانات. يُرجى إعادة تحميل الصفحة.</p>;
     if (!text) return <p className="page-loading">جارٍ تحميل الطاولة…</p>;
     return <Page days={text.days} sources={text.sources} scene={scene} webgl={webgl} initialTier={tier} />;
 }

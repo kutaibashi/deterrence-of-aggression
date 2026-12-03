@@ -177,6 +177,8 @@ export function useWashTransition(control: string | null, reducedMotion: boolean
 /** The wash following the current step's control key; paints `next` (the upcoming step's key) when idle. */
 export function StepWash({ painter, control, next = null, reducedMotion }: { painter: WashPainter; control: string | null; next?: string | null; reducedMotion: boolean }) {
     const t = useWashTransition(control, reducedMotion);
-    useEffect(() => painter.prewarm(next), [painter, next]);
+    useEffect(() => {
+        painter.prewarm(next);
+    }, [painter, next]);
     return <Wash painter={painter} from={t.from} to={t.to} progress={t.progress} glow={t.glow} />;
 }

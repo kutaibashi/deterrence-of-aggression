@@ -3,7 +3,7 @@
 // it first paints that step's wash ahead (onWarm), so the jump only swaps textures.
 import { useEffect, useRef } from 'react';
 import type { GeoDay } from '../data/types';
-import { formatMonthAr } from './format';
+import { formatDayMonthAr, formatMonthAr } from './format';
 
 export function Timeline({ days, currentDay, memorial, progress, onDay, onWarm }: {
     days: GeoDay[];
@@ -43,7 +43,8 @@ export function Timeline({ days, currentDay, memorial, progress, onDay, onWarm }
                                 onClick={() => onDay(d.day)}
                                 onPointerEnter={() => onWarm(d.day)}
                                 onFocus={() => onWarm(d.day)}
-                                aria-label={`اليوم ${d.day}: ${d.headlineAr}`}
+                                // Starts with the number on the button (WCAG 2.5.3): «1 كانون الأول، اليوم 5: …».
+                                aria-label={`${formatDayMonthAr(d.date)}، اليوم ${d.day}: ${d.headlineAr}`}
                                 aria-current={current ? 'step' : undefined}
                             >
                                 {date.getUTCDate()}

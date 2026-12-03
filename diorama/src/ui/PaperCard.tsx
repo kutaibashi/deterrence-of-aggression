@@ -3,7 +3,8 @@ import type { GeoStep, Source } from '../data/types';
 import { citation, indexSources } from './format';
 import { useMemo } from 'react';
 
-export function SourceList({ ids, sources }: { ids: string[]; sources: Source[] }) {
+/** `tabbable: false` keeps the links out of the tab order (the visually hidden text record). */
+export function SourceList({ ids, sources, tabbable = true }: { ids: string[]; sources: Source[]; tabbable?: boolean }) {
     const index = useMemo(() => indexSources(sources), [sources]);
     return (
         <ul className="sources">
@@ -12,7 +13,7 @@ export function SourceList({ ids, sources }: { ids: string[]; sources: Source[] 
                 if (!s) return null;
                 return (
                     <li key={id}>
-                        <a href={s.url} target="_blank" rel="noopener noreferrer">
+                        <a href={s.url} target="_blank" rel="noopener noreferrer" tabIndex={tabbable ? undefined : -1}>
                             {citation(id, index)}
                             {!id.startsWith('series-') && <span className="sr-only">: {s.title}</span>}
                         </a>

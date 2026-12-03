@@ -6,8 +6,9 @@ import { clampPosition, delayAfter, indexOf, positionOf, reducer, totalSteps, ty
  * Reads ?day=&step= once, keeps them in the URL as the position changes, and runs auto-play.
  * `autoplay` starts playing at once (presentation mode). While the tab is hidden the timer stops and keeps what was
  * left of the step's hold; on return it runs only that remainder, so no step is skipped and none is cut short.
+ * `hold` keeps the timer from starting at all (presentation mode waits for the table's first frame).
  */
-export function useUrlStep(days: GeoDay[], { autoplay = false }: { autoplay?: boolean } = {}) {
+export function useUrlStep(days: GeoDay[], { autoplay = false, hold = false }: { autoplay?: boolean; hold?: boolean } = {}) {
     const total = totalSteps(days);
     const [state, dispatch] = useReducer(
         (s: PlaybackState, a: PlaybackAction) => reducer(s, a, total),
@@ -37,7 +38,7 @@ export function useUrlStep(days: GeoDay[], { autoplay = false }: { autoplay?: bo
     /** What is left of the hold of `index` when its timer was last stopped (hidden tab or pause). */
     const held = useRef<{ index: number; left: number } | null>(null);
     useEffect(() => {
-        if (!state.playing || hidden) return;
+        if (!state.playing || hidden || hold) return;
         const left = held.current?.index === state.index ? held.current.left : delayAfter(state.index, days);
         const start = Date.now();
         const id = window.setTimeout(() => {
@@ -48,7 +49,7 @@ export function useUrlStep(days: GeoDay[], { autoplay = false }: { autoplay?: bo
             window.clearTimeout(id);
             held.current = { index: state.index, left: Math.max(0, left - (Date.now() - start)) };
         };
-    }, [state.playing, state.index, hidden, days]);
+    }, [state.playing, state.index, hidden, hold, days]);
 
     return { state, dispatch, total, hidden, indexOf };
 }

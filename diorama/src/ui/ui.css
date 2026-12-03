@@ -269,9 +269,6 @@
     font-weight: 700;
     color: #2e4a26;
 }
-.memorial__title:focus {
-    outline: none;
-}
 .memorial__dedication {
     font-size: 18px;
     line-height: 1.7;
