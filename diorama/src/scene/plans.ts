@@ -3,6 +3,7 @@
 // in node.
 
 import type { Actor, ControlFile, GeoDay, GeoEvent, Snapshot, TerrainMeta } from '../data/types';
+import { hillAt } from '../geo/hills';
 import { fromWorld, toWorld } from '../geo/world';
 import type { Action } from '../story/choreograph';
 import { abandonedAt, townPiecesAt, townsLeft, type AbandonedPiece } from '../story/collapse';
@@ -149,7 +150,9 @@ export function positionSlots({ days, index, actions, meta, control, reduced, li
         const after = positionState(e, index);
         // A position taken by Israel is never drawn (spec 5.3.1).
         if (after === null) return [];
-        const [x, z] = toWorld(e.lon, e.lat, meta);
+        // A camp on a named hill (geo/hills.ts) stands on its summit, at the size that fits there, and stays put.
+        const hill = hillAt(e.lon, e.lat);
+        const [x, z] = hill ? toWorld(hill.lon, hill.lat, meta) : toWorld(e.lon, e.lat, meta);
         const retire = retirement(e.taken?.index ?? null, index, { live, reduced });
         const changing = live && e.taken?.index === index;
         const cue = changing ? cues.find((c) => km(c.at_, [e.lon, e.lat]) < SAME_KM) : undefined;
@@ -169,11 +172,12 @@ export function positionSlots({ days, index, actions, meta, control, reduced, li
             quickHome: gridded(home, x, z, MAX_PAD_SHIFT + 2, 0.1),
             origin: [x, z] as [number, number],
             guarded: retire === 'standing' && (guarded(from) || guarded(after)),
+            pinned: hill !== null,
         };
         const toward = nearestOn(ctx.front, x, z);
         const yaw = toward && Math.hypot(toward[0] - x, toward[1] - z) > 1e-6 ? yawFacing(e.kind, toward[0] - x, toward[1] - z) : yawOf(e.id);
         const abandoned = retire === 'gone' ? [] : abandonedAt(e, index).map((p) => (live ? p : { ...p, fromSwitch: false }));
-        const slot: PositionSlot = { id: e.id, lon: e.lon, lat: e.lat, x, z, kind: e.kind, before: from, after, switchAt: sw.at, switchDur: reduced ? 0 : sw.dur, yaw, scale: 1, guard: null, abandoned, retire };
+        const slot: PositionSlot = { id: e.id, lon: e.lon, lat: e.lat, x, z, kind: e.kind, before: from, after, switchAt: sw.at, switchDur: reduced ? 0 : sw.dur, yaw, scale: hill?.padScale ?? 1, guard: null, abandoned, retire };
         return [{ slot, ctx }];
     });
     // A position that is only its flag stands at its true place and pushes no pad.
@@ -216,6 +220,8 @@ type Laid = {
         quickHome: (x: number, z: number) => boolean;
         origin: [number, number];
         guarded: boolean;
+        /** On a hill's summit: never pushed aside; it only turns or shrinks there (others make way). */
+        pinned: boolean;
     };
 };
 
@@ -247,6 +253,7 @@ function layOut(items: Laid[]) {
                         (x: number, z: number) =>
                             ctx.inside(x, z) && Math.hypot(x - ctx.origin[0], z - ctx.origin[1]) <= MAX_PAD_SHIFT && padInside(slot.kind, x, z, slot.yaw, ctx.quickHome, slot.scale),
                 ),
+                items.map(({ ctx }) => ctx.pinned),
             ).forEach(([x, z], i) => {
                 items[i].slot.x = x;
                 items[i].slot.z = z;
@@ -257,7 +264,8 @@ function layOut(items: Laid[]) {
         const crowd = round < LAYOUT_ROUNDS - 3;
         items.forEach((it, i) => {
             const { slot, ctx } = it;
-            const settled = home(it) && Math.hypot(slot.x - ctx.origin[0], slot.z - ctx.origin[1]) <= MAX_PAD_SHIFT;
+            const maxShift = ctx.pinned ? 0 : MAX_PAD_SHIFT;
+            const settled = home(it) && Math.hypot(slot.x - ctx.origin[0], slot.z - ctx.origin[1]) <= maxShift + 1e-9;
             if (settled && (crowd || b.every((q, j) => j === i || !penetration(q, b[i])))) return;
             const clear = (pad: { x: number; z: number; yaw: number }, scale: number) => {
                 const bare = footprint(slot.kind, pad.x, pad.z, pad.yaw, null, scale);
@@ -269,14 +277,18 @@ function layOut(items: Laid[]) {
                 const full = footprint(slot.kind, pad.x, pad.z, pad.yaw, g, scale);
                 return b.every((q, j) => j === i || !penetration(q, full));
             };
-            const at = { kind: slot.kind, x: slot.x, z: slot.z, yaw: slot.yaw, inside: ctx.home, quick: ctx.quickHome, maxShift: MAX_PAD_SHIFT, origin: ctx.origin };
+            const at = { kind: slot.kind, x: slot.x, z: slot.z, yaw: slot.yaw, inside: ctx.home, quick: ctx.quickHome, maxShift, origin: ctx.origin };
             // Full size first, clear of the neighbours, then (early) on them; smaller only when its ground has no room.
             const small = PAD_SCALES.filter((s) => s < slot.scale);
             const fit =
                 fitPad({ ...at, scales: [slot.scale], clear }) ??
                 (crowd ? fitPad({ ...at, scales: [slot.scale] }) : null) ??
                 fitPad({ ...at, scales: small, clear }) ??
-                (crowd ? fitPad({ ...at, scales: small }) : null);
+                (crowd ? fitPad({ ...at, scales: small }) : null) ??
+                // A hill's camp leaves its summit only when the front cuts across the summit itself (never astride it).
+                (ctx.pinned && !padInside(slot.kind, ctx.origin[0], ctx.origin[1], slot.yaw, ctx.home, PAD_SCALES[PAD_SCALES.length - 1])
+                    ? (fitPad({ ...at, maxShift: MAX_PAD_SHIFT, scales: [slot.scale, ...small], clear }) ?? fitPad({ ...at, maxShift: MAX_PAD_SHIFT, scales: [slot.scale, ...small] }))
+                    : null);
             if (!fit) return;
             slot.x = fit.x;
             slot.z = fit.z;

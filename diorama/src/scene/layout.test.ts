@@ -6,9 +6,10 @@ import type { GeoDay, LonLat, Snapshot, TerrainMeta } from '../data/types';
 import daysJson from '../../public/data/days.json';
 import controlJson from '../../public/data/control.json';
 import terrainJson from '../../public/terrain/terrain.json';
+import { hillAt, hillLift, summitLift } from '../geo/hills';
 import { fromWorld, toWorld } from '../geo/world';
 import { snapshotHolder } from '../story/positions';
-import { fitPad, guarded, PAD_SCALES, padInside, padRect, UNIT, type Rect, type Stand } from './layout';
+import { fitPad, guarded, PAD_SCALES, padInside, padRect, separate, UNIT, type Rect, type Stand } from './layout';
 import { positionSlots } from './plans';
 import type { PositionSlot } from './Positions';
 import { unpackControl, type PackedControl } from '../data/controlPack';
@@ -252,6 +253,46 @@ describe('pads off the front', () => {
                 if (off.length) bad.push(`step ${i} ${s.id} (${actor}): ${off.length} rim points off`);
             }
         }
+        expect(bad).toEqual([]);
+    });
+});
+
+describe('camps on named hills', () => {
+    it('separate leaves a fixed footprint where it is and pushes its neighbour the whole way', () => {
+        const box = (x: number) => ({ x, z: 0, yaw: 0, rect: { minX: -0.5, maxX: 0.5, minZ: -0.5, maxZ: 0.5 } });
+        const anywhere = () => true;
+        const [a, b] = separate([box(0), box(0.6)], [anywhere, anywhere], [true, false]);
+        expect(a).toEqual([0, 0]);
+        expect(b[0]).toBeGreaterThanOrEqual(1);
+        // Without it, the push is shared.
+        const [c] = separate([box(0), box(0.6)], [anywhere, anywhere]);
+        expect(c[0]).toBeLessThan(0);
+    });
+
+    it('a position on a named hill stands on its summit at the hill’s camp size, at every step its holder’s ground takes it there', () => {
+        const bad: string[] = [];
+        let seen = 0;
+        for (const i of INDICES)
+            for (const s of slotsAt(i)) {
+                const hill = hillAt(s.lon, s.lat);
+                if (!hill) continue;
+                const [hx, hz] = toWorld(hill.lon, hill.lat, meta);
+                // Where the front cuts across the summit itself (d7s1, the step it falls), the camp may not stand astride
+                // it, so it steps off: only then.
+                const holder = snapshotHolder(control[(steps[i] ?? steps[steps.length - 1]).control]);
+                const own = (x: number, z: number) => holder(...fromWorld(x, z, meta)) === s.after!.actor;
+                const fits = Array.from({ length: 24 }, (_, k) => (k * Math.PI) / 12).some((yaw) => padInside(s.kind, hx, hz, yaw, own, PAD_SCALES[PAD_SCALES.length - 1]));
+                if (!fits) continue;
+                seen++;
+                const top = summitLift(hill, meta);
+                const off = Math.hypot(s.x - hx, s.z - hz);
+                if (off > 0.05) bad.push(`step ${i} ${s.id}: ${off.toFixed(2)} off the summit`);
+                if (s.scale > hill.padScale) bad.push(`step ${i} ${s.id}: drawn at ${s.scale}`);
+                // The pad's corners stay high on the summit (its drape barely tilts).
+                for (const [x, z] of corners(padRect(s.kind, s.scale), s.x, s.z, s.yaw))
+                    if (hillLift(x, z, meta) < top * 0.9) bad.push(`step ${i} ${s.id}: a corner down the slope`);
+            }
+        expect(seen).toBeGreaterThan(0);
         expect(bad).toEqual([]);
     });
 });
