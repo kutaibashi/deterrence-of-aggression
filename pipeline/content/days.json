@@ -32,8 +32,7 @@
           { "kind": "airstrike", "by": "russia", "lat": 36.282, "lon": 36.851, "nameAr": "دارة عزة", "sources": ["wp-offensives"] },
           { "kind": "shelling", "by": "regime", "lat": 35.931, "lon": 36.634, "nameAr": "مدينة إدلب", "sources": ["wp-offensives", "aj-ar-launch"] },
           { "kind": "shelling", "by": "regime", "lat": 35.814, "lon": 36.609, "nameAr": "أريحا", "sources": ["wp-offensives"] },
-          { "kind": "shelling", "by": "regime", "lat": 36.186, "lon": 36.723, "nameAr": "سرمدا", "sources": ["wp-offensives"] },
-          { "kind": "shelling", "by": "regime", "lat": 35.904, "lon": 36.726, "nameAr": "سرمين", "sources": ["airwars-rs4922"] }
+          { "kind": "shelling", "by": "regime", "lat": 36.186, "lon": 36.723, "nameAr": "سرمدا", "sources": ["wp-offensives"] }
         ],
         "sources": ["series-d1", "wp-offensives"] },
       { "id": "d1s4", "time": "22:33", "labelAr": "مسيّرات تستهدف مطار النيرب العسكري",

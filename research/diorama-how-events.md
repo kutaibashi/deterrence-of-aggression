@@ -7,7 +7,7 @@ Research pass of 2026-12-03 (Task 2). The values are in `pipeline/content/days.j
 - Captures (places without `capture: false`): 118. That is 108 liberated, 6 SDF, 3 SFA and 1 IDF.
 - `how`: **fought 15**, **withdrawal 24**, **entered 7**, **unset 72**. The diorama draws unset as `entered`, so no fighting is shown without a source.
 - `quiet: true`: 2 (d5s5 Tal Rifaat and Menagh).
-- Events: 16 in total. **airstrike 8** (all `russia`), **shelling 4** (`regime`), **drone 4** (`liberated`).
+- Events: 15 in total. **airstrike 8** (all `russia`), **shelling 3** (`regime`), **drone 4** (`liberated`).
 
 ## Rules used
 
@@ -88,7 +88,6 @@ d1s2 قبتان الجبل، القاسمية، عنجارة · d1s3 أورم ا
 | d1s3 | shelling | regime | مدينة إدلب 35.931, 36.634 | wp-offensives, aj-ar-launch | same sentence / «واستهدفت قوات النظام بالصواريخ اليوم المنطقة الصناعية وطريقا رئيسيا بأطراف مدينة إدلب» |
 | d1s3 | shelling | regime | أريحا 35.814, 36.609 | wp-offensives | same sentence |
 | d1s3 | shelling | regime | سرمدا 36.186, 36.723 | wp-offensives | same sentence |
-| d1s3 | shelling | regime | سرمين 35.904, 36.726 | airwars-rs4922 (diorama source) | "On Wednesday, 27 November 2024, a 54-year-old woman named Rose Ismail al-Ali was seriously injured when an artillery shell struck an olive press in the city of Sarmin … The shelling had contested responsibility and was attributed to the Syrian regime forces, Russian military and/or Iranian militia." (Syria Civil Defence named "regime forces", then "regime forces and Russia".) |
 | d1s4 | drone | liberated | مطار النيرب 36.185, 37.235 | series-d1 | «العاشرة وثلاث وثلاثون دقيقة مساء أعلنت إدارة العمليات العسكرية استهداف مطار النيرة بالعسكري [النيرب العسكري] بطائرات مسيرة» |
 | d2s5 | airstrike | russia | الأتارب 36.133, 36.817 | wp-offensives, wp-nw | "A Russian airstrike killed fifteen civilians in Atarib in the western Aleppo countryside." (28 Nov) |
 | d4s1 | airstrike | russia | دوار الباسل في حلب 36.202, 37.134 (city point) | wp-ar-offensive, wp-aleppo | «في 30 نوفمبر/ تشرين الثاني، أفاد المرصد الأورومتوسطي لحقوق الإنسان بمقتل ما لا يقل عن 16 مواطن … في قصف طائرات حربية رجح أنها روسية لحشد بشري عند دوار الباسل في مدينة حلب» / "An airstrike, reportedly carried out by Russian aircraft, killed 16 civilians" |
@@ -102,7 +101,8 @@ d1s2 قبتان الجبل، القاسمية، عنجارة · d1s3 أورم ا
 
 ### Not added
 
-- **Shelling of Saraqib**: not found in any readable source for 27 Nov – 8 Dec 2024. I checked Wikipedia (EN and AR), Al Jazeera, Airwars incidents RS4905–RS4985, Anadolu, Shafaq, and web searches in English and Arabic. ISW/CTP, ReliefWeb, Enab Baladi and SOHR return 403. What the sources do report: fighting around Saraqib (used for `how`), opposition shelling *during* the assault (SOHR, per a search snippet only), and regime shelling of Sarmin, 5 km northwest (added above, Airwars RS4922). Saraqib was not given a substitute value.
+- **Shelling of Saraqib**: not found in any readable source for 27 Nov – 8 Dec 2024. I checked Wikipedia (EN and AR), Al Jazeera, Airwars incidents RS4905–RS4985, Anadolu, Shafaq, and web searches in English and Arabic. ISW/CTP, ReliefWeb, Enab Baladi and SOHR return 403. The sources do report fighting around Saraqib (used for `how`) and, in one search snippet only (SOHR), opposition shelling during the assault.
+- **Shelling of Sarmin** (27 Nov; an artillery shell hit an olive press and killed a woman, Airwars RS4922, https://airwars.org/incidents/rs4922-november-27-2024): not added. Airwars lists the attacker as contested ("attributed to the Syrian regime forces, Russian military and/or Iranian militia"), so `by: "regime"` would state as fact what the source leaves open.
 - **Opposition shelling** of al-Hamdaniya, Aleppo (29 Nov) and of Hama city (2 and 3 Dec), which killed civilians (wp-offensives, wp-hama): sourced, but outside the brief's list. The owner decides.
 - **Other sourced strikes not added**: Russian strikes on Morek, Khan Shaykhun, Kafranbel, Hazarin and Tal Kawkaba (30 Nov, wp-ar-offensive); the Russian strike on an SNA headquarters in Mare' (29 Nov); the 1 Dec rebel drone strike that killed the Military Security commander in Hama (wp-hama, place not given); the "more than 45 airstrikes" over northern Hama on 2 Dec (region only); the Russian strike on the Rastan bridge (5 Dec, wp-homs, wp-offensives; exact point not sourced); air strikes on Homs eastern suburbs (6 Dec); and army shelling of Talbiseh and of Daraa (6–7 Dec).
 - **Day 1 strikes on command posts** (series-d1: «مقر قيادة عمليات الفوج السابع والأربعين في حور ومقر قيادة عمليات الفوج مئة واثنين في الهوتا»): the narration does not say clearly that these were drone strikes.
