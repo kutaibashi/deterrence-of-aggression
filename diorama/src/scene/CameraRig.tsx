@@ -1,6 +1,7 @@
 // The camera (spec 5.3 step 1, 5.5, 5.6): each step's `camera` action eases the camera to the step's front over its
 // duration (2000 ms), from wherever it is. The visitor may orbit and zoom within limits (polar 25-65 degrees,
-// distance 25-120; no panning); the next step brings the camera back to the story. Reduced motion: the choreographer
+// distance 25-120; no panning); the next step brings the camera back to the story. Zooming in leans the pitch a few
+// degrees toward the horizon (tilt.ts; not with reduced motion). Reduced motion: the choreographer
 // gives dur 0, so the camera cuts. The memorial (no action) returns to the whole table. No shake, ever.
 // The point the camera looks at is written into `focus` every frame, for depth of field and the city pins.
 // On the page's first load (rigPlan.openingPlays) the camera starts standing in the operations room, wide and low
@@ -16,6 +17,7 @@ import { heightAt, toWorld } from '../geo/world';
 import { fitView, fitViewClear, hudBoxes, type Vec3 } from './framing';
 import { closePolarDeg } from '../story/stops';
 import { OPENING_MS, openingPose, rigFlight } from './rigPlan';
+import { easeToward, tiltedPolar, zoomTilt } from './tilt';
 
 export interface CameraAction {
     /** lon, lat the camera looks at. */
@@ -181,6 +183,8 @@ export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, meta, b
     const controls = useRef<OrbitControls | null>(null);
     const flight = useRef<Flight | null>(null);
     const visitorMoved = useRef(false);
+    /** The zoom lean (tilt.ts): the farthest the visitor has been since the story framed the camera, and the lean drawn. */
+    const lean = useRef({ from: 0, drawn: 0 });
     const limits = useRef(orbitLimits);
     limits.current = orbitLimits;
 
@@ -243,6 +247,7 @@ export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, meta, b
         c?._panOffset?.set(0, 0, 0);
         if (c && c._scale !== undefined) c._scale = 1;
         flight.current = { from, to: { target: to.target.clone(), offset: to.offset.clone() }, start: performance.now(), dur, fov: camera.fov, opening };
+        lean.current = { from: 0, drawn: 0 };
     };
 
     // A new step flies to its framing (it brings the camera back after the visitor orbited). On the first load with an
@@ -306,7 +311,30 @@ export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, meta, b
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [home, view]);
 
-    useFrame(() => {
+    /**
+     * The gentle tilt while zooming: the farther in from where the visitor started zooming, the flatter the pitch, a
+     * few degrees at most, eased; zooming out takes it back. Applied as a change of the polar angle about the target,
+     * inside the orbit's polar limits (the controls clamp it again in update()).
+     */
+    const leanWithZoom = (c: OrbitControls, dt: number) => {
+        const L = lean.current;
+        _o.copy(camera.position).sub(c.target);
+        const d = _o.length();
+        if (d < 1e-6) return;
+        L.from = Math.max(L.from, d);
+        const want = zoomTilt(d, L.from, c.minDistance);
+        const next = easeToward(L.drawn, want, dt);
+        const step = ((next - L.drawn) * Math.PI) / 180;
+        if (Math.abs(step) < 1e-6) return;
+        const polar = Math.acos(Math.min(Math.max(_o.y / d, -1), 1));
+        const to = tiltedPolar(polar, step, c.minPolarAngle, c.maxPolarAngle);
+        // Only what was applied counts, so zooming out returns exactly what zooming in leaned.
+        L.drawn += ((to - polar) * 180) / Math.PI;
+        const az = Math.atan2(_o.x, _o.z);
+        camera.position.set(c.target.x + d * Math.sin(to) * Math.sin(az), c.target.y + d * Math.cos(to), c.target.z + d * Math.sin(to) * Math.cos(az));
+    };
+
+    useFrame((_, delta) => {
         const c = controls.current;
         const f = flight.current;
         if (phase.current === 'done' && !reported.current) finishOpening();
@@ -334,6 +362,7 @@ export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, meta, b
             c?.target.copy(_t);
             if (k >= 1) {
                 flight.current = null;
+                lean.current = { from: lb, drawn: 0 };
                 if (f.opening) finishOpening();
                 if (c) {
                     applyLimits(c, lb);
@@ -341,6 +370,7 @@ export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, meta, b
                 }
             }
         } else if (c && phase.current === 'done') {
+            if (!latest.current.reduced) leanWithZoom(c, Math.min(delta, 0.1));
             c.update();
             (lookAt.current ??= new Vector3()).copy(c.target);
         }
