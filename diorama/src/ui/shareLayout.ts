@@ -26,6 +26,8 @@ export interface ShareText {
     title: string;
     /** A short address line. */
     site: string;
+    /** The day's story, set below the headline where it fits whole (never cut). */
+    narrative?: string;
 }
 
 export type BlockRole = keyof ShareText;
@@ -113,6 +115,17 @@ function headline(text: string, sizes: number[], box: Rect, measure: Measure, ma
     return { role: 'headline', lines, font, size, lineHeight, align: 'right', box: { ...box, h: lines.length * lineHeight } };
 }
 
+/** A paragraph at the largest of `sizes` whose lines fit the box whole; null when none does (it is left out, not cut). */
+function paragraph(text: string, sizes: number[], box: Rect, measure: Measure): TextBlock | null {
+    for (const size of sizes) {
+        const font = textFont(size);
+        const lineHeight = Math.round(size * 1.62);
+        const lines = wrapLines(text, box.w, (t) => measure(t, font));
+        if (lines.length * lineHeight <= box.h) return { role: 'narrative', lines, font, size, lineHeight, align: 'right', box: { ...box, h: lines.length * lineHeight } };
+    }
+    return null;
+}
+
 const M = 56;
 
 /**
@@ -122,7 +135,7 @@ const M = 56;
 export function layoutShare(size: ShareSize, text: ShareText, measure: Measure): ShareLayout {
     const { width, height } = SHARE_SIZES[size];
     if (size === 'portrait') {
-        const photo = { x: M, y: M, w: width - 2 * M, h: 780 };
+        const photo = { x: M, y: M, w: width - 2 * M, h: 700 };
         const x = M;
         const w = width - 2 * M;
         const kicker = oneLine('kicker', text.kicker, [40, 34], (s) => displayFont(s), x, photo.y + photo.h + 26, w, measure);
@@ -132,9 +145,13 @@ export function layoutShare(size: ShareSize, text: ShareText, measure: Measure):
         const half = (w - 24) / 2;
         const title = oneLine('title', text.title, [30, 26, 22], (s) => textFont(s, 700), x + w - half, footY, half, measure);
         const site = oneLine('site', text.site, [26, 22, 18], (s) => textFont(s), x, footY, half, measure, 'left');
+        // The site line sits on the title's centre line.
+        site.box.y = title.box.y + (title.box.h - site.box.h) / 2;
         const top = date.box.y + date.box.h + 10;
         const head = headline(text.headline, [76, 68, 60, 54, 48, 42], { x, y: top, w, h: ruleY - 12 - top }, measure, 3);
-        return { width, height, photo, rules: [{ x, y: ruleY, w, h: 2 }], blocks: [kicker, date, head, title, site] };
+        const below = head.box.y + head.box.h + 12;
+        const story = text.narrative ? paragraph(text.narrative, [28, 25], { x, y: below, w, h: ruleY - 12 - below }, measure) : null;
+        return { width, height, photo, rules: [{ x, y: ruleY, w, h: 2 }], blocks: [kicker, date, head, ...(story ? [story] : []), title, site] };
     }
     const colW = 560;
     const x = width - M - colW;
@@ -146,7 +163,9 @@ export function layoutShare(size: ShareSize, text: ShareText, measure: Measure):
     const title = oneLine('title', text.title, [32, 28, 24], (s) => textFont(s, 700), x, site.box.y - 48, colW, measure);
     const footRule = title.box.y - 16;
     const top = topRule + 28;
-    const head = headline(text.headline, [84, 76, 68, 60, 54, 48], { x, y: top, w: colW, h: footRule - 16 - top }, measure, 4);
+    const head = headline(text.headline, [84, 76, 68, 60, 54, 48], { x, y: top, w: colW, h: footRule - 16 - top }, measure, 3);
+    const below = head.box.y + head.box.h + 20;
+    const story = text.narrative ? paragraph(text.narrative, [30, 27, 24], { x, y: below, w: colW, h: footRule - 16 - below }, measure) : null;
     return {
         width,
         height,
@@ -155,6 +174,6 @@ export function layoutShare(size: ShareSize, text: ShareText, measure: Measure):
             { x, y: topRule, w: colW, h: 2 },
             { x, y: footRule, w: colW, h: 2 },
         ],
-        blocks: [kicker, date, head, title, site],
+        blocks: [kicker, date, head, ...(story ? [story] : []), title, site],
     };
 }

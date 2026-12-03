@@ -320,3 +320,95 @@
     display: inline-block;
     text-decoration: none;
 }
+
+/* The page buttons (About, the text, share): one row on wide screens, a column of equal widths on phones.
+   `.page` raises these over ui.css, which loads after this file. */
+.page .hud__aside {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+}
+@media (max-width: 640px) {
+    .page .hud__aside {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: 5px;
+    }
+    .page .hud__aside > .btn {
+        text-align: center;
+    }
+}
+
+/* ---------- the share panel (a paper panel like About: class "about share") ---------- */
+
+.share {
+    width: min(460px, calc(100vw - 32px));
+}
+.share__pictures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+.share__status {
+    min-height: 1.75em;
+    margin-top: 4px !important;
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+.share__code {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 8px;
+    padding: 6px 8px;
+    font: 12px/1.5 ui-monospace, 'DejaVu Sans Mono', monospace;
+    color: var(--ink);
+    background: rgb(255 250 235 / 0.7);
+    border: 1px solid var(--ink-soft);
+    border-radius: 2px;
+    resize: vertical;
+    text-align: left;
+}
+.share__copy {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* ---------- embed mode (?embed=1): the card and the controls, compact; no legend, timeline or panels ---------- */
+
+.page--embed .legend,
+.page--embed .timeline {
+    display: none;
+}
+.page--embed.page--live .hud {
+    padding: 10px 12px;
+}
+.page--embed .hud__story {
+    width: min(320px, 34vw);
+    gap: 6px;
+}
+.page--embed .card {
+    padding: 8px 12px;
+}
+.page--embed .card__label {
+    font-size: 16px;
+    line-height: 1.5;
+}
+.page--embed .sources,
+.page--embed .card__disputed {
+    font-size: 12px;
+}
+.page--embed .hud__bar {
+    padding: 4px 8px;
+}
+.btn--full {
+    padding: 4px 10px;
+    font-size: 13px;
+}

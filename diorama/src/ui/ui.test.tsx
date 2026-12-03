@@ -278,6 +278,52 @@ describe('App', () => {
         expect(screen.getByRole('link', { name: 'النص الكامل' }).getAttribute('href')).toBe('?text=1#d7');
     });
 
+    it('«مشاركة» opens a modal panel: two picture sizes and an embed snippet for the current step', async () => {
+        await mount('?day=7&step=1');
+        const button = screen.getByRole('button', { name: 'مشاركة' });
+        fireEvent.click(button);
+        const panel = screen.getByRole('dialog', { name: /مشاركة اليوم 7/ });
+        expect(panel.getAttribute('aria-modal')).toBe('true');
+        expect(within(panel).getByRole('button', { name: 'صورة طولية للهاتف' })).toBeTruthy();
+        expect(within(panel).getByRole('button', { name: 'صورة عريضة للشاشة' })).toBeTruthy();
+        const code = within(panel).getByRole('textbox', { name: 'رمز التضمين' }) as HTMLTextAreaElement;
+        expect(code.value).toMatch(/^<iframe src="[^"]*\?day=7&amp;step=1&amp;embed=1" title="ردع العدوان: مجسّم المعركة" loading="lazy"/);
+        // Page keys wait while it is open; Escape closes it.
+        fireEvent.keyDown(panel, { key: 'ArrowLeft' });
+        expect(day()).toBe('7');
+        fireEvent.keyDown(panel, { key: 'Escape' });
+        expect(screen.queryByTestId('share')).toBeNull();
+        fireEvent.keyDown(window, { key: 'ArrowLeft' });
+        expect(day()).toBe('8');
+    });
+
+    it('About and the share panel never stand open together', async () => {
+        await mount('?day=1&step=1');
+        fireEvent.click(screen.getByRole('button', { name: 'مشاركة' }));
+        fireEvent.click(screen.getByRole('button', { name: 'عن البيانات والمصادر' }));
+        expect(screen.queryByTestId('share')).toBeNull();
+        expect(screen.getByTestId('about')).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: 'مشاركة' }));
+        expect(screen.queryByTestId('about')).toBeNull();
+        expect(screen.getByTestId('share')).toBeTruthy();
+    });
+
+    it('?embed=1 keeps the card and the controls, drops the panels and links to the full page', async () => {
+        await mount('?embed=1&day=7&step=1');
+        expect(document.querySelector('.page--embed')).not.toBeNull();
+        expect(screen.getByTestId('card')).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'تشغيل' })).toBeTruthy();
+        expect(screen.queryByRole('button', { name: 'عن البيانات والمصادر' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'مشاركة' })).toBeNull();
+        expect(screen.queryByRole('link', { name: 'النص الكامل' })).toBeNull();
+        const full = screen.getByRole('link', { name: 'افتح الصفحة كاملة' });
+        expect(full.getAttribute('href')).toBe('./?day=7&step=1');
+        expect(full.getAttribute('target')).toBe('_blank');
+        fireEvent.keyDown(window, { key: 'ArrowLeft' });
+        expect(screen.getByRole('link', { name: 'افتح الصفحة كاملة' }).getAttribute('href')).toBe('./?day=8&step=1');
+        expect(within(screen.getByTestId('card')).getByRole('link', { name: 'اقرأ الخطوة في النص الكامل' }).getAttribute('target')).toBe('_blank');
+    });
+
     it('off the anniversary an address without a day opens on day 1', async () => {
         await mount('');
         expect(day()).toBe('1');

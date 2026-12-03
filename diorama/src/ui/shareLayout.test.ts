@@ -101,7 +101,7 @@ describe('layoutShare', () => {
     });
 
     it('sets a long headline smaller than a short one, and every line within its block', () => {
-        const long = { ...TEXT, headline: 'إعلان تحرير كامل محافظة إدلب، والتقدم في ريف حماة الشمالي حتى أطراف المدينة' };
+        const long = { ...TEXT, headline: 'إعلان تحرير كامل محافظة إدلب، والتقدم في ريف حماة الشمالي حتى أطراف المدينة، وقطع الطريق الدولي بين حماة وحلب' };
         for (const size of sizes) {
             const short = layoutShare(size, TEXT, measure).blocks.find((b) => b.role === 'headline')!;
             const longB = layoutShare(size, long, measure).blocks.find((b) => b.role === 'headline')!;
@@ -109,6 +109,26 @@ describe('layoutShare', () => {
             for (const b of layoutShare(size, long, measure).blocks)
                 for (const line of b.lines) expect(measure(line, b.font)).toBeLessThanOrEqual(b.box.w + 0.01);
         }
+    });
+
+    it('adds the day’s narrative only where it fits whole: always on the landscape, never cut on the portrait', () => {
+        for (const d of DAYS) {
+            const t = { ...TEXT, headline: d.headlineAr, narrative: d.narrativeAr };
+            const wide = layoutShare('landscape', t, measure);
+            expect(wide.blocks.find((b) => b.role === 'narrative')?.lines.join(' ')).toBe(d.narrativeAr);
+            const tall = layoutShare('portrait', t, measure).blocks.find((b) => b.role === 'narrative');
+            if (tall) expect(tall.lines.join(' ')).toBe(d.narrativeAr);
+            for (const l of [wide, layoutShare('portrait', t, measure)]) {
+                for (let i = 0; i < l.blocks.length; i++) {
+                    expect(inside(l.blocks[i].box, l.width, l.height)).toBe(true);
+                    expect(overlap(l.blocks[i].box, l.photo)).toBe(false);
+                    for (let j = i + 1; j < l.blocks.length; j++) expect(overlap(l.blocks[i].box, l.blocks[j].box), `day ${d.day} ${l.blocks[i].role}/${l.blocks[j].role}`).toBe(false);
+                }
+            }
+        }
+        // A short headline leaves the portrait room for the story.
+        const short = layoutShare('portrait', { ...TEXT, narrative: DAYS[0].narrativeAr }, measure);
+        expect(short.blocks.some((b) => b.role === 'narrative')).toBe(true);
     });
 
     it('fits every headline in the data on both sizes without cutting it', () => {
