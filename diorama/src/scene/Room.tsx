@@ -310,16 +310,23 @@ export interface RoomProps {
     freezeAt?: number | null;
     /** The operations room may load (after the table's first frame). */
     showRoom?: boolean;
+    /** Called once the operations room is in the scene. */
+    onRoomReady?: () => void;
 }
 
-export function Room({ board, tier, assetTier = tier, focus, reducedMotion = false, hour, stepKey, paused = false, freezeAt = null, showRoom = false }: RoomProps) {
+export function Room({ board, tier, assetTier = tier, focus, reducedMotion = false, hour, stepKey, paused = false, freezeAt = null, showRoom = false, onRoomReady }: RoomProps) {
     const dpr = useThree((s) => s.viewport.dpr);
     const env = useRef(0.12);
     const onEnv = useCallback((v: number) => {
         env.current = v;
     }, []);
     const [roomReady, setRoomReady] = useState(false);
-    const roomLoaded = useCallback(() => setRoomReady(true), []);
+    const ready = useRef(onRoomReady);
+    ready.current = onRoomReady;
+    const roomLoaded = useCallback(() => {
+        setRoomReady(true);
+        ready.current?.();
+    }, []);
     return (
         <>
             <color attach="background" args={['#070605']} />

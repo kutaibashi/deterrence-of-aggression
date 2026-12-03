@@ -132,6 +132,13 @@ try {
             } catch {
                 errors.push('the sharper heightmap never arrived (body[data-field-sharp])');
             }
+            // On a first load the opening shot glides from the room down to the step (CameraRig): shoot where it lands,
+            // once the loading picture has faded out.
+            try {
+                await page.waitForFunction(() => document.body.dataset.opening === 'done' && !document.querySelector('.loading-still'), null, { timeout: 30000 });
+            } catch {
+                errors.push('the opening shot never landed (body[data-opening]) or the loading picture never left');
+            }
         }
         // Let shadows, AO and the dust settle for a moment.
         await page.waitForTimeout(1500);

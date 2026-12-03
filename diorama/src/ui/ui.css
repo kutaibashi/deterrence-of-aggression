@@ -108,6 +108,29 @@
     border-radius: 4px;
     box-shadow: 0 6px 18px rgb(0 0 0 / 0.45);
 }
+/* The loading picture: the table as the opening shot first frames it, over the canvas (and its name tabs) and under
+   the interface, until the scene is ready; then it fades into the live table (rigPlan STILL_FADE_MS). */
+.loading-still {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: #070605;
+    transition: opacity 700ms ease-out;
+}
+.loading-still img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.loading-still--out {
+    opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+    .loading-still {
+        transition: none;
+    }
+}
 .page--bare .hud,
 .page--bare .record {
     display: none;

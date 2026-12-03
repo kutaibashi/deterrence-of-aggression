@@ -3,6 +3,9 @@
 // distance 25-120; no panning); the next step brings the camera back to the story. Reduced motion: the choreographer
 // gives dur 0, so the camera cuts. The memorial (no action) returns to the whole table. No shake, ever.
 // The point the camera looks at is written into `focus` every frame, for depth of field and the city pins.
+// On the page's first load (rigPlan.openingPlays) the camera starts standing in the operations room, wide and low
+// (rigPlan.openingPose), holds there until the scene says go (the room is in and the loading picture has faded), then
+// glides down onto the step's framing over OPENING_MS, eased, and reports `onOpened`; the step's own clock waits for it.
 
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
@@ -11,7 +14,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { Basemap, HeightField, TerrainMeta } from '../data/types';
 import { heightAt, toWorld } from '../geo/world';
 import { fitView, fitViewClear, hudBoxes, type Vec3 } from './framing';
-import { rigFlight } from './rigPlan';
+import { OPENING_MS, openingPose, rigFlight } from './rigPlan';
 
 export interface CameraAction {
     /** lon, lat the camera looks at. */
@@ -48,6 +51,10 @@ interface Flight {
     to: Pose;
     start: number;
     dur: number;
+    /** Field of view at the start (the opening's wide lens); it eases to the view's own. */
+    fov: number;
+    /** The opening glide (ignores the test clock; reports onOpened when it lands). */
+    opening?: boolean;
 }
 
 export interface CameraRigProps {
@@ -64,6 +71,13 @@ export interface CameraRigProps {
     focus: Vector3;
     /** Test-only (?t=): the flight's progress follows this step-clock time instead of the wall clock. */
     freezeAt?: number | null;
+    /**
+     * The opening shot, fixed at mount: 'off' (none: the first step's framing at once), 'hold' (stand at the opening
+     * pose) and then 'go' (glide down to the step's framing). Only the change from 'hold' to 'go' is read later.
+     */
+    opening?: 'off' | 'hold' | 'go';
+    /** Called once the opening is over (at once, on the first frame, when there is none). */
+    onOpened?: () => void;
 }
 
 const _q = new Quaternion();
@@ -73,7 +87,7 @@ const _b = new Vector3();
 const _t = new Vector3();
 const _o = new Vector3();
 
-export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, meta, basemap, field, reduced, focus, freezeAt = null }: CameraRigProps) {
+export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, meta, basemap, field, reduced, focus, freezeAt = null, opening = 'off', onOpened }: CameraRigProps) {
     const camera = useThree((s) => s.camera) as PerspectiveCamera;
     const gl = useThree((s) => s.gl);
     const size = useThree((s) => s.size);
@@ -120,8 +134,19 @@ export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, meta, b
         return { target: new Vector3(x, heightAt(x, z, field, meta), z), offset: view.dir.clone().multiplyScalar(action.distance) };
     }, [action, home, meta, field, view]);
     // Latest values for the effects below, which must not re-run when only their identity changes.
-    const latest = useRef({ goal, home, action, reduced });
-    latest.current = { goal, home, action, reduced };
+    const latest = useRef({ goal, home, action, reduced, onOpened, view });
+    latest.current = { goal, home, action, reduced, onOpened, view };
+    /** 'hold' / 'glide' while the opening shot runs, 'done' after (or from the start when there is none). */
+    const phase = useRef<'hold' | 'glide' | 'done'>(opening === 'off' ? 'done' : 'hold');
+    const reported = useRef(false);
+    const finishOpening = () => {
+        phase.current = 'done';
+        document.body.dataset.opening = 'done';
+        if (controls.current) controls.current.enabled = true;
+        if (reported.current) return;
+        reported.current = true;
+        latest.current.onOpened?.();
+    };
 
     /** The point the camera looks at: the rig's own copy, so it survives the controls being recreated. */
     const lookAt = useRef<Vector3 | null>(null);
@@ -150,6 +175,8 @@ export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, meta, b
         c.zoomSpeed = 0.7;
         if (lookAt.current) c.target.copy(lookAt.current);
         applyLimits(c, camera.position.distanceTo(c.target));
+        // The visitor takes the camera only once the opening shot has landed.
+        c.enabled = phase.current === 'done';
         // The visitor takes over: a flight stops where it is, and a resize no longer re-frames.
         const take = () => {
             visitorMoved.current = true;
@@ -168,14 +195,15 @@ export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, meta, b
     }, [camera, gl]);
 
     useLayoutEffect(() => {
-        camera.fov = view.fov;
+        camera.fov = phase.current === 'done' ? view.fov : openingPose(wide).fov;
         camera.near = 0.5;
         camera.far = 900;
         camera.updateProjectionMatrix();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [camera, view]);
 
     /** Starts a flight from where the camera is now (the opening pose the first time) to `to`. */
-    const startFlight = (to: Pose, dur: number) => {
+    const startFlight = (to: Pose, dur: number, opening = false) => {
         const { home: h } = latest.current;
         const from: Pose = lookAt.current
             ? { target: lookAt.current.clone(), offset: camera.position.clone().sub(lookAt.current) }
@@ -186,16 +214,41 @@ export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, meta, b
         c?._sphericalDelta?.set(0, 0, 0);
         c?._panOffset?.set(0, 0, 0);
         if (c && c._scale !== undefined) c._scale = 1;
-        flight.current = { from, to: { target: to.target.clone(), offset: to.offset.clone() }, start: performance.now(), dur };
+        flight.current = { from, to: { target: to.target.clone(), offset: to.offset.clone() }, start: performance.now(), dur, fov: camera.fov, opening };
     };
 
-    // A new step flies to its framing (it brings the camera back after the visitor orbited).
+    // A new step flies to its framing (it brings the camera back after the visitor orbited). On the first load with an
+    // opening shot, the camera instead stands at the opening pose until told to go; a step change ends the opening.
+    const mounted = useRef(false);
     useLayoutEffect(() => {
         const { goal: g, action: a, reduced: r } = latest.current;
         visitorMoved.current = false;
+        const first = !mounted.current;
+        mounted.current = true;
+        if (first && phase.current === 'hold') {
+            const pose = openingPose(wide);
+            lookAt.current = new Vector3(...pose.target);
+            camera.position.set(...pose.position);
+            camera.lookAt(lookAt.current);
+            camera.fov = pose.fov;
+            camera.updateProjectionMatrix();
+            controls.current?.target.copy(lookAt.current);
+            document.body.dataset.opening = 'hold';
+            return;
+        }
+        if (phase.current !== 'done') finishOpening();
         if (rigFlight({ stepChanged: true, hasAction: !!a, visitorMoved: false }) === 'fly') startFlight(g, a ? a.dur : r ? 0 : HOME_MS);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stepKey]);
+
+    // The scene says go: the opening glides from its pose down onto the step's framing.
+    useEffect(() => {
+        if (opening !== 'go' || phase.current !== 'hold') return;
+        phase.current = 'glide';
+        document.body.dataset.opening = 'glide';
+        startFlight(latest.current.goal, OPENING_MS, true);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [opening]);
 
     // A new framing (a resize) re-frames only the whole-table view, and only if the visitor has not moved the camera.
     const framed = useRef(false);
@@ -205,6 +258,7 @@ export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, meta, b
             return;
         }
         const { goal: g, action: a } = latest.current;
+        if (phase.current !== 'done') return;
         if (rigFlight({ stepChanged: false, hasAction: !!a, visitorMoved: visitorMoved.current }) === 'reframe') startFlight(g, 0);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [home, view]);
@@ -212,8 +266,9 @@ export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, meta, b
     useFrame(() => {
         const c = controls.current;
         const f = flight.current;
+        if (phase.current === 'done' && !reported.current) finishOpening();
         if (f) {
-            const raw = f.dur <= 0 ? 1 : (freezeAt != null ? freezeAt : performance.now() - f.start) / f.dur;
+            const raw = f.dur <= 0 ? 1 : (freezeAt != null && !f.opening ? freezeAt : performance.now() - f.start) / f.dur;
             const k = Math.min(Math.max(raw, 0), 1);
             const e = easeInOutCubic(k);
             _t.lerpVectors(f.from.target, f.to.target, e);
@@ -227,16 +282,22 @@ export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, meta, b
             _o.copy(_a).applyQuaternion(_qi).multiplyScalar(Math.exp(Math.log(la) + (Math.log(lb) - Math.log(la)) * e));
             camera.position.copy(_t).add(_o);
             camera.lookAt(_t);
+            const fov = f.fov + (latest.current.view.fov - f.fov) * e;
+            if (camera.fov !== fov) {
+                camera.fov = fov;
+                camera.updateProjectionMatrix();
+            }
             (lookAt.current ??= new Vector3()).copy(_t);
             c?.target.copy(_t);
             if (k >= 1) {
                 flight.current = null;
+                if (f.opening) finishOpening();
                 if (c) {
                     applyLimits(c, lb);
                     c.update();
                 }
             }
-        } else if (c) {
+        } else if (c && phase.current === 'done') {
             c.update();
             (lookAt.current ??= new Vector3()).copy(c.target);
         }

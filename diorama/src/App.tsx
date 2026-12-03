@@ -5,6 +5,7 @@ import { indexOf, positionOf } from './playback/playback';
 import { useUrlStep } from './playback/useUrlStep';
 import type { Tier } from './scene/Room';
 import type { Playback, Warmer } from './scene/TableScene';
+import { STILL_FADE_MS } from './scene/rigPlan';
 import { WARM_MAX } from './scene/washPainter';
 import { detectTier } from './scene/tier';
 import { About } from './ui/About';
@@ -21,11 +22,11 @@ import './ui/ui.css';
 
 /** Test-only queries for shots: ?t=<ms> freezes the step clock (and the camera flight) there; ?motion=reduce forces
  * reduced motion; ?hud=0 hides the interface (the no-WebGL still is shot that way). */
-function testPlayback(): { freezeAt: number | null; reduced?: boolean } {
+function testPlayback(): { freezeAt: number | null; reduced?: boolean; openingHold?: boolean } {
     const q = new URLSearchParams(window.location.search);
     const t = q.get('t');
     const freezeAt = t !== null && /^\d+$/.test(t) ? Number(t) : null;
-    return q.get('motion') === 'reduce' ? { freezeAt, reduced: true } : { freezeAt };
+    return { freezeAt, ...(q.get('motion') === 'reduce' ? { reduced: true } : {}), ...(q.get('opening') === 'hold' ? { openingHold: true } : {}) };
 }
 
 /** The frame-rate downgrade watches only a probed tier: not when ?tier= forces one, nor on frozen test frames. */
@@ -84,13 +85,22 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
     const [hud] = useState(() => query().get('hud') !== '0');
     const [tier, setTier] = useState(initialTier);
     const toLow = useCallback(() => setTier('low'), []);
-    // Presentation mode starts its clock only once the table has drawn (at once without WebGL).
-    const [drawn, setDrawn] = useState(false);
-    const onReady = useCallback(() => {
-        setDrawn(true);
-        onDrawn?.();
-    }, [onDrawn]);
-    const { state, dispatch, hidden } = useUrlStep(days, { autoplay: present, hold: present && webgl && !drawn });
+    const onReady = useCallback(() => onDrawn?.(), [onDrawn]);
+    // Playback (presentation mode's, or the visitor's play) starts its clock only once the table has drawn and the
+    // opening shot has landed (at once without WebGL).
+    const [opened, setOpened] = useState(false);
+    const onOpened = useCallback(() => setOpened(true), []);
+    const { state, dispatch, hidden } = useUrlStep(days, { autoplay: present, hold: webgl && !opened });
+    // The loading picture (a still of the table as the opening shot first frames it) covers the empty window while the
+    // table loads, and fades into the live canvas once the scene is ready to be seen; then it leaves the page.
+    const [shown, setShown] = useState(false);
+    const onShown = useCallback(() => setShown(true), []);
+    const [stillGone, setStillGone] = useState(false);
+    useEffect(() => {
+        if (!shown) return;
+        const id = window.setTimeout(() => setStillGone(true), STILL_FADE_MS + 100);
+        return () => window.clearTimeout(id);
+    }, [shown]);
     const [aboutOpen, setAboutOpen] = useState(false);
     const aboutButton = useRef<HTMLButtonElement>(null);
     const playRef = useRef<HTMLButtonElement>(null);
@@ -172,9 +182,24 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
             {webgl && scene && (
                 <SceneBoundary onFail={onSceneFail}>
                     <Suspense fallback={null}>
-                        <TableScene data={scene} tier={tier} assetTier={initialTier} playback={playback} onLowFps={watchFps() ? toLow : undefined} onReady={onReady} />
+                        <TableScene
+                            data={scene}
+                            tier={tier}
+                            assetTier={initialTier}
+                            playback={playback}
+                            onLowFps={watchFps() ? toLow : undefined}
+                            onReady={onReady}
+                            onShown={onShown}
+                            onOpened={onOpened}
+                        />
                     </Suspense>
                 </SceneBoundary>
+            )}
+            {webgl && !stillGone && (
+                <picture className={`loading-still${shown ? ' loading-still--out' : ''}`} aria-hidden="true">
+                    <source media="(max-aspect-ratio: 1/1)" srcSet="./still-open-phone.webp" />
+                    <img data-testid="loading-still" src="./still-open-desktop.webp" alt="" decoding="async" />
+                </picture>
             )}
             <h1 className="sr-only">ردع العدوان: مجسّم المعركة</h1>
             {!webgl && (

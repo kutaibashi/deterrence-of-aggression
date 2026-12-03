@@ -16,7 +16,7 @@ const STEPS = DAYS.flatMap((d) => d.steps);
 /** Every playback the (mocked) table was given, in order. */
 const seen: Playback[] = [];
 /** The table's first-frame callback, and the prewarms it was asked for (resolved by the test). */
-const table: { onReady?: () => void; warms: { key: string; resolve: () => void }[]; throwOnRender?: boolean } = { warms: [] };
+const table: { onReady?: () => void; onShown?: () => void; onOpened?: () => void; warms: { key: string; resolve: () => void }[]; throwOnRender?: boolean } = { warms: [] };
 /** The height field of every scene data the table was given, in order. */
 const sceneFields: unknown[] = [];
 /** The tiers of every render of the table: the live one and the asset one, and the frame-rate callback. */
@@ -26,12 +26,14 @@ const fps: { onLowFps?: () => void } = {};
 /** The mocked table module; the asset-failure tests swap it out and put it back. */
 function mockTableSceneModule() {
     return {
-    TableScene: ({ playback, onReady, data, tier, assetTier, onLowFps }: { playback: Playback; onReady?: () => void; data: { terrain: { field: unknown } }; tier?: string; assetTier?: string; onLowFps?: () => void }) => {
+    TableScene: ({ playback, onReady, onShown, onOpened, data, tier, assetTier, onLowFps }: { playback: Playback; onReady?: () => void; onShown?: () => void; onOpened?: () => void; data: { terrain: { field: unknown } }; tier?: string; assetTier?: string; onLowFps?: () => void }) => {
         seen.push(playback);
         sceneTiers.push({ tier, assetTier });
         fps.onLowFps = onLowFps;
         sceneFields.push(data.terrain.field);
         table.onReady = onReady;
+        table.onShown = onShown;
+        table.onOpened = onOpened;
         if (playback.warmer)
             playback.warmer.prewarm = (key: string) =>
                 new Promise<void>((resolve) => {
@@ -101,9 +103,11 @@ async function mount(query = '', tier: 'low' | 'high' = 'low') {
     return r;
 }
 
-/** The Canvas has drawn its first frames. */
+/** The Canvas has drawn its first frames (and, with no opening shot to play, is shown and has landed). */
 function sceneDrawn() {
     act(() => table.onReady?.());
+    act(() => table.onShown?.());
+    act(() => table.onOpened?.());
 }
 
 function setHidden(hidden: boolean) {
@@ -123,6 +127,8 @@ beforeEach(() => {
     loads.all.length = 0;
     loads.fields.length = 0;
     table.onReady = undefined;
+    table.onShown = undefined;
+    table.onOpened = undefined;
     table.warms.length = 0;
     table.throwOnRender = false;
     withWebGL();
@@ -397,6 +403,48 @@ describe('App', () => {
         expect(step()).toBe('2');
     });
 
+    it('playback waits for the opening shot to land, not only for the first frame', async () => {
+        vi.useFakeTimers();
+        await mount('?present=1&day=1&step=1');
+        act(() => table.onReady?.());
+        act(() => table.onShown?.());
+        act(() => {
+            vi.advanceTimersByTime(20000);
+        });
+        expect(step()).toBe('1');
+        act(() => table.onOpened?.());
+        act(() => {
+            vi.advanceTimersByTime(6100);
+        });
+        expect(step()).toBe('2');
+    });
+
+    it('a loading picture covers the window until the table is shown, then fades out and leaves', async () => {
+        vi.useFakeTimers();
+        await mount('?day=1&step=1');
+        const still = screen.getByTestId('loading-still');
+        expect(still.closest('picture')?.className).not.toContain('loading-still--out');
+        act(() => table.onReady?.());
+        expect(screen.getByTestId('loading-still').closest('picture')?.className).not.toContain('loading-still--out');
+        act(() => table.onShown?.());
+        expect(screen.getByTestId('loading-still').closest('picture')?.className).toContain('loading-still--out');
+        act(() => {
+            vi.advanceTimersByTime(1000);
+        });
+        expect(screen.queryByTestId('loading-still')).toBeNull();
+    });
+
+    it('no loading picture without WebGL (the fallback has its own still)', async () => {
+        withoutWebGL();
+        await mount('?day=1&step=1');
+        expect(screen.queryByTestId('loading-still')).toBeNull();
+    });
+
+    it('?opening=hold reaches the table (the loading pictures are shot so)', async () => {
+        await mount('?opening=hold&day=1&step=1');
+        expect(seen.at(-1)?.openingHold).toBe(true);
+    });
+
     it('?present=1 without WebGL starts at once', async () => {
         vi.useFakeTimers();
         withoutWebGL();
@@ -490,6 +538,8 @@ describe('App', () => {
     it('a held step gets its full hold after stepping away and back: pause at k, next, prev, play', async () => {
         vi.useFakeTimers();
         await mount('?day=1&step=2');
+        // Playback waits for the table to land (TableScene onOpened).
+        sceneDrawn();
         fireEvent.click(screen.getByRole('button', { name: 'تشغيل' }));
         act(() => {
             vi.advanceTimersByTime(4000);
@@ -512,6 +562,8 @@ describe('App', () => {
     it('Replay from the memorial after a pause at the first step gives that step its full hold', async () => {
         vi.useFakeTimers();
         await mount('?day=1&step=1');
+        // Playback waits for the table to land (TableScene onOpened).
+        sceneDrawn();
         fireEvent.click(screen.getByRole('button', { name: 'تشغيل' }));
         act(() => {
             vi.advanceTimersByTime(4000);
