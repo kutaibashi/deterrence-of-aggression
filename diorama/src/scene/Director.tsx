@@ -2,7 +2,8 @@
 // hands, columns with dust, drones and jets. The clock runs in a ref (no React state per frame).
 // Render it inside <Terrain>: the wash paints into the terrain's material through its context.
 // It also draws the fighting effects on the same clock: tracers, fire at burn-outs, smoke columns (with those of the
-// three steps before, thinning) and impacts, all aimed at the positions' slots. Camera actions belong to the
+// three steps before, thinning) and impacts, all aimed at the positions' slots; after dark, the burning places' warm
+// glow on the ground (FireGlow). Camera actions belong to the
 // CameraRig (TableScene). With reduced motion none of the effects, dust or aircraft are drawn.
 
 import { useFrame } from '@react-three/fiber';
@@ -18,8 +19,9 @@ import { Dust } from './Dust';
 import { columnModels, footFormation, makePath, SNA_STEPS, UNIT_SPACING } from './fleet';
 import { groundHeight, type Ground } from './models';
 import { displayedKey, haltOutside, impactCues, jetPlans, positionSlots, STEP_END_MS, stepStartClock, townLeftovers } from './plans';
-import { aimAt, smokeColumns, tracerLanes } from '../fx/fxPlans';
+import { aimAt, glowSites, smokeColumns, tracerLanes } from '../fx/fxPlans';
 import { Fire, type FirePlan } from '../fx/Fire';
+import { FireGlow } from '../fx/FireGlow';
 import { share } from '../fx/gpu';
 import { Impact, type ImpactPlan } from '../fx/Impact';
 import { Smoke, type SmokePlan } from '../fx/Smoke';
@@ -202,6 +204,17 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
             }),
         [days, index, meta, control, reduced, slots],
     );
+    // The places glowing after dark: this step's fires and the burnt places of the steps before (their smoke columns;
+    // with reduced motion there are no columns, but the places still glow, steadily).
+    const glows = useMemo(() => {
+        const cols = reduced
+            ? smokeColumns(days, index, { meta, control, reduced: false }).map((c) => {
+                  const [x, z] = aimAt([c.lon, c.lat], slots, meta);
+                  return { x, z, age: c.age };
+              })
+            : smokes;
+        return glowSites(fx.fires, cols);
+    }, [reduced, days, index, meta, control, slots, smokes, fx]);
 
     useEffect(() => {
         document.body.dataset.director = JSON.stringify({
@@ -221,6 +234,7 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
     return (
         <>
             <Wash painter={painter} from={wash.from} to={wash.to} progress={progress} glow={glow} />
+            <FireGlow sites={glows} ground={ground} low={low} reduced={reduced} clock={clock} />
             {!reduced && (
                 <>
                     <Tracers plans={fx.tracers} clock={clock} />
