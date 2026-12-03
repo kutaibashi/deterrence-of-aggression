@@ -105,5 +105,7 @@ From the page's About panel («عن البيانات والمصادر»):
   and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
 - **Miniatures, table and type.** Every miniature was made for this page in Blender. Table wood:
   [Poly Haven black_walnut_veneer_02](https://polyhaven.com/a/black_walnut_veneer_02) (CC0), re-encoded as WebP.
+  The operations room around the table (`blender/build_room.py`, light baked into `public/room/`) uses the Poly Haven
+  scans granite_tile, grey_plaster, concrete_wall_001, metal_plate and rough_linen (all CC0).
   Fonts: Noto Kufi Arabic (display, numerals) and Almarai (text), both SIL OFL 1.1 (licences beside the files in
   `public/fonts/`).

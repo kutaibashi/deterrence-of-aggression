@@ -1,24 +1,24 @@
-// The war room (spec 5.1): a dark wood table with a brass rail, a dark room falling out of focus around it, one warm
-// key lamp from above-left with hard shadows, a cool rim from behind, and dust drifting in the lamp beam.
+// The war room (spec 5.1, 6.1 item 8): a dark wood table with a brass rail in a baked operations room (OpsRoom) that
+// falls out of focus around it; the lights follow the plate's clock (Daylight); dust drifts in the key lamp's beam.
 
 import { useTexture } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useMemo, useRef } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     AdditiveBlending,
     BufferAttribute,
     BufferGeometry,
     Color,
-    Object3D,
     PMREMGenerator,
     RepeatWrapping,
     ShaderMaterial,
-    SpotLight,
     SRGBColorSpace,
     type Texture,
     type WebGLRenderer,
 } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { Daylight, PENDANT_WEST } from './Daylight';
+import { OpsRoom } from './OpsRoom';
 import { PALETTE } from './palette';
 
 export type { Tier } from './tier';
@@ -199,20 +199,23 @@ function Walls({ board }: { board: BoardSize }) {
     );
 }
 
-/** A dim studio environment so brass and resin have something to reflect. */
-function DimEnvironment() {
+/** A dim studio environment so brass and resin have something to reflect; its strength follows the daylight. */
+function DimEnvironment({ level }: { level: { current: number } }) {
     const { gl, scene } = useThree();
     useEffect(() => {
         const pmrem = new PMREMGenerator(gl);
         const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
         scene.environment = env;
-        scene.environmentIntensity = 0.12;
+        scene.environmentIntensity = level.current;
         return () => {
             scene.environment = null;
             env.dispose();
             pmrem.dispose();
         };
-    }, [gl, scene]);
+    }, [gl, scene, level]);
+    useFrame(() => {
+        scene.environmentIntensity = level.current;
+    });
     return null;
 }
 
@@ -272,8 +275,8 @@ function Dust({ count, lamp, aim, dpr }: { count: number; lamp: [number, number,
         const seed = new Float32Array(count);
         for (let i = 0; i < count; i++) {
             // Spread along the beam, from just under the lamp to just above the table.
-            const t = 0.15 + Math.random() * 0.8;
-            const r = Math.sqrt(Math.random()) * t * 34;
+            const t = 0.4 + Math.random() * 0.57;
+            const r = Math.sqrt(Math.random()) * t * 30;
             const a = Math.random() * Math.PI * 2;
             pos[i * 3] = lamp[0] + (aim[0] - lamp[0]) * t + Math.cos(a) * r;
             pos[i * 3 + 1] = lamp[1] + (aim[1] - lamp[1]) * t + (Math.random() - 0.5) * 6;
@@ -296,52 +299,38 @@ export interface RoomProps {
     /** Where the lamp points (the centre of Syria on the table). */
     focus: [number, number, number];
     reducedMotion?: boolean;
+    /** This step's hour on the plate (daylight.ts), the step index, and the playback clock state. */
+    hour: number;
+    stepKey: number;
+    paused?: boolean;
+    freezeAt?: number | null;
+    /** The operations room may load (after the table's first frame). */
+    showRoom?: boolean;
 }
 
-export function Room({ board, tier, focus, reducedMotion = false }: RoomProps) {
-    const spot = useRef<SpotLight>(null);
-    const target = useMemo(() => new Object3D(), []);
-    const lamp = useMemo<[number, number, number]>(() => [focus[0] - 84, 62, focus[2] + 30], [focus]);
+export function Room({ board, tier, focus, reducedMotion = false, hour, stepKey, paused = false, freezeAt = null, showRoom = false }: RoomProps) {
     const dpr = useThree((s) => s.viewport.dpr);
-    useEffect(() => {
-        // Aim a little north-east of the focus so the pool sits on Syria and the plaster foreground falls off.
-        target.position.set(focus[0] + 1, focus[1], focus[2] + 1);
-        target.updateMatrixWorld();
-        if (spot.current) spot.current.target = target;
-    }, [focus, target]);
-    const shadowSize = tier === 'high' ? 4096 : 2048;
+    const env = useRef(0.12);
+    const onEnv = useCallback((v: number) => {
+        env.current = v;
+    }, []);
+    const [roomReady, setRoomReady] = useState(false);
+    const roomLoaded = useCallback(() => setRoomReady(true), []);
     return (
         <>
             <color attach="background" args={['#070605']} />
             <fog attach="fog" args={['#070605', 150, 420]} />
-            <DimEnvironment />
-            <hemisphereLight args={['#4a5260', '#140d08', 0.12]} />
-            {/* The key: one warm lamp, above-left, hard shadows. */}
-            <spotLight
-                ref={spot}
-                position={lamp}
-                color="#ffd6a3"
-                intensity={5.5}
-                decay={0}
-                distance={0}
-                angle={0.36}
-                penumbra={0.8}
-                castShadow
-                shadow-mapSize-width={shadowSize}
-                shadow-mapSize-height={shadowSize}
-                shadow-bias={-0.00025}
-                shadow-normalBias={0.04}
-                shadow-camera-near={60}
-                shadow-camera-far={260}
-                shadow-radius={tier === 'high' ? 2 : 1}
-            />
-            <primitive object={target} />
-            {/* Cool rim from behind the table. */}
-            <directionalLight position={[focus[0] + 30, 40, focus[2] - 120]} color="#8fb0d8" intensity={0.55} />
+            <DimEnvironment level={env} />
+            <Daylight focus={focus} tier={tier} hour={hour} stepKey={stepKey} reduced={reducedMotion} paused={paused} freezeAt={freezeAt} onEnv={onEnv} />
             <Table board={board} />
             <ShadowBaker tier={tier} />
-            <Walls board={board} />
-            {!reducedMotion && <Dust count={tier === 'high' ? 700 : 230} lamp={lamp} aim={focus} dpr={dpr} />}
+            {!roomReady && <Walls board={board} />}
+            {showRoom && (
+                <Suspense fallback={null}>
+                    <OpsRoom tier={tier} onReady={roomLoaded} />
+                </Suspense>
+            )}
+            {!reducedMotion && <Dust count={tier === 'high' ? 700 : 230} lamp={PENDANT_WEST} aim={focus} dpr={dpr} />}
         </>
     );
 }

@@ -10,9 +10,9 @@
 // into the vertex colours, only when they change. Positions are static, so they cast into the baked shadow map,
 // which is re-rendered whenever they change.
 
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, type RefObject } from 'react';
-import { BufferAttribute, BufferGeometry, Color, Matrix4, Mesh, MeshBasicMaterial, type Material } from 'three';
+import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, Matrix4, Mesh, MeshBasicMaterial, PerspectiveCamera, ShaderMaterial, type Material } from 'three';
 import { WORLD_WIDTH } from '../geo/world';
 import type { AbandonedPiece } from '../story/collapse';
 import type { Position } from '../story/positions';
@@ -22,6 +22,7 @@ import type { Faction } from './palette';
 import { defended, paintKey } from './plans';
 import { gateStands, toFrame, type Guard } from './layout';
 import type { TownLeftover } from './plans';
+import { sky } from './sky';
 
 export interface PositionSlot {
     id: string;
@@ -225,12 +226,91 @@ function useKind(kind: PositionSlot['kind'], lod: 0 | 1, slots: PositionSlot[], 
     return { mine, layers };
 }
 
+// ---------- night glow ----------
+// After dark the lamps of a lit position glow (sky.night): a soft warm halo over each pad, so lights out reads at a
+// glance. One point sprite per position; its brightness follows the position's lamps (they die at the capture cue).
+
+const HALO_VERT = /* glsl */ `
+uniform float uScale;
+uniform float uNight;
+attribute float aLit;
+varying float vA;
+void main() {
+    vA = aLit * uNight;
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    gl_PointSize = vA > 0.001 ? uScale * 2.6 / -mv.z : 0.0;
+    gl_Position = projectionMatrix * mv;
+}`;
+
+const HALO_FRAG = /* glsl */ `
+varying float vA;
+void main() {
+    float r = length(gl_PointCoord - 0.5) * 2.0;
+    float a = pow(max(1.0 - r, 0.0), 2.2) * vA;
+    gl_FragColor = vec4(vec3(1.0, 0.68, 0.36) * 0.85 * a, a);
+}`;
+
+function useHalos(slots: PositionSlot[], ground: Ground) {
+    const camera = useThree((s) => s.camera) as PerspectiveCamera;
+    const size = useThree((s) => s.size);
+    const dpr = useThree((s) => s.viewport.dpr);
+    const material = useMemo(
+        () =>
+            new ShaderMaterial({
+                vertexShader: HALO_VERT,
+                fragmentShader: HALO_FRAG,
+                uniforms: { uScale: { value: 1 }, uNight: { value: 0 } },
+                transparent: true,
+                depthWrite: false,
+                blending: AdditiveBlending,
+            }),
+        [],
+    );
+    const sig = padSignature(slots);
+    const slotsRef = useRef(slots);
+    slotsRef.current = slots;
+    const geometry = useMemo(() => {
+        const list = slotsRef.current;
+        const pos = new Float32Array(list.length * 3);
+        list.forEach((s, i) => {
+            pos[i * 3] = s.x;
+            pos[i * 3 + 1] = groundHeight(ground, s.x, s.z) + 0.35;
+            pos[i * 3 + 2] = s.z;
+        });
+        const g = new BufferGeometry();
+        g.setAttribute('position', new BufferAttribute(pos, 3));
+        g.setAttribute('aLit', new BufferAttribute(new Float32Array(list.length), 1));
+        return g;
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [sig, ground]);
+    useEffect(() => () => geometry.dispose(), [geometry]);
+    useEffect(() => () => material.dispose(), [material]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const index = useMemo(() => new Map(slotsRef.current.map((s, i) => [s.id, i])), [geometry]);
+    useFrame(() => {
+        material.uniforms.uNight.value = sky.night;
+        material.uniforms.uScale.value = (size.height * dpr) / (2 * Math.tan((camera.fov * Math.PI) / 360));
+    });
+    const set = (id: string, lit: number) => {
+        const i = index.get(id);
+        if (i === undefined) return;
+        const a = geometry.attributes.aLit as BufferAttribute;
+        if (a.array[i] === lit) return;
+        (a.array as Float32Array)[i] = lit;
+        a.needsUpdate = true;
+    };
+    return { element: <points geometry={geometry} material={material} frustumCulled={false} renderOrder={2} />, set };
+}
+
 export function Positions({ slots, leftovers = [], ground, lod, clock }: { slots: PositionSlot[]; leftovers?: TownLeftover[]; ground: Ground; lod: 0 | 1; clock: RefObject<number> }) {
     const bases = useKind('base', lod, slots, ground);
     const airbases = useKind('airport', lod, slots, ground);
     const tank = useFleet('t72', lod, CAPACITY, { castShadow: true });
     const gun = useFleet('artillery', lod, CAPACITY, { castShadow: true });
     const sentry = useFleet('guard', lod, CAPACITY * 3);
+    const halos = useHalos(slots, ground);
+    // The lamps burn brighter after dark (a little dimmer by day): their unlit material's colour, per frame.
+    const lampBase = useRef(new Map<Material, Color>());
 
     // Guard matrices depend only on where the guards stand (planned per step); the slot (for its state) is looked up per frame.
     const sig = guardSignature(slots);
@@ -313,6 +393,7 @@ export function Positions({ slots, leftovers = [], ground, lod, clock }: { slots
                 tintOf(to, tint.b);
                 tint.a.lerp(tint.b, ease);
                 const light = (from?.lit ? 1 : 0) * (1 - ease) + (to?.lit ? 1 : 0) * ease;
+                halos.set(slot.id, light);
                 const key = paintKey(tint.a.getHex(), light);
                 if (state.current.painted.get(slot.id) !== key) {
                     state.current.painted.set(slot.id, key);
@@ -320,6 +401,15 @@ export function Positions({ slots, leftovers = [], ground, lod, clock }: { slots
                 }
             }
         }
+        const glow = 0.7 + sky.night * 1.1;
+        for (const { layers } of kinds)
+            for (const l of layers) {
+                if (l.role !== 'light') continue;
+                const m = l.mesh.material as MeshBasicMaterial;
+                let base = lampBase.current.get(m);
+                if (!base) lampBase.current.set(m, (base = m.color.clone()));
+                m.color.copy(base).multiplyScalar(glow);
+            }
         let n = 0;
         let changed = false;
         const { standing: stood } = state.current;
@@ -367,6 +457,7 @@ export function Positions({ slots, leftovers = [], ground, lod, clock }: { slots
             {tank.element}
             {gun.element}
             {sentry.element}
+            {halos.element}
         </group>
     );
 }

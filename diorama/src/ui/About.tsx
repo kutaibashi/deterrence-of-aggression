@@ -111,8 +111,9 @@ export function About({ sources, open, onClose }: { sources: Source[]; open: boo
             </ul>
             <h3>المجسّمات والطاولة وأنواع الخطّ</h3>
             <p>
-                صُنعت المجسّمات كلّها لهذه الصفحة في برنامج <bdi>Blender</bdi>. خشب الطاولة من{' '}
-                <a href="https://polyhaven.com/a/black_walnut_veneer_02" {...ext}>
+                صُنعت المجسّمات كلّها لهذه الصفحة في برنامج <bdi>Blender</bdi>، وكذلك غرفة العمليات حول الطاولة وإضاءتها. خشب
+                الطاولة وأسطح الغرفة (البلاط والجدران والمعدن وأكياس الرمل) من{' '}
+                <a href="https://polyhaven.com" {...ext}>
                     <bdi>Poly Haven</bdi>
                 </a>{' '}
                 (<bdi>CC0</bdi>). الخطوط: <bdi>Noto Kufi Arabic</bdi> و<bdi>Almarai</bdi>، كلاهما برخصة <bdi>SIL OFL 1.1</bdi>.

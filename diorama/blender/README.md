@@ -83,3 +83,32 @@ four required materials (the optimiser prunes unused ones and `check-models.mjs`
 paint, metal and cloth. Figures are built from joint positions (`figure()`, `*_joints()`): metres, +Y
 forward, feet on z = 0, 1.8 m tall with a big head and a thick rifle so a 6-pixel figure still reads.
 Never name anything like a body or a casualty (the check rejects such words).
+
+# The operations room (Blender → baked GLB)
+
+`build_room.py` builds the room around the table (walls with a painted dado, map and status
+boards, a clock, filing cabinets, a radio rack, a steel desk, sandbags at the window slit, chairs,
+the table's underframe) and bakes its light with Cycles into two atlases, so the page draws it with
+unlit materials and no lights: two meshes (`shell`: floor and walls; `props`: everything else) and
+the two clock hands (`clock_hour`, `clock_minute`, turned to the plate's hour at runtime).
+
+```sh
+~/.local/bin/blender -b --factory-startup --python-exit-code 2 -P blender/build_room.py -- \
+  --out blender/build/room [--samples 512]     # bake: shell.png, props.png (4096), room.glb
+node scripts/build-room.mjs [--quality 72]       # → public/room/{shell,props}-{2048,1024}.webp, room.glb
+~/.local/bin/blender -b --factory-startup --python-exit-code 2 -P blender/build_room.py -- \
+  --out blender/build/room --preview             # look-dev stills from the page's cameras
+```
+
+- Authored in metres, floor at z = 0, table centred; the page draws it at scale 80 with the floor
+  at y = -76.7, so the underframe meets the page's table exactly.
+- The page's camera never looks up (polar 25–65°), so the ceiling and the pendant lamps sit
+  above every camera position: they light the bake but are not exported. The real-time key and
+  pool lights hang where the baked pendants are (`src/scene/Daylight.tsx`).
+- Nothing taller than the table top stands near the table, so the room never hides the map.
+- The bake is combined diffuse light only (direct, indirect, emission; no gloss), so nothing in it
+  depends on where the camera stands. It is the lamp-lit room; the page tints it per hour.
+- Texel weights per part (`texel` face attribute) give the floor and the lower walls more of the
+  atlas than the upper walls and the wall behind the default camera.
+- Textures: Poly Haven CC0 scans (granite_tile, grey_plaster, concrete_wall_001, metal_plate,
+  rough_linen), downloaded into `blender/build/room/cache/` on the first run.

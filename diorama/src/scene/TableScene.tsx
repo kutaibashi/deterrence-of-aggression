@@ -7,6 +7,7 @@ import type { Loaded } from '../data/load';
 import { heightAt, toWorld, WORLD_WIDTH } from '../geo/world';
 import { positionOf } from '../playback/playback';
 import { choreograph } from '../story/choreograph';
+import { hourOf, MEMORIAL_HOUR } from './daylight';
 import { CameraRig, ORBIT_LIMITS, type CameraAction } from './CameraRig';
 import { Director } from './Director';
 import type { ModelName } from './fleet';
@@ -127,6 +128,8 @@ function Scene({ data, tier, assetTier, playback, onReady }: { data: Loaded; tie
         const cam = choreograph(where.step, where.prev, { reduced: reducedMotion, meta }).find((a) => a.type === 'camera');
         return cam && cam.type === 'camera' ? { target: cam.target, distance: cam.distance, dur: cam.dur } : null;
     }, [where, reducedMotion, meta]);
+    // The light follows the plate's hour (spec 6.1 item 3); the memorial is the morning of 8 December.
+    const hour = where.step ? hourOf(where.step.time) : MEMORIAL_HOUR;
     const painter = useWashPainter(data.control, meta, assetTier === 'high' ? 2048 : 1024);
     const { warmer } = playback;
     // The miniatures wait for the first frame (see Director's `models`).
@@ -159,7 +162,17 @@ function Scene({ data, tier, assetTier, playback, onReady }: { data: Loaded; tie
                 focus={focus}
                 freezeAt={playback.freezeAt ?? null}
             />
-            <Room board={board} tier={tier} focus={lamp} reducedMotion={reducedMotion} />
+            <Room
+                board={board}
+                tier={tier}
+                focus={lamp}
+                reducedMotion={reducedMotion}
+                hour={hour}
+                stepKey={index}
+                paused={!!playback.paused}
+                freezeAt={playback.freezeAt ?? null}
+                showRoom={drawn}
+            />
             <Terrain field={assets.field} meta={meta} baseTexture={assets.baseTexture} regionTexture={assets.regionTexture} normalTexture={assets.normalTexture} tier={assetTier}>
                 <Director
                     days={data.days}
