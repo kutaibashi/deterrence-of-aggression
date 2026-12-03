@@ -773,6 +773,85 @@ describe('camera stops on the big moments', () => {
     });
 });
 
+describe('the search («ابحث عن بلدة»)', () => {
+    async function openSearch(query = '?day=1&step=1') {
+        await mount(query);
+        fireEvent.click(screen.getByRole('button', { name: 'ابحث عن بلدة' }));
+        return screen.getByRole('combobox', { name: 'اسم البلدة' });
+    }
+
+    it('opens a field with focus; typing lists matching places with their day (combobox and listbox)', async () => {
+        const field = await openSearch();
+        expect(document.activeElement).toBe(field);
+        fireEvent.change(field, { target: { value: 'حماه' } });
+        const list = screen.getByRole('listbox');
+        const options = within(list).getAllByRole('option');
+        expect(options[0].textContent).toContain('حماة');
+        expect(options[0].textContent).toContain('اليوم 9');
+        expect(field.getAttribute('aria-expanded')).toBe('true');
+        expect(field.getAttribute('aria-activedescendant')).toBe(options[0].id);
+        expect(options[0].getAttribute('aria-selected')).toBe('true');
+    });
+
+    it('arrows move through the options; the page keys stay out of the field', async () => {
+        const field = await openSearch();
+        fireEvent.change(field, { target: { value: 'حم' } });
+        const options = within(screen.getByRole('listbox')).getAllByRole('option');
+        fireEvent.keyDown(field, { key: 'ArrowDown' });
+        expect(field.getAttribute('aria-activedescendant')).toBe(options[1].id);
+        fireEvent.keyDown(field, { key: 'ArrowUp' });
+        fireEvent.keyDown(field, { key: 'ArrowUp' });
+        expect(field.getAttribute('aria-activedescendant')).toBe(options[options.length - 1].id);
+        fireEvent.keyDown(field, { key: 'ArrowLeft' });
+        expect(step()).toBe('1');
+    });
+
+    it('Enter goes to the step where the place changed hands, flies the camera to it and opens its slip', async () => {
+        vi.useFakeTimers();
+        const field = await openSearch();
+        fireEvent.change(field, { target: { value: 'حماة' } });
+        fireEvent.keyDown(field, { key: 'Enter' });
+        expect(screen.queryByTestId('search')).toBeNull();
+        expect(screen.getByRole('dialog', { name: 'حماة' })).toBeTruthy();
+        await act(async () => {
+            vi.advanceTimersByTime(350);
+            await Promise.resolve();
+            await Promise.resolve();
+        });
+        expect(day()).toBe('9');
+        expect(DAYS[8].steps[Number(step()) - 1].id).toBe('d9s2');
+        expect(seen[seen.length - 1].closeUp?.key).toBe(`find:${normalizeAr('حماة')}`);
+        // Leaving the step gives the camera back to the story.
+        fireEvent.keyDown(window, { key: 'ArrowLeft' });
+        expect(seen[seen.length - 1].closeUp ?? null).toBeNull();
+    });
+
+    it('a click on an option chooses it too', async () => {
+        const field = await openSearch();
+        fireEvent.change(field, { target: { value: 'سلمية' } });
+        fireEvent.click(within(screen.getByRole('listbox')).getAllByRole('option')[0]);
+        expect(screen.getByRole('dialog', { name: 'السلمية' })).toBeTruthy();
+    });
+
+    it('says so when nothing matches', async () => {
+        const field = await openSearch();
+        fireEvent.change(field, { target: { value: 'باريس' } });
+        expect(screen.getByRole('status').textContent).toContain('لا توجد بلدة');
+        expect(field.getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('Escape closes it and gives focus back to its button', async () => {
+        vi.useFakeTimers();
+        const field = await openSearch();
+        fireEvent.keyDown(field, { key: 'Escape' });
+        expect(screen.queryByTestId('search')).toBeNull();
+        act(() => {
+            vi.advanceTimersByTime(50);
+        });
+        expect(document.activeElement).toBe(screen.getByRole('button', { name: 'ابحث عن بلدة' }));
+    });
+});
+
 describe('the place slip', () => {
     const pick = (name: string) => act(() => scenePort.onPick?.(normalizeAr(name)));
 

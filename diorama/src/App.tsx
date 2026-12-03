@@ -21,7 +21,8 @@ import { Legend } from './ui/Legend';
 import { Memorial } from './ui/Memorial';
 import { PaperCard } from './ui/PaperCard';
 import { PlaceSlip } from './ui/PlaceSlip';
-import { placeIndex, slipData } from './ui/places';
+import { placeIndex, slipData, type PlaceEntry } from './ui/places';
+import { PlaceSearch } from './ui/PlaceSearch';
 import { scenePort } from './ui/scenePort';
 import { SharePanel } from './ui/SharePanel';
 import { TextRecord } from './ui/TextRecord';
@@ -73,6 +74,8 @@ class SceneBoundary extends Component<{ onFail: () => void; children: ReactNode 
  * once that frame is up: 2k on the high tier, 1k on the low tier. */
 export const FIRST_HEIGHTMAP = 'height-512.png';
 export const SHARP_HEIGHTMAP: Record<Tier, string> = { high: 'height-2k.png', low: 'height-1k.png' };
+/** How close the camera comes to a place found by the search (world units; the step views stand 25 to 120 away). */
+const FOUND_DISTANCE = 20;
 /** Longest a timeline jump waits for its target's wash to be painted. */
 const JUMP_WAIT_MS = 300;
 
@@ -131,12 +134,24 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
     const [slipKey, setSlipKey] = useState<string | null>(null);
     const closeSlip = useCallback(() => setSlipKey(null), []);
     useEffect(() => {
-        scenePort.onPick = (key) => setSlipKey(key);
+        scenePort.onPick = (key) => {
+            setSlipKey(key);
+            setSlipFromSearch(false);
+        };
         return () => {
             scenePort.onPick = null;
         };
     }, []);
     const slipEntry = slipKey ? places.find((e) => e.key === slipKey) : undefined;
+    // The search: a chosen place goes to the step where it changed hands, the camera flies to it and its slip opens.
+    const [searchOpen, setSearchOpen] = useState(false);
+    const searchButton = useRef<HTMLButtonElement>(null);
+    const [slipFromSearch, setSlipFromSearch] = useState(false);
+    const closeSearch = useCallback(() => {
+        setSearchOpen(false);
+        requestAnimationFrame(() => searchButton.current?.focus());
+    }, []);
+    const [found, setFound] = useState<{ key: string; index: number; lon: number; lat: number; landed: boolean } | null>(null);
     const slip = useMemo(() => (slipEntry ? slipData(slipEntry, sourceIndex) : null), [slipEntry, sourceIndex]);
 
     const p = positionOf(state.index, days);
@@ -184,6 +199,16 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
         [days, dispatch, warmer],
     );
     const jumpDay = useCallback((d: number) => jumpTo(indexOf(d, 1, days)), [days, jumpTo]);
+    const choosePlace = useCallback(
+        (e: PlaceEntry) => {
+            setSearchOpen(false);
+            setFound({ key: e.key, index: e.index, lon: e.lon, lat: e.lat, landed: false });
+            setSlipKey(e.key);
+            setSlipFromSearch(true);
+            jumpTo(e.index);
+        },
+        [jumpTo],
+    );
 
     // ---------- camera stops ----------
     const stops = useMemo(() => cameraStops(days), [days]);
@@ -210,10 +235,19 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
         return () => window.clearTimeout(id);
     }, [stop]);
     const stopAt = stop ? stops.get(stop.index) : undefined;
-    const closeUp = useMemo<CloseUp | null>(
-        () => (stop?.phase === 'in' && stopAt ? { target: [stopAt.lon, stopAt.lat], distance: STOP.distance, key: `stop:${stop.index}`, dur: STOP.flyMs } : null),
-        [stop, stopAt],
-    );
+    // A found place keeps its close framing until the visitor leaves its step.
+    useEffect(() => {
+        if (!found) return;
+        if (state.index === found.index) {
+            if (!found.landed) setFound({ ...found, landed: true });
+        } else if (found.landed) setFound(null);
+    }, [state.index, found]);
+    const onFound = found !== null && state.index === found.index;
+    const closeUp = useMemo<CloseUp | null>(() => {
+        if (stop?.phase === 'in' && stopAt) return { target: [stopAt.lon, stopAt.lat], distance: STOP.distance, key: `stop:${stop.index}`, dur: STOP.flyMs };
+        if (onFound && found) return { target: [found.lon, found.lat], distance: FOUND_DISTANCE, key: `find:${found.key}`, dur: STOP.flyMs };
+        return null;
+    }, [stop, stopAt, onFound, found]);
 
     const playback = useMemo<Playback>(() => ({ index: state.index, paused: hidden, warm, warmer, closeUp, ...testPlayback() }), [state.index, hidden, warm, warmer, closeUp]);
 
@@ -233,6 +267,7 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
             if (e.key === 'Escape') {
                 if (aboutOpen) closeAbout();
                 else if (shareOpen) closeShare();
+                else if (searchOpen) closeSearch();
                 else if (slipKey) closeSlip();
                 return;
             }
@@ -247,7 +282,7 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-    }, [dispatch, state.playing, aboutOpen, closeAbout, shareOpen, closeShare, slipKey, closeSlip]);
+    }, [dispatch, state.playing, aboutOpen, closeAbout, shareOpen, closeShare, slipKey, closeSlip, searchOpen, closeSearch]);
 
     const progress = p.memorial ? 1 : (p.day - 1 + (p.step - 1) / day.steps.length) / Math.max(days.length - 1, 1);
     // Deliberately silent while playing: announcing every step every 6 s would talk over the reader.
@@ -319,13 +354,25 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
                                 </a>
                             ) : (
                             <>
-                            <button ref={aboutButton} type="button" className="btn btn--dark" aria-expanded={aboutOpen} onClick={() => (aboutOpen ? closeAbout() : (setShareOpen(false), setAboutOpen(true)))}>
+                            <PlaceSearch
+                                entries={places}
+                                open={searchOpen}
+                                onOpen={() => {
+                                    setAboutOpen(false);
+                                    setShareOpen(false);
+                                    setSearchOpen(true);
+                                }}
+                                onClose={closeSearch}
+                                onChoose={choosePlace}
+                                buttonRef={searchButton}
+                            />
+                            <button ref={aboutButton} type="button" className="btn btn--dark" aria-expanded={aboutOpen} onClick={() => (aboutOpen ? closeAbout() : (setShareOpen(false), setSearchOpen(false), setAboutOpen(true)))}>
                                 عن البيانات والمصادر
                             </button>
                             <a className="btn btn--dark btn--link" href={`?text=1#${p.memorial ? 'end' : `d${p.day}`}`}>
                                 النص الكامل
                             </a>
-                            <button ref={shareButton} type="button" className="btn btn--dark" aria-expanded={shareOpen} onClick={() => (shareOpen ? closeShare() : (setAboutOpen(false), setShareOpen(true)))}>
+                            <button ref={shareButton} type="button" className="btn btn--dark" aria-expanded={shareOpen} onClick={() => (shareOpen ? closeShare() : (setAboutOpen(false), setSearchOpen(false), setShareOpen(true)))}>
                                 مشاركة
                             </button>
                             </>
@@ -356,7 +403,7 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
                     <Legend />
                 </div>
             </div>
-            {slip && slipEntry && <PlaceSlip data={slip} lonlat={webgl ? [slipEntry.lon, slipEntry.lat] : null} onClose={closeSlip} linkTarget={embed ? '_blank' : undefined} />}
+            {slip && slipEntry && <PlaceSlip data={slip} lonlat={webgl ? [slipEntry.lon, slipEntry.lat] : null} onClose={closeSlip} linkTarget={embed ? '_blank' : undefined} returnTo={slipFromSearch ? searchButton : undefined} />}
             <About sources={sources} open={aboutOpen} onClose={closeAbout} />
             <SharePanel day={day} total={days.length} memorial={p.memorial} open={shareOpen} onClose={closeShare} />
             <p className="sr-only">السهم الأيسر للخطوة التالية، والأيمن للسابقة، ومفتاح المسافة للتشغيل أو الإيقاف المؤقت.</p>

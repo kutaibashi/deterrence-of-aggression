@@ -3,7 +3,7 @@ import daysJson from '../../public/data/days.json';
 import sourcesJson from '../../public/data/sources.json';
 import type { GeoDay, Source } from '../data/types';
 import { indexSources } from './format';
-import { findPlace, nearestOnScreen, normalizeAr, placeIndex, slipData, slipPosition } from './places';
+import { findPlace, nearestOnScreen, normalizeAr, placeIndex, searchPlaces, slipData, slipPosition } from './places';
 
 const DAYS = daysJson as unknown as GeoDay[];
 const SOURCES = sourcesJson as unknown as Source[];
@@ -118,5 +118,37 @@ describe('slipPosition: the slip beside its place, inside the window', () => {
     it('is kept inside the window sideways', () => {
         expect(slipPosition(20, 400, 200, 150, 1000, 800).left).toBe(8);
         expect(slipPosition(990, 400, 200, 150, 1000, 800).left).toBe(792);
+    });
+});
+
+describe('searchPlaces: names across all steps, Arabic-normalised', () => {
+    const names = (q: string) => searchPlaces(ENTRIES, q).map((e) => e.nameAr);
+    it('finds by prefix and by substring, prefix first', () => {
+        const r = names('حم');
+        expect(r[0]).toBe('حماة');
+        expect(r).toContain('حمص');
+        expect(names('زور')).toContain('دير الزور');
+    });
+    it('matches a word inside the name, with or without its article', () => {
+        expect(names('سفيرة')).toContain('السفيرة');
+        expect(names('السفيرة')[0]).toBe('السفيرة');
+    });
+    it('ignores tashkeel and the spelling of hamza, taa marbuta and alif maqsura', () => {
+        expect(names('حماه')[0]).toBe('حماة');
+        expect(names('ابو الظهور')[0]).toBe('أبو الظهور');
+        expect(names('اللاذقيه')).toContain('اللاذقية');
+        expect(names('حَمَاة')[0]).toBe('حماة');
+    });
+    it('lists 8 at most, and nothing for an empty or blank query', () => {
+        expect(searchPlaces(ENTRIES, 'ا').length).toBe(8);
+        expect(searchPlaces(ENTRIES, '')).toEqual([]);
+        expect(searchPlaces(ENTRIES, '   ')).toEqual([]);
+    });
+    it('carries the day each result changed hands', () => {
+        const hama = searchPlaces(ENTRIES, 'حماة')[0];
+        expect(hama.day).toBe(9);
+    });
+    it('finds nothing for a name not in the story', () => {
+        expect(searchPlaces(ENTRIES, 'باريس')).toEqual([]);
     });
 });

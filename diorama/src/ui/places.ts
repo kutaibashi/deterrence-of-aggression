@@ -101,6 +101,32 @@ export function slipData(e: PlaceEntry, index: SourceIndex): SlipData {
     };
 }
 
+/** Strips the article from a normalised word. */
+const bare = (w: string) => (w.startsWith('ال') && w.length > 3 ? w.slice(2) : w);
+
+/**
+ * Places whose name matches `query` (normalised): the whole name first, then names that start with it, then names with
+ * a word (article or not) that starts with it, then names that hold it anywhere; ties in story order. `limit` at most.
+ */
+export function searchPlaces(entries: PlaceEntry[], query: string, limit = 8): PlaceEntry[] {
+    const q = normalizeAr(query);
+    if (!q) return [];
+    const qb = bare(q);
+    const rank = (key: string) => {
+        if (key === q) return 0;
+        if (key.startsWith(q)) return 1;
+        if (key.split(' ').some((w) => w.startsWith(q) || bare(w).startsWith(qb))) return 2;
+        if (key.includes(q)) return 3;
+        return -1;
+    };
+    return entries
+        .map((e) => ({ e, r: rank(e.key) }))
+        .filter((x) => x.r >= 0)
+        .sort((a, b) => a.r - b.r || a.e.index - b.e.index)
+        .slice(0, limit)
+        .map((x) => x.e);
+}
+
 /** The key of the anchor nearest (x, y) within `radius` px, or null. */
 export function nearestOnScreen(points: { key: string; x: number; y: number }[], x: number, y: number, radius: number): string | null {
     let best: string | null = null;

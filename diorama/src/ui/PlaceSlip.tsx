@@ -9,7 +9,14 @@ import { scenePort } from './scenePort';
 /** A pointer that moves farther than this between down and up is a drag (the table's orbit), not a tap outside. */
 const TAP_PX = 6;
 
-export function PlaceSlip({ data, lonlat, onClose, linkTarget }: { data: SlipData; lonlat: [number, number] | null; onClose: () => void; linkTarget?: string }) {
+export function PlaceSlip({ data, lonlat, onClose, linkTarget, returnTo }: {
+    data: SlipData;
+    lonlat: [number, number] | null;
+    onClose: () => void;
+    linkTarget?: string;
+    /** Where focus goes on close when the element that had it is gone (the search's field closes as the slip opens). */
+    returnTo?: { current: HTMLElement | null };
+}) {
     const el = useRef<HTMLElement>(null);
     const close = useRef(onClose);
     close.current = onClose;
@@ -27,12 +34,15 @@ export function PlaceSlip({ data, lonlat, onClose, linkTarget }: { data: SlipDat
         };
     }, [lonlat]);
 
+    const fallback = useRef(returnTo);
+    fallback.current = returnTo;
     useEffect(() => {
         opener.current = document.activeElement;
         el.current?.focus({ preventScroll: true });
         return () => {
             const back = opener.current;
             if (back instanceof HTMLElement && back.isConnected && back !== document.body) back.focus({ preventScroll: true });
+            else fallback.current?.current?.focus({ preventScroll: true });
         };
         // The slip's name changes when another place is picked while it is open: focus it again, keep the opener.
         // eslint-disable-next-line react-hooks/exhaustive-deps
