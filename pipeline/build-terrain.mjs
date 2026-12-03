@@ -20,6 +20,8 @@ const TILE = 256;
 const SIZES = [
     { file: 'height-2k.png', width: 2048, height: 1593 },
     { file: 'height-1k.png', width: 1024, height: 797 },
+    // The first frame's field on every tier (the page swaps in 1k or 2k once the table is drawn): a quarter of the 1k.
+    { file: 'height-512.png', width: 512, height: 399 },
 ];
 
 const { west, south, east, north } = DIORAMA_BBOX;

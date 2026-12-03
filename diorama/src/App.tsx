@@ -58,9 +58,10 @@ class SceneBoundary extends Component<{ onFail: () => void; children: ReactNode 
     }
 }
 
-/** Every tier draws its first frame from the 1k heightmap; the high tier swaps in the 2k one once that frame is up. */
-export const FIRST_HEIGHTMAP = 'height-1k.png';
-export const SHARP_HEIGHTMAP = 'height-2k.png';
+/** Every tier draws its first frame from the 512 heightmap (240 KB, a quarter of the 1k), then swaps in its own field
+ * once that frame is up: 2k on the high tier, 1k on the low tier. */
+export const FIRST_HEIGHTMAP = 'height-512.png';
+export const SHARP_HEIGHTMAP: Record<Tier, string> = { high: 'height-2k.png', low: 'height-1k.png' };
 /** Longest a timeline jump waits for its target's wash to be painted. */
 const JUMP_WAIT_MS = 300;
 
@@ -70,7 +71,7 @@ interface PageProps {
     scene: Loaded | null;
     webgl: boolean;
     initialTier: Tier;
-    /** The table has drawn its first frame (the high tier then fetches the sharper heightmap). */
+    /** The table has drawn its first frame (the page then fetches the tier's sharper heightmap). */
     onDrawn?: () => void;
     /** The scene could not be built (an asset failed to load): switch to the no-WebGL fallback. */
     onSceneFail?: () => void;
@@ -271,23 +272,23 @@ export function App({ tier: forced }: { tier?: Tier }) {
             live = false;
         };
     }, [webgl, textIn]);
-    // The high tier's sharper heightmap, fetched after the first frame. Its size is fixed by the first probe: a later
-    // drop to low keeps whatever field is loaded (no second rebuild of the terrain).
+    // The tier's own heightmap, fetched after the first frame. Its size is fixed by the first probe: a later drop to
+    // low keeps whatever field is loaded (no second rebuild of the terrain).
     const [drawn, setDrawn] = useState(false);
     const onDrawn = useCallback(() => setDrawn(true), []);
-    const sharpen = webgl && drawn && tier === 'high';
+    const sharpen = webgl && drawn;
     useEffect(() => {
         if (!sharpen) return;
         let live = true;
-        loadField(SHARP_HEIGHTMAP).then(
+        loadField(SHARP_HEIGHTMAP[tier]).then(
             (field) => live && setScene((s) => (s ? { ...s, terrain: { ...s.terrain, field } } : s)),
-            // The 1k field stays: the table is already drawn.
+            // The first field stays: the table is already drawn.
             () => undefined,
         );
         return () => {
             live = false;
         };
-    }, [sharpen]);
+    }, [sharpen, tier]);
     // A lost GL context (driver reset, GPU memory pressure) falls back to the still and the text. The event does not
     // bubble, so it is caught on its way down; a canvas already taken out of the page (unmount) does not count.
     useEffect(() => {

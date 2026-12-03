@@ -457,12 +457,12 @@ describe('App', () => {
         release({ days: DAYS, sources: SOURCES });
         await settle();
         expect(screen.getByTestId('card')).toBeTruthy();
-        expect(loads.all).toEqual(['height-1k.png']);
+        expect(loads.all).toEqual(['height-512.png']);
     });
 
-    it('the high tier starts from the 1k heightmap and swaps in the 2k one after the first frame', async () => {
+    it('the high tier starts from the 512 heightmap and swaps in the 2k one after the first frame', async () => {
         await mount('?day=1&step=1', 'high');
-        expect(loads.all).toEqual(['height-1k.png']);
+        expect(loads.all).toEqual(['height-512.png']);
         expect(loads.fields).toEqual([]);
         sceneDrawn();
         await settle();
@@ -470,12 +470,14 @@ describe('App', () => {
         expect(sceneFields.at(-1)).toEqual({ file: 'height-2k.png' });
     });
 
-    it('the low tier never loads the 2k heightmap', async () => {
+    it('the low tier starts from the 512 heightmap, swaps in the 1k one after the first frame and never loads the 2k', async () => {
         await mount('?day=1&step=1', 'low');
+        expect(loads.fields).toEqual([]);
         sceneDrawn();
         await settle();
-        expect(loads.all).toEqual(['height-1k.png']);
-        expect(loads.fields).toEqual([]);
+        expect(loads.all).toEqual(['height-512.png']);
+        expect(loads.fields).toEqual(['height-1k.png']);
+        expect(sceneFields.at(-1)).toEqual({ file: 'height-1k.png' });
     });
 
     it('a frame-rate drop to low keeps the probed asset tier, so the terrain and the washes are not rebuilt', async () => {
