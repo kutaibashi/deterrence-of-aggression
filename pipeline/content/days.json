@@ -157,7 +157,7 @@
   {
     "day": 4, "date": "2024-11-30", "weekdayAr": "السبت",
     "headlineAr": "من مطار النيرب إلى خان شيخون",
-    "narrativeAr": "تحرّر مطار النيرب صباحاً، ثم توالت مدن ريف إدلب الجنوبي: معرة النعمان وكفرنبل وخان شيخون. ومساءً أُعلنت السيطرة على مطار حلب الدولي، فيما انتشرت قسد في نبل والزهراء ودير حافر.",
+    "narrativeAr": "تحرّر مطار النيرب صباحاً، ثم توالت مدن ريف إدلب الجنوبي: معرة النعمان وكفرنبل وخان شيخون. ومساءً أُعلنت السيطرة على مطار حلب الدولي، ودخلت الفصائل بلدتي نبل والزهراء، فيما انتشرت قسد في دير حافر.",
     "quote": { "textAr": "كانت رقعة العمليات قد اتسعت بصورة كبيرة مقارنة بالأيام السابقة.", "source": "series-d4" },
     "stats": [{ "labelAr": "كم² دخلت السيطرة", "value": 3985 }],
     "steps": [
@@ -185,6 +185,14 @@
         "places": [{ "nameAr": "معرة النعمان", "lat": 35.648, "lon": 36.675, "actor": "liberated", "kind": "city", "radiusKm": 6, "how": "fought", "sources": ["stv-maara-1130", "stv-live-1130"] }],
         "arrows": [{ "from": [36.72, 35.78], "to": [36.68, 35.66] }],
         "sources": ["series-d4", "wp-ar-offensive"] },
+      { "id": "d4s9", "time": "14:48", "labelAr": "تحرير بلدتي نبل والزهراء في ريف حلب الشمالي",
+        "places": [
+          { "nameAr": "نبل", "lat": 36.375, "lon": 36.994, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought", "sources": ["stv-live-1130", "shaam-1130"] },
+          { "nameAr": "الزهراء", "lat": 36.359, "lon": 37.011, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought", "sources": ["stv-live-1130", "shaam-1130"] }
+        ],
+        "flips": [{ "lat": 36.46, "lon": 37.033, "radiusKm": 3, "from": "regime", "actor": "sdf" }],
+        "arrows": [], "sources": ["wp-offensives"],
+        "disputed": "يقول المرصد السوري وغيره إن قسد انتشرت في البلدتين ظهر 30 تشرين الثاني بعد انسحاب قوات النظام السابق، بينما يذكر تلفزيون سوريا أن الفصائل أخذتهما من قوات النظام السابق مباشرة." },
       { "id": "d4s4", "time": "15:20", "labelAr": "تحرير مدينة كفرنبل",
         "places": [{ "nameAr": "كفرنبل", "lat": 35.613, "lon": 36.562, "actor": "liberated", "kind": "city", "radiusKm": 5, "how": "withdrawal", "sources": ["stv-maara-1130", "stv-live-1130"] }],
         "arrows": [], "sources": ["series-d4"] },
@@ -200,7 +208,7 @@
         ],
         "arrows": [{ "from": [36.65, 35.43], "to": [36.66, 35.36] }],
         "sources": ["series-d4", "wp-ar-offensive"] },
-      { "id": "d4s7", "time": "16:58", "labelAr": "إعلان السيطرة على مطار حلب الدولي",
+      { "id": "d4s7", "time": "17:01", "labelAr": "إعلان السيطرة على مطار حلب الدولي",
         "places": [
           { "nameAr": "مطار حلب الدولي", "lat": 36.174, "lon": 37.229, "actor": "liberated", "kind": "airport", "radiusKm": 3, "how": "entered" },
           { "nameAr": "تادف", "lat": 36.346, "lon": 37.531, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought", "sources": ["stv-live-1130", "wp-dawn"] },
@@ -208,11 +216,9 @@
         ],
         "arrows": [{ "from": [37.3, 36.25], "to": [37.5, 36.33] }],
         "sources": ["series-d4", "wp-offensives", "wp-dawn"] },
-      { "id": "d4s8", "time": null, "labelAr": "قسد تنتشر في نبل والزهراء ودير حافر بعد انسحاب النظام السابق",
+      { "id": "d4s8", "time": null, "labelAr": "قسد تنتشر في دير حافر بعد انسحاب قوات النظام السابق",
         "places": [
-          { "nameAr": "نبل", "lat": 36.375, "lon": 36.994, "actor": "sdf", "kind": "town", "radiusKm": 3, "how": "withdrawal" },
-          { "nameAr": "الزهراء", "lat": 36.359, "lon": 37.011, "actor": "sdf", "kind": "town", "radiusKm": 3, "how": "withdrawal" },
-          { "nameAr": "دير حافر", "lat": 36.157, "lon": 37.708, "actor": "sdf", "kind": "town", "radiusKm": 8, "how": "withdrawal" }
+          { "nameAr": "دير حافر", "lat": 36.157, "lon": 37.708, "actor": "sdf", "kind": "town", "radiusKm": 8, "how": "withdrawal", "sources": ["almodon-1130"] }
         ],
         "arrows": [], "sources": ["wp-offensives"] }
     ]

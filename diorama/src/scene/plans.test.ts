@@ -89,7 +89,8 @@ describe('positionSlots', () => {
     });
     // Owner, 2026-12-03 (design 6.1 item 10): a captured base plays its fall in full, then makes way for its flag.
     it('a captured base stands in full on the step it falls, fades on the next, and is only its flag after', () => {
-        for (let i = 1; i <= 53; i++) {
+        const total = days.flatMap((d) => d.steps).length;
+        for (let i = 1; i <= total; i++) {
             const prev = new Map(slotsAt(i - 1).map((s) => [s.id, s]));
             for (const s of slotsAt(i)) {
                 const p = prev.get(s.id);
@@ -107,7 +108,7 @@ describe('positionSlots', () => {
             }
         }
         // By the last step every captured base is gone or fading; on the memorial each captured one is its flag only.
-        const memorial = positionSlots({ days, index: 53, actions: [], meta, control, reduced: false, live: false });
+        const memorial = positionSlots({ days, index: total, actions: [], meta, control, reduced: false, live: false });
         expect(memorial.length).toBeGreaterThan(5);
         expect(memorial.filter((s) => s.after?.lit === false).every((s) => s.retire === 'gone')).toBe(true);
     });

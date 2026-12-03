@@ -135,8 +135,8 @@ afterEach(() => {
 });
 
 describe('the data', () => {
-    it('has the 53 steps the brief names', () => {
-        expect(STEPS.length).toBe(53);
+    it('has the 54 steps: the brief names 53, and Nubl and al-Zahraa split out of d4s8', () => {
+        expect(STEPS.length).toBe(54);
     });
 });
 
@@ -196,9 +196,9 @@ describe('PaperCard', () => {
 });
 
 describe('TextRecord', () => {
-    it('lists every one of the 53 steps', () => {
+    it('lists every one of the 54 steps', () => {
         render(<TextRecord days={DAYS} sources={SOURCES} visible />);
-        expect(screen.getByTestId('text-record').querySelectorAll('[data-step-id]').length).toBe(53);
+        expect(screen.getByTestId('text-record').querySelectorAll('[data-step-id]').length).toBe(54);
     });
 });
 
@@ -301,7 +301,7 @@ describe('App', () => {
     it('lists all steps as text, visually hidden while the table runs', async () => {
         await mount('?day=1&step=1');
         const record = screen.getByTestId('text-record');
-        expect(record.querySelectorAll('[data-step-id]').length).toBe(53);
+        expect(record.querySelectorAll('[data-step-id]').length).toBe(54);
         expect(record.classList.contains('sr-only')).toBe(true);
     });
 

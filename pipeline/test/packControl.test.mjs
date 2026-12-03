@@ -34,7 +34,7 @@ test('the shipped control.json is packed and small', () => {
     const body = readFileSync(fileURLToPath(new URL('../../diorama/public/data/control.json', import.meta.url)), 'utf8');
     const packed = JSON.parse(body);
     const control = unpackControl(packed);
-    assert.equal(Object.keys(control).length, 49);
+    assert.equal(Object.keys(control).length, 50);
     assert.deepEqual(packControl(control), packed);
     assert.ok(body.length < 120 * 1024, `control.json ${body.length} bytes`);
     assert.ok(gzipSync(body).length < 40 * 1024);
