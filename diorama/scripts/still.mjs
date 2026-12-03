@@ -57,8 +57,9 @@ try {
         const context = await browser.newContext({ viewport: { width: s.width, height: s.height }, deviceScaleFactor: s.scale, isMobile: s.mobile, hasTouch: s.mobile });
         const page = await context.newPage();
         await page.goto(`${base}?day=1&step=1&hud=0&opening=hold&${s.query}`, { waitUntil: 'load' });
-        // ?hud=0 hides the interface, but the phone layout's grid rule wins over it: hide it outright.
-        await page.addStyleTag({ content: '.hud { display: none !important; }' });
+        // ?hud=0 hides the interface, but the phone layout's grid rule wins over it: hide it outright. The name tabs stay
+        // out of the picture too: the live ones (at this screen's size) fade in with the canvas, with no doubles.
+        await page.addStyleTag({ content: '.hud, .tab-layer { display: none !important; }' });
         await page.waitForFunction(() => document.body.dataset.sceneReady === '1' && document.body.dataset.fieldSharp === '1' && !!document.body.dataset.room, null, { timeout: 90000 });
         // The miniatures, the loading picture's own fade and the baked shadows settle.
         await page.waitForFunction(() => !document.querySelector('.loading-still'), null, { timeout: 20000 });
