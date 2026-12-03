@@ -84,3 +84,60 @@ test('an arrow needs from and to as [lon, lat] inside Syria, and a known kind', 
     assert.match(errs, /arrow 1: from outside Syria/);
     assert.match(errs, /arrow 2: from missing/);
 });
+
+const withPlace = (over) => {
+    const d = days();
+    Object.assign(d[0].steps[0].places[0], over);
+    return d;
+};
+const withEvents = (events) => {
+    const d = days();
+    d[0].steps[0].events = events;
+    return d;
+};
+const event = (over = {}) => ({ kind: 'airstrike', by: 'regime', lat: 36.2, lon: 36.9, nameAr: 'قبتان الجبل', sources: ['series-d1'], ...over });
+
+test('rejects unknown how', () => {
+    const errs = validate(withPlace({ how: 'stormed' }), sources).join('\n');
+    assert.match(errs, /d1s1.*how/);
+});
+
+test('accepts how on a captured place', () => {
+    for (const how of ['fought', 'withdrawal', 'entered']) assert.deepEqual(validate(withPlace({ how }), sources), []);
+});
+
+test('rejects how on a capture:false place', () => {
+    const errs = validate(withPlace({ how: 'fought', capture: false }), sources).join('\n');
+    assert.match(errs, /d1s1.*how.*capture/);
+});
+
+test('rejects quiet other than true', () => {
+    assert.deepEqual(validate(withPlace({ quiet: true }), sources), []);
+    for (const quiet of [false, 'true', 1]) assert.match(validate(withPlace({ quiet }), sources).join('\n'), /d1s1.*quiet/);
+});
+
+test('accepts a well-formed event', () => {
+    assert.deepEqual(validate(withEvents([event(), event({ kind: 'drone', by: 'liberated' })]), sources), []);
+});
+
+test('rejects an event without sources', () => {
+    assert.match(validate(withEvents([event({ sources: [] })]), sources).join('\n'), /d1s1 event 1.*no sources/);
+    assert.match(validate(withEvents([event({ sources: undefined })]), sources).join('\n'), /event 1.*no sources/);
+});
+
+test('rejects an event citing an unknown source id', () => {
+    assert.match(validate(withEvents([event({ sources: ['nope'] })]), sources).join('\n'), /event 1: unknown source "nope"/);
+});
+
+test('rejects an event outside lat 32-37.5 / lon 35.5-42.5', () => {
+    assert.match(validate(withEvents([event({ lat: 31.9 })]), sources).join('\n'), /event 1.*outside/);
+    assert.match(validate(withEvents([event({ lon: 42.6 })]), sources).join('\n'), /event 1.*outside/);
+    assert.deepEqual(validate(withEvents([event({ lat: 37.5, lon: 35.5 })]), sources), []);
+});
+
+test('rejects an event with unknown kind, by or Latin nameAr', () => {
+    const errs = validate(withEvents([event({ kind: 'missile', by: 'sdf', nameAr: 'Aleppo' })]), sources).join('\n');
+    assert.match(errs, /event 1: kind "missile"/);
+    assert.match(errs, /event 1: by "sdf"/);
+    assert.match(errs, /Latin/);
+});

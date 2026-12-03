@@ -6,6 +6,10 @@ export const KINDS = ['city', 'town', 'base', 'airport', 'crossing', 'road', 'ar
 export const ARROW_KINDS = ['strike'];
 const BBOX = { minLat: 32.3, maxLat: 37.4, minLon: 35.6, maxLon: 42.4 };
 const LATIN = /[A-Za-z]/;
+export const HOW = ['fought', 'withdrawal', 'entered'];
+export const EVENT_KINDS = ['airstrike', 'shelling', 'drone'];
+export const EVENT_BY = ['regime', 'russia', 'liberated'];
+const EVENT_BOX = { minLat: 32, maxLat: 37.5, minLon: 35.5, maxLon: 42.5 };
 
 function arabicOnly(text, where, errs) {
     if (typeof text !== 'string') return;
@@ -50,10 +54,26 @@ export function validate(days, sources) {
                     else if (!(v[1] >= BBOX.minLat && v[1] <= BBOX.maxLat && v[0] >= BBOX.minLon && v[0] <= BBOX.maxLon)) errs.push(`${where}: ${end} outside Syria [${v}]`);
                 }
             });
+            (step.events ?? []).forEach((e, i) => {
+                const where = `step ${step.id} event ${i + 1}`;
+                if (!EVENT_KINDS.includes(e.kind)) errs.push(`${where}: kind "${e.kind}"`);
+                if (!EVENT_BY.includes(e.by)) errs.push(`${where}: by "${e.by}"`);
+                if (!(e.lat >= EVENT_BOX.minLat && e.lat <= EVENT_BOX.maxLat && e.lon >= EVENT_BOX.minLon && e.lon <= EVENT_BOX.maxLon)) {
+                    errs.push(`${where}: outside Syria (${e.lat}, ${e.lon})`);
+                }
+                arabicOnly(e.nameAr, `${where} name`, errs);
+                if (!e.sources?.length) errs.push(`${where}: no sources`);
+                for (const s of e.sources ?? []) if (!sourceIds.has(s)) errs.push(`${where}: unknown source "${s}"`);
+            });
             for (const p of step.places ?? []) {
                 arabicOnly(p.nameAr, `step ${step.id} place`, errs);
                 if (!ACTORS.includes(p.actor)) errs.push(`step ${step.id} ${p.nameAr}: actor "${p.actor}"`);
                 if (!KINDS.includes(p.kind)) errs.push(`step ${step.id} ${p.nameAr}: kind "${p.kind}"`);
+                if (p.how !== undefined) {
+                    if (!HOW.includes(p.how)) errs.push(`step ${step.id} ${p.nameAr}: how "${p.how}"`);
+                    else if (p.capture === false) errs.push(`step ${step.id} ${p.nameAr}: how on a place that is not a capture`);
+                }
+                if (p.quiet !== undefined && p.quiet !== true) errs.push(`step ${step.id} ${p.nameAr}: quiet must be true`);
                 if (!(p.lat >= BBOX.minLat && p.lat <= BBOX.maxLat && p.lon >= BBOX.minLon && p.lon <= BBOX.maxLon)) {
                     errs.push(`step ${step.id} ${p.nameAr}: outside Syria (${p.lat}, ${p.lon})`);
                 }
