@@ -7,14 +7,12 @@ export default defineConfig({
     build: {
         rolldownOptions: {
             output: {
-                // The scene's code in three chunks fetched side by side after the text: three itself, R3F with drei's
-                // loaders, and the scene. The high tier's post effects are a fourth (TableScene's lazy PostFx).
+                // The scene's code in two chunks fetched side by side after the text: three itself (no dependencies of
+                // its own), then R3F, drei's loaders and the scene. The high tier's post effects are a third
+                // (TableScene's lazy PostFx). Grouping R3F too pulls react-dom out of the page shell, and grouping it
+                // without its dependencies breaks the chunks' start-up order: leave it with the scene.
                 codeSplitting: {
-                    includeDependenciesRecursively: false,
-                    groups: [
-                        { name: 'three', test: /node_modules[\\/]three[\\/]/ },
-                        { name: 'r3f', test: /node_modules[\\/](@react-three[\\/](fiber|drei)|three-stdlib|its-fine|react-use-measure|zustand|suspend-react)[\\/]/ },
-                    ],
+                    groups: [{ name: 'three', test: /node_modules[\\/]three[\\/]/ }],
                 },
             },
         },
