@@ -131,9 +131,11 @@ try {
         await page.waitForTimeout(1500);
         // City and base tabs: centred on their anchor, and no visible tab overlapping another.
         const tabs = await page.evaluate(() => {
-            const out = { misaligned: [], overlaps: [], visible: 0, hidden: 0 };
+            const out = { misaligned: [], overlaps: [], visible: 0, hidden: 0, pushed: 0 };
             const rects = [];
             for (const el of document.querySelectorAll('.city-tab')) {
+                // Off screen, drei's Html takes the tab out of the page (display: none): nothing to check.
+                if (el.offsetParent === null) continue;
                 if (getComputedStyle(el).visibility === 'hidden') {
                     out.hidden++;
                     continue;
@@ -141,9 +143,14 @@ try {
                 out.visible++;
                 const r = el.getBoundingClientRect();
                 const a = el.parentElement.getBoundingClientRect();
-                // A city tab stands on its pin head; a base's tab hangs under its pad's corner (Flags.tsx).
+                // A city tab stands on its pin head; a base's tab hangs under its pad's corner (Flags.tsx). The
+                // declutter may push a tab off a model (a city's up, a base's down, or sideways): data-dx / data-dy.
                 const hangs = el.classList.contains('city-tab--base');
-                if (Math.abs((r.left + r.right) / 2 - a.left) > 1.5 || (hangs ? r.top < a.top - 0.5 : r.bottom > a.top + 0.5)) out.misaligned.push(el.textContent);
+                const dx = Number(el.dataset.dx ?? 0);
+                const dy = Number(el.dataset.dy ?? 0);
+                if (dx || dy) out.pushed++;
+                if (Math.abs((r.left + r.right) / 2 - dx - a.left) > 1.5 || (hangs ? r.top - dy < a.top - 0.5 : r.bottom - dy > a.top + 0.5)) out.misaligned.push(el.textContent);
+                if (hangs ? dy < 0 : dy > 0) out.misaligned.push(`${el.textContent} (pushed the wrong way)`);
                 for (const [name, q] of rects) if (r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top) out.overlaps.push(`${el.textContent}/${name}`);
                 rects.push([el.textContent, r]);
             }
@@ -158,7 +165,7 @@ try {
         const png = await page.screenshot({ path: file, fullPage: fallback });
         const b = brightness(png);
         const black = !fallback && b.lit < 0.08;
-        console.log(`${shot.name}: ${file}  lit ${(b.lit * 100).toFixed(1)}%  mean ${b.mean.toFixed(1)}  tabs ${tabs.visible} shown / ${tabs.hidden} decluttered  wash paint ${washMs} ms, ${washPaints} painted incl. prewarm  renderer ${renderer}`);
+        console.log(`${shot.name}: ${file}  lit ${(b.lit * 100).toFixed(1)}%  mean ${b.mean.toFixed(1)}  tabs ${tabs.visible} shown (${tabs.pushed} pushed off models) / ${tabs.hidden} decluttered  wash paint ${washMs} ms, ${washPaints} painted incl. prewarm  renderer ${renderer}`);
         if (black) errors.push(`canvas looks black (${(b.lit * 100).toFixed(1)}% lit pixels)`);
         for (const e of errors) problems.push(`${shot.name}: ${e}`);
         await context.close();

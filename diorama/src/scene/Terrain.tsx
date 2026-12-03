@@ -17,11 +17,12 @@ import {
     SRGBColorSpace,
     type Group,
     type Texture,
-    type Vector3,
+    Vector3,
 } from 'three';
 import type { Basemap, HeightField, TerrainMeta } from '../data/types';
 import { heightAt, toWorld, VERTICAL_EXAGGERATION, WORLD_WIDTH } from '../geo/world';
 import { clampSea, paintBase, paintRegions, waterMasks } from './basePaint';
+import { placeLabels, screenBox, type Box, type LabelIn, type Obstacle } from './labels';
 import { PALETTE } from './palette';
 import type { Tier } from './Room';
 import { PIN_FULL_AT, pinScale } from './pinScale';
@@ -195,41 +196,78 @@ const PIN_HEIGHT = 2.6;
 const NARROW = 600;
 
 /**
- * Other tabs that join the cities' declutter (the bases' name tabs, Flags.tsx), each with its rank: a higher rank
- * than any city's, so city tabs always win.
+ * Other tabs that join the cities' declutter (the bases' name tabs, Flags.tsx), each with its rank (higher than any
+ * city's, so city tabs always win) and the position it names. They hang under their anchor, so they are pushed down.
  */
-export const extraTabs = new Map<HTMLElement, number>();
+export const extraTabs = new Map<HTMLElement, { rank: number; owner: string }>();
 
 /**
- * Hides any tab that overlaps a tab already placed, placing by rank (capitals first, the bases' tabs last), so no name
- * ever sits hidden under another. Runs every few frames, so it follows camera moves.
+ * The positions' models as the declutter keeps names off them (Flags.tsx writes it when the pads move): each a box
+ * on the table, as its eight world corners; `host` marks the pad a base's own name tab hangs from.
+ */
+export const modelFootprints: { current: { owner: string; host?: boolean; corners: [number, number, number][] }[] } = { current: [] };
+
+const _p = new Vector3();
+
+/**
+ * Places the tabs by rank (capitals first, the bases' tabs last) so no name sits under another or on a model (the
+ * positions' pads, guard tanks and guns, gate sentries; labels.placeLabels): a tab that would is pushed a little its
+ * own way (a city's up, a base's down) or sideways, or hidden when that is not enough. Runs every few frames, so it
+ * follows camera moves. The move is written into the tab's data-dx / data-dy too (scripts/shot.mjs checks them).
  */
 function useTabDeclutter(tabs: React.RefObject<(HTMLSpanElement | null)[]>, ranks: number[]) {
     const frame = useRef(0);
-    const order = useRef<{ el: HTMLElement; rank: number; i: number }[]>([]);
-    const placed = useRef<DOMRect[]>([]);
+    const camera = useThree((s) => s.camera);
+    const gl = useThree((s) => s.gl);
     useFrame(() => {
         if (frame.current++ % 10 !== 0) return;
         const els = tabs.current;
-        const list = order.current;
-        list.length = 0;
+        const list: { el: HTMLElement; label: LabelIn }[] = [];
+        const measure = (el: HTMLElement): Box => {
+            const r = el.getBoundingClientRect();
+            const dx = Number(el.dataset.dx ?? 0);
+            const dy = Number(el.dataset.dy ?? 0);
+            return { left: r.left - dx, right: r.right - dx, top: r.top - dy, bottom: r.bottom - dy };
+        };
+        // drei's Html hides a tab off screen or behind the camera (display: none, a 0x0 box at the origin): it is not
+        // placed, and loses any old push so it comes back clean.
+        const shown = (el: HTMLElement) => {
+            if (el.offsetParent !== null) return true;
+            el.style.transform = '';
+            el.dataset.dx = '0';
+            el.dataset.dy = '0';
+            return false;
+        };
         ranks.forEach((rank, i) => {
             const el = els[i];
-            if (el) list.push({ el, rank, i });
+            if (el && shown(el)) list.push({ el, label: { box: measure(el), rank, push: -1 } });
         });
-        let i = ranks.length;
-        for (const [el, rank] of extraTabs) list.push({ el, rank, i: i++ });
-        list.sort((a, b) => a.rank - b.rank || a.i - b.i);
-        const done = placed.current;
-        done.length = 0;
-        for (const { el } of list) {
-            el.style.visibility = 'visible';
-            const r = el.getBoundingClientRect();
-            const pad = 2;
-            const hit = done.some((p) => r.left < p.right + pad && r.right > p.left - pad && r.top < p.bottom + pad && r.bottom > p.top - pad);
-            if (hit) el.style.visibility = 'hidden';
-            else done.push(r);
-        }
+        for (const [el, { rank, owner }] of extraTabs) if (shown(el)) list.push({ el, label: { box: measure(el), rank, push: 1, owner } });
+        const view = gl.domElement.getBoundingClientRect();
+        const obstacles: Obstacle[] = modelFootprints.current.map((m) =>
+            ({
+                owner: m.owner,
+                host: m.host,
+                box: screenBox(
+                    m.corners.map(([x, y, z]) => {
+                        _p.set(x, y, z).project(camera);
+                        return [view.left + ((_p.x + 1) / 2) * view.width, view.top + ((1 - _p.y) / 2) * view.height];
+                    }),
+                ),
+            }),
+        );
+        const places = placeLabels(
+            list.map((l) => l.label),
+            obstacles,
+        );
+        list.forEach(({ el }, i) => {
+            const { visible, dx, dy } = places[i];
+            el.style.visibility = visible ? 'visible' : 'hidden';
+            const moved = visible && (dx !== 0 || dy !== 0);
+            el.style.transform = moved ? `translate(calc(-50% + ${dx}px), ${dy}px)` : '';
+            el.dataset.dx = String(moved ? dx : 0);
+            el.dataset.dy = String(moved ? dy : 0);
+        });
     });
 }
 
