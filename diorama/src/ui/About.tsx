@@ -115,7 +115,7 @@ export function About({ sources, open, onClose }: { sources: Source[]; open: boo
                 <a href="https://polyhaven.com/a/black_walnut_veneer_02" {...ext}>
                     <bdi>Poly Haven</bdi>
                 </a>{' '}
-                (<bdi>CC0</bdi>). الخطوط: <bdi>Reem Kufi</bdi> و<bdi>Noto Naskh Arabic</bdi> و<bdi>Saira Stencil One</bdi>، كلّها برخصة <bdi>SIL OFL 1.1</bdi>.
+                (<bdi>CC0</bdi>). الخطوط: <bdi>Noto Kufi Arabic</bdi> و<bdi>Almarai</bdi>، كلاهما برخصة <bdi>SIL OFL 1.1</bdi>.
             </p>
         </div>
     );

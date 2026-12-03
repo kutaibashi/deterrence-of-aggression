@@ -1,4 +1,4 @@
-/* The Arabic interface over the table (spec 5.4, 5.5): parchment card, brass plate, stencil numerals, dark field
+/* The Arabic interface over the table (spec 5.4, 5.5): parchment card, brass plate, Kufi numerals, dark field
    panels. Right to left, Western digits, no letter-spacing on Arabic, text-align: start. Text contrast >= 4.5:1:
    the brass gradient never goes darker than #a8853f under text (engraved ink #1c1307 gives 5.3:1 at its darkest). */
 
@@ -16,9 +16,9 @@
     --brass-hi: #e2c57f;
     --focus-in: #1c1307;
     --focus-out: #f4d58d;
-    --font-text: 'Diorama Naskh', 'Noto Naskh Arabic', serif;
-    --font-display: 'Diorama Kufi', 'Diorama Naskh', sans-serif;
-    --font-num: 'Diorama Stencil', 'Diorama Naskh', sans-serif;
+    --font-text: 'Diorama Text', 'Almarai', 'Noto Sans Arabic', sans-serif;
+    --font-display: 'Diorama Display', 'Noto Kufi Arabic', 'Diorama Text', sans-serif;
+    --font-num: 'Diorama Display', 'Noto Kufi Arabic', 'Diorama Text', sans-serif;
 }
 
 .page {
@@ -773,10 +773,10 @@
     }
 }
 
-/* On the plate the words around the numerals stay in the display face. */
+/* On the plate and the memorial the numerals use the display face's own digits. */
 .plate .num,
 .memorial .num {
-    font-family: 'Diorama Stencil', var(--font-display);
+    font-family: var(--font-num);
 }
 
 .plate__hour--text {
