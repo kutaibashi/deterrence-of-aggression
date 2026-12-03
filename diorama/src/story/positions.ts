@@ -63,21 +63,54 @@ function km(lon1: number, lat1: number, lon2: number, lat2: number): number {
 function inRing(lon: number, lat: number, ring: number[][]): boolean {
     let inside = false;
     for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-        const [xi, yi] = ring[i];
-        const [xj, yj] = ring[j];
-        if (yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+        const pi = ring[i];
+        const pj = ring[j];
+        const yi = pi[1];
+        const yj = pj[1];
+        if (yi > lat !== yj > lat && lon < ((pj[0] - pi[0]) * (lat - yi)) / (yj - yi) + pi[0]) inside = !inside;
     }
     return inside;
 }
 
-function inMulti(lon: number, lat: number, mp: MultiPolygon | undefined): boolean {
-    return !!mp?.some((poly) => poly.length > 0 && inRing(lon, lat, poly[0]) && !poly.slice(1).some((hole) => inRing(lon, lat, hole)));
+/** Bounding box [west, south, east, north] of each outer ring, so a point far from a polygon skips its edges. */
+const boxes = new WeakMap<number[][], [number, number, number, number]>();
+function boxOf(ring: number[][]): [number, number, number, number] {
+    let b = boxes.get(ring);
+    if (!b) {
+        b = [Infinity, Infinity, -Infinity, -Infinity];
+        for (const [x, y] of ring) {
+            if (x < b[0]) b[0] = x;
+            if (y < b[1]) b[1] = y;
+            if (x > b[2]) b[2] = x;
+            if (y > b[3]) b[3] = y;
+        }
+        boxes.set(ring, b);
+    }
+    return b;
+}
+
+export function inMulti(lon: number, lat: number, mp: MultiPolygon | undefined): boolean {
+    if (!mp) return false;
+    for (const poly of mp) {
+        if (poly.length === 0) continue;
+        const b = boxOf(poly[0]);
+        if (lon < b[0] || lon > b[2] || lat < b[1] || lat > b[3]) continue;
+        if (!inRing(lon, lat, poly[0])) continue;
+        let hole = false;
+        for (let h = 1; h < poly.length && !hole; h++) hole = inRing(lon, lat, poly[h]);
+        if (!hole) return true;
+    }
+    return false;
 }
 
 /** Who holds a point in a control snapshot (null outside every area). Minor holders are tested before the regime. */
 export function snapshotHolder(snapshot: Snapshot | undefined): HolderAt {
     const order: Actor[] = ['sdf', 'sfa', 'isis', 'idf', 'liberated', 'regime'];
-    return (lon, lat) => order.find((a) => inMulti(lon, lat, snapshot?.[a])) ?? null;
+    const layers = order.map((a) => [a, snapshot?.[a]] as const).filter(([, mp]) => mp && mp.length);
+    return (lon, lat) => {
+        for (const [a, mp] of layers) if (inMulti(lon, lat, mp)) return a;
+        return null;
+    };
 }
 
 const timelines = new WeakMap<GeoDay[], Map<HolderAt | undefined, Map<ControlFile | undefined, PositionEntry[]>>>();

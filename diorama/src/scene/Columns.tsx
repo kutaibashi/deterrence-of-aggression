@@ -16,9 +16,16 @@ export interface ColumnPlan {
     models: ModelName[];
     at: number;
     dur: number;
+    /** Where on the path the leader sets off (the path before it is the tail where the rest wait); default 0. */
+    start?: number;
+    /** A local rising: hidden until then, it does not drive. */
+    appearAt?: number;
+    /** Centre-to-centre distance between units; default UNIT_SPACING. */
+    spacing?: number;
 }
 
 const CAPACITY = 40;
+const APPEAR_MS = 500;
 /** Half length and half width of each vehicle (blender/README.md), for the ground tilt and the blob. */
 export const VEHICLE_SIZE: Partial<Record<ModelName, [number, number]>> = {
     motorcycle: [0.127, 0.048],
@@ -35,7 +42,7 @@ const tintFor = (actor: Actor) => factionTint((actor === 'isis' ? 'regime' : act
 
 /** Where unit `i` of a column is at clock `t` (path distance and direction), written into `out` when given. */
 export function unitPose(c: ColumnPlan, i: number, t: number, out: Pose2 = { x: 0, z: 0, dx: 0, dz: 0 }): Pose2 {
-    return alongInto(c.path, unitDistance(c.path, i, leaderProgress(t, c.at, c.dur)), out);
+    return alongInto(c.path, unitDistance(c.path, i, leaderProgress(t, c.at, c.dur), c.start, c.spacing), out);
 }
 
 export function Columns({ columns, ground, lod, clock }: { columns: ColumnPlan[]; ground: Ground; lod: 0 | 1; clock: RefObject<number> }) {
@@ -56,7 +63,7 @@ export function Columns({ columns, ground, lod, clock }: { columns: ColumnPlan[]
             blob: new Matrix4(),
             pose: { x: 0, z: 0, dx: 0, dz: 0 },
             counts: Object.fromEntries(VEHICLES.map((v) => [v, 0])) as Record<string, number>,
-            unitOpts: { reach: 0 },
+            unitOpts: { reach: 0, scale: 1 },
             blobOpts: { reach: 0, lift: 0.012, scaleXZ: [0, 0] as [number, number] },
         }),
         [],
@@ -68,6 +75,10 @@ export function Columns({ columns, ground, lod, clock }: { columns: ColumnPlan[]
         for (const name of VEHICLES) counts[name] = 0;
         let nBlob = 0;
         for (const c of columns) {
+            if (c.appearAt != null && t < c.appearAt) continue;
+            // A local rising grows in over APPEAR_MS where it stands.
+            const k = c.appearAt != null ? Math.min((t - c.appearAt) / APPEAR_MS, 1) : 1;
+            unitOpts.scale = Math.max(k * k * (3 - 2 * k), 0.001);
             const tint = tintFor(c.actor);
             for (let i = 0; i < c.models.length; i++) {
                 const model = c.models[i];

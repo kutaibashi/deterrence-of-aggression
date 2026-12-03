@@ -102,9 +102,14 @@ export function alongInto(path: Path2, s: number, out: Pose2): Pose2 {
     return out;
 }
 
-/** Distance along the path of unit `i` when the leader has covered `progress` (0..1) of it. */
-export function unitDistance(path: Path2, i: number, progress: number): number {
-    return progress * path.length - i * UNIT_SPACING;
+/**
+ * Distance along the path of unit `i` when the leader has covered `progress` (0..1) of its drive. The leader sets
+ * off at `start` (the path before it is the tail where the units behind it wait); with a tail the units never run
+ * back past the path's first point.
+ */
+export function unitDistance(path: Path2, i: number, progress: number, start = 0, spacing = UNIT_SPACING): number {
+    const d = start + progress * (path.length - start) - i * spacing;
+    return start > 0 ? Math.max(d, 0) : d;
 }
 
 /** Leader progress 0..1: waits at the start until `at`, eases in and out over `dur`, then parks. dur 0 = arrived. */

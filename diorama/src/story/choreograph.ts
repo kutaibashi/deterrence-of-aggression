@@ -1,11 +1,24 @@
 import type { Actor, GeoEvent, GeoPlace, GeoStep, LonLat, Snapshot, TerrainMeta } from '../data/types';
-import { toWorld } from '../geo/world';
+import { metresPerUnit, toWorld } from '../geo/world';
+import { UNIT_SPACING } from '../scene/fleet';
+import { routeColumn, type GroundAt } from './routes';
 
 type Timing = { at: number; dur: number };
 export type Action = Timing &
     (
         | { type: 'camera'; target: [number, number]; distance: number }
-        | { type: 'column'; actor: Actor; path: [number, number][]; units: number }
+        | {
+              type: 'column';
+              actor: Actor;
+              /** Where the leader drives (lon/lat), from its start on its own ground to the target. */
+              path: [number, number][];
+              units: number;
+              /** Behind the start on own ground, leading back from it: where the units behind the leader wait. */
+              tail?: [number, number][];
+              /** A local rising: the column does not drive; it appears at the place at this time (ms). */
+              local?: true;
+              appearAt?: number;
+          }
         | { type: 'drone'; path: [number, number][] }
         | { type: 'tracers'; actor: 'liberated'; along: number[][] }
         | { type: 'burnout'; at_: [number, number] }
@@ -20,6 +33,8 @@ export interface ChoreographOptions {
     reduced: boolean;
     meta: TerrainMeta;
     snapshot?: Snapshot;
+    /** The ground as it stood when the step began (routes.startGround): columns set off from their own side of it. */
+    ground?: GroundAt;
 }
 
 const KM_PER_DEG = 111.32;
@@ -28,6 +43,11 @@ const LEAD_IN_KM = 6;
 const HATCH_RADIUS_KM = 8;
 const ARROW_REACH_KM = 10;
 const MAX_SYNTHESISED = 4;
+
+/** Slots a column fills behind its leader at most: vehicles, motorcycles and a group on foot. */
+const TAIL_SLOTS = 9;
+/** A local rising shows up when its place changes hands. */
+const APPEAR_AT = 3600;
 
 const COLUMN_START = 1200;
 const COLUMN_END = 4200;
@@ -121,14 +141,7 @@ export function choreograph(step: GeoStep, prev: GeoStep | null, opts: Choreogra
             return;
         }
         const stagger = Math.min(i, MAX_STAGGER) * COLUMN_STAGGER;
-        actions.push({
-            type: 'column',
-            actor: arrowActor(step, arrow.to),
-            path,
-            units: hasCity ? 5 : 3,
-            at: COLUMN_START + stagger,
-            dur: opts.reduced ? 0 : COLUMN_END - COLUMN_START - stagger,
-        });
+        actions.push(column(arrowActor(step, arrow.to), path, hasCity ? 5 : 3, stagger, opts, true));
     });
 
     // Capturing places no arrow reaches still need a column driving in.
@@ -141,14 +154,7 @@ export function choreograph(step: GeoStep, prev: GeoStep | null, opts: Choreogra
         synthesised++;
         const i = actions.filter((a) => a.type === 'column').length;
         const stagger = Math.min(i, MAX_STAGGER) * COLUMN_STAGGER;
-        actions.push({
-            type: 'column',
-            actor: p.actor,
-            path: leadIn(step, at) as [number, number][],
-            units: 3,
-            at: COLUMN_START + stagger,
-            dur: opts.reduced ? 0 : COLUMN_END - COLUMN_START - stagger,
-        });
+        actions.push(column(p.actor, leadIn(step, at) as [number, number][], 3, stagger, opts, false));
     }
 
     for (const p of step.places) actions.push(...placeActions(step, p, opts));
@@ -159,6 +165,20 @@ export function choreograph(step: GeoStep, prev: GeoStep | null, opts: Choreogra
 
     if (step.control !== prev?.control) actions.push({ type: 'wash', control: step.control, at: 3800, dur: 1400 });
     return actions;
+}
+
+/**
+ * A column action, routed so it sets off from its own ground when the step's starting ground is known (routes.ts).
+ * A local rising (no own ground near the target) does not drive: it appears, parked, when the place changes hands.
+ */
+function column(actor: Actor, path: [number, number][], units: number, stagger: number, opts: ChoreographOptions, fromData: boolean): Extract<Action, { type: 'column' }> {
+    const at = COLUMN_START + stagger;
+    const dur = opts.reduced ? 0 : COLUMN_END - COLUMN_START - stagger;
+    if (!opts.ground) return { type: 'column', actor, path, units, at, dur };
+    const tailKm = ((TAIL_SLOTS * UNIT_SPACING * metresPerUnit(opts.meta)) / 1000) * 1.1;
+    const r = routeColumn(path, actor, opts.ground, { tailKm, fromData });
+    if (r.local) return { type: 'column', actor, path: r.path, units: Math.min(units, 3), local: true, appearAt: APPEAR_AT, at, dur: 0 };
+    return { type: 'column', actor, path: r.path, units, ...(r.tail.length > 1 ? { tail: r.tail } : {}), at, dur };
 }
 
 /**

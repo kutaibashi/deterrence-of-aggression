@@ -11,6 +11,7 @@ import type { Vector3 } from 'three';
 import type { ControlFile, GeoDay, GeoStep, HeightField, TerrainMeta } from '../data/types';
 import { toWorld } from '../geo/world';
 import { choreograph, type Action } from '../story/choreograph';
+import { startGround } from '../story/routes';
 import { Aircraft, type DronePlan } from './Aircraft';
 import { Columns, type ColumnPlan } from './Columns';
 import { Dust } from './Dust';
@@ -71,10 +72,22 @@ export interface DirectorProps {
     focus?: Vector3;
 }
 
+/** A column action as the scene draws it: its tail (where the rest wait) joined before its drive, in world units. */
+function columnPlan(a: Extract<Action, { type: 'column' }>, models: ColumnPlan['models'], meta: TerrainMeta, slots: ReturnType<typeof positionSlots>): ColumnPlan {
+    const w = (p: [number, number]) => toWorld(p[0], p[1], meta);
+    const drive = haltOutside(a.path.map(w), slots);
+    const tail = (a.tail ?? []).slice(1).reverse().map(w);
+    const path = makePath([...tail, ...drive]);
+    const start = tail.length ? makePath([...tail, drive[0]]).length : 0;
+    return { actor: a.actor, models, at: a.at, dur: a.dur, path, start, ...(a.local ? { appearAt: a.appearAt, spacing: LOCAL_SPACING } : {}) };
+}
+/** A local rising stands parked closer together than a column on the move. */
+const LOCAL_SPACING = 0.55;
+
 export function Director({ days, index, step, prev, day, control, meta, field, tier, assetTier = tier, painter, reduced, paused, freezeAt = null, warm, models = true, focus }: DirectorProps) {
     const actions = useMemo(
-        () => (step ? choreograph(step, prev, { reduced, meta, snapshot: control[step.control] }) : []),
-        [step, prev, reduced, meta, control],
+        () => (step ? choreograph(step, prev, { reduced, meta, snapshot: control[step.control], ground: startGround(days.flatMap((d) => d.steps), index, control) }) : []),
+        [step, prev, reduced, meta, control, days, index],
     );
 
     // ---------- the clock ----------
@@ -142,8 +155,7 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
                 if (a.type !== 'column') return [];
                 const models = columnModels(a.actor, a.units, day, { sna: !!step && SNA_STEPS.has(step.id) });
                 if (!models.length) return [];
-                const pts = haltOutside(a.path.map(([lon, lat]) => toWorld(lon, lat, meta)), slots);
-                return [{ actor: a.actor, models, at: a.at, dur: a.dur, path: makePath(pts) }];
+                return [columnPlan(a, models, meta, slots)];
             }),
         [actions, day, meta, slots, step],
     );
