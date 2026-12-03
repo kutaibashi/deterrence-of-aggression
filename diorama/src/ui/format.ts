@@ -42,7 +42,7 @@ export const publisherName = (publisher: string) => PUBLISHER_AR[publisher] ?? p
 /** Link text for a source: the army series in the first board's citation format; others by their publisher. */
 export function citation(id: string, index: SourceIndex): string {
     const m = /^series-d(\d+)$/.exec(id);
-    if (m) return `سلسلة #هكذا_تحررت_سوريا — الجيش العربي السوري، اليوم ${m[1]}`;
+    if (m) return `الجيش العربي السوري: سلسلة #هكذا_تحررت_سوريا، اليوم ${m[1]}`;
     const s = index[id];
     return s ? publisherName(s.publisher) : id;
 }
