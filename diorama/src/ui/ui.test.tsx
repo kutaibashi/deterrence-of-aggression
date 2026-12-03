@@ -16,14 +16,16 @@ const STEPS = DAYS.flatMap((d) => d.steps);
 /** Every playback the (mocked) table was given, in order. */
 const seen: Playback[] = [];
 /** The table's first-frame callback, and the prewarms it was asked for (resolved by the test). */
-const table: { onReady?: () => void; warms: { key: string; resolve: () => void }[] } = { warms: [] };
+const table: { onReady?: () => void; warms: { key: string; resolve: () => void }[]; throwOnRender?: boolean } = { warms: [] };
 /** The height field of every scene data the table was given, in order. */
 const sceneFields: unknown[] = [];
 /** The tiers of every render of the table: the live one and the asset one, and the frame-rate callback. */
 const sceneTiers: { tier?: string; assetTier?: string }[] = [];
 const fps: { onLowFps?: () => void } = {};
 
-vi.mock('../scene/TableScene', () => ({
+/** The mocked table module; the asset-failure tests swap it out and put it back. */
+function mockTableSceneModule() {
+    return {
     TableScene: ({ playback, onReady, data, tier, assetTier, onLowFps }: { playback: Playback; onReady?: () => void; data: { terrain: { field: unknown } }; tier?: string; assetTier?: string; onLowFps?: () => void }) => {
         seen.push(playback);
         sceneTiers.push({ tier, assetTier });
@@ -35,9 +37,13 @@ vi.mock('../scene/TableScene', () => ({
                 new Promise<void>((resolve) => {
                     table.warms.push({ key, resolve });
                 });
+        // A scene asset that failed to download (a GLB, a texture) throws while rendering.
+        if (table.throwOnRender) throw new Error('asset failed to load');
         return <canvas data-testid="scene" />;
     },
-}));
+    };
+}
+vi.mock('../scene/TableScene', () => mockTableSceneModule());
 
 /** Scene data loads: the heightmap file each loadAll / loadField was asked for (the field carries its file name). */
 const loads = vi.hoisted(() => ({
@@ -118,6 +124,7 @@ beforeEach(() => {
     loads.fields.length = 0;
     table.onReady = undefined;
     table.warms.length = 0;
+    table.throwOnRender = false;
     withWebGL();
 });
 afterEach(() => {
@@ -463,5 +470,89 @@ describe('App', () => {
         expect(sceneTiers.at(-1)).toEqual({ tier: 'high', assetTier: 'high' });
         act(() => fps.onLowFps?.());
         expect(sceneTiers.at(-1)).toEqual({ tier: 'low', assetTier: 'high' });
+    });
+
+    it('a held step gets its full hold after stepping away and back: pause at k, next, prev, play', async () => {
+        vi.useFakeTimers();
+        await mount('?day=1&step=2');
+        fireEvent.click(screen.getByRole('button', { name: 'تشغيل' }));
+        act(() => {
+            vi.advanceTimersByTime(4000);
+        });
+        fireEvent.click(screen.getByRole('button', { name: 'إيقاف مؤقت' }));
+        fireEvent.keyDown(window, { key: 'ArrowLeft' });
+        fireEvent.keyDown(window, { key: 'ArrowRight' });
+        expect(step()).toBe('2');
+        fireEvent.click(screen.getByRole('button', { name: 'تشغيل' }));
+        act(() => {
+            vi.advanceTimersByTime(2100);
+        });
+        expect(step()).toBe('2');
+        act(() => {
+            vi.advanceTimersByTime(4000);
+        });
+        expect(step()).toBe('3');
+    });
+
+    it('Replay from the memorial after a pause at the first step gives that step its full hold', async () => {
+        vi.useFakeTimers();
+        await mount('?day=1&step=1');
+        fireEvent.click(screen.getByRole('button', { name: 'تشغيل' }));
+        act(() => {
+            vi.advanceTimersByTime(4000);
+        });
+        fireEvent.click(screen.getByRole('button', { name: 'إيقاف مؤقت' }));
+        for (let i = 0; i < STEPS.length; i++) fireEvent.keyDown(window, { key: 'ArrowLeft' });
+        expect(screen.getByTestId('memorial')).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: 'أعد المشاهدة من اليوم الأول' }));
+        expect(day()).toBe('1');
+        expect(step()).toBe('1');
+        act(() => {
+            vi.advanceTimersByTime(2100);
+        });
+        expect(step()).toBe('1');
+        act(() => {
+            vi.advanceTimersByTime(4000);
+        });
+        expect(step()).toBe('2');
+    });
+});
+
+describe('a scene asset that fails to load', () => {
+    afterEach(() => {
+        vi.doMock('../scene/TableScene', () => mockTableSceneModule());
+        vi.resetModules();
+    });
+
+    function expectFallback() {
+        expect(screen.queryByTestId('scene')).toBeNull();
+        expect(screen.getByTestId('still')).toBeTruthy();
+        expect(screen.getByTestId('card').textContent).toContain(DAYS[0].steps[0].labelAr);
+        expect(screen.getByTestId('text-record').classList.contains('sr-only')).toBe(false);
+        // Playback still works in text.
+        fireEvent.keyDown(window, { key: 'ArrowLeft' });
+        expect(step()).toBe('2');
+    }
+
+    it('the scene code chunk failing to download switches to the no-WebGL fallback', async () => {
+        vi.resetModules();
+        vi.doMock('../scene/TableScene', () => {
+            throw new Error('Failed to fetch dynamically imported module');
+        });
+        const { App: FreshApp } = await import('../App');
+        const quiet = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+        go('?day=1&step=1');
+        render(<FreshApp tier="low" />);
+        await settle();
+        quiet.mockRestore();
+        expectFallback();
+    });
+
+    it('a child of the scene throwing while rendering (a GLB or texture 404) switches to the same fallback', async () => {
+        table.throwOnRender = true;
+        const quiet = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+        await mount('?day=1&step=1');
+        quiet.mockRestore();
+        expectFallback();
     });
 });

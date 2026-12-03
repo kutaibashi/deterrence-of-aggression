@@ -74,11 +74,15 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
     );
 
     // ---------- the clock ----------
-    const clock = useRef(stepStartClock({ paused, freezeAt }));
+    const clock = useRef(stepStartClock({ paused, freezeAt, mount: true }));
     const pausedRef = useRef(paused);
     pausedRef.current = paused;
+    // The step the clock was last seeded for: the mount seeding is kept (also through a Strict Mode re-run).
+    const seededFor = useRef(index);
     useLayoutEffect(() => {
-        clock.current = stepStartClock({ paused: pausedRef.current, freezeAt });
+        const mount = seededFor.current === index;
+        seededFor.current = index;
+        clock.current = stepStartClock({ paused: pausedRef.current, freezeAt, mount });
     }, [index, freezeAt]);
     useFrame((_, delta) => {
         if (freezeAt != null || paused) return;

@@ -19,6 +19,13 @@ describe('stepStartClock', () => {
         expect(STEP_END_MS).toBeGreaterThanOrEqual(6000);
         expect(stepStartClock({ paused: true, freezeAt: 1500 })).toBe(1500);
     });
+    it('at mount the clock is seeded as not paused: a page that loads in a background tab still plays step 1 from 0', () => {
+        expect(stepStartClock({ paused: true, freezeAt: null, mount: true })).toBe(0);
+        expect(stepStartClock({ paused: false, freezeAt: null, mount: true })).toBe(0);
+        expect(stepStartClock({ paused: true, freezeAt: 1500, mount: true })).toBe(1500);
+        // Only a step change made while paused starts at the end.
+        expect(stepStartClock({ paused: true, freezeAt: null, mount: false })).toBe(STEP_END_MS);
+    });
 });
 
 describe('displayedKey', () => {

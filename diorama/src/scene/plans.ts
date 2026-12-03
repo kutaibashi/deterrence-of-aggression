@@ -16,12 +16,13 @@ export const APPROACH_MS = 1800;
 
 /**
  * Where the step clock starts when the step changes. Playing: from 0. Paused: at the step's end, so stepping by hand
- * while paused shows each step's result (columns at their destination, the wash on the new control). A test freeze
- * (?t=) wins over both.
+ * while paused shows each step's result (columns at their destination, the wash on the new control). At mount the
+ * clock is seeded as not paused: a page that opens in a background tab (paused because hidden) still plays its first
+ * step from 0 once shown. A test freeze (?t=) wins over all of these.
  */
-export function stepStartClock({ paused, freezeAt }: { paused: boolean; freezeAt: number | null }): number {
+export function stepStartClock({ paused, freezeAt, mount = false }: { paused: boolean; freezeAt: number | null; mount?: boolean }): number {
     if (freezeAt != null) return freezeAt;
-    return paused ? STEP_END_MS : 0;
+    return paused && !mount ? STEP_END_MS : 0;
 }
 
 /** The control key on show in a cross-fade: the target once the fade is past half, else the one it came from. */

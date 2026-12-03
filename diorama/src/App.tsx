@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { loadAll, loadField, loadText, type Loaded } from './data/load';
 import type { GeoDay, Source } from './data/types';
 import { indexOf, positionOf } from './playback/playback';
@@ -40,6 +40,24 @@ const query = () => new URLSearchParams(window.location.search);
 const loadSceneCode = () => import('./scene/TableScene');
 const TableScene = lazy(() => loadSceneCode().then((m) => ({ default: m.TableScene })));
 
+/**
+ * Catches a scene that cannot be built: its code chunk, a miniature (useGLTF) or a texture (useTexture) failing to
+ * download throws while rendering. Instead of blanking the page it hands over to the no-WebGL fallback (the still,
+ * the text record, playback in text), the same path a lost WebGL context takes.
+ */
+class SceneBoundary extends Component<{ onFail: () => void; children: ReactNode }, { failed: boolean }> {
+    state = { failed: false };
+    static getDerivedStateFromError() {
+        return { failed: true };
+    }
+    componentDidCatch() {
+        this.props.onFail();
+    }
+    render() {
+        return this.state.failed ? null : this.props.children;
+    }
+}
+
 /** Every tier draws its first frame from the 1k heightmap; the high tier swaps in the 2k one once that frame is up. */
 export const FIRST_HEIGHTMAP = 'height-1k.png';
 export const SHARP_HEIGHTMAP = 'height-2k.png';
@@ -54,9 +72,13 @@ interface PageProps {
     initialTier: Tier;
     /** The table has drawn its first frame (the high tier then fetches the sharper heightmap). */
     onDrawn?: () => void;
+    /** The scene could not be built (an asset failed to load): switch to the no-WebGL fallback. */
+    onSceneFail?: () => void;
 }
 
-function Page({ days, sources, scene, webgl, initialTier, onDrawn }: PageProps) {
+const noop = () => undefined;
+
+function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail = noop }: PageProps) {
     const [present] = useState(() => query().get('present') === '1');
     const [hud] = useState(() => query().get('hud') !== '0');
     const [tier, setTier] = useState(initialTier);
@@ -147,9 +169,11 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn }: PageProps) 
     return (
         <div className={`page ${webgl ? 'page--live' : 'page--fallback'}${present ? ' page--present' : ''}${hud ? '' : ' page--bare'}${p.memorial ? ' page--memorial' : ''}`}>
             {webgl && scene && (
-                <Suspense fallback={null}>
-                    <TableScene data={scene} tier={tier} assetTier={initialTier} playback={playback} onLowFps={watchFps() ? toLow : undefined} onReady={onReady} />
-                </Suspense>
+                <SceneBoundary onFail={onSceneFail}>
+                    <Suspense fallback={null}>
+                        <TableScene data={scene} tier={tier} assetTier={initialTier} playback={playback} onLowFps={watchFps() ? toLow : undefined} onReady={onReady} />
+                    </Suspense>
+                </SceneBoundary>
             )}
             <h1 className="sr-only">ردع العدوان: مجسّم المعركة</h1>
             {!webgl && (
@@ -274,7 +298,9 @@ export function App({ tier: forced }: { tier?: Tier }) {
         return () => document.removeEventListener('webglcontextlost', onLost, true);
     }, []);
 
+    const onSceneFail = useCallback(() => setWebgl(false), []);
+
     if (error) return <p className="page-error">تعذّر تحميل البيانات. يُرجى إعادة تحميل الصفحة.</p>;
     if (!text) return <p className="page-loading">جارٍ تحميل الطاولة…</p>;
-    return <Page days={text.days} sources={text.sources} scene={scene} webgl={webgl} initialTier={tier} onDrawn={onDrawn} />;
+    return <Page days={text.days} sources={text.sources} scene={scene} webgl={webgl} initialTier={tier} onDrawn={onDrawn} onSceneFail={onSceneFail} />;
 }

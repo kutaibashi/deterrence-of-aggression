@@ -53,9 +53,13 @@ export function validate(days, sources, dioramaSources) {
             if (step.disputed) arabicOnly(step.disputed, `step ${step.id} disputed`, errs);
             if (!step.sources?.length) errs.push(`step ${step.id}: no sources`);
             for (const s of step.sources ?? []) if (!sourceIds.has(s)) errs.push(`step ${step.id}: unknown source "${s}"`);
+            // The diorama flies a drone and lands an impact for every strike arrow: only where a sourced drone strike
+            // is on record in the same step (fighting only where sourced).
+            const sourcedDrone = (step.events ?? []).some((e) => e?.kind === 'drone' && Array.isArray(e.sources) && e.sources.length > 0);
             (step.arrows ?? []).forEach((a, i) => {
                 const where = `step ${step.id} arrow ${i + 1}`;
                 if (a.kind !== undefined && !ARROW_KINDS.includes(a.kind)) errs.push(`${where}: kind "${a.kind}"`);
+                if (a.kind === 'strike' && !sourcedDrone) errs.push(`${where}: strike arrow without a sourced drone event in its step`);
                 for (const end of ['from', 'to']) {
                     const v = a[end];
                     if (!Array.isArray(v) || v.length !== 2) errs.push(`${where}: ${end} missing`);

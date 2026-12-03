@@ -77,6 +77,7 @@ test('actors and kinds come from the fixed lists', () => {
 test('an arrow needs from and to as [lon, lat] inside Syria, and a known kind', () => {
     const d = days();
     d[0].steps[0].arrows = [{ from: [36.9, 36.2], to: [37.2, 36.2] }, { from: [36.9, 36.2], to: [37.2, 36.2], kind: 'strike' }];
+    d[0].steps[0].events = [{ kind: 'drone', by: 'liberated', lat: 36.2, lon: 37.2, nameAr: 'قبتان الجبل', sources: ['series-d1'] }];
     assert.deepEqual(validate(d, sources), []);
     d[0].steps[0].arrows = [{ from: [30.5, 36.2], to: [37.2, 36.2], kind: 'missile' }, { to: [37.2, 36.2] }];
     const errs = validate(d, sources).join('\n');
@@ -178,4 +179,30 @@ test('place sources: ids from either list, unknown ids rejected', () => {
 test('without the diorama list (assemble path) event and place ids are not resolved', () => {
     assert.deepEqual(validate(withEvents([event({ sources: ['aa-minnigh'] })]), sources), []);
     assert.deepEqual(validate(withPlace({ sources: ['aa-minnigh'] }), sources), []);
+});
+
+const strike = { from: [36.9, 36.2], to: [37.2, 36.2], kind: 'strike' };
+
+test('a strike arrow needs a sourced drone event in its step', () => {
+    const d = withEvents([event({ kind: 'drone', by: 'liberated' })]);
+    d[0].steps[0].arrows = [strike];
+    assert.deepEqual(validate(d, sources), []);
+});
+
+test('rejects a strike arrow in a step with no events', () => {
+    const d = days();
+    d[0].steps[0].arrows = [strike];
+    assert.match(validate(d, sources).join('\n'), /step d1s1 arrow 1: strike arrow without a sourced drone event in its step/);
+});
+
+test('rejects a strike arrow whose step has only events of another kind', () => {
+    const d = withEvents([event({ kind: 'airstrike' }), event({ kind: 'shelling' })]);
+    d[0].steps[0].arrows = [strike];
+    assert.match(validate(d, sources).join('\n'), /step d1s1 arrow 1: strike arrow without a sourced drone event in its step/);
+});
+
+test('rejects a strike arrow whose drone event has no source', () => {
+    const d = withEvents([event({ kind: 'drone', by: 'liberated', sources: [] })]);
+    d[0].steps[0].arrows = [strike];
+    assert.match(validate(d, sources).join('\n'), /step d1s1 arrow 1: strike arrow without a sourced drone event in its step/);
 });

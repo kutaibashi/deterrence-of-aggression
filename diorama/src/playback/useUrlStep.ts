@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef, useState } from 'react';
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import type { GeoDay } from '../data/types';
 import { clampPosition, delayAfter, indexOf, positionOf, reducer, totalSteps, type PlaybackAction, type PlaybackState } from './playback';
 
@@ -10,7 +10,7 @@ import { clampPosition, delayAfter, indexOf, positionOf, reducer, totalSteps, ty
  */
 export function useUrlStep(days: GeoDay[], { autoplay = false, hold = false }: { autoplay?: boolean; hold?: boolean } = {}) {
     const total = totalSteps(days);
-    const [state, dispatch] = useReducer(
+    const [state, rawDispatch] = useReducer(
         (s: PlaybackState, a: PlaybackAction) => reducer(s, a, total),
         undefined,
         () => {
@@ -35,8 +35,16 @@ export function useUrlStep(days: GeoDay[], { autoplay = false, hold = false }: {
         return () => document.removeEventListener('visibilitychange', onVisibility);
     }, []);
 
-    /** What is left of the hold of `index` when its timer was last stopped (hidden tab or pause). */
+    /**
+     * What is left of the hold of `index` when its timer was last stopped (hidden tab or pause). Only a play straight
+     * after that stop resumes it: any move (goto, next, prev) drops it, so coming back to the step later gives it its
+     * full hold.
+     */
     const held = useRef<{ index: number; left: number } | null>(null);
+    const dispatch = useCallback((a: PlaybackAction) => {
+        if (a.type === 'goto' || a.type === 'next' || a.type === 'prev') held.current = null;
+        rawDispatch(a);
+    }, []);
     useEffect(() => {
         if (!state.playing || hidden || hold) return;
         const left = held.current?.index === state.index ? held.current.left : delayAfter(state.index, days);
