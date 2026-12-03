@@ -94,6 +94,8 @@ for (const day of days) {
                 ...(p.approx ? { approx: true } : {}),
                 ...(p.how ? { how: p.how } : {}),
                 ...(p.quiet ? { quiet: true } : {}),
+                ...(p.retreatTo ? { retreatTo: p.retreatTo } : {}),
+                ...(p.abandoned ? { abandoned: true } : {}),
                 ...(p.sources ? { sources: p.sources } : {}),
             })),
             arrows: step.arrows.map(({ from, to, kind }) => ({ from, to, ...(kind ? { kind } : {}) })),

@@ -10,6 +10,8 @@ export const HOW = ['fought', 'withdrawal', 'entered'];
 export const EVENT_KINDS = ['airstrike', 'shelling', 'drone'];
 export const EVENT_BY = ['regime', 'russia', 'liberated'];
 const EVENT_BOX = { minLat: 32, maxLat: 37.5, minLon: 35.5, maxLon: 42.5 };
+/** A retreat shorter than this would not read as a column pulling back. */
+export const RETREAT_MIN_KM = 5;
 
 function arabicOnly(text, where, errs) {
     if (typeof text !== 'string') return;
@@ -91,6 +93,22 @@ export function validate(days, sources, dioramaSources) {
                     else for (const s of p.sources) if (!knownExtra(s)) errs.push(`step ${step.id} ${p.nameAr}: unknown source "${s}"`);
                 }
                 if (p.quiet !== undefined && p.quiet !== true) errs.push(`step ${step.id} ${p.nameAr}: quiet must be true`);
+                // Regime collapse (diorama): where the regime column pulled back to, and equipment it left behind. Both
+                // describe the regime leaving a capture, and both need the place's own sources.
+                const leaving = p.capture !== false && p.actor !== 'regime';
+                if (p.retreatTo !== undefined) {
+                    const v = p.retreatTo;
+                    if (!Array.isArray(v) || v.length !== 2 || !v.every(Number.isFinite)) errs.push(`step ${step.id} ${p.nameAr}: retreatTo must be [lon, lat]`);
+                    else if (!(v[1] >= EVENT_BOX.minLat && v[1] <= EVENT_BOX.maxLat && v[0] >= EVENT_BOX.minLon && v[0] <= EVENT_BOX.maxLon)) errs.push(`step ${step.id} ${p.nameAr}: retreatTo outside the map [${v}]`);
+                    else if (Math.hypot((v[0] - p.lon) * 111.32 * Math.cos((p.lat * Math.PI) / 180), (v[1] - p.lat) * 110.57) < RETREAT_MIN_KM) errs.push(`step ${step.id} ${p.nameAr}: retreatTo closer than ${RETREAT_MIN_KM} km`);
+                    if (!leaving) errs.push(`step ${step.id} ${p.nameAr}: retreatTo only on a capture taken from the regime`);
+                    if (!p.sources?.length) errs.push(`step ${step.id} ${p.nameAr}: retreatTo without the place's own sources`);
+                }
+                if (p.abandoned !== undefined) {
+                    if (p.abandoned !== true) errs.push(`step ${step.id} ${p.nameAr}: abandoned must be true`);
+                    if (!leaving) errs.push(`step ${step.id} ${p.nameAr}: abandoned only on a capture taken from the regime`);
+                    if (!p.sources?.length) errs.push(`step ${step.id} ${p.nameAr}: abandoned without the place's own sources`);
+                }
                 if (!(p.lat >= BBOX.minLat && p.lat <= BBOX.maxLat && p.lon >= BBOX.minLon && p.lon <= BBOX.maxLon)) {
                     errs.push(`step ${step.id} ${p.nameAr}: outside Syria (${p.lat}, ${p.lon})`);
                 }

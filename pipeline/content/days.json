@@ -149,7 +149,7 @@
         "arrows": [{ "from": [36.76, 35.83], "to": [36.8, 35.86] }],
         "sources": ["series-d3", "wp-aleppo"] },
       { "id": "d3s7", "time": "23:59", "labelAr": "إعلان تحرير مدينة حلب",
-        "places": [{ "nameAr": "حلب", "lat": 36.202, "lon": 37.134, "actor": "liberated", "kind": "city", "radiusKm": 10, "from": "regime", "how": "fought" }],
+        "places": [{ "nameAr": "حلب", "lat": 36.202, "lon": 37.134, "actor": "liberated", "kind": "city", "radiusKm": 10, "from": "regime", "how": "fought", "retreatTo": [37.372, 36.076], "abandoned": true, "sources": ["wp-nw", "aj-ar-howwon-1203"] }],
         "arrows": [],
         "sources": ["series-d3", "wp-aleppo", "aj-1130"] }
     ]
@@ -162,7 +162,7 @@
     "stats": [{ "labelAr": "كم² دخلت السيطرة", "value": 3985 }],
     "steps": [
       { "id": "d4s1", "time": "10:00", "labelAr": "تحرير مطار النيرب العسكري",
-        "places": [{ "nameAr": "مطار النيرب", "lat": 36.185, "lon": 37.235, "actor": "liberated", "kind": "airport", "radiusKm": 3, "approx": true, "how": "withdrawal" }],
+        "places": [{ "nameAr": "مطار النيرب", "lat": 36.185, "lon": 37.235, "actor": "liberated", "kind": "airport", "radiusKm": 3, "approx": true, "how": "withdrawal", "abandoned": true, "sources": ["aj-ar-story-1208"] }],
         "arrows": [{ "from": [37.16, 36.2], "to": [37.225, 36.188] }],
         "events": [
           { "kind": "airstrike", "by": "russia", "lat": 36.202, "lon": 37.134, "nameAr": "دوار الباسل في حلب", "sources": ["wp-ar-offensive", "wp-aleppo"] }
@@ -354,7 +354,7 @@
         "sources": ["wp-hama", "isw-1205"] },
       { "id": "d9s2", "time": null, "labelAr": "السيطرة الكاملة على مدينة حماة ومطارها",
         "places": [
-          { "nameAr": "حماة", "lat": 35.132, "lon": 36.758, "actor": "liberated", "kind": "city", "radiusKm": 9, "how": "fought" },
+          { "nameAr": "حماة", "lat": 35.132, "lon": 36.758, "actor": "liberated", "kind": "city", "radiusKm": 9, "how": "fought", "retreatTo": [36.7135, 34.7308], "sources": ["stv-day9-recap"] },
           { "nameAr": "مطار حماة العسكري", "lat": 35.119, "lon": 36.711, "actor": "liberated", "kind": "airport", "radiusKm": 3, "how": "withdrawal" }
         ],
         "arrows": [], "sources": ["cnn-1205", "wp-hama"] },
@@ -372,30 +372,30 @@
       { "id": "d10s1", "time": null, "labelAr": "الرستن وتلبيسة شمال حمص",
         "places": [
           { "nameAr": "الرستن", "lat": 34.922, "lon": 36.735, "actor": "liberated", "kind": "city", "radiusKm": 5, "how": "withdrawal" },
-          { "nameAr": "تلبيسة", "lat": 34.841, "lon": 36.729, "actor": "liberated", "kind": "town", "radiusKm": 4, "how": "withdrawal" }
+          { "nameAr": "تلبيسة", "lat": 34.841, "lon": 36.729, "actor": "liberated", "kind": "town", "radiusKm": 4, "how": "withdrawal", "retreatTo": [36.7135, 34.7308], "sources": ["wp-ar-offensive"] }
         ],
         "arrows": [{ "from": [36.75, 35.06], "to": [36.73, 34.86] }],
         "sources": ["wp-homs"] },
       { "id": "d10s2", "time": null, "labelAr": "غرفة عمليات الجنوب تحرّر درعا ومعبر نصيب",
         "places": [
-          { "nameAr": "درعا", "lat": 32.619, "lon": 36.106, "actor": "liberated", "kind": "city", "how": "withdrawal" },
+          { "nameAr": "درعا", "lat": 32.619, "lon": 36.106, "actor": "liberated", "kind": "city", "how": "withdrawal", "retreatTo": [36.252, 32.869], "sources": ["aj-ar-1207"] },
           { "nameAr": "معبر نصيب", "lat": 32.523, "lon": 36.188, "actor": "liberated", "kind": "crossing", "how": "entered", "sources": ["stv-day10-recap"] },
-          { "nameAr": "إزرع", "lat": 32.869, "lon": 36.252, "actor": "liberated", "kind": "town", "how": "withdrawal", "sources": ["stv-day10-recap"] },
-          { "nameAr": "إنخل", "lat": 33.017, "lon": 36.128, "actor": "liberated", "kind": "town", "how": "withdrawal", "sources": ["stv-day9-recap"] }
+          { "nameAr": "إزرع", "lat": 32.869, "lon": 36.252, "actor": "liberated", "kind": "town", "how": "withdrawal", "retreatTo": [36.2913, 33.5131], "sources": ["stv-day10-recap"] },
+          { "nameAr": "إنخل", "lat": 33.017, "lon": 36.128, "actor": "liberated", "kind": "town", "how": "withdrawal", "retreatTo": [36.184, 33.072], "sources": ["stv-day9-recap"] }
         ],
         "flips": [{ "adm1": "Dar'a", "from": "regime", "actor": "liberated" }],
         "arrows": [],
         "sources": ["wp-south", "aj-daraa-1207"],
         "disputed": "تؤرّخ مصادر أخرى تحرير مدينة درعا بليلة 6 إلى 7 كانون الأول." },
       { "id": "d10s3", "time": null, "labelAr": "فصائل السويداء تسيطر على المدينة",
-        "places": [{ "nameAr": "السويداء", "lat": 32.709, "lon": 36.566, "actor": "liberated", "kind": "city", "how": "withdrawal" }],
+        "places": [{ "nameAr": "السويداء", "lat": 32.709, "lon": 36.566, "actor": "liberated", "kind": "city", "how": "withdrawal", "retreatTo": [36.2913, 33.5131], "sources": ["aj-ar-story-1208"] }],
         "flips": [{ "adm1": "As-Sweida", "from": "regime", "actor": "liberated" }],
         "arrows": [], "sources": ["wp-south"] },
       { "id": "d10s4", "time": null, "labelAr": "قسد تدخل دير الزور والبوكمال وتتسلّم مواقع النظام السابق شرق الفرات",
         "places": [
-          { "nameAr": "دير الزور", "lat": 35.336, "lon": 40.14, "actor": "sdf", "kind": "city", "radiusKm": 15, "how": "withdrawal" },
-          { "nameAr": "الميادين", "lat": 35.015, "lon": 40.45, "actor": "sdf", "kind": "town", "radiusKm": 10, "how": "withdrawal" },
-          { "nameAr": "البوكمال", "lat": 34.457, "lon": 40.908, "actor": "sdf", "kind": "town", "radiusKm": 10, "how": "withdrawal" }
+          { "nameAr": "دير الزور", "lat": 35.336, "lon": 40.14, "actor": "sdf", "kind": "city", "radiusKm": 15, "how": "withdrawal", "retreatTo": [36.2913, 33.5131], "sources": ["aj-ar-story-1208"] },
+          { "nameAr": "الميادين", "lat": 35.015, "lon": 40.45, "actor": "sdf", "kind": "town", "radiusKm": 10, "how": "withdrawal", "retreatTo": [40.175, 35.285], "sources": ["stv-day10-recap"] },
+          { "nameAr": "البوكمال", "lat": 34.457, "lon": 40.908, "actor": "sdf", "kind": "town", "radiusKm": 10, "how": "withdrawal", "retreatTo": [41.06, 34.37], "sources": ["stv-day11-recap"] }
         ],
         "flips": [
           { "enclave": "regime", "of": "sdf", "actor": "sdf", "min": 3, "adm1": "Deir-ez-Zor" },
@@ -412,7 +412,7 @@
     "steps": [
       { "id": "d11s1", "time": null, "labelAr": "تحرير القنيطرة والصنمين",
         "places": [
-          { "nameAr": "القنيطرة", "lat": 33.125, "lon": 35.825, "actor": "liberated", "kind": "city", "how": "withdrawal" },
+          { "nameAr": "القنيطرة", "lat": 33.125, "lon": 35.825, "actor": "liberated", "kind": "city", "how": "withdrawal", "retreatTo": [36.039, 33.302], "sources": ["stv-day11-recap"] },
           { "nameAr": "الصنمين", "lat": 33.072, "lon": 36.184, "actor": "liberated", "kind": "town", "radiusKm": 5, "how": "withdrawal", "sources": ["shafaq-sanamayn"] }
         ],
         "flips": [{ "adm1": "Quneitra", "from": "regime", "actor": "liberated" }],
@@ -420,8 +420,8 @@
       { "id": "d11s2", "time": null, "labelAr": "انسحاب قوات النظام السابق من بلدات ريف دمشق",
         "places": [
           { "nameAr": "داريا", "lat": 33.459, "lon": 36.2405, "actor": "liberated", "kind": "town", "radiusKm": 4, "how": "withdrawal" },
-          { "nameAr": "قطنا", "lat": 33.433, "lon": 36.082, "actor": "liberated", "kind": "town", "radiusKm": 5, "how": "withdrawal" },
-          { "nameAr": "الكسوة", "lat": 33.358, "lon": 36.238, "actor": "liberated", "kind": "town", "radiusKm": 5, "how": "withdrawal" },
+          { "nameAr": "قطنا", "lat": 33.433, "lon": 36.082, "actor": "liberated", "kind": "town", "radiusKm": 5, "how": "withdrawal", "retreatTo": [36.2913, 33.5131], "sources": ["stv-day11-recap"] },
+          { "nameAr": "الكسوة", "lat": 33.358, "lon": 36.238, "actor": "liberated", "kind": "town", "radiusKm": 5, "how": "withdrawal", "retreatTo": [36.2913, 33.5131], "sources": ["stv-day11-recap"] },
           { "nameAr": "الضمير", "lat": 33.644, "lon": 36.694, "actor": "liberated", "kind": "town", "radiusKm": 6, "how": "withdrawal" },
           { "nameAr": "يبرود", "lat": 33.967, "lon": 36.657, "actor": "liberated", "kind": "town", "radiusKm": 6, "how": "withdrawal" },
           { "nameAr": "المعضمية", "lat": 33.462, "lon": 36.193, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "withdrawal" },
@@ -449,8 +449,8 @@
     "steps": [
       { "id": "d12s1", "time": null, "labelAr": "اكتمال السيطرة على حمص والقصير",
         "places": [
-          { "nameAr": "حمص", "lat": 34.727, "lon": 36.724, "actor": "liberated", "kind": "city", "radiusKm": 9, "how": "withdrawal" },
-          { "nameAr": "القصير", "lat": 34.509, "lon": 36.577, "actor": "liberated", "kind": "town", "radiusKm": 6, "approx": true, "how": "withdrawal" }
+          { "nameAr": "حمص", "lat": 34.727, "lon": 36.724, "actor": "liberated", "kind": "city", "radiusKm": 9, "how": "withdrawal", "retreatTo": [35.8867, 34.889], "sources": ["stv-day12-recap"] },
+          { "nameAr": "القصير", "lat": 34.509, "lon": 36.577, "actor": "liberated", "kind": "town", "radiusKm": 6, "approx": true, "how": "withdrawal", "retreatTo": [36.385, 34.394], "sources": ["stv-day12-recap"] }
         ],
         "arrows": [], "sources": ["wp-homs", "isw-1208"],
         "disputed": "تؤرّخ بعض المصادر اكتمال السيطرة على حمص بيوم 7 كانون الأول." },

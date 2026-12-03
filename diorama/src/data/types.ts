@@ -21,6 +21,10 @@ export interface GeoPlace {
     how?: How;
     /** No fighting reported there. */
     quiet?: true;
+    /** Where the regime's forces pulled back to from this capture (sourced): the scene draws a regime column leaving. */
+    retreatTo?: LonLat;
+    /** Sources report tanks or guns the regime left behind here. */
+    abandoned?: true;
     approx?: true;
     sources?: string[];
 }
