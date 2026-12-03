@@ -281,7 +281,12 @@ export function App({ tier: forced }: { tier?: Tier }) {
         if (!sharpen) return;
         let live = true;
         loadField(SHARP_HEIGHTMAP[tier]).then(
-            (field) => live && setScene((s) => (s ? { ...s, terrain: { ...s.terrain, field } } : s)),
+            (field) => {
+                if (!live) return;
+                setScene((s) => (s ? { ...s, terrain: { ...s.terrain, field } } : s));
+                // For scripts/shot.mjs: the settled terrain is in.
+                document.body.dataset.fieldSharp = '1';
+            },
             // The first field stays: the table is already drawn.
             () => undefined,
         );

@@ -126,6 +126,12 @@ try {
             } catch {
                 errors.push('scene never reported ready (body[data-scene-ready])');
             }
+            // The first frame is drawn from the 512 heightmap; shoot the tier's own field (2k high, 1k low).
+            try {
+                await page.waitForFunction(() => document.body.dataset.fieldSharp === '1', null, { timeout: 30000 });
+            } catch {
+                errors.push('the sharper heightmap never arrived (body[data-field-sharp])');
+            }
         }
         // Let shadows, AO and the dust settle for a moment.
         await page.waitForTimeout(1500);
