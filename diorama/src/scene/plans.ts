@@ -5,7 +5,7 @@
 import type { Actor, ControlFile, GeoDay, GeoEvent, Snapshot, TerrainMeta } from '../data/types';
 import { fromWorld, toWorld } from '../geo/world';
 import type { Action } from '../story/choreograph';
-import { abandonedAt } from '../story/collapse';
+import { abandonedAt, townPiecesAt, townsLeft, type AbandonedPiece } from '../story/collapse';
 import { positionState, positionTimeline, snapshotHolder, type HolderAt, type Position } from '../story/positions';
 import type { JetPlan } from './Aircraft';
 import { footprint, guarded, nearestOn, penetration, placeGuard, separate, yawFacing, yawOf, type Guard, type Lines } from './layout';
@@ -144,6 +144,28 @@ export function positionSlots({ days, index, actions, meta, control, reduced, li
     });
     layOut(slots);
     return slots.map((s) => s.slot);
+}
+
+/** Equipment the regime left in a city (not a drawn position), as the Director draws it: in world units around the city. */
+export interface TownLeftover {
+    id: string;
+    x: number;
+    z: number;
+    /** Clock time the pieces appear on the step the city falls: with its lights-out cue, else the default switch. */
+    switchAt: number;
+    pieces: AbandonedPiece[];
+}
+
+/** The cities where the data says equipment was abandoned, once the step at flat `index` has played. */
+export function townLeftovers({ days, index, actions, meta, live }: Omit<SlotInput, 'control'>): TownLeftover[] {
+    const cues = actions.filter((a) => a.type === 'lightsOut' || a.type === 'burnout') as Extract<Action, { at_: [number, number] }>[];
+    return townsLeft(days).flatMap((t) => {
+        const pieces = townPiecesAt(t, index).map((p) => (live ? p : { ...p, fromSwitch: false }));
+        if (!pieces.length) return [];
+        const [x, z] = toWorld(t.lon, t.lat, meta);
+        const cue = cues.find((c) => km(c.at_, [t.lon, t.lat]) < SAME_KM);
+        return [{ id: t.id, x, z, switchAt: (cue ?? DEFAULT_SWITCH).at, pieces }];
+    });
 }
 
 type Laid = { slot: PositionSlot; ctx: { front: Lines; inside: (x: number, z: number) => boolean; guarded: boolean } };

@@ -167,7 +167,7 @@ export function choreograph(step: GeoStep, prev: GeoStep | null, opts: Choreogra
 
     // The regime pulls back from the places it gives up by withdrawal (spec 6.1 item 2).
     if (opts.ground && opts.snapshot) {
-        for (const r of retreatPlans(step, opts.ground, groundOf(opts.snapshot))) {
+        for (const r of retreatPlans(step, opts.ground, groundOf(opts.snapshot), opts.meta.bbox)) {
             actions.push({ type: 'column', actor: 'regime', path: r.path, units: RETREAT_UNITS, retreat: true, at: RETREAT_AT, dur: opts.reduced ? 0 : RETREAT_DUR });
         }
     }

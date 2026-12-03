@@ -337,6 +337,14 @@ export function groundOf(snapshot: Snapshot | undefined): GroundAt {
     return g;
 }
 
+const abroad = new WeakMap<GroundAt, GroundAt>();
+/** The regime's ground with the ground no one holds on the map (abroad) counted as its own (memoised per ground). */
+function orAbroad(ground: GroundAt): GroundAt {
+    let g = abroad.get(ground);
+    if (!g) abroad.set(ground, (g = (lon, lat) => ground(lon, lat) ?? 'regime'));
+    return g;
+}
+
 /** How far a retreat looks for ground the regime still holds, and how deep into it the column ends, km. */
 export const RETREAT_REACH_KM = 90;
 const RETREAT_DEPTH_KM = 8;
@@ -402,9 +410,11 @@ export function retreatRoute(at: LonLat, attacker: Actor, start: GroundAt, end: 
         }
         goal = centre(...deep);
     }
-    // On the regime's own ground from where it was: a breadth-first way to the goal, straightened.
-    const own = ownCell(start, 'regime');
-    const isOwn = (p: LonLat) => start(...p) === 'regime';
+    // On the regime's own ground from where it was: a breadth-first way to the goal, straightened. A sourced point
+    // abroad (Qusayr to Lebanon) is reached across ground no one holds on the map, never across another side's.
+    const way = start(...goal) === null ? orAbroad(start) : start;
+    const own = ownCell(way, 'regime');
+    const isOwn = (p: LonLat) => way(...p) === 'regime';
     const from = own(...cellOf(at)) ? cellOf(at) : nearestOwnCell(own, at, 6);
     const gCell = cellOf(goal);
     if (from && own(...gCell)) {

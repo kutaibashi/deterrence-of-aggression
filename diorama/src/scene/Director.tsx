@@ -17,7 +17,7 @@ import { Columns, type ColumnPlan } from './Columns';
 import { Dust } from './Dust';
 import { columnModels, footFormation, makePath, SNA_STEPS, UNIT_SPACING } from './fleet';
 import { groundHeight, type Ground } from './models';
-import { displayedKey, haltOutside, impactCues, jetPlans, positionSlots, STEP_END_MS, stepStartClock } from './plans';
+import { displayedKey, haltOutside, impactCues, jetPlans, positionSlots, STEP_END_MS, stepStartClock, townLeftovers } from './plans';
 import { aimAt, smokeColumns, tracerLanes } from '../fx/fxPlans';
 import { Fire, type FirePlan } from '../fx/Fire';
 import { share } from '../fx/gpu';
@@ -150,6 +150,7 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
     const ground = useMemo<Ground>(() => ({ field, meta, segments: terrainSegments(assetTier) }), [field, meta, assetTier]);
     const lod: 0 | 1 = tier === 'high' ? 0 : 1;
     const slots = useMemo(() => positionSlots({ days, index, actions, meta, control, reduced, live: step !== null }), [days, index, actions, meta, control, reduced, step]);
+    const leftovers = useMemo(() => townLeftovers({ days, index, actions, meta, reduced, live: step !== null }), [days, index, actions, meta, reduced, step]);
 
     const columns = useMemo<ColumnPlan[]>(
         () =>
@@ -230,7 +231,7 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
             )}
             {models && (
                 <Suspense fallback={null}>
-                    <Positions slots={slots} ground={ground} lod={lod} clock={clock} />
+                    <Positions slots={slots} leftovers={leftovers} ground={ground} lod={lod} clock={clock} />
                     <Flags slots={slots} ground={ground} clock={clock} focus={focus} reduced={reduced} />
                     <Columns columns={columns} ground={ground} lod={lod} clock={clock} />
                     {!reduced && <Dust columns={columns} ground={ground} tier={tier} clock={clock} />}

@@ -21,6 +21,7 @@ import { BURNT, factionTint, groundHeight, standMatrix, toFloat, useFleet, useMo
 import type { Faction } from './palette';
 import { defended, paintKey } from './plans';
 import { gateStands, toFrame, type Guard } from './layout';
+import type { TownLeftover } from './plans';
 
 export interface PositionSlot {
     id: string;
@@ -224,7 +225,7 @@ function useKind(kind: PositionSlot['kind'], lod: 0 | 1, slots: PositionSlot[], 
     return { mine, layers };
 }
 
-export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]; ground: Ground; lod: 0 | 1; clock: RefObject<number> }) {
+export function Positions({ slots, leftovers = [], ground, lod, clock }: { slots: PositionSlot[]; leftovers?: TownLeftover[]; ground: Ground; lod: 0 | 1; clock: RefObject<number> }) {
     const bases = useKind('base', lod, slots, ground);
     const airbases = useKind('airport', lod, slots, ground);
     const tank = useFleet('t72', lod, CAPACITY, { castShadow: true });
@@ -267,14 +268,20 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
     );
 
     // Equipment left behind, askew where it was abandoned; it depends only on the pads and the pieces.
-    const leftSig = slots.map((s) => (s.abandoned.length ? `${s.id}@${at(s)}~${s.yaw.toFixed(4)}:${s.abandoned.length}` : '')).join('|');
+    // Cities where equipment was abandoned (Aleppo) carry theirs around the city, with no pad (yaw 0).
+    const leftSig =
+        slots.map((s) => (s.abandoned.length ? `${s.id}@${at(s)}~${s.yaw.toFixed(4)}:${s.abandoned.length}/${s.switchAt}` : '')).join('|') +
+        '#' +
+        leftovers.map((t) => `${t.id}@${at(t)}:${t.pieces.length}/${t.switchAt}:${t.pieces.map((p) => +p.fromSwitch).join('')}`).join('|');
+    const leftoversRef = useRef(leftovers);
+    leftoversRef.current = leftovers;
     const left = useMemo(
         () =>
-            slotsRef.current.flatMap((slot) =>
+            [...slotsRef.current, ...leftoversRef.current.map((t) => ({ ...t, yaw: 0, abandoned: t.pieces }))].flatMap((slot) =>
                 slot.abandoned.map((p) => {
                     const [x, z] = toFrame(slot.x, slot.z, slot.yaw, p.x, p.z);
                     const h = slot.yaw + p.heading;
-                    return { id: slot.id, kind: p.kind, fromSwitch: p.fromSwitch, m: standMatrix(ground, x, z, Math.sin(h), Math.cos(h), new Matrix4(), { reach: p.kind === 'tank' ? 0.38 : 0.3 }) };
+                    return { kind: p.kind, fromSwitch: p.fromSwitch, switchAt: slot.switchAt, m: standMatrix(ground, x, z, Math.sin(h), Math.cos(h), new Matrix4(), { reach: p.kind === 'tank' ? 0.38 : 0.3 }) };
                 }),
             ),
         [leftSig, ground],
@@ -333,8 +340,7 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
         let nt = n;
         let ng = n;
         for (const piece of left) {
-            const slot = byId.get(piece.id);
-            if (!slot || (piece.fromSwitch && t < slot.switchAt)) continue;
+            if (piece.fromSwitch && t < piece.switchAt) continue;
             if (piece.kind === 'tank') tank.fleet.set(nt++, piece.m, LEFT_PAINT);
             else gun.fleet.set(ng++, piece.m, LEFT_PAINT);
         }

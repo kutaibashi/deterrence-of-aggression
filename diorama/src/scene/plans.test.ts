@@ -3,7 +3,7 @@ import type { GeoDay, GeoEvent, TerrainMeta } from '../data/types';
 import daysJson from '../../public/data/days.json';
 import controlJson from '../../public/data/control.json';
 import type { Action } from '../story/choreograph';
-import { defended, displayedKey, impactCues, jetPlans, paintKey, positionSlots, STEP_END_MS, stepStartClock } from './plans';
+import { defended, displayedKey, impactCues, jetPlans, paintKey, positionSlots, STEP_END_MS, stepStartClock, townLeftovers } from './plans';
 import { gateStands } from './layout';
 
 const meta: TerrainMeta = { bbox: [34, 31, 43, 38], minM: -2190, maxM: 3573 };
@@ -59,19 +59,28 @@ describe('positionSlots', () => {
         }
     });
     // Overlap and how far pads move: layout.test.ts (real footprints, every step).
-    it('carries the equipment left at a base that fell without a fight, from its capture on (fixture: Nayrab abandoned)', () => {
-        const fixture = structuredClone(days);
-        const flat = fixture.flatMap((d) => d.steps);
+    it('carries the equipment the real data says was left at Nayrab airbase, from its capture (d4s1) on, and at no other position', () => {
+        const flat = days.flatMap((d) => d.steps);
         const at = flat.findIndex((st) => st.id === 'd4s1');
         const nayrab = flat[at].places.find((p) => p.kind === 'airport')!;
-        (nayrab as typeof nayrab & { abandoned: true }).abandoned = true;
         const near = (x: { lon: number; lat: number }) => Math.hypot(x.lon - nayrab.lon, x.lat - nayrab.lat) < 0.03;
-        const at_ = (i: number) => positionSlots({ days: fixture, index: i, actions: [], meta, control, reduced: false, live: true }).find(near)!;
-        expect(at_(at - 1).abandoned).toEqual([]);
-        expect(at_(at).abandoned.length).toBeGreaterThan(0);
-        expect(at_(at + 3).abandoned.length).toBe(at_(at).abandoned.length);
-        // and none anywhere in the real data today
-        for (let i = 0; i <= 53; i++) expect(slotsAt(i).every((x) => x.abandoned.length === 0)).toBe(true);
+        expect(slotsAt(at - 1).find(near)!.abandoned).toEqual([]);
+        expect(slotsAt(at).find(near)!.abandoned.length).toBeGreaterThan(0);
+        expect(slotsAt(at + 3).find(near)!.abandoned.length).toBe(slotsAt(at).find(near)!.abandoned.length);
+        for (let i = 0; i <= 53; i++) expect(slotsAt(i).every((x) => near(x) || x.abandoned.length === 0)).toBe(true);
+    });
+    it('leaves the equipment abandoned in Aleppo beside the city from the step it fell, when the city changes hands', () => {
+        const flat = days.flatMap((d) => d.steps);
+        const at = flat.findIndex((st) => st.id === 'd3s7');
+        const left = (i: number, live = true) => townLeftovers({ days, index: i, actions: [], meta, reduced: false, live });
+        expect(left(at - 1)).toEqual([]);
+        const now = left(at);
+        expect(now).toHaveLength(1);
+        expect(now[0].pieces.length).toBeGreaterThan(0);
+        expect(now[0].pieces.every((p) => p.fromSwitch)).toBe(true);
+        expect(now[0].switchAt).toBeGreaterThan(0);
+        expect(left(at + 2)[0].pieces.every((p) => !p.fromSwitch)).toBe(true);
+        expect(left(at, false)[0].pieces.every((p) => !p.fromSwitch)).toBe(true);
     });
 });
 

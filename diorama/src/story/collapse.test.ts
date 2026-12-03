@@ -3,7 +3,7 @@ import type { GeoDay, GeoPlace, LonLat, Snapshot, TerrainMeta } from '../data/ty
 import controlJson from '../../public/data/control.json';
 import daysJson from '../../public/data/days.json';
 import { choreograph, type Action } from './choreograph';
-import { abandonedAt, leftEquipment, retreatTarget } from './collapse';
+import { abandonedAt, leftEquipment, RETREAT_SHOW_KM, retreatTarget, townPiecesAt, townsLeft } from './collapse';
 import { positionTimeline } from './positions';
 import { groundOf, km, startGround } from './routes';
 
@@ -20,16 +20,26 @@ const play = (d: GeoDay[], i: number) => {
 };
 const retreats = (a: Action[]) => a.filter((x): x is Column => x.type === 'column' && !!x.retreat);
 
-/** A withdrawal from ground the regime held when the step began. */
+/** Ground the regime gave up when the step began: by withdrawal, or with a sourced point it pulled back to. */
 const regimeWithdrawals = (i: number) => {
     const ground = startGround(steps, i, control);
-    return steps[i].places.filter((p) => p.how === 'withdrawal' && p.capture !== false && p.actor !== 'regime' && ground(p.lon, p.lat) === 'regime');
+    return steps[i].places.filter(
+        (p) => (p.how === 'withdrawal' || retreatTarget(p) !== null) && p.capture !== false && p.actor !== 'regime' && p.actor !== 'idf' && ground(p.lon, p.lat) === 'regime',
+    );
+};
+const [W, S, E, N] = meta.bbox;
+const onBoard = ([lon, lat]: LonLat): LonLat => [Math.min(E, Math.max(W, lon)), Math.min(N, Math.max(S, lat))];
+const pathKm = (path: LonLat[]) => path.reduce((n, p, k) => (k ? n + km(path[k - 1], p) : 0), 0);
+/** The sourced retreat point of the place a retreat leaves from, if it has one. */
+const sourcedFor = (i: number, r: Column) => {
+    const p = regimeWithdrawals(i).find((x) => km([x.lon, x.lat], r.path[0]) < 3);
+    return p ? retreatTarget(p) : null;
 };
 
 describe("the regime's collapse: columns pulling back (spec 6.1 item 2)", { timeout: 60000 }, () => {
     const plays = steps.map((_, i) => play(days, i));
 
-    it('only steps with a withdrawal from regime ground get retreat columns, and most such steps do', () => {
+    it('only steps where the regime gave up ground (by withdrawal or with a sourced retreat point) get retreat columns, and most such steps do', () => {
         const withRetreat = steps.filter((_, i) => retreats(plays[i]).length > 0).map((s) => s.id);
         const withWithdrawal = steps.filter((_, i) => regimeWithdrawals(i).length > 0).map((s) => s.id);
         for (const id of withRetreat) expect(withWithdrawal).toContain(id);
@@ -47,12 +57,57 @@ describe("the regime's collapse: columns pulling back (spec 6.1 item 2)", { time
         });
     });
 
-    it("every retreat ends inside the ground the regime still holds when the step ends", () => {
+    it('a sourced retreat ends at its retreatTo (clamped to the board), or heads there and leaves the view when the way is very long; an unsourced one ends in ground the regime still holds', () => {
+        let sourced = 0;
         steps.forEach((s, i) => {
             const end = groundOf(control[s.control]);
             for (const r of retreats(plays[i])) {
                 const last = r.path[r.path.length - 1];
-                expect(end(...last), s.id).toBe('regime');
+                const to = sourcedFor(i, r);
+                if (!to) {
+                    expect(end(...last), s.id).toBe('regime');
+                    continue;
+                }
+                sourced++;
+                const goal = onBoard(to);
+                const len = pathKm(r.path);
+                expect(len, s.id).toBeLessThanOrEqual(RETREAT_SHOW_KM + 0.5);
+                if (km(last, goal) < 0.5) continue;
+                // cut short: the whole length shown, and much nearer the point than where it set off
+                expect(len, s.id).toBeGreaterThan(RETREAT_SHOW_KM - 2);
+                expect(km(last, goal), s.id).toBeLessThan(km(r.path[0], goal) - RETREAT_SHOW_KM * 0.8);
+            }
+        });
+        expect(sourced).toBeGreaterThanOrEqual(8);
+    });
+
+    it('every place with a real retreatTo given up from regime ground gets its retreat (Hama to Homs, Homs to Tartus, Qusayr to Lebanon …)', () => {
+        steps.forEach((s, i) => {
+            for (const p of regimeWithdrawals(i)) {
+                if (!retreatTarget(p)) continue;
+                expect(retreats(plays[i]).some((r) => km(r.path[0], [p.lon, p.lat]) < 15), `${s.id} ${p.nameAr}`).toBe(true);
+            }
+        });
+        const hama = steps.findIndex((s) => s.id === 'd9s2');
+        const homs: LonLat = [36.7135, 34.7308];
+        expect(retreats(plays[hama]).some((r) => km(r.path[r.path.length - 1], homs) < 0.5)).toBe(true);
+    });
+
+    it('no retreat drives through the attackers: off its own ground only abroad (no holder), never across ground another side holds', () => {
+        steps.forEach((s, i) => {
+            const start = startGround(steps, i, control);
+            for (const r of retreats(plays[i])) {
+                let through = 0;
+                for (let k = 1; k < r.path.length; k++) {
+                    const [a, b] = [r.path[k - 1], r.path[k]];
+                    const n = Math.max(1, Math.ceil(km(a, b) / 0.25));
+                    for (let q = 0; q < n; q++) {
+                        const f = (q + 0.5) / n;
+                        const h = start(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f);
+                        if (h !== 'regime' && h !== null) through += km(a, b) / n;
+                    }
+                }
+                expect(through, s.id).toBeLessThan(1);
             }
         });
     });
@@ -71,8 +126,9 @@ describe("the regime's collapse: columns pulling back (spec 6.1 item 2)", { time
     });
 
     it('with a sourced retreat point (retreatTo), it heads there', () => {
-        const i = steps.findIndex((_, k) => regimeWithdrawals(k).length > 0);
-        const target = regimeWithdrawals(i)[0];
+        // d4s5: a withdrawal near Hama with no sourced point in the data, about 80 km from Homs
+        const i = steps.findIndex((s) => s.id === 'd4s5');
+        const target = regimeWithdrawals(i).find((p) => !retreatTarget(p))!;
         const to: LonLat = [36.72, 34.73]; // Homs, regime-held through day 10
         const fixture = structuredClone(days);
         const place = fixture.flatMap((d) => d.steps)[i].places.find((p) => p.nameAr === target.nameAr)!;
@@ -99,19 +155,33 @@ describe('the data fields, read defensively', () => {
     });
 });
 
-describe('equipment left behind at bases that fell without a fight', () => {
-    // Fixture: Nayrab airbase (d4s1, taken after the regime withdrew) marked as abandoned.
-    const fixture = structuredClone(days);
-    const flat = fixture.flatMap((d) => d.steps);
+describe('equipment left behind where the data says it was abandoned', () => {
+    // The real data: Nayrab airbase (d4s1, taken after the regime withdrew) and Aleppo (d3s7) are marked abandoned.
+    const flat = days.flatMap((d) => d.steps);
     const at = flat.findIndex((s) => s.id === 'd4s1');
     const nayrab = flat[at].places.find((p) => p.kind === 'airport')!;
-    (nayrab as GeoPlace & { abandoned: true }).abandoned = true;
-    const entries = positionTimeline(fixture, { control });
+    const entries = positionTimeline(days, { control });
     const entry = entries.find((e) => km([e.lon, e.lat], [nayrab.lon, nayrab.lat]) < 3)!;
 
-    it('the real data has none today (the field is absent: the feature is off)', () => {
-        const real = positionTimeline(days, { control });
-        for (let i = 0; i <= steps.length; i++) for (const e of real) expect(abandonedAt(e, i)).toEqual([]);
+    it('on the real data, Aleppo and Nayrab get pieces from their capture on, and nowhere else does', () => {
+        const marked = flat.flatMap((s) => s.places.filter((p) => leftEquipment(p)));
+        expect(marked.map((p) => p.nameAr).sort()).toEqual(['حلب', 'مطار النيرب'].sort());
+        // positions (bases, airports): only Nayrab
+        const withPieces = entries.filter((e) => abandonedAt(e, flat.length - 1).length > 0).map((e) => e.id);
+        expect(withPieces).toEqual([entry.id]);
+        for (let i = 0; i < entry.taken!.index; i++) expect(abandonedAt(entry, i)).toEqual([]);
+        // towns and cities: only Aleppo, left beside the city from the step it fell (d3s7)
+        const towns = townsLeft(days);
+        expect(towns.map((t) => t.nameAr)).toEqual(['حلب']);
+        const aleppo = towns[0];
+        expect(aleppo.index).toBe(flat.findIndex((s) => s.id === 'd3s7'));
+        expect(townPiecesAt(aleppo, aleppo.index - 1)).toEqual([]);
+        const pieces = townPiecesAt(aleppo, aleppo.index);
+        expect(pieces.length).toBeGreaterThanOrEqual(1);
+        expect(pieces.length).toBeLessThanOrEqual(3);
+        for (const piece of pieces) expect(piece.fromSwitch).toBe(true);
+        for (const piece of townPiecesAt(aleppo, flat.length - 1)) expect(piece.fromSwitch).toBe(false);
+        expect(townPiecesAt(aleppo, flat.length - 1)).toHaveLength(pieces.length);
     });
     it('none before the capture; one to three from the capture step on', () => {
         expect(entry.taken?.index).toBe(at);
