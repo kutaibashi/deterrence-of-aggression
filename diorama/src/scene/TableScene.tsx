@@ -1,7 +1,7 @@
 // The whole first scene: room, table, relief model, pins, the camera rig, effects and post by tier.
 
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ACESFilmicToneMapping, Vector3 } from 'three';
 import type { Loaded } from '../data/load';
 import { heightAt, toWorld, WORLD_WIDTH } from '../geo/world';
@@ -12,11 +12,14 @@ import { CameraRig, ORBIT_LIMITS, type CameraAction } from './CameraRig';
 import { Director } from './Director';
 import type { ModelName } from './fleet';
 import { preloadModels } from './models';
-import { PostFx } from './PostFx';
 import { Room, type Tier } from './Room';
 import { BLOCK_BASE, boardDepth, CityPins, Terrain, useTerrainAssets } from './Terrain';
 import { useTierDowngrade } from './tier';
 import { useWashPainter } from './Wash';
+
+/** The high tier's post effects (postprocessing and N8AO, about a quarter of the scene code) are their own chunk:
+ * the low tier never downloads them, and the high tier draws its first frames while they arrive. */
+const PostFx = lazy(() => import('./PostFx').then((m) => ({ default: m.PostFx })));
 
 /** Every miniature, fetched once the table has drawn (the step on show asks for its own first). */
 const ALL_MODELS: ModelName[] = ['base', 'airbase', 't72', 'artillery', 'motorcycle', 'technical', 'bmp1', 'rocket-pickup', 't55', 'armoured-car', 'shaheen', 'jet', 'walker', 'guard'];
@@ -165,6 +168,7 @@ function Scene({ data, tier, assetTier, playback, onReady }: { data: Loaded; tie
             <Room
                 board={board}
                 tier={tier}
+                assetTier={assetTier}
                 focus={lamp}
                 reducedMotion={reducedMotion}
                 hour={hour}
@@ -195,7 +199,11 @@ function Scene({ data, tier, assetTier, playback, onReady }: { data: Loaded; tie
                 />
             </Terrain>
             <CityPins basemap={basemap} field={assets.field} meta={meta} tier={tier} focus={focus} />
-            {tier === 'high' && <PostFx focus={focus} />}
+            {tier === 'high' && (
+                <Suspense fallback={null}>
+                    <PostFx focus={focus} />
+                </Suspense>
+            )}
             <ReadyFlag tier={tier} onReady={ready} />
         </>
     );
