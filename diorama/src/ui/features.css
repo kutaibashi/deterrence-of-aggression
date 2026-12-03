@@ -344,8 +344,13 @@
 
 /* ---------- the share panel (a paper panel like About: class "about share") ---------- */
 
-.share {
-    width: min(460px, calc(100vw - 32px));
+/* The panel's width includes its padding: on a phone (width 100vw - 16px) it otherwise ran 40 px off the screen.
+   About had the same overflow; it shares the fix. */
+.page .about {
+    box-sizing: border-box;
+}
+.page .share {
+    width: min(460px, calc(100vw - 16px));
 }
 .share__pictures {
     display: flex;
