@@ -108,3 +108,146 @@
         font-size: 9px;
     }
 }
+
+/* ---------- the place slip ---------- */
+
+/* The name tabs on the table open their place's slip (TabLayer.tsx). */
+.tab-layer .city-tab:not(.city-tab--off) {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.slip {
+    position: fixed;
+    z-index: 25;
+    left: var(--slip-x, 50%);
+    top: var(--slip-y, 22%);
+    box-sizing: border-box;
+    width: 300px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    padding: 10px 14px 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 20% 10%, rgb(255 255 255 / 0.35), transparent 60%),
+        radial-gradient(ellipse at 85% 90%, rgb(150 120 70 / 0.16), transparent 55%),
+        var(--parchment);
+    border: 1px solid var(--parchment-edge);
+    border-top: 3px solid var(--brass-lo);
+    border-radius: 2px;
+    box-shadow:
+        inset 0 0 22px rgb(120 90 40 / 0.18),
+        0 8px 20px rgb(0 0 0 / 0.55);
+}
+/* Not yet beside its place (or no table): centred near the top. */
+.slip:not([data-placed]) {
+    transform: translateX(-50%);
+}
+.slip:focus {
+    outline: none;
+}
+.slip:focus-visible {
+    outline: 2px solid var(--brass-lo);
+    outline-offset: 2px;
+}
+.slip__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+.slip__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 21px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+.slip__close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    margin: -2px 0 0 -6px;
+    padding: 0;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    cursor: pointer;
+}
+.slip__close:hover {
+    border-color: rgb(60 40 20 / 0.35);
+}
+.slip__close svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+}
+.slip__label {
+    margin: 2px 0 6px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+.slip__facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1px 10px;
+    margin: 0;
+    padding-top: 6px;
+    border-top: 1px dashed rgb(60 40 20 / 0.35);
+}
+.slip__facts div {
+    display: contents;
+}
+.slip__facts dt {
+    color: var(--ink-soft);
+}
+.slip__facts dd {
+    margin: 0;
+}
+.slip__disputed {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--rust);
+}
+.slip .sources {
+    margin-top: 6px;
+}
+.slip a {
+    color: var(--ink-soft);
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+}
+.slip a:hover {
+    color: var(--ink);
+}
+.slip__text {
+    margin: 6px 0 0;
+    font-size: 13px;
+}
+
+@media (max-width: 640px) {
+    /* A bottom sheet over the bar. */
+    .slip,
+    .slip:not([data-placed]) {
+        left: 0;
+        right: 0;
+        top: auto;
+        bottom: 0;
+        width: auto;
+        max-height: 62vh;
+        transform: none;
+        padding: 10px 14px calc(14px + env(safe-area-inset-bottom));
+        border-radius: 8px 8px 0 0;
+        border-inline: 0;
+        border-bottom: 0;
+    }
+}

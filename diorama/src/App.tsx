@@ -13,11 +13,14 @@ import { anniversarySearch, clock } from './ui/anniversary';
 import { TextPage } from './ui/BattleText';
 import { BrassPlate } from './ui/BrassPlate';
 import { Controls } from './ui/Controls';
-import { hourOf } from './ui/format';
+import { hourOf, indexSources } from './ui/format';
 import { HourStrip } from './ui/HourStrip';
 import { Legend } from './ui/Legend';
 import { Memorial } from './ui/Memorial';
 import { PaperCard } from './ui/PaperCard';
+import { PlaceSlip } from './ui/PlaceSlip';
+import { placeIndex, slipData } from './ui/places';
+import { scenePort } from './ui/scenePort';
 import { SharePanel } from './ui/SharePanel';
 import { TextRecord } from './ui/TextRecord';
 import { Timeline } from './ui/Timeline';
@@ -118,6 +121,19 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
     const [shareOpen, setShareOpen] = useState(false);
     const shareButton = useRef<HTMLButtonElement>(null);
     const playRef = useRef<HTMLButtonElement>(null);
+    // The place slip: a place picked on the table (PlacePicker, a name tab) or from the search.
+    const places = useMemo(() => placeIndex(days), [days]);
+    const sourceIndex = useMemo(() => indexSources(sources), [sources]);
+    const [slipKey, setSlipKey] = useState<string | null>(null);
+    const closeSlip = useCallback(() => setSlipKey(null), []);
+    useEffect(() => {
+        scenePort.onPick = (key) => setSlipKey(key);
+        return () => {
+            scenePort.onPick = null;
+        };
+    }, []);
+    const slipEntry = slipKey ? places.find((e) => e.key === slipKey) : undefined;
+    const slip = useMemo(() => (slipEntry ? slipData(slipEntry, sourceIndex) : null), [slipEntry, sourceIndex]);
 
     const p = positionOf(state.index, days);
     const day = days.find((d) => d.day === p.day)!;
@@ -182,7 +198,8 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
             const t = e.target instanceof Element ? e.target : null;
             if (e.key === 'Escape') {
                 if (aboutOpen) closeAbout();
-                if (shareOpen) closeShare();
+                else if (shareOpen) closeShare();
+                else if (slipKey) closeSlip();
                 return;
             }
             // The About and share dialogs are modal: the page keys wait until they are closed.
@@ -196,7 +213,7 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-    }, [dispatch, state.playing, aboutOpen, closeAbout, shareOpen, closeShare]);
+    }, [dispatch, state.playing, aboutOpen, closeAbout, shareOpen, closeShare, slipKey, closeSlip]);
 
     const progress = p.memorial ? 1 : (p.day - 1 + (p.step - 1) / day.steps.length) / Math.max(days.length - 1, 1);
     // Deliberately silent while playing: announcing every step every 6 s would talk over the reader.
@@ -298,6 +315,7 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
                     <Legend />
                 </div>
             </div>
+            {slip && slipEntry && <PlaceSlip data={slip} lonlat={webgl ? [slipEntry.lon, slipEntry.lat] : null} onClose={closeSlip} linkTarget={embed ? '_blank' : undefined} />}
             <About sources={sources} open={aboutOpen} onClose={closeAbout} />
             <SharePanel day={day} total={days.length} memorial={p.memorial} open={shareOpen} onClose={closeShare} />
             <p className="sr-only">السهم الأيسر للخطوة التالية، والأيمن للسابقة، ومفتاح المسافة للتشغيل أو الإيقاف المؤقت.</p>

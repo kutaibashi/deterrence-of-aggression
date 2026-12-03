@@ -76,6 +76,8 @@ const { TextRecord } = await import('./TextRecord');
 const { Memorial } = await import('./Memorial');
 const { About } = await import('./About');
 const { clock } = await import('./anniversary');
+const { scenePort } = await import('./scenePort');
+const { normalizeAr } = await import('./places');
 /** Outside the anniversary (27 Nov to 8 Dec), so an address without a day opens on day 1. */
 const OFF_SEASON = () => new Date(2026, 5, 15, 12, 0);
 
@@ -704,6 +706,57 @@ describe('App', () => {
             vi.advanceTimersByTime(4000);
         });
         expect(step()).toBe('2');
+    });
+});
+
+describe('the place slip', () => {
+    const pick = (name: string) => act(() => scenePort.onPick?.(normalizeAr(name)));
+
+    it('a place picked on the table opens its slip: day, hour, step, how, holder, sources and the text link', async () => {
+        await mount('?day=1&step=1');
+        pick('السلمية');
+        const slip = screen.getByRole('dialog', { name: 'السلمية' });
+        expect(slip.textContent).toContain('دخول السلمية دون قتال');
+        expect(slip.textContent).toContain('17:41');
+        expect(slip.textContent).toContain('دون قتال');
+        expect(slip.textContent).toContain('محرّر');
+        expect(within(slip).getByRole('link', { name: 'في النص الكامل' }).getAttribute('href')).toBe('?text=1#d9s3');
+        expect(within(slip).getAllByRole('link').length).toBeGreaterThan(1);
+        // The slip is about the place: the step on show does not move.
+        expect(day()).toBe('1');
+    });
+
+    it('moves focus in, and Escape closes it and gives focus back', async () => {
+        await mount('?day=1&step=1');
+        const about = screen.getByRole('button', { name: 'عن البيانات والمصادر' });
+        about.focus();
+        pick('حماة');
+        const slip = screen.getByRole('dialog', { name: 'حماة' });
+        expect(document.activeElement).toBe(slip);
+        fireEvent.keyDown(window, { key: 'Escape' });
+        expect(screen.queryByRole('dialog')).toBeNull();
+        expect(document.activeElement).toBe(about);
+    });
+
+    it('its close button and a tap outside close it; a drag outside (the orbit) does not', async () => {
+        await mount('?day=1&step=1');
+        pick('حمص');
+        fireEvent.click(screen.getByRole('button', { name: 'إغلاق' }));
+        expect(screen.queryByRole('dialog')).toBeNull();
+        pick('حمص');
+        const canvas = screen.getByTestId('scene');
+        fireEvent.pointerDown(canvas, { clientX: 10, clientY: 10 });
+        fireEvent.pointerUp(canvas, { clientX: 80, clientY: 10 });
+        expect(screen.getByRole('dialog', { name: 'حمص' })).toBeTruthy();
+        fireEvent.pointerDown(canvas, { clientX: 10, clientY: 10 });
+        fireEvent.pointerUp(canvas, { clientX: 11, clientY: 10 });
+        expect(screen.queryByRole('dialog')).toBeNull();
+    });
+
+    it("shows the step's disputed note", async () => {
+        await mount('?day=1&step=1');
+        pick('نبل');
+        expect(screen.getByRole('dialog', { name: 'نبل' }).textContent).toContain('مختلف عليه');
     });
 });
 

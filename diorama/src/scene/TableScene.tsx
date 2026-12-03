@@ -15,6 +15,8 @@ import type { ModelName } from './fleet';
 import { preloadModels } from './models';
 import { Room, type Tier } from './Room';
 import { TabLayer, TabPlacer } from './TabLayer';
+import { PlacePicker } from './PlacePicker';
+import { placeIndex } from '../ui/places';
 export { preloadWood } from './Room';
 import { BLOCK_BASE, boardDepth, CityPins, Terrain, useTerrainAssets } from './Terrain';
 import { useTierDowngrade } from './tier';
@@ -116,6 +118,7 @@ function Scene({ data, tier, assetTier, playback, onReady, onShown, onOpened }: 
         const [x, z] = toWorld(...FOCUS_LONLAT, meta);
         return new Vector3(x, heightAt(x, z, assets.field, meta) * 0.5, z);
     }, [meta, assets.field]);
+    const places = useMemo(() => placeIndex(data.days), [data.days]);
     const board = useMemo(() => ({ width: WORLD_WIDTH, depth: boardDepth(meta), base: BLOCK_BASE }), [meta]);
     const prefersReduced = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
     const reducedMotion = playback.reduced ?? prefersReduced;
@@ -243,6 +246,7 @@ function Scene({ data, tier, assetTier, playback, onReady, onShown, onOpened }: 
                 </Suspense>
             )}
             <TabPlacer reduced={reducedMotion} />
+            <PlacePicker entries={places} meta={meta} field={assets.field} />
             <ReadyFlag tier={tier} onReady={ready} />
         </>
     );

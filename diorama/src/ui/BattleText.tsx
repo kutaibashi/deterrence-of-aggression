@@ -2,26 +2,12 @@
 // Every day has an anchor (#d7) and every step one (#d7s1): the step's card on the table links here.
 import { useEffect, useMemo, useState } from 'react';
 import { loadText } from '../data/load';
-import type { Actor, GeoDay, GeoPlace, Source } from '../data/types';
+import type { GeoDay, Source } from '../data/types';
 import { citation, formatDateAr, hourOf, indexSources, percent, type SourceIndex } from './format';
+import { howText } from './wording';
 import './features.css';
 
-const HOW: Record<string, string> = {
-    fought: 'بعد قتال',
-    entered: 'دون قتال',
-    withdrawal: 'بعد انسحاب الطرف الآخر',
-};
-/** Who took a place, named only when it was not the liberating forces. */
-const TAKER: Partial<Record<Actor, string>> = { sdf: 'قسد', sfa: 'جيش سوريا الحرة', isis: 'تنظيم الدولة' };
-
-/** How a place changed hands, as the text shows it after the name; empty when no source says how. */
-export function howText(p: Pick<GeoPlace, 'actor' | 'how' | 'capture'>): string {
-    if (p.capture === false) return p.actor === 'regime' ? 'للنظام السابق، دون تغيّر في السيطرة' : 'دون تغيّر في السيطرة';
-    if (p.actor === 'idf') return 'توغّل إسرائيلي';
-    const how = p.how ? HOW[p.how] : '';
-    const taker = TAKER[p.actor];
-    return [taker, how].filter(Boolean).join('، ');
-}
+export { howText };
 
 function Links({ ids, index }: { ids: string[]; index: SourceIndex }) {
     return (

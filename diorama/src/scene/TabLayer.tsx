@@ -16,6 +16,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { Matrix4, type Camera, type Vector3 } from 'three';
 import { placeLabels, screenBox, type Box, type LabelIn, type Obstacle, type Placement } from './labels';
+import { pickTab } from '../ui/scenePort';
 import { projectAnchor, slideOffset, tabBox, type ScreenPoint } from './tabs';
 
 export interface TabSpec {
@@ -142,7 +143,18 @@ export function TabLayer() {
                 const key = `${s.id}|${s.className}|${s.text}`;
                 return (
                     <div key={key} className="city-tab-anchor" style={{ display: 'none' }} ref={refFor(key, s.id)}>
-                        <span className={s.className} lang="ar" dir="rtl" data-dx="0" data-dy="0">
+                        {/* A tap on a name opens its place's slip (the slip is reached from the keyboard through the search). */}
+                        <span
+                            className={s.className}
+                            lang="ar"
+                            dir="rtl"
+                            data-dx="0"
+                            data-dy="0"
+                            onClick={() => {
+                                const n = tabRegistry.nodes.get(s.id);
+                                pickTab(s.text, n?.x ?? NaN, n?.y ?? NaN);
+                            }}
+                        >
                             {s.text}
                         </span>
                     </div>
