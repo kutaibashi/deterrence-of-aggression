@@ -1,7 +1,7 @@
 // The whole first scene: room, table, relief model, pins, the camera rig, effects and post by tier.
 
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { ACESFilmicToneMapping, Vector3 } from 'three';
 import type { Loaded } from '../data/load';
 import { heightAt, toWorld, WORLD_WIDTH } from '../geo/world';
@@ -40,23 +40,28 @@ function ReadyFlag({ tier }: { tier: Tier }) {
  * when it has stayed under 40 fps for 3 s (spec 5.7: drop to the low tier on a frame-rate drop).
  */
 function FpsWatch({ onLow }: { onLow: () => void }) {
-    const [fps, setFps] = useState<number | null>(null);
+    const { low, watch } = useTierDowngrade();
     const win = useRef({ frames: 0, ms: 0, alive: 0 });
     useFrame((_, delta) => {
         const w = win.current;
         const ms = delta * 1000;
         w.alive += ms;
-        // A stall (hidden tab, a compile) is not a frame rate.
-        if (w.alive < 4000 || ms > 250 || document.hidden) return;
+        if (w.alive < 4000) return;
+        // A stall (hidden tab, a compile) is not a frame rate: drop the window and the slow spell so far.
+        if (ms > 250 || document.hidden) {
+            w.frames = 0;
+            w.ms = 0;
+            watch.reset();
+            return;
+        }
         w.frames++;
         w.ms += ms;
         if (w.ms >= 500) {
-            setFps((w.frames * 1000) / w.ms);
+            watch.sample((w.frames * 1000) / w.ms, w.ms);
             w.frames = 0;
             w.ms = 0;
         }
     });
-    const low = useTierDowngrade(fps);
     useEffect(() => {
         if (low) onLow();
     }, [low, onLow]);

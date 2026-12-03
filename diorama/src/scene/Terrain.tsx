@@ -23,7 +23,7 @@ import type { Basemap, HeightField, TerrainMeta } from '../data/types';
 import { heightAt, toWorld, VERTICAL_EXAGGERATION, WORLD_WIDTH } from '../geo/world';
 import { clampSea, paintBase, paintRegions, waterMasks } from './basePaint';
 import { PALETTE } from './palette';
-import { invalidateShadows, type Tier } from './Room';
+import type { Tier } from './Room';
 import { createTerrainMaterial } from './terrainMaterial';
 import { TerrainMaterialContext } from './Wash';
 
@@ -223,8 +223,8 @@ function useTabDeclutter(tabs: React.RefObject<(HTMLSpanElement | null)[]>, rank
 
 /**
  * Pin size by camera distance: full size at the whole-table view, down to a third at the closest step views, so a
- * pin never towers over the miniatures. Quantised, because pins cast into the baked shadow map, which is re-rendered
- * on each change.
+ * pin never towers over the miniatures. Pins do not cast into the baked shadow map (scaling them would re-bake it on
+ * every flight and zoom); a pin stands in the relief, which grounds it. Quantised so the scale only changes in steps.
  */
 export function pinScale(distance: number): number {
     const s = Math.min(Math.max(distance / PIN_FULL_AT, PIN_MIN_SCALE), 1);
@@ -241,7 +241,6 @@ export function CityPins({ basemap, field, meta, tier, focus }: { basemap: Basem
         if (s === scale.current) return;
         scale.current = s;
         for (const g of scaled.current) g?.scale.setScalar(s);
-        invalidateShadows();
     });
     const maxRank = tier === 'high' && !narrow ? 3 : 2;
     const pins = useMemo(
@@ -271,11 +270,11 @@ export function CityPins({ basemap, field, meta, tier, focus }: { basemap: Basem
                             scaled.current[i] = g;
                         }}
                     >
-                        <mesh position={[0, h / 2, 0]} castShadow>
+                        <mesh position={[0, h / 2, 0]}>
                             <cylinderGeometry args={[0.08, 0.05, h, 8]} />
                             <meshStandardMaterial color={PALETTE.brass} metalness={1} roughness={0.35} />
                         </mesh>
-                        <mesh position={[0, h, 0]} castShadow>
+                        <mesh position={[0, h, 0]}>
                             <sphereGeometry args={[head, 20, 14]} />
                             <meshStandardMaterial color={PALETTE.brass} metalness={1} roughness={0.28} />
                         </mesh>

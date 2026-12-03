@@ -37,26 +37,35 @@ describe('pickTier', () => {
 });
 
 describe('downgradeWatch', () => {
-    it('drops to low after 3 s in a row under 40 fps', () => {
-        const watch = downgradeWatch();
-        let t = 0;
+    // Readings are half-second windows: (fps, window ms).
+    const feed = (w: ReturnType<typeof downgradeWatch>, fps: number, windows: number) => {
         let low = false;
-        for (; t <= 2900; t += 100) low = watch(30, t);
-        expect(low).toBe(false);
-        for (; t <= 3200; t += 100) low = watch(30, t);
-        expect(low).toBe(true);
+        for (let i = 0; i < windows; i++) low = w.sample(fps, 500);
+        return low;
+    };
+    it('drops to low after 3 s of consecutive windows under 40 fps', () => {
+        const w = downgradeWatch();
+        expect(feed(w, 30, 5)).toBe(false); // 2.5 s
+        expect(feed(w, 30, 1)).toBe(true); // 3.0 s
     });
-    it('a good spell resets the count', () => {
-        const watch = downgradeWatch();
-        for (let t = 0; t <= 2500; t += 100) watch(30, t);
-        watch(60, 2600);
-        let low = false;
-        for (let t = 2700; t <= 5000; t += 100) low = watch(30, t);
-        expect(low).toBe(false);
+    it('a window at or above 40 fps resets the count', () => {
+        const w = downgradeWatch();
+        feed(w, 30, 5);
+        w.sample(60, 500);
+        expect(feed(w, 30, 5)).toBe(false);
+    });
+    it('a hidden tab or a stall resets the count: slow, 10 s hidden, slow does not drop', () => {
+        const w = downgradeWatch();
+        feed(w, 30, 1);
+        w.reset(); // frames skipped while hidden (wall clock moves 10 s, but that time is not counted)
+        expect(feed(w, 30, 1)).toBe(false);
+        expect(feed(w, 30, 4)).toBe(false); // 2.5 s since the reset
     });
     it('once low, it stays low', () => {
-        const watch = downgradeWatch();
-        for (let t = 0; t <= 3100; t += 100) watch(20, t);
-        expect(watch(60, 3200)).toBe(true);
+        const w = downgradeWatch();
+        feed(w, 20, 6);
+        expect(w.sample(60, 500)).toBe(true);
+        w.reset();
+        expect(w.sample(60, 500)).toBe(true);
     });
 });

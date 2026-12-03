@@ -11,6 +11,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { Basemap, HeightField, TerrainMeta } from '../data/types';
 import { heightAt, toWorld } from '../geo/world';
 import { fitView, type Vec3 } from './framing';
+import { rigFlight } from './rigPlan';
 import { tableRailCorners, type BoardSize } from './Room';
 
 export interface CameraAction {
@@ -112,43 +113,53 @@ export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, board, 
         const [x, z] = toWorld(action.target[0], action.target[1], meta);
         return { target: new Vector3(x, heightAt(x, z, field, meta), z), offset: view.dir.clone().multiplyScalar(action.distance) };
     }, [action, home, meta, field, view]);
+    // Latest values for the effects below, which must not re-run when only their identity changes.
+    const latest = useRef({ goal, home, action, reduced });
+    latest.current = { goal, home, action, reduced };
 
-    const controls = useMemo(() => {
+    /** The point the camera looks at: the rig's own copy, so it survives the controls being recreated. */
+    const lookAt = useRef<Vector3 | null>(null);
+    const controls = useRef<OrbitControls | null>(null);
+    const flight = useRef<Flight | null>(null);
+    const visitorMoved = useRef(false);
+    const limits = useRef(orbitLimits);
+    limits.current = orbitLimits;
+
+    /** Orbit limits; the distance range widens to include where the story put the camera (the whole-table view). */
+    const applyLimits = (c: OrbitControls, distance: number) => {
+        const l = limits.current;
+        c.minPolarAngle = (l.minPolarDeg * Math.PI) / 180;
+        c.maxPolarAngle = (l.maxPolarDeg * Math.PI) / 180;
+        c.minDistance = Math.min(l.minDistance, distance);
+        c.maxDistance = Math.max(l.maxDistance, distance);
+    };
+
+    // The controls are created, connected and disposed in one effect, so StrictMode's double run leaves none behind.
+    useEffect(() => {
         const c = new OrbitControls(camera, gl.domElement);
         c.enablePan = false;
         c.enableDamping = true;
         c.dampingFactor = 0.08;
         c.rotateSpeed = 0.5;
         c.zoomSpeed = 0.7;
-        return c;
-    }, [camera, gl]);
-    useEffect(() => () => controls.dispose(), [controls]);
-
-    const flight = useRef<Flight | null>(null);
-    const started = useRef(false);
-    const limits = useRef(orbitLimits);
-    limits.current = orbitLimits;
-
-    /** Orbit limits; the distance range widens to include where the story put the camera (the whole-table view). */
-    const applyLimits = (distance: number) => {
-        const l = limits.current;
-        controls.minPolarAngle = (l.minPolarDeg * Math.PI) / 180;
-        controls.maxPolarAngle = (l.maxPolarDeg * Math.PI) / 180;
-        controls.minDistance = Math.min(l.minDistance, distance);
-        controls.maxDistance = Math.max(l.maxDistance, distance);
-    };
-
-    useEffect(() => {
-        // The visitor takes over: the flight stops where it is.
+        if (lookAt.current) c.target.copy(lookAt.current);
+        applyLimits(c, camera.position.distanceTo(c.target));
+        // The visitor takes over: a flight stops where it is, and a resize no longer re-frames.
         const take = () => {
+            visitorMoved.current = true;
             if (!flight.current) return;
             flight.current = null;
-            applyLimits(camera.position.distanceTo(controls.target));
+            applyLimits(c, camera.position.distanceTo(c.target));
         };
-        controls.addEventListener('start', take);
-        return () => controls.removeEventListener('start', take);
+        c.addEventListener('start', take);
+        controls.current = c;
+        return () => {
+            c.removeEventListener('start', take);
+            c.dispose();
+            if (controls.current === c) controls.current = null;
+        };
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [controls, camera]);
+    }, [camera, gl]);
 
     useLayoutEffect(() => {
         camera.fov = view.fov;
@@ -157,18 +168,43 @@ export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, board, 
         camera.updateProjectionMatrix();
     }, [camera, view]);
 
-    // A new step (or a new framing after a resize): fly from where the camera is now (the opening pose the first time).
+    /** Starts a flight from where the camera is now (the opening pose the first time) to `to`. */
+    const startFlight = (to: Pose, dur: number) => {
+        const { home: h } = latest.current;
+        const from: Pose = lookAt.current
+            ? { target: lookAt.current.clone(), offset: camera.position.clone().sub(lookAt.current) }
+            : { target: h.target.clone(), offset: h.offset.clone() };
+        lookAt.current ??= from.target.clone();
+        // Leftover damping from the visitor's last drag would make the camera drift once it arrives.
+        const c = controls.current as unknown as { _sphericalDelta?: { set(a: number, b: number, c: number): void }; _panOffset?: Vector3; _scale?: number } | null;
+        c?._sphericalDelta?.set(0, 0, 0);
+        c?._panOffset?.set(0, 0, 0);
+        if (c && c._scale !== undefined) c._scale = 1;
+        flight.current = { from, to: { target: to.target.clone(), offset: to.offset.clone() }, start: performance.now(), dur };
+    };
+
+    // A new step flies to its framing (it brings the camera back after the visitor orbited).
     useLayoutEffect(() => {
-        const from: Pose = started.current
-            ? { target: controls.target.clone(), offset: camera.position.clone().sub(controls.target) }
-            : { target: home.target.clone(), offset: home.offset.clone() };
-        started.current = true;
-        const dur = action ? action.dur : reduced ? 0 : HOME_MS;
-        flight.current = { from, to: { target: goal.target.clone(), offset: goal.offset.clone() }, start: performance.now(), dur };
+        const { goal: g, action: a, reduced: r } = latest.current;
+        visitorMoved.current = false;
+        if (rigFlight({ stepChanged: true, hasAction: !!a, visitorMoved: false }) === 'fly') startFlight(g, a ? a.dur : r ? 0 : HOME_MS);
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [stepKey, goal]);
+    }, [stepKey]);
+
+    // A new framing (a resize) re-frames only the whole-table view, and only if the visitor has not moved the camera.
+    const framed = useRef(false);
+    useLayoutEffect(() => {
+        if (!framed.current) {
+            framed.current = true;
+            return;
+        }
+        const { goal: g, action: a } = latest.current;
+        if (rigFlight({ stepChanged: false, hasAction: !!a, visitorMoved: visitorMoved.current }) === 'reframe') startFlight(g, 0);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [home, view]);
 
     useFrame(() => {
+        const c = controls.current;
         const f = flight.current;
         if (f) {
             const raw = f.dur <= 0 ? 1 : (freezeAt != null ? freezeAt : performance.now() - f.start) / f.dur;
@@ -184,17 +220,21 @@ export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, board, 
             _qi.identity().slerp(_q, e);
             _o.copy(_a).applyQuaternion(_qi).multiplyScalar(Math.exp(Math.log(la) + (Math.log(lb) - Math.log(la)) * e));
             camera.position.copy(_t).add(_o);
-            controls.target.copy(_t);
             camera.lookAt(_t);
+            (lookAt.current ??= new Vector3()).copy(_t);
+            c?.target.copy(_t);
             if (k >= 1) {
                 flight.current = null;
-                applyLimits(lb);
-                controls.update();
+                if (c) {
+                    applyLimits(c, lb);
+                    c.update();
+                }
             }
-        } else {
-            controls.update();
+        } else if (c) {
+            c.update();
+            (lookAt.current ??= new Vector3()).copy(c.target);
         }
-        focus.copy(controls.target);
+        if (lookAt.current) focus.copy(lookAt.current);
     });
     return null;
 }

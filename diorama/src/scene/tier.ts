@@ -26,31 +26,51 @@ export function pickTier({ gpuRenderer, deviceMemory, mobile }: TierProbe): Tier
 export const DOWNGRADE_FPS = 40;
 export const DOWNGRADE_HOLD_MS = 3000;
 
+export interface DowngradeWatch {
+    /** One frame-rate reading over a window of `windowMs`; true once low (and from then on). */
+    sample(fps: number, windowMs: number): boolean;
+    /** Frames were skipped (hidden tab, a stall): the slow spell so far no longer counts. */
+    reset(): void;
+}
+
 /**
- * A latch fed with (fps, now ms): true once the frame rate has stayed under 40 fps for 3 s in a row, and true from
- * then on. A reading at or above 40 restarts the count.
+ * A latch fed with frame-rate windows: true once the windows under 40 fps add up to 3 s in a row, and true from then
+ * on. Only the time inside those windows counts (never wall-clock time across a hidden tab); a window at or above
+ * 40 fps, or a reset, starts the count again.
  */
-export function downgradeWatch(minFps = DOWNGRADE_FPS, holdMs = DOWNGRADE_HOLD_MS) {
-    let since: number | null = null;
+export function downgradeWatch(minFps = DOWNGRADE_FPS, holdMs = DOWNGRADE_HOLD_MS): DowngradeWatch {
+    let slowMs = 0;
     let low = false;
-    return (fps: number, now: number): boolean => {
-        if (low) return true;
-        if (fps >= minFps) {
-            since = null;
-            return false;
-        }
-        if (since === null) since = now;
-        if (now - since >= holdMs) low = true;
-        return low;
+    return {
+        sample(fps, windowMs) {
+            if (low) return true;
+            if (fps >= minFps) slowMs = 0;
+            else slowMs += windowMs;
+            if (slowMs >= holdMs) low = true;
+            return low;
+        },
+        reset() {
+            slowMs = 0;
+        },
     };
 }
 
-/** Feed it the measured frame rate on each reading; it turns true (and stays true) after 3 s under 40 fps. */
-export function useTierDowngrade(fps: number | null): boolean {
-    const watch = useRef(downgradeWatch());
+/** A stable watch for a component, and whether it has dropped to low (state, set once). */
+export function useTierDowngrade(): { low: boolean; watch: DowngradeWatch } {
     const [low, setLow] = useState(false);
-    if (fps !== null && !low && watch.current(fps, performance.now())) setLow(true);
-    return low;
+    const watch = useRef<DowngradeWatch | null>(null);
+    if (!watch.current) {
+        const w = downgradeWatch();
+        watch.current = {
+            sample(fps, ms) {
+                const l = w.sample(fps, ms);
+                if (l) setLow(true);
+                return l;
+            },
+            reset: () => w.reset(),
+        };
+    }
+    return { low, watch: watch.current };
 }
 
 /** The browser's tier: `?tier=low|high` wins (tests, shots); otherwise probed from the GPU, memory and device. */
