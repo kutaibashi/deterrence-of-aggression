@@ -66,7 +66,7 @@ writes `shots/models/<name>.png` (LOD0, 768 px) and `<name>-lod1.png` (git-ignor
 | shaheen | small fixed-wing loitering drone, V-tail, pusher prop | 0.25 × 0.37 span × 0.07 |
 | walker | fighter on foot, mid-stride, rifle across the chest (columns); heroic proportions, 1.5× scale like the bikes | 0.16 × 0.07 × 0.20 |
 | guard | fighter standing on guard, rifle at the low ready (regime gates); same scale | 0.15 × 0.07 × 0.20 |
-| jet | Su-24-class swing-wing strike jet, wings at 45°, bombs, **no markings** | 1.02 × 0.60 span × 0.24 |
+| jet | Su-24 "Fencer": wide blunt nose with a light radome, side-by-side canopy, slab intake trunks with rectangular mouths, wings swept to 64°, one tall fin, two nozzles, drop tanks and bombs, **no markings** | 0.97 × 0.49 span × 0.25 |
 | base | fortified position: berm with gate, 3 bunkers, 2 towers, barracks, HQ, 3 revetments | 1.49 × 1.29 footprint, 0.42 high (mast) |
 | airbase | runway 3.0 long with edge lights, taxiway, apron, 4 hardened shelters, tower, hangar, 3 parked jets | 3.30 × 1.30 footprint |
 

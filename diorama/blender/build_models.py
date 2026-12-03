@@ -885,41 +885,69 @@ def build_shaheen(b):
     b.box((0.03, 0.4, 0.08), (0, 0.15, -0.14), mat='paint', lod=(0,))  # warhead fairing
 
 
-def jet_parts(b, detail=True):
-    """Su-24-class swing-wing strike jet, wings at 45 degrees, no markings. Metres."""
-    b.loft([(12.2, 0.05, 0.05, 0.4), (11.5, 0.5, 0.42, 0.36), (10.3, 1.0, 0.78, 0.4),
-            (8.2, 1.3, 1.0, 0.48), (6.2, 1.4, 1.05, 0.5), (3.0, 1.55, 0.95, 0.42),
-            (0.0, 1.7, 0.88, 0.36), (-4.0, 1.75, 0.82, 0.32), (-8.0, 1.6, 0.76, 0.32),
-            (-10.6, 1.45, 0.68, 0.32), (-11.2, 1.38, 0.62, 0.32)], seg=20, power=3.2)
-    b.dome(1.05, 1.9, 0.55, (0, 7.0, 1.36), seg=16, mat='glass')                     # canopy
-    for s in (-1, 1):                                                                 # intakes
-        b.tbox((1.0, 8.6, 1.35), (s * 1.95, 0.6, 0.22), top=(0.85, 1.0), shift=(-s * 0.08, 0),
-               mat='paint', bev=0.06)
-        b.box((0.78, 0.1, 1.1), (s * 1.98, 4.92, 0.22), mat='metal')
-    glove = [(1.2, 5.6), (3.6, 1.4), (3.6, -1.4), (1.2, -1.8)]
-    b.extrude(glove, 0.32, axis='z', offset=0.62, bev=0.05)
-    b.extrude([(-x, y) for x, y in reversed(glove)], 0.32, axis='z', offset=0.62, bev=0.05)
-    wing = [(3.4, 1.3), (7.3, -2.6), (7.3, -3.9), (3.4, -1.6)]
-    b.extrude(wing, 0.2, axis='z', offset=0.6, bev=0.04)
-    b.extrude([(-x, y) for x, y in reversed(wing)], 0.2, axis='z', offset=0.6, bev=0.04)
-    tail = [(1.0, -7.2), (4.4, -10.2), (4.4, -11.4), (1.0, -10.9)]
-    b.extrude(tail, 0.16, axis='z', offset=0.4, bev=0.03)
-    b.extrude([(-x, y) for x, y in reversed(tail)], 0.16, axis='z', offset=0.4, bev=0.03)
-    b.extrude([(-5.8, 1.0), (-9.8, 4.7), (-11.3, 4.7), (-11.2, 1.0)], 0.26, axis='x', bev=0.04)
+def jet_parts(b, detail=True, sweep=64.0):
+    """Su-24 'Fencer' strike jet, original build, metres (length 22.5 m without the probe). What makes it read as a
+    Su-24 from the board: a wide, blunt, slightly drooped nose (the crew sit side by side) under a broad two-pane
+    canopy; a flat-topped body made of two big slab-sided intake trunks with rectangular mouths and splitter plates;
+    small fixed gloves with long, narrow swing wings swept back (``sweep``, leading edge, degrees from the span line);
+    one tall swept fin with a long dorsal fillet; low all-moving tailplanes; two nozzles side by side. Plain paint, a
+    light dielectric radome, no roundels or markings."""
+    RADOME = (0.66, 0.66, 0.63)
+    # nose and cockpit: wide and shallow, the tip a little below the body line
+    b.loft([(11.3, 0.2, 0.15, 0.13), (11.1, 0.52, 0.4, 0.17), (10.5, 0.88, 0.64, 0.25),
+            (9.6, 1.08, 0.76, 0.32), (8.9, 1.2, 0.84, 0.38)], seg=20, power=2.3, mat='cloth', tint=RADOME)
+    b.loft([(8.9, 1.2, 0.84, 0.38), (7.6, 1.34, 0.92, 0.44), (6.0, 1.36, 0.95, 0.48),
+            (4.6, 1.2, 0.9, 0.48), (2.0, 1.05, 0.85, 0.46), (-4.0, 1.0, 0.82, 0.44),
+            (-9.0, 0.95, 0.75, 0.44), (-10.6, 0.85, 0.66, 0.44)], seg=20, power=3.4)
+    b.box((0.04, 0.06, 0.06), (0, 8.95, 0.38), mat='metal', lod=(0,))                  # radome seam
+    # side-by-side canopy: a broad low glass hood with a centre frame, faired into the spine behind it
+    b.dome(0.98, 1.75, 0.5, (0, 6.2, 1.2), seg=20, mat='glass')
+    b.box((0.09, 3.3, 0.1), (0, 6.15, 1.66), mat='paint', lod=(0,))                      # centre frame
+    b.loft([(5.4, 0.8, 0.38, 1.2), (3.6, 0.7, 0.3, 1.2), (-2.0, 0.55, 0.22, 1.16),
+            (-6.0, 0.45, 0.16, 1.12)], seg=12, power=2.6)                               # spine
+    # the intake trunks: rectangular mouths just behind the cockpit, running back as the engine bays
     for s in (-1, 1):
-        b.cyl(0.62, 0.9, (s * 0.78, -11.4, 0.32), axis='y', seg=16, r2=0.55, mat='metal',
-              bev=0.03)
-        b.cyl(0.46, 0.04, (s * 0.78, -11.86, 0.32), axis='y', seg=16, mat='light')   # glow
-        b.box((0.3, 0.3, 0.12), (s * 7.3, -3.25, 0.6), mat='light')                  # nav lights
+        trunk = [(1.06, 4.62), (2.16, 4.62), (2.16, -3.2), (1.82, -10.5), (1.06, -10.5)]
+        b.extrude([(s * x, y) for x, y in trunk], 1.45, axis='z', offset=0.36, bev=0.06)
+        b.box((0.82, 0.12, 1.18), (s * 1.66, 4.62, 0.36), mat='metal')                    # mouth (dark)
+        b.box((0.08, 0.9, 1.5), (s * 1.04, 4.9, 0.36), mat='paint', bev=0.02)            # splitter plate
+        b.cyl(0.6, 0.8, (s * 0.82, -10.85, 0.36), axis='y', seg=16, r2=0.52, mat='metal', bev=0.03)
+        b.cyl(0.44, 0.04, (s * 0.82, -11.27, 0.36), axis='y', seg=16, mat='light')         # glow
+    b.box((2.2, 14.6, 0.1), (0, -3.2, 1.03), bev=0.03)                                   # flat top deck
+    b.cyl(0.32, 1.4, (0, -11.1, 0.95), axis='y', seg=12, r2=0.16, mat='paint')            # tail cone
+    # fixed gloves and the swing wings (pivot inside the glove), high on the shoulder
+    glove = [(2.0, 0.6), (3.25, -2.2), (3.25, -3.4), (2.0, -4.0)]
+    b.extrude(glove, 0.26, axis='z', offset=0.96, bev=0.05)
+    b.extrude([(-x, y) for x, y in reversed(glove)], 0.26, axis='z', offset=0.96, bev=0.05)
+    span, root, tip = 7.0, 1.9, 0.9
+    for s in (-1, 1):
+        b.push(mat4((s * 2.8, -2.45, 0.86), (0, 0, -s * sweep)))
+        # in the wing's own frame the leading edge runs along local +/-X (outward), chord towards -Y
+        b.extrude([(0, 0.35), (s * span, 0.35), (s * span, 0.35 - tip), (0, 0.35 - root)], 0.17,
+                  axis='z', bev=0.035)
+        b.box((0.28, 0.28, 0.1), (s * (span - 0.15), 0.2, 0.0), mat='light')                # nav light
+        b.pop()
+    # tailplanes, low on the body sides, and the tall swept fin with its dorsal fillet
+    tail = [(1.9, -7.3), (4.45, -10.2), (4.45, -11.3), (1.9, -11.0)]
+    b.extrude(tail, 0.16, axis='z', offset=0.3, bev=0.03)
+    b.extrude([(-x, y) for x, y in reversed(tail)], 0.16, axis='z', offset=0.3, bev=0.03)
+    b.extrude([(-2.0, 1.1), (-6.0, 1.55), (-9.0, 4.85), (-10.55, 4.85), (-11.0, 1.1)], 0.3,
+              axis='x', bev=0.05)
+    b.box((0.36, 1.5, 0.12), (0, -9.8, 4.9), mat='paint', bev=0.03)                      # fin cap
     if detail:
-        b.cyl(0.07, 1.4, (0, 12.8, 0.45), axis='y', seg=6, mat='metal')              # pitot
-        for x, y in ((-0.7, 1.0), (0.7, 1.0), (-0.7, -2.5), (0.7, -2.5)):           # bombs
-            b.cyl(0.24, 2.4, (x, y, -0.75), axis='y', seg=12, bev=0.04, mat='metal')
+        b.cyl(0.05, 1.3, (0, 11.9, 0.12), axis='y', seg=6, mat='metal')                  # pitot
         for s in (-1, 1):
-            b.extrude([(-6.0, -0.2), (-9.0, -1.2), (-10.0, -1.2), (-9.6, -0.2)], 0.12,
-                      axis='x', offset=s * 0.9, bev=0.02, lod=(0,))                  # ventral fins
+            b.box((0.1, 1.6, 0.5), (s * 2.6, -1.4, 0.55), bev=0.02)                       # glove pylon
+            b.push(mat4((s * 2.6, -2.6, 0)))                                              # drop tank
+            b.loft([(3.4, 0.03, 0.03, -0.15), (2.6, 0.36, 0.36, -0.15), (-0.4, 0.4, 0.4, -0.15),
+                    (-1.1, 0.06, 0.06, -0.15)], seg=14, power=2.0, mat='paint')
+            b.pop()
+            b.extrude([(-7.0, -0.25), (-9.6, -1.25), (-10.6, -1.25), (-10.4, -0.25)], 0.12,
+                      axis='x', offset=s * 1.15, bev=0.02, lod=(0,))                     # ventral fins
+        for x, y in ((-0.55, 1.6), (0.55, 1.6), (-0.55, -1.6), (0.55, -1.6)):           # bombs
+            b.cyl(0.22, 2.2, (x, y, -0.6), axis='y', seg=12, bev=0.04, mat='metal')
     else:
-        for x, y in ((0, 8.5), (-1.6, -1.0), (1.6, -1.0)):                          # gear stubs
+        for x, y in ((0, 7.8), (-1.7, -1.4), (1.7, -1.4)):                              # gear stubs
             b.cyl(0.18, 1.1, (x, y, -0.55), seg=8, mat='metal')
 
 
