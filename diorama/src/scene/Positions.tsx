@@ -1,5 +1,6 @@
 // The regime's fixed positions on the terrain (spec 5.2, 5.3): fortified bases and airbase sets, a T-72 and a gun
-// beside each one the regime still holds. When a step takes one, at its lightsOut / burnout time its lamps fade out,
+// beside each one the regime still holds (the gun behind the pad aiming at the front, the tank before it; plans.ts
+// lays them out per step). When a step takes one, at its lightsOut / burnout time its lamps fade out,
 // its paint turns to the taker's colour (charred if it was fought for) and the guard pulls out.
 //
 // A base is 1.5 units across and an airbase runway 3, larger than the terrain's mesh cells, so a rigid model would
@@ -18,6 +19,7 @@ import { invalidateShadows } from './Room';
 import { BURNT, factionTint, groundHeight, standMatrix, toFloat, useFleet, useModelParts, type Ground, type Part, type Role } from './models';
 import type { Faction } from './palette';
 import { paintKey } from './plans';
+import { guarded, type Guard } from './layout';
 
 export interface PositionSlot {
     id: string;
@@ -33,21 +35,13 @@ export interface PositionSlot {
     /** Clock time (ms) the change starts, and how long the lamps take to die. */
     switchAt: number;
     switchDur: number;
+    /** Turn of the pad about +Y (radians): its local +Z points at (sin yaw, cos yaw). */
+    yaw: number;
+    /** Where its T-72 and gun stand and face while it is guarded (planned in plans.ts); null when it has none. */
+    guard: Guard | null;
 }
 
-/** Where the guard stands, in the position's frame: T-72 and gun. */
-const GUARD: Record<PositionSlot['kind'], { tank: [number, number]; gun: [number, number] }> = {
-    base: { tank: [1.2, 0.25], gun: [-1.25, -0.2] },
-    airport: { tank: [1.1, 0.9], gun: [-1.15, -0.85] },
-};
 const CAPACITY = 24;
-
-/** Deterministic yaw per position, so the same base always sits the same way. */
-export function yawOf(id: string): number {
-    let h = 2166136261;
-    for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619);
-    return ((h >>> 0) / 4294967296) * Math.PI * 2;
-}
 
 const factionOf = (p: Position): Faction => (p.actor === 'isis' ? 'regime' : p.actor) as Faction;
 function tintOf(p: Position | null, out: Color): Color {
@@ -55,7 +49,6 @@ function tintOf(p: Position | null, out: Color): Color {
     out.copy(factionTint(factionOf(p)));
     return p.burnt ? out.lerp(BURNT, 0.82) : out;
 }
-const guarded = (p: Position | null) => !!p && p.actor === 'regime' && p.lit;
 
 // ---------- draping ----------
 
@@ -138,7 +131,7 @@ function buildLayers(parts: Part[], slots: PositionSlot[], ground: Ground): Laye
         const base = new Float32Array(per * 3 * slots.length);
         const ranges: Layer['ranges'] = [];
         slots.forEach((slot, si) => {
-            const yaw = yawOf(slot.id);
+            const yaw = slot.yaw;
             const c = Math.cos(yaw);
             const s = Math.sin(yaw);
             const o = si * per * 3;
@@ -200,13 +193,18 @@ function paintSlot(layers: Layer[], si: number, tint: Color, light: number) {
     }
 }
 
-const placeSignature = (slots: PositionSlot[]) => slots.map((s) => `${s.id}@${s.x.toFixed(3)},${s.z.toFixed(3)}`).join('|');
+const at = (p: { x: number; z: number }) => `${p.x.toFixed(3)},${p.z.toFixed(3)}`;
+const standSig = (p: { x: number; z: number; dx: number; dz: number }) => `${at(p)}>${p.dx.toFixed(3)},${p.dz.toFixed(3)}`;
+/** Where each pad stands and which way it is turned: the draped meshes depend only on this. */
+const padSignature = (slots: PositionSlot[]) => slots.map((s) => `${s.id}@${at(s)}~${s.yaw.toFixed(4)}`).join('|');
+/** Where each guard stands and faces: the guard matrices depend only on this. */
+const guardSignature = (slots: PositionSlot[]) => slots.map((s) => (s.guard ? `${s.id}:${standSig(s.guard.tank)}|${standSig(s.guard.gun)}` : '')).join('|');
 
 function useKind(kind: PositionSlot['kind'], lod: 0 | 1, slots: PositionSlot[], ground: Ground) {
     const parts = useModelParts(kind === 'base' ? 'base' : 'airbase', lod);
     const mine = useMemo(() => slots.filter((s) => s.kind === kind), [slots, kind]);
     // The draped geometry depends only on where the positions stand, not on the step: rebuild only when that moves.
-    const sig = placeSignature(mine);
+    const sig = padSignature(mine);
     const mineRef = useRef(mine);
     mineRef.current = mine;
     const layers = useMemo(() => (mineRef.current.length ? buildLayers(parts, mineRef.current, ground) : []), [parts, sig, ground]);
@@ -227,27 +225,24 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
     const tank = useFleet('t72', lod, CAPACITY, { castShadow: true });
     const gun = useFleet('artillery', lod, CAPACITY, { castShadow: true });
 
-    // Guard placements depend only on where positions stand; the slot (for its state) is looked up per frame.
-    const sig = placeSignature(slots);
+    // Guard matrices depend only on where the guards stand (planned per step); the slot (for its state) is looked up per frame.
+    const sig = guardSignature(slots);
     const slotsRef = useRef(slots);
     slotsRef.current = slots;
     const guards = useMemo(
         () =>
-            slotsRef.current.map((slot) => {
-                const yaw = yawOf(slot.id);
-                const c = Math.cos(yaw);
-                const s = Math.sin(yaw);
-                const at = ([lx, lz]: [number, number]) => [slot.x + lx * c + lz * s, slot.z - lx * s + lz * c] as const;
-                const [tx, tz] = at(GUARD[slot.kind].tank);
-                const [gx, gz] = at(GUARD[slot.kind].gun);
-                return {
-                    id: slot.id,
-                    // The tank faces along the position, the gun points away from it.
-                    tank: standMatrix(ground, tx, tz, s, c, new Matrix4(), { reach: 0.38 }),
-                    gun: standMatrix(ground, gx, gz, gx - slot.x, gz - slot.z, new Matrix4(), { reach: 0.3 }),
-                };
+            slotsRef.current.flatMap((slot) => {
+                const g = slot.guard;
+                if (!g) return [];
+                return [
+                    {
+                        id: slot.id,
+                        tank: standMatrix(ground, g.tank.x, g.tank.z, g.tank.dx, g.tank.dz, new Matrix4(), { reach: 0.38 }),
+                        gun: standMatrix(ground, g.gun.x, g.gun.z, g.gun.dx, g.gun.dz, new Matrix4(), { reach: 0.3 }),
+                    },
+                ];
             }),
-            [sig, ground],
+        [sig, ground],
     );
 
     const byId = useMemo(() => new Map(slots.map((s) => [s.id, s])), [slots]);

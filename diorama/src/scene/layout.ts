@@ -1,0 +1,220 @@
+// Pure layout of the fixed positions on the table: which way each pad is turned and where its guard (a T-72 and a
+// gun) stands. No three.js or React here, so it is tested in node.
+
+import type { Position } from '../story/positions';
+
+/** A unit standing on the table: where (world x, z) and which way its +Z faces (dx, dz). */
+export interface Stand {
+    x: number;
+    z: number;
+    dx: number;
+    dz: number;
+}
+
+export interface Guard {
+    tank: Stand;
+    gun: Stand;
+}
+
+/** Deterministic yaw per position, so the same base always sits the same way. */
+export function yawOf(id: string): number {
+    let h = 2166136261;
+    for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619);
+    return ((h >>> 0) / 4294967296) * Math.PI * 2;
+}
+
+/** A position keeps a guard while the regime holds it with its lamps on. */
+export const guarded = (p: Position | null) => !!p && p.actor === 'regime' && p.lit;
+
+/** Local (lx, lz) in a frame turned by `yaw` and centred on (x, z), to world: local +Z goes to (sin yaw, cos yaw). */
+export function toFrame(x: number, z: number, yaw: number, lx: number, lz: number): [number, number] {
+    const c = Math.cos(yaw);
+    const s = Math.sin(yaw);
+    return [x + lx * c + lz * s, z - lx * s + lz * c];
+}
+
+/** A model's ground rectangle in its own frame (scene units): x across, z along its +Z front. */
+export interface Rect {
+    minX: number;
+    maxX: number;
+    minZ: number;
+    maxZ: number;
+}
+
+/**
+ * The pads' ground rectangles, measured from the LOD0 bounds of public/models/base.glb and airbase.glb
+ * (@gltf-transform/core getBounds, 2026-12-03). The airbase's runway runs along its local Z, on its +X side.
+ * Rebuild the GLBs and these must be measured again.
+ */
+export const PAD: Record<'base' | 'airport', Rect> = {
+    base: { minX: -0.747, maxX: 0.747, minZ: -0.647, maxZ: 0.647 },
+    airport: { minX: -0.668, maxX: 0.628, minZ: -1.648, maxZ: 1.648 },
+};
+
+/** The guard units' ground rectangles, from the LOD0 bounds of public/models/t72.glb and artillery.glb (same day). */
+export const UNIT: Record<'tank' | 'gun', Rect> = {
+    tank: { minX: -0.141, maxX: 0.141, minZ: -0.303, maxZ: 0.48 },
+    gun: { minX: -0.279, maxX: 0.279, minZ: -0.204, maxZ: 0.409 },
+};
+
+// ---------- facing the front ----------
+
+export type PadKind = keyof typeof PAD;
+/** World polylines (x, z). */
+export type Lines = [number, number][][];
+
+/**
+ * The side of each pad that faces the front, in its own frame: the base's gate side (+Z), the airbase's runway side
+ * (+X), so a runway lies along the front rather than pointing into it and the hangars sit back from it.
+ */
+const FRONT_AXIS: Record<PadKind, [number, number]> = { base: [0, 1], airport: [1, 0] };
+/**
+ * Pads are turned in whole steps of 15 degrees: neighbours facing the same front line up with each other, and a pad
+ * is only re-draped when the front swings it a full step (not on every small move of the front).
+ */
+export const YAW_STEP = Math.PI / 12;
+/** Between a guard unit and its own pad (scene units). */
+export const GUARD_GAP = 0.05;
+
+/** Heading of a direction: the yaw that turns local +Z onto it. */
+const heading = (dx: number, dz: number) => Math.atan2(dx, dz);
+
+/** The pad's yaw that turns its front side toward (ux, uz), in whole YAW_STEPs. */
+export function yawFacing(kind: PadKind, ux: number, uz: number): number {
+    const [ax, az] = FRONT_AXIS[kind];
+    return Math.round((heading(ux, uz) - heading(ax, az)) / YAW_STEP) * YAW_STEP;
+}
+
+/** Heading (yaw of local +Z) of a pad's front side once the pad is turned by `yaw`. */
+const frontHeading = (kind: PadKind, yaw: number) => yaw + heading(...FRONT_AXIS[kind]);
+
+/** The nearest point on any of the polylines to (x, z), or null when there are none. */
+export function nearestOn(lines: Lines, x: number, z: number): [number, number] | null {
+    let best: [number, number] | null = null;
+    let bestD = Infinity;
+    for (const w of lines)
+        for (let k = 1; k < w.length; k++) {
+            const [ax, az] = w[k - 1];
+            const [bx, bz] = w[k];
+            const len2 = (bx - ax) ** 2 + (bz - az) ** 2 || 1e-12;
+            const t = Math.min(Math.max(((x - ax) * (bx - ax) + (z - az) * (bz - az)) / len2, 0), 1);
+            const px = ax + t * (bx - ax);
+            const pz = az + t * (bz - az);
+            const d = (px - x) ** 2 + (pz - z) ** 2;
+            if (d < bestD) {
+                bestD = d;
+                best = [px, pz];
+            }
+        }
+    return best;
+}
+
+// ---------- rectangles on the ground ----------
+
+/** A rectangle on the ground: its frame's centre (x, z) and yaw, and its extent in that frame. */
+export interface Placed {
+    x: number;
+    z: number;
+    yaw: number;
+    rect: Rect;
+}
+
+function cornersOf({ x, z, yaw, rect: r }: Placed): [number, number][] {
+    return [
+        toFrame(x, z, yaw, r.minX, r.minZ),
+        toFrame(x, z, yaw, r.maxX, r.minZ),
+        toFrame(x, z, yaw, r.maxX, r.maxZ),
+        toFrame(x, z, yaw, r.minX, r.maxZ),
+    ];
+}
+
+/**
+ * Separating-axis test of two rectangles. Returns null when they are apart by at least `gap`, else how far b must
+ * move along (nx, nz) (a unit vector from a toward b) to clear a by `gap`.
+ */
+export function penetration(a: Placed, b: Placed, gap = 0): { depth: number; nx: number; nz: number } | null {
+    const ca = cornersOf(a);
+    const cb = cornersOf(b);
+    let best: { depth: number; nx: number; nz: number } | null = null;
+    for (const yaw of [a.yaw, b.yaw])
+        for (const [nx, nz] of [
+            [Math.cos(yaw), -Math.sin(yaw)],
+            [Math.sin(yaw), Math.cos(yaw)],
+        ]) {
+            let a0 = Infinity;
+            let a1 = -Infinity;
+            let b0 = Infinity;
+            let b1 = -Infinity;
+            for (const [x, z] of ca) {
+                const p = x * nx + z * nz;
+                a0 = Math.min(a0, p);
+                a1 = Math.max(a1, p);
+            }
+            for (const [x, z] of cb) {
+                const p = x * nx + z * nz;
+                b0 = Math.min(b0, p);
+                b1 = Math.max(b1, p);
+            }
+            // Push b toward the side it is already more on.
+            const forward = b1 + b0 >= a1 + a0;
+            const depth = forward ? a1 + gap - b0 : b1 + gap - a0;
+            if (depth <= 0) return null;
+            if (!best || depth < best.depth) best = forward ? { depth, nx, nz } : { depth, nx: -nx, nz: -nz };
+        }
+    return best;
+}
+
+// ---------- the guard ----------
+
+export interface GuardInput {
+    kind: PadKind;
+    x: number;
+    z: number;
+    yaw: number;
+    /** The hostile front nearest the holder, as world polylines (empty when there is none). */
+    front: Lines;
+    /** Whether world (x, z) is the holder's own ground. */
+    inside: (x: number, z: number) => boolean;
+}
+
+/** Turns tried around the pad, in order, when a unit's preferred spot is not on its holder's own ground. */
+const TURNS = Array.from({ length: 25 }, (_, i) => (i === 0 ? 0 : (Math.ceil(i / 2) * (i % 2 ? 1 : -1) * Math.PI) / 12));
+
+/**
+ * Where the guard stands: the gun behind the pad (on the side away from the front) aiming at the front over it, the
+ * tank on the front side facing the front, each just clear of the pad. A spot off the holder's own ground is turned
+ * around the pad, 15 degrees at a time either way, to the nearest one on it. No guard when either unit has nowhere
+ * to stand (a position surrounded by enemy ground).
+ */
+export function placeGuard({ kind, x, z, yaw, front, inside }: GuardInput): Guard | null {
+    const pad: Placed = { x, z, yaw, rect: PAD[kind] };
+    const ahead = frontHeading(kind, yaw);
+    const facing = (ux: number, uz: number, fallback: number): [number, number] => {
+        const f = nearestOn(front, ux, uz);
+        if (f && Math.hypot(f[0] - ux, f[1] - uz) > 1e-6) return [f[0] - ux, f[1] - uz];
+        return [Math.sin(fallback), Math.cos(fallback)];
+    };
+    const place = (unit: 'tank' | 'gun', base: number, avoid: Placed | null): { stand: Stand; at: Placed } | null => {
+        for (const turn of TURNS) {
+            const h = base + turn;
+            const ux = Math.sin(h);
+            const uz = Math.cos(h);
+            // Walk out from the pad's centre until the unit (facing the front from there) is clear of the pad.
+            for (let r = 0.3; r < 3; r += 0.02) {
+                const px = x + ux * r;
+                const pz = z + uz * r;
+                const [dx, dz] = facing(px, pz, ahead);
+                const at: Placed = { x: px, z: pz, yaw: heading(dx, dz), rect: UNIT[unit] };
+                if (penetration(pad, at, GUARD_GAP)) continue;
+                if (!inside(px, pz) || (avoid && penetration(avoid, at, GUARD_GAP))) break;
+                return { stand: { x: px, z: pz, dx, dz }, at };
+            }
+        }
+        return null;
+    };
+    const gun = place('gun', ahead + Math.PI, null);
+    if (!gun) return null;
+    const tank = place('tank', ahead, gun.at);
+    if (!tank) return null;
+    return { tank: tank.stand, gun: gun.stand };
+}

@@ -2,11 +2,12 @@
 // when they change hands, where columns halt, and which events bring a jet. No three.js or React here, so it is tested
 // in node.
 
-import type { ControlFile, GeoDay, GeoEvent, TerrainMeta } from '../data/types';
-import { toWorld } from '../geo/world';
+import type { Actor, ControlFile, GeoDay, GeoEvent, Snapshot, TerrainMeta } from '../data/types';
+import { fromWorld, toWorld } from '../geo/world';
 import type { Action } from '../story/choreograph';
-import { positionState, positionTimeline, snapshotHolder } from '../story/positions';
+import { positionState, positionTimeline, snapshotHolder, type HolderAt, type Position } from '../story/positions';
 import type { JetPlan } from './Aircraft';
+import { guarded, nearestOn, placeGuard, yawFacing, yawOf, type Lines } from './layout';
 import type { PositionSlot } from './Positions';
 
 /** Every action of a step is finished by then (choreograph keeps them inside the 6000 ms hold). */
@@ -90,12 +91,64 @@ const km = (a: [number, number], b: [number, number]) => {
     return Math.hypot(dx, (a[1] - b[1]) * 111.32);
 };
 
+export interface SlotInput {
+    days: GeoDay[];
+    index: number;
+    actions: Action[];
+    meta: TerrainMeta;
+    control: ControlFile;
+    reduced: boolean;
+    /** False on the memorial: nothing changes hands, everything shows its final state. */
+    live: boolean;
+}
+
+/**
+ * The positions standing at a step, each with its state before and after the step and when it changes (the
+ * lightsOut / burnout cue at its place). Follows positionsAt's rules (first holder from the first snapshot, implicit
+ * captures from the snapshots, never idf, never Saydnaya prison).
+ *
+ * Layout (spec 5.2, the owner's 3 Dec review): each pad turns its front side toward the hostile front nearest its
+ * holder, in whole 15-degree steps; a guarded position puts its gun behind the pad aiming at that front and its tank
+ * in front of it, both on the holder's own ground. It depends only on the step's data, so it is the same on every
+ * frame of a step and changes when the front moves.
+ */
+export function positionSlots({ days, index, actions, meta, control, reduced, live }: SlotInput): PositionSlot[] {
+    const holderAt = firstHolder(days, control);
+    const steps = days.flatMap((d) => d.steps);
+    const here = control[(steps[index] ?? steps[steps.length - 1])?.control ?? ''];
+    const before = control[(steps[index - 1] ?? steps[index] ?? steps[steps.length - 1])?.control ?? ''];
+    const cues = actions.filter((a) => a.type === 'lightsOut' || a.type === 'burnout') as Extract<Action, { at_: [number, number] }>[];
+    const slots = positionTimeline(days, { holderAt, control }).flatMap((e) => {
+        const prior = positionState(e, index - 1);
+        const after = positionState(e, index);
+        // A position taken by Israel is never drawn (spec 5.3.1).
+        if (after === null) return [];
+        const [x, z] = toWorld(e.lon, e.lat, meta);
+        const changing = live && e.taken?.index === index;
+        const cue = changing ? cues.find((c) => km(c.at_, [e.lon, e.lat]) < SAME_KM) : undefined;
+        const sw = cue ?? DEFAULT_SWITCH;
+        const from = changing ? prior : after;
+        // The guard stands for the state before a capture, until the switch: on the ground held before this step.
+        const guardedBefore = changing && guarded(from);
+        const state = (guardedBefore ? from : after) as Position;
+        const snapshot = guardedBefore ? before : here;
+        const ctx = { actor: state.actor, front: hostileFront(snapshot, state.actor, meta), inside: insideOf(snapshot, state.actor, meta), guarded: guarded(from) || guarded(after) };
+        const toward = nearestOn(ctx.front, x, z);
+        const yaw = toward && Math.hypot(toward[0] - x, toward[1] - z) > 1e-6 ? yawFacing(e.kind, toward[0] - x, toward[1] - z) : yawOf(e.id);
+        const slot: PositionSlot = { id: e.id, lon: e.lon, lat: e.lat, x, z, kind: e.kind, before: from, after, switchAt: sw.at, switchDur: reduced ? 0 : sw.dur, yaw, guard: null };
+        return [{ slot, ctx }];
+    });
+    layOut(slots);
+    return slots.map((s) => s.slot);
+}
+
 /**
  * The miniatures are larger than the map scale (a base pad is 12 km across), so positions a few km apart (the bases
- * south of Aleppo beside Nayrab) would overlap: push overlapping pairs apart along the line between them.
+ * south of Aleppo beside Nayrab) would overlap: push overlapping pairs apart along the line between them, then place
+ * each guard where its pad ended up.
  */
-function spread(slots: PositionSlot[]): PositionSlot[] {
-    const out = slots.map((s) => ({ ...s }));
+function layOut(items: { slot: PositionSlot; ctx: { front: Lines; inside: (x: number, z: number) => boolean; guarded: boolean } }[]) {
+    const out = items.map((it) => it.slot);
     for (let pass = 0; pass < 8; pass++) {
         let moved = false;
         for (let i = 0; i < out.length; i++)
@@ -116,41 +169,42 @@ function spread(slots: PositionSlot[]): PositionSlot[] {
             }
         if (!moved) break;
     }
-    return out;
+    for (const { slot, ctx } of items) slot.guard = ctx.guarded ? placeGuard({ kind: slot.kind, x: slot.x, z: slot.z, yaw: slot.yaw, front: ctx.front, inside: ctx.inside }) : null;
 }
 
-export interface SlotInput {
-    days: GeoDay[];
-    index: number;
-    actions: Action[];
-    meta: TerrainMeta;
-    control: ControlFile;
-    reduced: boolean;
-    /** False on the memorial: nothing changes hands, everything shows its final state. */
-    live: boolean;
-}
+/** Who the holder fights: the liberating forces and the regime face each other; anyone else faces both. */
+const HOSTILE: Partial<Record<Actor, Actor[]>> = { regime: ['liberated'], liberated: ['regime'] };
 
+const fronts = new WeakMap<TerrainMeta, WeakMap<Snapshot, Map<Actor, Lines>>>();
 /**
- * The positions standing at a step, each with its state before and after the step and when it changes (the
- * lightsOut / burnout cue at its place). Follows positionsAt's rules (first holder from the first snapshot, implicit
- * captures from the snapshots, never idf, never Saydnaya prison). Placement is the same at every step.
+ * The holder's front against its enemies, as world polylines: the snapshot's front line (liberated against regime)
+ * for those two, else the edges of its enemies' ground. Empty when it has no enemy on the board.
  */
-export function positionSlots({ days, index, actions, meta, control, reduced, live }: SlotInput): PositionSlot[] {
-    const holderAt = firstHolder(days, control);
-    const cues = actions.filter((a) => a.type === 'lightsOut' || a.type === 'burnout') as Extract<Action, { at_: [number, number] }>[];
-    const placed = spread(
-        positionTimeline(days, { holderAt, control }).map((e) => {
-            const [x, z] = toWorld(e.lon, e.lat, meta);
-            const before = positionState(e, index - 1);
-            const after = positionState(e, index);
-            const changing = live && e.taken?.index === index;
-            const cue = changing ? cues.find((c) => km(c.at_, [e.lon, e.lat]) < SAME_KM) : undefined;
-            const sw = cue ?? DEFAULT_SWITCH;
-            return { id: e.id, lon: e.lon, lat: e.lat, x, z, kind: e.kind, before: changing ? before : after, after, switchAt: sw.at, switchDur: reduced ? 0 : sw.dur };
-        }),
-    );
-    // A position taken by Israel is never drawn (spec 5.3.1).
-    return placed.filter((s) => s.after !== null);
+export function hostileFront(snapshot: Snapshot | undefined, actor: Actor, meta: TerrainMeta): Lines {
+    if (!snapshot) return [];
+    let byMeta = fronts.get(meta);
+    if (!byMeta) fronts.set(meta, (byMeta = new WeakMap()));
+    let byActor = byMeta.get(snapshot);
+    if (!byActor) byMeta.set(snapshot, (byActor = new Map()));
+    const hit = byActor.get(actor);
+    if (hit) return hit;
+    const w = (line: [number, number][]) => line.map(([lon, lat]) => toWorld(lon, lat, meta));
+    const enemies = HOSTILE[actor] ?? (['liberated', 'regime'] as Actor[]).filter((a) => a !== actor);
+    let lines: Lines;
+    if (HOSTILE[actor] && snapshot.front?.length) lines = snapshot.front.map(w);
+    else lines = enemies.flatMap((a) => (snapshot[a] ?? []).flatMap((poly) => poly.map(w)));
+    byActor.set(actor, lines);
+    return lines;
+}
+
+const holdersOf = new WeakMap<Snapshot, HolderAt>();
+/** Whether world (x, z) is the actor's own ground in the snapshot. */
+function insideOf(snapshot: Snapshot | undefined, actor: Actor, meta: TerrainMeta): (x: number, z: number) => boolean {
+    if (!snapshot) return () => true;
+    let h = holdersOf.get(snapshot);
+    if (!h) holdersOf.set(snapshot, (h = snapshotHolder(snapshot)));
+    const holder = h;
+    return (x, z) => holder(...fromWorld(x, z, meta)) === actor;
 }
 
 /** Holder before the battle, from the first step's snapshot; one function per control file, as positionTimeline

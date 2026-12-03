@@ -21,6 +21,12 @@ export function toWorld(lon: number, lat: number, meta: TerrainMeta): [number, n
     return [(lon - g.cx) * COS_REF * g.unitsPerDegree, (g.cy - lat) * g.unitsPerDegree];
 }
 
+/** The inverse of toWorld: world (x, z) back to [lon, lat]. */
+export function fromWorld(x: number, z: number, meta: TerrainMeta): [number, number] {
+    const g = geometry(meta);
+    return [g.cx + x / (COS_REF * g.unitsPerDegree), g.cy - z / g.unitsPerDegree];
+}
+
 /** Scene height at world (x, z): bilinear on the field, times VERTICAL_EXAGGERATION. Clamped at the edges. */
 export function heightAt(x: number, z: number, field: HeightField, meta: TerrainMeta): number {
     const g = geometry(meta);
