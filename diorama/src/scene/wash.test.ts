@@ -1,13 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { createCanvas } from '@napi-rs/canvas';
 import { describe, expect, it } from 'vitest';
-import type { ControlFile, GeoDay, Snapshot, TerrainMeta } from '../data/types';
+import type { GeoDay, Snapshot, TerrainMeta } from '../data/types';
 import type { CreateCanvas } from './basePaint';
 import { FACTIONS } from './palette';
 import { FRONT_COLOUR, paintGlow, paintWash, WASH_ALPHA } from './wash';
+import { unpackControl, type PackedControl } from '../data/controlPack';
 
 const meta = JSON.parse(readFileSync('public/terrain/terrain.json', 'utf8')) as TerrainMeta;
-const control = JSON.parse(readFileSync('public/data/control.json', 'utf8')) as ControlFile;
+const control = unpackControl(JSON.parse(readFileSync('public/data/control.json', 'utf8')) as PackedControl);
 const days = JSON.parse(readFileSync('public/data/days.json', 'utf8')) as GeoDay[];
 const factory = createCanvas as unknown as CreateCanvas;
 

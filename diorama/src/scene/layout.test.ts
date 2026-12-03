@@ -2,7 +2,7 @@
 // and no two positions' footprints (pad and guard) overlap.
 
 import { describe, expect, it } from 'vitest';
-import type { ControlFile, GeoDay, LonLat, Snapshot, TerrainMeta } from '../data/types';
+import type { GeoDay, LonLat, Snapshot, TerrainMeta } from '../data/types';
 import daysJson from '../../public/data/days.json';
 import controlJson from '../../public/data/control.json';
 import terrainJson from '../../public/terrain/terrain.json';
@@ -11,10 +11,11 @@ import { snapshotHolder } from '../story/positions';
 import { guarded, PAD, UNIT, type Rect, type Stand } from './layout';
 import { positionSlots } from './plans';
 import type { PositionSlot } from './Positions';
+import { unpackControl, type PackedControl } from '../data/controlPack';
 
 const meta = terrainJson as TerrainMeta;
 const days = daysJson as unknown as GeoDay[];
-const control = controlJson as unknown as ControlFile;
+const control = unpackControl(controlJson as unknown as PackedControl);
 const steps = days.flatMap((d) => d.steps);
 /** Every step, then the memorial (nothing changes hands; everything in its final state). */
 const INDICES = [...steps.keys(), steps.length];

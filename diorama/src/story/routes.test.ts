@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import type { Actor, GeoDay, LonLat, Snapshot, TerrainMeta } from '../data/types';
+import type { Actor, GeoDay, LonLat, TerrainMeta } from '../data/types';
 import controlJson from '../../public/data/control.json';
 import daysJson from '../../public/data/days.json';
 import { choreograph, type Action } from './choreograph';
 import { ATTACK_SLACK, ATTACK_SLACK_KM, km, LOCAL_KM, routeColumn, startGround, type GroundAt } from './routes';
+import { unpackControl, type PackedControl } from '../data/controlPack';
 
 const meta: TerrainMeta = { bbox: [34, 31, 43, 38], minM: -2190, maxM: 3573 };
 const days = daysJson as unknown as GeoDay[];
-const control = controlJson as unknown as Record<string, Snapshot>;
+const control = unpackControl(controlJson as unknown as PackedControl);
 const steps = days.flatMap((d) => d.steps);
 type Column = Extract<Action, { type: 'column' }>;
 

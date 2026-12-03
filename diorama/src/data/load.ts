@@ -1,5 +1,6 @@
 import { decode } from 'fast-png';
 import { decodeHeight } from '../geo/world';
+import { unpackControl, type PackedControl } from './controlPack';
 import type { Basemap, ControlFile, GeoDay, HeightField, Source, TerrainMeta } from './types';
 
 export interface Loaded {
@@ -46,7 +47,7 @@ export async function loadAll(heightFile = 'height-1k.png'): Promise<Loaded> {
     const meta = await terrainMeta();
     const [days, control, basemap, field] = await Promise.all([
         json<GeoDay[]>('./data/days.json'),
-        json<ControlFile>('./data/control.json'),
+        json<PackedControl>('./data/control.json').then(unpackControl),
         json<Basemap>('./data/basemap.json'),
         decodeField(`./terrain/${heightFile}`, meta),
     ]);
