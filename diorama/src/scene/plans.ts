@@ -8,7 +8,7 @@ import type { Action } from '../story/choreograph';
 import { abandonedAt, townPiecesAt, townsLeft, type AbandonedPiece } from '../story/collapse';
 import { positionState, positionTimeline, snapshotHolder, type HolderAt, type Position } from '../story/positions';
 import type { JetPlan } from './Aircraft';
-import { footprint, guarded, nearestOn, penetration, placeGuard, separate, yawFacing, yawOf, type Guard, type Lines } from './layout';
+import { fitPad, footprint, gridded, guarded, nearestOn, PAD_SCALES, padInside, penetration, placeGuard, separate, yawFacing, yawOf, type Guard, type Lines } from './layout';
 import type { PositionSlot } from './Positions';
 
 /** Every action of a step is finished by then (choreograph keeps them inside the 6000 ms hold). */
@@ -102,7 +102,7 @@ export interface SlotInput {
 }
 
 /** Rounds of placing the guards and separating the footprints (a guard moved by the separation can change its spot). */
-const LAYOUT_ROUNDS = 6;
+const LAYOUT_ROUNDS = 10;
 
 /**
  * The positions standing at a step, each with its state before and after the step and when it changes (the
@@ -135,11 +135,21 @@ export function positionSlots({ days, index, actions, meta, control, reduced, li
         const guardedBefore = changing && guarded(from);
         const state = (guardedBefore ? from : after) as Position;
         const snapshot = guardedBefore ? before : here;
-        const ctx = { actor: state.actor, front: hostileFront(snapshot, state.actor, meta), inside: insideOf(snapshot, state.actor, meta), guarded: guarded(from) || guarded(after) };
+        // The holder's ground at the step's end, where the pad must stand wholly; remembered on a grid for quick looks.
+        const home = insideOf(here, after.actor, meta);
+        const ctx = {
+            actor: state.actor,
+            front: hostileFront(snapshot, state.actor, meta),
+            inside: insideOf(snapshot, state.actor, meta),
+            home,
+            quickHome: gridded(home, x, z, MAX_PAD_SHIFT + 2, 0.1),
+            origin: [x, z] as [number, number],
+            guarded: guarded(from) || guarded(after),
+        };
         const toward = nearestOn(ctx.front, x, z);
         const yaw = toward && Math.hypot(toward[0] - x, toward[1] - z) > 1e-6 ? yawFacing(e.kind, toward[0] - x, toward[1] - z) : yawOf(e.id);
         const abandoned = abandonedAt(e, index).map((p) => (live ? p : { ...p, fromSwitch: false }));
-        const slot: PositionSlot = { id: e.id, lon: e.lon, lat: e.lat, x, z, kind: e.kind, before: from, after, switchAt: sw.at, switchDur: reduced ? 0 : sw.dur, yaw, guard: null, abandoned };
+        const slot: PositionSlot = { id: e.id, lon: e.lon, lat: e.lat, x, z, kind: e.kind, before: from, after, switchAt: sw.at, switchDur: reduced ? 0 : sw.dur, yaw, scale: 1, guard: null, abandoned };
         return [{ slot, ctx }];
     });
     layOut(slots);
@@ -168,22 +178,83 @@ export function townLeftovers({ days, index, actions, meta, live }: Omit<SlotInp
     });
 }
 
-type Laid = { slot: PositionSlot; ctx: { front: Lines; inside: (x: number, z: number) => boolean; guarded: boolean } };
+type Laid = {
+    slot: PositionSlot;
+    ctx: {
+        front: Lines;
+        inside: (x: number, z: number) => boolean;
+        home: (x: number, z: number) => boolean;
+        quickHome: (x: number, z: number) => boolean;
+        origin: [number, number];
+        guarded: boolean;
+    };
+};
 
-/** Places the guards and pushes the footprints apart, a few rounds, until the guards stay put and nothing overlaps. */
+/** Farthest a pad is drawn from its true place (scene units; 1 unit is about 8 km). */
+const MAX_PAD_SHIFT = 1.75;
+
+/**
+ * Places the guards, pushes the footprints apart and moves any pad that straddles the front wholly onto its holder's
+ * ground at the step's end (spec 6.1.1), a few rounds, until the guards stay put, nothing overlaps and every pad is
+ * home.
+ */
 function layOut(items: Laid[]) {
-    const guardAt = ({ slot, ctx }: Laid): Guard | null => (ctx.guarded ? placeGuard({ kind: slot.kind, x: slot.x, z: slot.z, yaw: slot.yaw, front: ctx.front, inside: ctx.inside }) : null);
-    const boxes = () => items.map(({ slot }) => footprint(slot.kind, slot.x, slot.z, slot.yaw, slot.guard));
+    const guardAt = ({ slot, ctx }: Laid): Guard | null =>
+        ctx.guarded ? placeGuard({ kind: slot.kind, x: slot.x, z: slot.z, yaw: slot.yaw, front: ctx.front, inside: ctx.inside, scale: slot.scale }) : null;
+    const boxes = () => items.map(({ slot }) => footprint(slot.kind, slot.x, slot.z, slot.yaw, slot.guard, slot.scale));
+    const home = ({ slot, ctx }: Laid) => padInside(slot.kind, slot.x, slot.z, slot.yaw, ctx.home, slot.scale);
     for (let round = 0; round < LAYOUT_ROUNDS; round++) {
         for (const it of items) it.slot.guard = guardAt(it);
-        const b = boxes();
-        if (!b.some((p, i) => b.some((q, j) => j > i && penetration(p, q)))) return;
-        separate(
-            b,
-            items.map((it) => it.ctx.inside),
-        ).forEach(([x, z], i) => {
-            items[i].slot.x = x;
-            items[i].slot.z = z;
+        let b = boxes();
+        const overlap = b.some((p, i) => b.some((q, j) => j > i && penetration(p, q)));
+        if (!overlap && items.every(home)) return;
+        // A push that would carry a pad off its own ground, or too far from its true place, goes to its neighbour instead,
+        // where the neighbour can take it.
+        if (overlap)
+            separate(
+                b,
+                items.map(
+                    ({ slot, ctx }) =>
+                        (x: number, z: number) =>
+                            ctx.inside(x, z) && Math.hypot(x - ctx.origin[0], z - ctx.origin[1]) <= MAX_PAD_SHIFT && padInside(slot.kind, x, z, slot.yaw, ctx.quickHome, slot.scale),
+                ),
+            ).forEach(([x, z], i) => {
+                items[i].slot.x = x;
+                items[i].slot.z = z;
+            });
+        b = boxes();
+        // Early rounds may set a pad home on a neighbour (the next separation pushes the neighbour); the last ones may
+        // not, and also move a pad that separation could not free (both it and its neighbour hemmed in).
+        const crowd = round < LAYOUT_ROUNDS - 3;
+        items.forEach((it, i) => {
+            const { slot, ctx } = it;
+            const settled = home(it) && Math.hypot(slot.x - ctx.origin[0], slot.z - ctx.origin[1]) <= MAX_PAD_SHIFT;
+            if (settled && (crowd || b.every((q, j) => j === i || !penetration(q, b[i])))) return;
+            const clear = (pad: { x: number; z: number; yaw: number }, scale: number) => {
+                const bare = footprint(slot.kind, pad.x, pad.z, pad.yaw, null, scale);
+                if (!b.every((q, j) => j === i || !penetration(q, bare))) return false;
+                // Placing the guard is the dearest test: only in the last rounds, and only on the holder's ground.
+                if (!ctx.guarded || crowd) return true;
+                if (!padInside(slot.kind, pad.x, pad.z, pad.yaw, ctx.home, scale)) return false;
+                const g = placeGuard({ kind: slot.kind, ...pad, front: ctx.front, inside: ctx.inside, scale });
+                const full = footprint(slot.kind, pad.x, pad.z, pad.yaw, g, scale);
+                return b.every((q, j) => j === i || !penetration(q, full));
+            };
+            const at = { kind: slot.kind, x: slot.x, z: slot.z, yaw: slot.yaw, inside: ctx.home, quick: ctx.quickHome, maxShift: MAX_PAD_SHIFT, origin: ctx.origin };
+            // Full size first, clear of the neighbours, then (early) on them; smaller only when its ground has no room.
+            const small = PAD_SCALES.filter((s) => s < slot.scale);
+            const fit =
+                fitPad({ ...at, scales: [slot.scale], clear }) ??
+                (crowd ? fitPad({ ...at, scales: [slot.scale] }) : null) ??
+                fitPad({ ...at, scales: small, clear }) ??
+                (crowd ? fitPad({ ...at, scales: small }) : null);
+            if (!fit) return;
+            slot.x = fit.x;
+            slot.z = fit.z;
+            slot.yaw = fit.yaw;
+            slot.scale = fit.scale;
+            slot.guard = guardAt(it);
+            b[i] = footprint(slot.kind, slot.x, slot.z, slot.yaw, slot.guard, slot.scale);
         });
     }
     for (const it of items) it.slot.guard = guardAt(it);

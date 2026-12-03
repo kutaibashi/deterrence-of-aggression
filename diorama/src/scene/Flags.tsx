@@ -1,7 +1,9 @@
 // The bases' flags and name tabs (the owner's 3 Dec request). Each drawn position has a metal mast inside a corner of
 // its pad flying its holder's flag (flags.ts flagFor); at a capture the old flag comes down the mast and the new one
 // goes up, on the slot's switch cue (flagState). Under the pad's near corner, a small printed tab with the position's name, in
-// the city tabs' style but lighter; it joins the cities' declutter (extraTabs), where city tabs win.
+// the city tabs' style but lighter; it joins the cities' declutter (extraTabs), where city tabs win. This file also
+// publishes every pad's, guard's and gate guard's footprint (modelFootprints), so the declutter (labels.ts) pushes a
+// city tab up or a base tab down (or sideways) off the models, or hides it; the models never move for a name.
 //
 // Draw calls: one instanced mesh for every mast and one for every cloth. The cloths read one canvas atlas drawn at
 // startup (no image files) and wave in the vertex shader. Masts and flags grow with camera distance (flagScale),
@@ -26,11 +28,12 @@ import {
     type Vector3,
 } from 'three';
 import { atlasLayout, drawFlags, FLAG_IDS, flagFor, flagScale, flagState, tabLabel, type FlagId } from './flags';
-import { PAD, toFrame } from './layout';
+import { footprintCorners } from './labels';
+import { gateStands, PAD, padRect, toFrame, UNIT } from './layout';
 import { groundHeight, type Ground } from './models';
 import { PALETTE } from './palette';
 import type { PositionSlot } from './Positions';
-import { extraTabs } from './Terrain';
+import { extraTabs, modelFootprints } from './Terrain';
 
 const CAPACITY = 24;
 /** Mast height, the cloth's size (2:3) and the lowest the cloth comes, at scale 1 (scene units). */
@@ -73,15 +76,21 @@ const PAD_CORNERS: Record<PositionSlot['kind'], [number, number][]> = {
     ],
 };
 const pick = (s: PositionSlot, list: [number, number][], better: (z: number, best: number) => boolean): [number, number] => {
-    let best: [number, number] = toFrame(s.x, s.z, s.yaw, ...list[0]);
+    let best: [number, number] = toFrame(s.x, s.z, s.yaw, list[0][0] * s.scale, list[0][1] * s.scale);
     for (const [lx, lz] of list.slice(1)) {
-        const w = toFrame(s.x, s.z, s.yaw, lx, lz);
+        const w = toFrame(s.x, s.z, s.yaw, lx * s.scale, lz * s.scale);
         if (better(w[1], best[1])) best = w;
     }
     return best;
 };
 /** Declutter rank of a base tab: after every city (ranks 1-3). */
 const TAB_RANK = 10;
+/**
+ * Heights of the models the names keep off (LOD0 bounds of base.glb, airbase.glb, t72.glb, artillery.glb and
+ * guard.glb, 2026-12-04), and a gate sentry's footprint.
+ */
+const MODEL_H = { base: 0.42, airport: 0.27, tank: 0.25, gun: 0.16, sentry: 0.2 } as const;
+const SENTRY = { minX: -0.04, maxX: 0.04, minZ: -0.03, maxZ: 0.13 };
 
 /** The flags drawn once into a canvas, one 3:2 cell each (flags.ts atlasLayout). */
 function buildAtlas() {
@@ -174,6 +183,27 @@ export function Flags({ slots, ground, clock, focus, reduced }: { slots: Positio
             }),
         [slots, ground],
     );
+    // The models the names must keep off (the declutter in Terrain.tsx): each pad, its guard and its gate sentries.
+    useEffect(() => {
+        modelFootprints.current = slots.flatMap((s) => {
+            const y = groundHeight(ground, s.x, s.z);
+            const boxes = [{ owner: s.id, host: true, corners: footprintCorners(s.x, s.z, s.yaw, padRect(s.kind, s.scale), y, MODEL_H[s.kind] * s.scale) }];
+            if (s.guard)
+                for (const [unit, st] of [
+                    ['tank', s.guard.tank],
+                    ['gun', s.guard.gun],
+                ] as const)
+                    boxes.push({ owner: s.id, host: false, corners: footprintCorners(st.x, st.z, Math.atan2(st.dx, st.dz), UNIT[unit], groundHeight(ground, st.x, st.z), MODEL_H[unit]) });
+            for (const g of gateStands(s.kind)) {
+                const [x, z] = toFrame(s.x, s.z, s.yaw, g.x * s.scale, g.z * s.scale);
+                boxes.push({ owner: s.id, host: false, corners: footprintCorners(x, z, 0, SENTRY, groundHeight(ground, x, z), MODEL_H.sentry) });
+            }
+            return boxes;
+        });
+        return () => {
+            modelFootprints.current = [];
+        };
+    }, [slots, ground]);
     // What was last written per mast: the cloth's flag (index, -1 none) and hoist, and the scale.
     const last = useMemo(() => ({ flag: new Int8Array(CAPACITY).fill(-2), hoist: new Float32Array(CAPACITY).fill(-1), scale: 0 }), [feet]);
     const m = useMemo(() => new Matrix4(), []);
@@ -232,7 +262,7 @@ export function Flags({ slots, ground, clock, focus, reduced }: { slots: Positio
                 <Html key={slots[i].id} position={f.tab} zIndexRange={[9, 0]} className="city-tab-anchor">
                     <span
                         ref={(el) => {
-                            if (el) extraTabs.set(el, TAB_RANK);
+                            if (el) extraTabs.set(el, { rank: TAB_RANK, owner: slots[i].id });
                             return () => {
                                 if (el) extraTabs.delete(el);
                             };

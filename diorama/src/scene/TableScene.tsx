@@ -154,7 +154,6 @@ function Scene({ data, tier, assetTier, playback, onReady }: { data: Loaded; tie
                 action={cameraAction}
                 stepKey={index}
                 orbitLimits={ORBIT_LIMITS}
-                board={board}
                 meta={meta}
                 basemap={basemap}
                 field={assets.field}

@@ -10,9 +10,8 @@ import { PerspectiveCamera, Quaternion, Vector3 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { Basemap, HeightField, TerrainMeta } from '../data/types';
 import { heightAt, toWorld } from '../geo/world';
-import { fitView, type Vec3 } from './framing';
+import { fitView, fitViewClear, hudBoxes, type Vec3 } from './framing';
 import { rigFlight } from './rigPlan';
-import { tableRailCorners, type BoardSize } from './Room';
 
 export interface CameraAction {
     /** lon, lat the camera looks at. */
@@ -33,6 +32,8 @@ export interface OrbitLimits {
 export const ORBIT_LIMITS: OrbitLimits = { minPolarDeg: 25, maxPolarDeg: 65, minDistance: 25, maxDistance: 120 };
 /** The memorial's flight back to the whole table. */
 const HOME_MS = 2000;
+/** How much farther than the tightest clear framing the desktop whole-country view stands: the table shows round it. */
+const WIDE_ROOM = 1.25;
 
 /** Smooth start and stop. */
 export const easeInOutCubic = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
@@ -55,7 +56,6 @@ export interface CameraRigProps {
     /** Changes with every step, so stepping to a step with the same framing still brings the camera back. */
     stepKey: number;
     orbitLimits?: OrbitLimits;
-    board: BoardSize;
     meta: TerrainMeta;
     basemap: Basemap;
     field: HeightField;
@@ -73,7 +73,7 @@ const _b = new Vector3();
 const _t = new Vector3();
 const _o = new Vector3();
 
-export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, board, meta, basemap, field, reduced, focus, freezeAt = null }: CameraRigProps) {
+export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, meta, basemap, field, reduced, focus, freezeAt = null }: CameraRigProps) {
     const camera = useThree((s) => s.camera) as PerspectiveCamera;
     const gl = useThree((s) => s.gl);
     const size = useThree((s) => s.size);
@@ -97,16 +97,22 @@ export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, board, 
         [basemap, meta],
     );
 
-    /** The whole table (desktop) or the whole country (phone): the memorial's view and the opening pose. */
+    /**
+     * The whole country: the memorial's view and the opening pose. Desktop (the owner's 3 Dec review, spec 6.1.4: the
+     * whole table left the flags and models too small): as close as lets all of Syria's land stand clear of the HUD,
+     * above the bottom bar and off the paper card, which may then cover only sea, desert and the table. Phone: the
+     * whole country inside a plain margin, as before.
+     */
     const home = useMemo<Pose>(() => {
-        const points = wide ? tableRailCorners(board) : syria;
+        const points = syria;
         const lo = points.reduce((a, p) => a.map((v, i) => Math.min(v, p[i])) as Vec3);
         const hi = points.reduce((a, p) => a.map((v, i) => Math.max(v, p[i])) as Vec3);
         const centre: Vec3 = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2];
         const dir: Vec3 = [view.dir.x, view.dir.y, view.dir.z];
-        const { target, distance } = fitView(points, centre, dir, view.fov, aspect, wide ? 0.96 : 0.9);
+        const { frame, avoid } = hudBoxes(size.width, size.height);
+        const { target, distance } = wide ? fitViewClear(points, centre, dir, view.fov, aspect, frame, avoid, WIDE_ROOM) : fitView(points, centre, dir, view.fov, aspect, 0.9);
         return { target: new Vector3(target[0], centre[1], target[2]), offset: view.dir.clone().multiplyScalar(distance) };
-    }, [wide, board, syria, view, aspect]);
+    }, [wide, syria, view, aspect, size.width, size.height]);
 
     const goal = useMemo<Pose>(() => {
         if (!action) return home;
