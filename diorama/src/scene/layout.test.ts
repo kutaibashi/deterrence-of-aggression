@@ -1,4 +1,5 @@
-// The fixed positions' layout at every step, from the real data: guards stand on their own ground facing the front.
+// The fixed positions' layout at every step, from the real data: guards stand on their own ground facing the front,
+// and no two positions' footprints (pad and guard) overlap.
 
 import { describe, expect, it } from 'vitest';
 import type { ControlFile, GeoDay, LonLat, Snapshot, TerrainMeta } from '../data/types';
@@ -7,7 +8,7 @@ import controlJson from '../../public/data/control.json';
 import terrainJson from '../../public/terrain/terrain.json';
 import { fromWorld, toWorld } from '../geo/world';
 import { snapshotHolder } from '../story/positions';
-import { guarded, type Stand } from './layout';
+import { guarded, PAD, UNIT, type Rect, type Stand } from './layout';
 import { positionSlots } from './plans';
 import type { PositionSlot } from './Positions';
 
@@ -21,6 +22,8 @@ const slotsAt = (index: number) => positionSlots({ days, index, actions: [], met
 
 /** The barrel (and the tank) may be off the direction to the nearest hostile front by at most this. */
 const MAX_AIM_DEG = 30;
+/** No pad is drawn farther than this from its true place (scene units; 1 unit is about 8 km). */
+const MAX_SHIFT = 1.8;
 
 /** The guard stands for the state it is drawn in: the one before this step's capture, until the switch. */
 function guardContext(index: number, slot: PositionSlot): { actor: string; snapshot: Snapshot } {
@@ -96,5 +99,79 @@ describe('guards', () => {
             }
         expect(all).toBeGreaterThan(0);
         expect(behind / all).toBeGreaterThan(0.9);
+    });
+});
+
+// ---------- footprints ----------
+
+type Pt = [number, number];
+
+/** The corners of a rectangle given in a frame centred on (x, z) whose local +Z points along (sin yaw, cos yaw). */
+function corners(r: Rect, x: number, z: number, yaw: number): Pt[] {
+    const c = Math.cos(yaw);
+    const s = Math.sin(yaw);
+    return [
+        [r.minX, r.minZ],
+        [r.maxX, r.minZ],
+        [r.maxX, r.maxZ],
+        [r.minX, r.maxZ],
+    ].map(([lx, lz]) => [x + lx * c + lz * s, z - lx * s + lz * c]);
+}
+
+/** Separating-axis test for two convex quads: true when their interiors overlap by more than `eps`. */
+function overlaps(a: Pt[], b: Pt[], eps = 1e-6): boolean {
+    for (const poly of [a, b])
+        for (let i = 0; i < poly.length; i++) {
+            const [x1, z1] = poly[i];
+            const [x2, z2] = poly[(i + 1) % poly.length];
+            const nx = z1 - z2;
+            const nz = x2 - x1;
+            const proj = (p: Pt[]) => p.map(([x, z]) => x * nx + z * nz);
+            const pa = proj(a);
+            const pb = proj(b);
+            const len = Math.hypot(nx, nz);
+            if (Math.min(Math.max(...pa), Math.max(...pb)) - Math.max(Math.min(...pa), Math.min(...pb)) <= eps * len) return false;
+        }
+    return true;
+}
+
+/** Everything a position puts on the ground: its pad, and its tank and gun when guarded. */
+function shapes(s: PositionSlot): { what: string; quad: Pt[] }[] {
+    const out = [{ what: 'pad', quad: corners(PAD[s.kind], s.x, s.z, s.yaw) }];
+    if (s.guard)
+        for (const [what, u] of Object.entries(s.guard) as ['tank' | 'gun', Stand][]) out.push({ what, quad: corners(UNIT[what], u.x, u.z, Math.atan2(u.dx, u.dz)) });
+    return out;
+}
+
+describe('footprints', () => {
+    it('the separating-axis test sees overlap and clearance', () => {
+        const sq = corners({ minX: -1, maxX: 1, minZ: -1, maxZ: 1 }, 0, 0, 0);
+        expect(overlaps(sq, corners({ minX: -1, maxX: 1, minZ: -1, maxZ: 1 }, 1.9, 0, 0))).toBe(true);
+        expect(overlaps(sq, corners({ minX: -1, maxX: 1, minZ: -1, maxZ: 1 }, 2.1, 0, 0))).toBe(false);
+        // A diamond off the square's corner: their bounding boxes overlap, only the diagonal axis separates them.
+        expect(overlaps(sq, corners({ minX: -1, maxX: 1, minZ: -1, maxZ: 1 }, 1.9, 1.9, Math.PI / 4))).toBe(false);
+        expect(overlaps(sq, corners({ minX: -1, maxX: 1, minZ: -1, maxZ: 1 }, 1.6, 1.6, Math.PI / 4))).toBe(true);
+    });
+
+    it('no two positions’ pads or guards overlap, at any step', () => {
+        const bad: string[] = [];
+        for (const i of INDICES) {
+            const all = slotsAt(i).map((s) => ({ s, parts: shapes(s) }));
+            for (let a = 0; a < all.length; a++)
+                for (let b = a + 1; b < all.length; b++)
+                    for (const pa of all[a].parts)
+                        for (const pb of all[b].parts) if (overlaps(pa.quad, pb.quad)) bad.push(`step ${i}: ${all[a].s.id} ${pa.what} × ${all[b].s.id} ${pb.what}`);
+        }
+        expect(bad).toEqual([]);
+    });
+
+    it(`no pad is moved more than ${MAX_SHIFT} units from its true place`, () => {
+        let worst = 0;
+        for (const i of INDICES)
+            for (const s of slotsAt(i)) {
+                const [x, z] = toWorld(s.lon, s.lat, meta);
+                worst = Math.max(worst, Math.hypot(s.x - x, s.z - z));
+            }
+        expect(worst).toBeLessThanOrEqual(MAX_SHIFT);
     });
 });

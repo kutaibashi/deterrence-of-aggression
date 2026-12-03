@@ -7,7 +7,7 @@ import { fromWorld, toWorld } from '../geo/world';
 import type { Action } from '../story/choreograph';
 import { positionState, positionTimeline, snapshotHolder, type HolderAt, type Position } from '../story/positions';
 import type { JetPlan } from './Aircraft';
-import { guarded, nearestOn, placeGuard, yawFacing, yawOf, type Lines } from './layout';
+import { footprint, guarded, nearestOn, penetration, placeGuard, separate, yawFacing, yawOf, type Guard, type Lines } from './layout';
 import type { PositionSlot } from './Positions';
 
 /** Every action of a step is finished by then (choreograph keeps them inside the 6000 ms hold). */
@@ -81,8 +81,6 @@ export function impactCues(actions: Action[]): ImpactCue[] {
 
 const SAME_KM = 3;
 const DEFAULT_SWITCH = { at: 3600, dur: 1200 };
-/** Footprint radii for keeping neighbouring positions apart (an airbase is long; this keeps its pad clear). */
-const KEEP_APART: Record<PositionSlot['kind'], number> = { base: 0.95, airport: 1.3 };
 /** A column ending at a position halts at its berm, this far from its centre, instead of driving into it. */
 const HALT_AT_POSITION = 1.15;
 
@@ -102,6 +100,9 @@ export interface SlotInput {
     live: boolean;
 }
 
+/** Rounds of placing the guards and separating the footprints (a guard moved by the separation can change its spot). */
+const LAYOUT_ROUNDS = 6;
+
 /**
  * The positions standing at a step, each with its state before and after the step and when it changes (the
  * lightsOut / burnout cue at its place). Follows positionsAt's rules (first holder from the first snapshot, implicit
@@ -109,8 +110,9 @@ export interface SlotInput {
  *
  * Layout (spec 5.2, the owner's 3 Dec review): each pad turns its front side toward the hostile front nearest its
  * holder, in whole 15-degree steps; a guarded position puts its gun behind the pad aiming at that front and its tank
- * in front of it, both on the holder's own ground. It depends only on the step's data, so it is the same on every
- * frame of a step and changes when the front moves.
+ * in front of it, both on the holder's own ground. The miniatures are larger than the map scale (a base pad is 12 km
+ * across), so neighbours would overlap: their real footprints (pad and guard) are pushed apart until none do. All of
+ * it depends only on the step's data, so it is the same on every frame of a step and changes when the front moves.
  */
 export function positionSlots({ days, index, actions, meta, control, reduced, live }: SlotInput): PositionSlot[] {
     const holderAt = firstHolder(days, control);
@@ -142,34 +144,25 @@ export function positionSlots({ days, index, actions, meta, control, reduced, li
     return slots.map((s) => s.slot);
 }
 
-/**
- * The miniatures are larger than the map scale (a base pad is 12 km across), so positions a few km apart (the bases
- * south of Aleppo beside Nayrab) would overlap: push overlapping pairs apart along the line between them, then place
- * each guard where its pad ended up.
- */
-function layOut(items: { slot: PositionSlot; ctx: { front: Lines; inside: (x: number, z: number) => boolean; guarded: boolean } }[]) {
-    const out = items.map((it) => it.slot);
-    for (let pass = 0; pass < 8; pass++) {
-        let moved = false;
-        for (let i = 0; i < out.length; i++)
-            for (let j = i + 1; j < out.length; j++) {
-                const a = out[i];
-                const b = out[j];
-                const dx = b.x - a.x;
-                const dz = b.z - a.z;
-                const d = Math.hypot(dx, dz) || 1e-6;
-                const need = KEEP_APART[a.kind] + KEEP_APART[b.kind];
-                if (d >= need) continue;
-                const push = (need - d) / 2;
-                a.x -= (dx / d) * push;
-                a.z -= (dz / d) * push;
-                b.x += (dx / d) * push;
-                b.z += (dz / d) * push;
-                moved = true;
-            }
-        if (!moved) break;
+type Laid = { slot: PositionSlot; ctx: { front: Lines; inside: (x: number, z: number) => boolean; guarded: boolean } };
+
+/** Places the guards and pushes the footprints apart, a few rounds, until the guards stay put and nothing overlaps. */
+function layOut(items: Laid[]) {
+    const guardAt = ({ slot, ctx }: Laid): Guard | null => (ctx.guarded ? placeGuard({ kind: slot.kind, x: slot.x, z: slot.z, yaw: slot.yaw, front: ctx.front, inside: ctx.inside }) : null);
+    const boxes = () => items.map(({ slot }) => footprint(slot.kind, slot.x, slot.z, slot.yaw, slot.guard));
+    for (let round = 0; round < LAYOUT_ROUNDS; round++) {
+        for (const it of items) it.slot.guard = guardAt(it);
+        const b = boxes();
+        if (!b.some((p, i) => b.some((q, j) => j > i && penetration(p, q)))) return;
+        separate(
+            b,
+            items.map((it) => it.ctx.inside),
+        ).forEach(([x, z], i) => {
+            items[i].slot.x = x;
+            items[i].slot.z = z;
+        });
     }
-    for (const { slot, ctx } of items) slot.guard = ctx.guarded ? placeGuard({ kind: slot.kind, x: slot.x, z: slot.z, yaw: slot.yaw, front: ctx.front, inside: ctx.inside }) : null;
+    for (const it of items) it.slot.guard = guardAt(it);
 }
 
 /** Who the holder fights: the liberating forces and the regime face each other; anyone else faces both. */

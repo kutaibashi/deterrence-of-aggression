@@ -73,8 +73,9 @@ const FRONT_AXIS: Record<PadKind, [number, number]> = { base: [0, 1], airport: [
  * is only re-draped when the front swings it a full step (not on every small move of the front).
  */
 export const YAW_STEP = Math.PI / 12;
-/** Between a guard unit and its own pad (scene units). */
+/** Between a guard unit and its own pad, and between one position's footprint and the next (scene units). */
 export const GUARD_GAP = 0.05;
+export const FOOTPRINT_GAP = 0.08;
 
 /** Heading of a direction: the yaw that turns local +Z onto it. */
 const heading = (dx: number, dz: number) => Math.atan2(dx, dz);
@@ -217,4 +218,69 @@ export function placeGuard({ kind, x, z, yaw, front, inside }: GuardInput): Guar
     const tank = place('tank', ahead, gun.at);
     if (!tank) return null;
     return { tank: tank.stand, gun: gun.stand };
+}
+
+/**
+ * A position's footprint, in its pad's frame: the pad and its guard units, grown by half the gap between footprints
+ * (so two footprints that just touch leave FOOTPRINT_GAP between what they hold).
+ */
+export function footprint(kind: PadKind, x: number, z: number, yaw: number, guard: Guard | null): Placed {
+    const r = { ...PAD[kind] };
+    if (guard) {
+        const c = Math.cos(yaw);
+        const s = Math.sin(yaw);
+        for (const [unit, st] of [
+            ['tank', guard.tank],
+            ['gun', guard.gun],
+        ] as const)
+            for (const [wx, wz] of cornersOf({ x: st.x, z: st.z, yaw: heading(st.dx, st.dz), rect: UNIT[unit] })) {
+                // World back to the pad's frame (the inverse of toFrame).
+                const ox = wx - x;
+                const oz = wz - z;
+                const lx = ox * c - oz * s;
+                const lz = ox * s + oz * c;
+                r.minX = Math.min(r.minX, lx);
+                r.maxX = Math.max(r.maxX, lx);
+                r.minZ = Math.min(r.minZ, lz);
+                r.maxZ = Math.max(r.maxZ, lz);
+            }
+    }
+    const g = FOOTPRINT_GAP / 2;
+    return { x, z, yaw, rect: { minX: r.minX - g, maxX: r.maxX + g, minZ: r.minZ - g, maxZ: r.maxZ + g } };
+}
+
+// ---------- keeping positions apart ----------
+
+/** How many sweeps over all pairs separate() makes at most before it gives up. */
+const SEPARATE_PASSES = 400;
+
+/**
+ * Moves overlapping footprints apart until none overlap (or SEPARATE_PASSES sweeps). Each overlapping pair is pushed
+ * apart along its least-overlap axis, half each; when one side's half would carry its centre off its holder's own
+ * ground and the other's would not, the other takes the whole push. Returns the new centres, in order; true places
+ * are the starting ones.
+ */
+export function separate(boxes: Placed[], inside: ((x: number, z: number) => boolean)[]): [number, number][] {
+    const at = boxes.map((b) => ({ ...b }));
+    for (let pass = 0; pass < SEPARATE_PASSES; pass++) {
+        let moved = false;
+        for (let i = 0; i < at.length; i++)
+            for (let j = i + 1; j < at.length; j++) {
+                const p = penetration(at[i], at[j]);
+                if (!p) continue;
+                const d = p.depth + 1e-4;
+                let wi = 0.5;
+                const iOk = inside[i](at[i].x - p.nx * d * 0.5, at[i].z - p.nz * d * 0.5);
+                const jOk = inside[j](at[j].x + p.nx * d * 0.5, at[j].z + p.nz * d * 0.5);
+                if (!iOk && jOk) wi = 0;
+                else if (iOk && !jOk) wi = 1;
+                at[i].x -= p.nx * d * wi;
+                at[i].z -= p.nz * d * wi;
+                at[j].x += p.nx * d * (1 - wi);
+                at[j].z += p.nz * d * (1 - wi);
+                moved = true;
+            }
+        if (!moved) break;
+    }
+    return at.map((b) => [b.x, b.z]);
 }

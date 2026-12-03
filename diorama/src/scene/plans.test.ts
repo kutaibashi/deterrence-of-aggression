@@ -57,11 +57,7 @@ describe('positionSlots', () => {
             expect(s.some((x) => x.id.includes('صيدنايا'))).toBe(false);
         }
     });
-    it('overlapping positions are pushed apart', () => {
-        const s = slotsAt(0);
-        for (let i = 0; i < s.length; i++)
-            for (let j = i + 1; j < s.length; j++) expect(Math.hypot(s[i].x - s[j].x, s[i].z - s[j].z)).toBeGreaterThan(1.8);
-    });
+    // Overlap and how far pads move: layout.test.ts (real footprints, every step).
 });
 
 describe('paintKey', () => {
