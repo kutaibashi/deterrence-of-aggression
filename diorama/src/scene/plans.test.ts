@@ -5,10 +5,11 @@ import controlJson from '../../public/data/control.json';
 import type { Action } from '../story/choreograph';
 import { defended, displayedKey, impactCues, jetPlans, paintKey, positionSlots, STEP_END_MS, stepStartClock, townLeftovers } from './plans';
 import { gateStands } from './layout';
+import { unpackControl, type PackedControl } from '../data/controlPack';
 
 const meta: TerrainMeta = { bbox: [34, 31, 43, 38], minM: -2190, maxM: 3573 };
 const days = daysJson as unknown as GeoDay[];
-const control = controlJson as unknown as Parameters<typeof positionSlots>[0]['control'];
+const control = unpackControl(controlJson as unknown as PackedControl);
 
 const ev = (over: Partial<GeoEvent>): GeoEvent => ({ kind: 'airstrike', by: 'russia', lat: 35.9, lon: 36.6, nameAr: 'x', sources: ['s1'], ...over });
 const event = (e: GeoEvent, at = 2400): Action => ({ type: 'event', event: e, at, dur: 1200 });

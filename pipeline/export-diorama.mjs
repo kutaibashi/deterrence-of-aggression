@@ -11,11 +11,13 @@ import { validate } from './lib/validate.mjs';
 import { applyOverlays, validateOverlays } from './lib/overlay.mjs';
 import { buildSnapshots, loadContext } from './lib/snapshots.mjs';
 import { frontLine } from './lib/front.mjs';
+import { packControl } from './lib/packControl.mjs';
 import { DIORAMA_BBOX, HIGHWAYS, NEIGHBOUR_LABELS, SEA_LABEL, euphratesOf, governoratesOf, neighboursOf, outlineOf } from './lib/basemap.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = join(here, '../diorama/public/data');
-// The 3D page downloads control.json whole on load; gzip is what goes over the wire.
+// The 3D page downloads control.json whole before its first frame, packed (lib/packControl.mjs); gzip is what goes
+// over the wire.
 const MAX_CONTROL_GZIP = 400 * 1024;
 const POINTS_FILE = process.argv.includes('--overview') ? 'raw/module-baseline.lua' : 'raw/gazetteer-detailed.lua';
 
@@ -138,7 +140,7 @@ const basemap = {
 };
 
 // --- write -------------------------------------------------------------------------------------------------------
-const controlJson = JSON.stringify(control);
+const controlJson = JSON.stringify(packControl(control));
 const controlGzip = gzipSync(controlJson).length;
 if (controlGzip > MAX_CONTROL_GZIP) {
     console.error(`control.json is ${(controlGzip / 1024).toFixed(0)} KB gzip (limit ${MAX_CONTROL_GZIP / 1024} KB), nothing written`);

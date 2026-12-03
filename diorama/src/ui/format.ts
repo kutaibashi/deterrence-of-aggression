@@ -20,8 +20,23 @@ export const hourOf = (time: string | null) => time ?? 'خلال اليوم';
 export type SourceIndex = Record<string, Source>;
 export const indexSources = (sources: Source[]): SourceIndex => Object.fromEntries(sources.map((s) => [s.id, s]));
 
-/** Publishers shown under an Arabic name where the data keeps the English one. */
-const PUBLISHER_AR: Record<string, string> = { 'Shafaq News (citing SOHR)': 'شفق نيوز (نقلاً عن المرصد السوري لحقوق الإنسان)' };
+/** The one mapping from a publisher as the data spells it to the Arabic name the page shows (cards, text record,
+ * About). Links keep their URL. A new Latin publisher in the data fails format.test.ts until it is added here. */
+const PUBLISHER_AR: Record<string, string> = {
+    Wikipedia: 'ويكيبيديا',
+    'ISW / CTP': 'معهد دراسة الحرب ومشروع التهديدات الحرجة',
+    // The English channel's site (aljazeera.com), told apart from الجزيرة نت (aljazeera.net).
+    'Al Jazeera': 'الجزيرة الإنجليزية',
+    CNN: 'سي إن إن',
+    Anadolu: 'الأناضول',
+    'Enab Baladi': 'عنب بلدي',
+    'Syria TV': 'تلفزيون سوريا',
+    'Shafaq News': 'شفق نيوز',
+    'Shafaq News (citing SOHR)': 'شفق نيوز (نقلاً عن المرصد السوري لحقوق الإنسان)',
+    Rudaw: 'روداو',
+    'Asharq Al-Awsat': 'الشرق الأوسط',
+    SOHR: 'المرصد السوري لحقوق الإنسان',
+};
 export const publisherName = (publisher: string) => PUBLISHER_AR[publisher] ?? publisher;
 
 /** Link text for a source: the army series in the first board's citation format; others by their publisher. */

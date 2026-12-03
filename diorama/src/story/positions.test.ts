@@ -4,9 +4,10 @@ import controlJson from '../../public/data/control.json';
 import daysJson from '../../public/data/days.json';
 import { indexOf } from '../playback/playback';
 import { positionsAt, snapshotHolder, type Position } from './positions';
+import { unpackControl, type PackedControl } from '../data/controlPack';
 
 const days = daysJson as unknown as GeoDay[];
-const control = controlJson as unknown as Record<string, Snapshot>;
+const control = unpackControl(controlJson as unknown as PackedControl);
 
 const NAYRAB: [number, number] = [37.235, 36.185];
 const REGIMENT_46: [number, number] = [36.889, 36.125];

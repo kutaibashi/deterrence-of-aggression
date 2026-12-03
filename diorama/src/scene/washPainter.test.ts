@@ -2,12 +2,13 @@ import { readFileSync } from 'node:fs';
 import { createCanvas } from '@napi-rs/canvas';
 import type { Texture } from 'three';
 import { describe, expect, it } from 'vitest';
-import type { ControlFile, TerrainMeta } from '../data/types';
+import type { TerrainMeta } from '../data/types';
+import { unpackControl, type PackedControl } from '../data/controlPack';
 import type { CreateCanvas } from './basePaint';
 import { createWashPainter, WARM_MAX, type Schedule } from './washPainter';
 
 const meta = JSON.parse(readFileSync('public/terrain/terrain.json', 'utf8')) as TerrainMeta;
-const control = JSON.parse(readFileSync('public/data/control.json', 'utf8')) as ControlFile;
+const control = unpackControl(JSON.parse(readFileSync('public/data/control.json', 'utf8')) as PackedControl);
 const factory = createCanvas as unknown as CreateCanvas;
 
 function setup() {

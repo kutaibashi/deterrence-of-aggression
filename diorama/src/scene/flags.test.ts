@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import type { ControlFile, GeoDay, TerrainMeta } from '../data/types';
+import type { GeoDay, TerrainMeta } from '../data/types';
 import controlJson from '../../public/data/control.json';
 import daysJson from '../../public/data/days.json';
 import terrainJson from '../../public/terrain/terrain.json';
 import { atlasLayout, drawFlags, FLAG_DESIGNS, FLAG_IDS, flagFor, flagScale, flagState, tabLabel } from './flags';
 import { positionSlots } from './plans';
+import { unpackControl, type PackedControl } from '../data/controlPack';
 
 const days = daysJson as unknown as GeoDay[];
-const control = controlJson as unknown as ControlFile;
+const control = unpackControl(controlJson as unknown as PackedControl);
 const meta = terrainJson as TerrainMeta;
 const steps = days.flatMap((d) => d.steps);
 

@@ -22,6 +22,8 @@ const sceneFields: unknown[] = [];
 /** The tiers of every render of the table: the live one and the asset one, and the frame-rate callback. */
 const sceneTiers: { tier?: string; assetTier?: string }[] = [];
 const fps: { onLowFps?: () => void } = {};
+/** The tiers the page asked the scene module to preload the table's wood for. */
+const woodPreloads: string[] = [];
 
 /** The mocked table module; the asset-failure tests swap it out and put it back. */
 function mockTableSceneModule() {
@@ -41,6 +43,7 @@ function mockTableSceneModule() {
         if (table.throwOnRender) throw new Error('asset failed to load');
         return <canvas data-testid="scene" />;
     },
+    preloadWood: (tier: string) => woodPreloads.push(tier),
     };
 }
 vi.mock('../scene/TableScene', () => mockTableSceneModule());
@@ -162,10 +165,23 @@ describe('PaperCard', () => {
         render(<PaperCard step={s} sources={SOURCES} />);
         const card = screen.getByTestId('card');
         expect(card.textContent).toContain(s.labelAr);
-        expect(card.textContent).toContain('Wikipedia');
-        expect(card.textContent).toContain('ISW / CTP');
+        expect(card.textContent).toContain('ويكيبيديا');
+        expect(card.textContent).toContain('معهد دراسة الحرب');
         expect(card.textContent).toContain('مختلف عليه');
         expect(card.textContent).toContain(s.disputed!);
+    });
+    it('names every source on every card in Arabic, with the link unchanged', () => {
+        const byId = Object.fromEntries(SOURCES.map((x) => [x.id, x]));
+        for (const s of STEPS) {
+            render(<PaperCard step={s} sources={SOURCES} />);
+            const links = within(screen.getByTestId('card')).getAllByRole('link');
+            links.forEach((a, i) => {
+                const shown = [...a.childNodes].filter((n) => !(n instanceof HTMLElement && n.classList.contains('sr-only'))).map((n) => n.textContent).join('');
+                expect(shown, `${s.id}: ${shown}`).not.toMatch(/[A-Za-z]/);
+                expect(a.getAttribute('href')).toBe(byId[s.sources[i]].url);
+            });
+            cleanup();
+        }
     });
     it('names the army series by its citation and leaves out the note when there is none', () => {
         render(<PaperCard step={STEPS[0]} sources={SOURCES} />);
@@ -444,12 +460,12 @@ describe('App', () => {
         release({ days: DAYS, sources: SOURCES });
         await settle();
         expect(screen.getByTestId('card')).toBeTruthy();
-        expect(loads.all).toEqual(['height-1k.png']);
+        expect(loads.all).toEqual(['height-512.png']);
     });
 
-    it('the high tier starts from the 1k heightmap and swaps in the 2k one after the first frame', async () => {
+    it('the high tier starts from the 512 heightmap and swaps in the 2k one after the first frame', async () => {
         await mount('?day=1&step=1', 'high');
-        expect(loads.all).toEqual(['height-1k.png']);
+        expect(loads.all).toEqual(['height-512.png']);
         expect(loads.fields).toEqual([]);
         sceneDrawn();
         await settle();
@@ -457,12 +473,20 @@ describe('App', () => {
         expect(sceneFields.at(-1)).toEqual({ file: 'height-2k.png' });
     });
 
-    it('the low tier never loads the 2k heightmap', async () => {
+    it('starts the table wood of the tier downloading as soon as the scene code is in', async () => {
+        woodPreloads.length = 0;
         await mount('?day=1&step=1', 'low');
+        expect(woodPreloads).toEqual(['low']);
+    });
+
+    it('the low tier starts from the 512 heightmap, swaps in the 1k one after the first frame and never loads the 2k', async () => {
+        await mount('?day=1&step=1', 'low');
+        expect(loads.fields).toEqual([]);
         sceneDrawn();
         await settle();
-        expect(loads.all).toEqual(['height-1k.png']);
-        expect(loads.fields).toEqual([]);
+        expect(loads.all).toEqual(['height-512.png']);
+        expect(loads.fields).toEqual(['height-1k.png']);
+        expect(sceneFields.at(-1)).toEqual({ file: 'height-1k.png' });
     });
 
     it('a frame-rate drop to low keeps the probed asset tier, so the terrain and the washes are not rebuilt', async () => {

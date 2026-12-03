@@ -1,15 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import type { ControlFile, GeoDay, TerrainMeta } from '../data/types';
+import type { GeoDay, TerrainMeta } from '../data/types';
 import daysJson from '../../public/data/days.json';
 import controlJson from '../../public/data/control.json';
 import { toWorld } from '../geo/world';
 import { choreograph } from '../story/choreograph';
 import { impactCues } from '../scene/plans';
 import { aimAt, smokeColumns, smokeWeight, tracerLanes } from './fxPlans';
+import { unpackControl, type PackedControl } from '../data/controlPack';
 
 const meta: TerrainMeta = { bbox: [34, 31, 43, 38], minM: -2190, maxM: 3573 };
 const days = daysJson as unknown as GeoDay[];
-const control = controlJson as unknown as ControlFile;
+const control = unpackControl(controlJson as unknown as PackedControl);
 const flat = days.flatMap((d) => d.steps);
 const indexOf = (id: string) => flat.findIndex((s) => s.id === id);
 const actionsAt = (i: number, reduced = false) => choreograph(flat[i], i > 0 ? flat[i - 1] : null, { reduced, meta, snapshot: control[flat[i].control] });

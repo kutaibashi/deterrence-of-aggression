@@ -1,5 +1,6 @@
 import { decode } from 'fast-png';
 import { decodeHeight } from '../geo/world';
+import { unpackControl, type PackedControl } from './controlPack';
 import type { Basemap, ControlFile, GeoDay, HeightField, Source, TerrainMeta } from './types';
 
 export interface Loaded {
@@ -19,10 +20,13 @@ async function json<T>(url: string): Promise<T> {
  * Canvas getImageData is 8-bit, so the 16-bit greyscale PNG is decoded with fast-png,
  * which keeps the full 0..65535 range in a Uint16Array.
  */
-async function decodeField(url: string, meta: TerrainMeta): Promise<HeightField> {
+async function decodeField(url: string, metaP: Promise<TerrainMeta>): Promise<HeightField> {
+    // The PNG and terrain.json download side by side; only the decode waits for both.
     const res = await fetch(url);
     if (!res.ok) throw new Error(`${url}: ${res.status}`);
-    const png = decode(new Uint8Array(await res.arrayBuffer()));
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    const meta = await metaP;
+    const png = decode(bytes);
     if (png.depth !== 16 || png.channels !== 1) throw new Error(`${url}: expected 16-bit greyscale, got ${png.depth}-bit x${png.channels}`);
     return decodeHeight({ data: png.data as Uint16Array, width: png.width, height: png.height }, meta);
 }
@@ -39,18 +43,20 @@ function terrainMeta(): Promise<TerrainMeta> {
 
 /** One heightmap of terrain/ (e.g. the 2k one swapped in after the first frame), decoded against terrain.json. */
 export async function loadField(heightFile: string): Promise<HeightField> {
-    return decodeField(`./terrain/${heightFile}`, await terrainMeta());
+    return decodeField(`./terrain/${heightFile}`, terrainMeta());
 }
 
-export async function loadAll(heightFile = 'height-1k.png'): Promise<Loaded> {
-    const meta = await terrainMeta();
-    const [days, control, basemap, field] = await Promise.all([
-        json<GeoDay[]>('./data/days.json'),
-        json<ControlFile>('./data/control.json'),
+/** The scene's data. `days`, when the text layer has them already, saves fetching days.json a second time. */
+export async function loadAll(heightFile = 'height-512.png', days?: GeoDay[]): Promise<Loaded> {
+    const metaP = terrainMeta();
+    const [daysIn, control, basemap, field, meta] = await Promise.all([
+        days ?? json<GeoDay[]>('./data/days.json'),
+        json<PackedControl>('./data/control.json').then(unpackControl),
         json<Basemap>('./data/basemap.json'),
-        decodeField(`./terrain/${heightFile}`, meta),
+        decodeField(`./terrain/${heightFile}`, metaP),
+        metaP,
     ]);
-    return { days, control, basemap, terrain: { meta, field } };
+    return { days: daysIn, control, basemap, terrain: { meta, field } };
 }
 
 /** The text layer: days and sources, small and loaded first, so the card and the text record show before the table. */

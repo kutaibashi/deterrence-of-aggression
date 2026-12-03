@@ -662,37 +662,57 @@
     .page--live .legend {
         grid-area: legend;
     }
+    /* Day and hour on one line, then the date and the share each on one line: the share fits in the height the date
+       took when it wrapped beside the hour. */
     .plate {
         display: grid;
         grid-template-columns: 1fr auto;
+        grid-template-areas:
+            'day hour'
+            'date date'
+            'share share';
         column-gap: 10px;
-        padding: 6px 12px 6px;
+        padding: 5px 12px 6px;
     }
     .plate::before,
     .plate::after {
         display: none;
     }
+    .plate p {
+        line-height: 1.45;
+    }
     .plate__day {
+        grid-area: day;
+        align-self: center;
         font-size: 14px;
     }
     .plate__of {
         display: none;
     }
     .plate__date {
-        font-size: 14px;
-        grid-column: 1;
+        grid-area: date;
+        font-size: 13px;
+        white-space: nowrap;
     }
     .plate__hour {
-        grid-column: 2;
-        grid-row: 1 / span 2;
-        font-size: 30px;
+        grid-area: hour;
+        font-size: 26px;
+        line-height: 1.1 !important;
+        margin-block: 0 !important;
         align-self: center;
     }
     .plate__hour--text {
-        font-size: 18px;
+        font-size: 16px;
     }
     .plate__share {
-        display: none;
+        grid-area: share;
+        font-size: 12px;
+        white-space: nowrap;
+        margin-top: 3px !important;
+        padding-top: 2px;
+    }
+    .plate__share .num {
+        font-size: 14px;
     }
     .card {
         padding: 8px 12px 8px;
