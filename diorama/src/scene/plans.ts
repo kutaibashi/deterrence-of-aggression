@@ -101,6 +101,29 @@ export interface SlotInput {
     live: boolean;
 }
 
+/**
+ * What becomes of a captured position (owner, 2026-12-03, design 6.1 item 10): it stands in full until and on the step
+ * it falls (lights out, flags swapped, equipment left), fades away at the start of the next step, and is only its new
+ * flag after that. On the memorial and with reduced motion nothing fades: a captured position is simply its flag.
+ */
+export type Retire = 'standing' | 'fading' | 'gone';
+/** When a fading position starts to go and how long it takes (clock ms from the step's start). */
+export const FADE_AT = 150;
+export const FADE_DUR = 900;
+
+/** How much of a fading position is left at clock t: 1, easing to 0 over the fade. */
+export function fadeLeft(t: number): number {
+    const k = Math.min(Math.max((t - FADE_AT) / FADE_DUR, 0), 1);
+    return 1 - k * k * (3 - 2 * k);
+}
+
+export function retirement(takenAt: number | null, index: number, { live, reduced }: { live: boolean; reduced: boolean }): Retire {
+    if (takenAt === null) return 'standing';
+    if (!live) return 'gone';
+    if (index <= takenAt) return 'standing';
+    return index === takenAt + 1 && !reduced ? 'fading' : 'gone';
+}
+
 /** Rounds of placing the guards and separating the footprints (a guard moved by the separation can change its spot). */
 const LAYOUT_ROUNDS = 10;
 
@@ -127,6 +150,7 @@ export function positionSlots({ days, index, actions, meta, control, reduced, li
         // A position taken by Israel is never drawn (spec 5.3.1).
         if (after === null) return [];
         const [x, z] = toWorld(e.lon, e.lat, meta);
+        const retire = retirement(e.taken?.index ?? null, index, { live, reduced });
         const changing = live && e.taken?.index === index;
         const cue = changing ? cues.find((c) => km(c.at_, [e.lon, e.lat]) < SAME_KM) : undefined;
         const sw = cue ?? DEFAULT_SWITCH;
@@ -144,15 +168,16 @@ export function positionSlots({ days, index, actions, meta, control, reduced, li
             home,
             quickHome: gridded(home, x, z, MAX_PAD_SHIFT + 2, 0.1),
             origin: [x, z] as [number, number],
-            guarded: guarded(from) || guarded(after),
+            guarded: retire === 'standing' && (guarded(from) || guarded(after)),
         };
         const toward = nearestOn(ctx.front, x, z);
         const yaw = toward && Math.hypot(toward[0] - x, toward[1] - z) > 1e-6 ? yawFacing(e.kind, toward[0] - x, toward[1] - z) : yawOf(e.id);
-        const abandoned = abandonedAt(e, index).map((p) => (live ? p : { ...p, fromSwitch: false }));
-        const slot: PositionSlot = { id: e.id, lon: e.lon, lat: e.lat, x, z, kind: e.kind, before: from, after, switchAt: sw.at, switchDur: reduced ? 0 : sw.dur, yaw, scale: 1, guard: null, abandoned };
+        const abandoned = retire === 'gone' ? [] : abandonedAt(e, index).map((p) => (live ? p : { ...p, fromSwitch: false }));
+        const slot: PositionSlot = { id: e.id, lon: e.lon, lat: e.lat, x, z, kind: e.kind, before: from, after, switchAt: sw.at, switchDur: reduced ? 0 : sw.dur, yaw, scale: 1, guard: null, abandoned, retire };
         return [{ slot, ctx }];
     });
-    layOut(slots);
+    // A position that is only its flag stands at its true place and pushes no pad.
+    layOut(slots.filter((s) => s.slot.retire !== 'gone'));
     return slots.map((s) => s.slot);
 }
 
@@ -164,17 +189,21 @@ export interface TownLeftover {
     /** Clock time the pieces appear on the step the city falls: with its lights-out cue, else the default switch. */
     switchAt: number;
     pieces: AbandonedPiece[];
+    /** Fading on the step after the city fell (with the bases, design 6.1 item 10); gone after that. */
+    retire: Retire;
 }
 
 /** The cities where the data says equipment was abandoned, once the step at flat `index` has played. */
-export function townLeftovers({ days, index, actions, meta, live }: Omit<SlotInput, 'control'>): TownLeftover[] {
+export function townLeftovers({ days, index, actions, meta, live, reduced }: Omit<SlotInput, 'control'>): TownLeftover[] {
     const cues = actions.filter((a) => a.type === 'lightsOut' || a.type === 'burnout') as Extract<Action, { at_: [number, number] }>[];
     return townsLeft(days).flatMap((t) => {
+        const retire = retirement(t.index, index, { live, reduced });
+        if (retire === 'gone') return [];
         const pieces = townPiecesAt(t, index).map((p) => (live ? p : { ...p, fromSwitch: false }));
         if (!pieces.length) return [];
         const [x, z] = toWorld(t.lon, t.lat, meta);
         const cue = cues.find((c) => km(c.at_, [t.lon, t.lat]) < SAME_KM);
-        return [{ id: t.id, x, z, switchAt: (cue ?? DEFAULT_SWITCH).at, pieces }];
+        return [{ id: t.id, x, z, switchAt: (cue ?? DEFAULT_SWITCH).at, pieces, retire }];
     });
 }
 

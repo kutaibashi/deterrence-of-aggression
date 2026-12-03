@@ -12,16 +12,16 @@
 
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, type RefObject } from 'react';
-import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, Matrix4, Mesh, MeshBasicMaterial, PerspectiveCamera, ShaderMaterial, type Material } from 'three';
+import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, Matrix4, Mesh, MeshBasicMaterial, PerspectiveCamera, ShaderMaterial, Vector3, type Material } from 'three';
 import { WORLD_WIDTH } from '../geo/world';
 import type { AbandonedPiece } from '../story/collapse';
 import type { Position } from '../story/positions';
 import { invalidateShadows } from './Room';
 import { BURNT, factionTint, groundHeight, standMatrix, toFloat, useFleet, useModelParts, type Ground, type Part, type Role } from './models';
 import type { Faction } from './palette';
-import { defended, paintKey } from './plans';
+import { defended, fadeLeft, paintKey } from './plans';
 import { gateStands, toFrame, type Guard } from './layout';
-import type { TownLeftover } from './plans';
+import type { Retire, TownLeftover } from './plans';
 import { sky } from './sky';
 
 export interface PositionSlot {
@@ -49,6 +49,8 @@ export interface PositionSlot {
     guard: Guard | null;
     /** The regime's vehicles and guns left there after it fell (collapse.abandonedAt), in the pad's frame. */
     abandoned: AbandonedPiece[];
+    /** Standing, fading away at this step's start, or gone (only its flag): plans.retirement. */
+    retire: Retire;
 }
 
 const CAPACITY = 48;
@@ -121,6 +123,9 @@ interface Layer {
     /** Base vertex colours (rgb) and each slot's vertex range in the merged mesh. */
     base: Float32Array;
     ranges: { start: number; count: number }[];
+    /** Positions as built, and each slot's centre on the ground: a fading position shrinks toward it. */
+    orig: Float32Array;
+    centres: [number, number, number][];
 }
 
 /** One merged, draped mesh per part for every slot of a kind. */
@@ -183,7 +188,8 @@ function buildLayers(parts: Part[], slots: PositionSlot[], ground: Ground): Laye
         mesh.castShadow = part.role !== 'light';
         mesh.receiveShadow = part.role !== 'light';
         mesh.name = `positions:${part.material.name}`;
-        return { mesh, role: part.role, base, ranges };
+        const centres = slots.map((s) => [s.x, groundHeight(ground, s.x, s.z), s.z] as [number, number, number]);
+        return { mesh, role: part.role, base, ranges, orig: pos.slice(), centres };
     });
 }
 
@@ -206,16 +212,33 @@ function paintSlot(layers: Layer[], si: number, tint: Color, light: number) {
     }
 }
 
+/** Shrinks a slot's draped pad toward its centre on the ground (k = 1 as built, 0 a point: nothing to see). */
+function shrinkSlot(layers: Layer[], si: number, k: number) {
+    for (const l of layers) {
+        const attr = l.mesh.geometry.attributes.position as BufferAttribute;
+        const arr = attr.array as Float32Array;
+        const [cx, cy, cz] = l.centres[si];
+        const { start, count } = l.ranges[si];
+        for (let i = start * 3; i < (start + count) * 3; i += 3) {
+            arr[i] = cx + (l.orig[i] - cx) * k;
+            arr[i + 1] = cy + (l.orig[i + 1] - cy) * k;
+            arr[i + 2] = cz + (l.orig[i + 2] - cz) * k;
+        }
+        attr.needsUpdate = true;
+    }
+}
+
 const at = (p: { x: number; z: number }) => `${p.x.toFixed(3)},${p.z.toFixed(3)}`;
 const standSig = (p: { x: number; z: number; dx: number; dz: number }) => `${at(p)}>${p.dx.toFixed(3)},${p.dz.toFixed(3)}`;
 /** Where each pad stands and which way it is turned: the draped meshes depend only on this. */
-const padSignature = (slots: PositionSlot[]) => slots.map((s) => `${s.id}@${at(s)}~${s.yaw.toFixed(4)}x${s.scale}`).join('|');
+const padSignature = (slots: PositionSlot[]) => slots.map((s) => `${s.id}@${at(s)}~${s.yaw.toFixed(4)}x${s.scale}${s.retire[0]}`).join('|');
 /** Where each guard stands and faces: the guard matrices depend only on this. */
 const guardSignature = (slots: PositionSlot[]) => slots.map((s) => (s.guard ? `${s.id}:${standSig(s.guard.tank)}|${standSig(s.guard.gun)}` : '')).join('|');
 
 function useKind(kind: PositionSlot['kind'], lod: 0 | 1, slots: PositionSlot[], ground: Ground) {
     const parts = useModelParts(kind === 'base' ? 'base' : 'airbase', lod);
-    const mine = useMemo(() => slots.filter((s) => s.kind === kind), [slots, kind]);
+    // A captured position that is only its flag has no pad (design 6.1 item 10).
+    const mine = useMemo(() => slots.filter((s) => s.kind === kind && s.retire !== 'gone'), [slots, kind]);
     // The draped geometry depends only on where the positions stand, not on the step: rebuild only when that moves.
     const sig = padSignature(mine);
     const mineRef = useRef(mine);
@@ -356,9 +379,9 @@ export function Positions({ slots, leftovers = [], ground, lod, clock }: { slots
     // Equipment left behind, askew where it was abandoned; it depends only on the pads and the pieces.
     // Cities where equipment was abandoned (Aleppo) carry theirs around the city, with no pad (yaw 0).
     const leftSig =
-        slots.map((s) => (s.abandoned.length ? `${s.id}@${at(s)}~${s.yaw.toFixed(4)}x${s.scale}:${s.abandoned.length}/${s.switchAt}` : '')).join('|') +
+        slots.map((s) => (s.abandoned.length ? `${s.id}@${at(s)}~${s.yaw.toFixed(4)}x${s.scale}:${s.abandoned.length}/${s.switchAt}${s.retire[0]}` : '')).join('|') +
         '#' +
-        leftovers.map((t) => `${t.id}@${at(t)}:${t.pieces.length}/${t.switchAt}:${t.pieces.map((p) => +p.fromSwitch).join('')}`).join('|');
+        leftovers.map((t) => `${t.id}@${at(t)}:${t.pieces.length}/${t.switchAt}:${t.pieces.map((p) => +p.fromSwitch).join('')}${t.retire[0]}`).join('|');
     const leftoversRef = useRef(leftovers);
     leftoversRef.current = leftovers;
     const left = useMemo(
@@ -367,7 +390,8 @@ export function Positions({ slots, leftovers = [], ground, lod, clock }: { slots
                 slot.abandoned.map((p) => {
                     const [x, z] = toFrame(slot.x, slot.z, slot.yaw, p.x * slot.scale, p.z * slot.scale);
                     const h = slot.yaw + p.heading;
-                    return { kind: p.kind, fromSwitch: p.fromSwitch, switchAt: slot.switchAt, m: standMatrix(ground, x, z, Math.sin(h), Math.cos(h), new Matrix4(), { reach: p.kind === 'tank' ? 0.38 : 0.3 }) };
+                    const centre = new Vector3(slot.x, groundHeight(ground, slot.x, slot.z), slot.z);
+                    return { kind: p.kind, fromSwitch: p.fromSwitch, switchAt: slot.switchAt, fading: slot.retire === 'fading', centre, m: standMatrix(ground, x, z, Math.sin(h), Math.cos(h), new Matrix4(), { reach: p.kind === 'tank' ? 0.38 : 0.3 }) };
                 }),
             ),
         [leftSig, ground],
@@ -375,11 +399,12 @@ export function Positions({ slots, leftovers = [], ground, lod, clock }: { slots
 
     const byId = useMemo(() => new Map(slots.map((s) => [s.id, s])), [slots]);
     // What was last drawn: each slot's paint key, and which guards stood (1 per guard), so nothing is rebuilt per frame.
-    const state = useRef({ standing: new Uint8Array(0), painted: new Map<string, number>(), left: 0 });
+    const state = useRef({ standing: new Uint8Array(0), painted: new Map<string, number>(), left: 0, shrunk: new Map<string, number>() });
+    const shrink = useMemo(() => ({ m: new Matrix4(), s: new Matrix4(), t: new Matrix4() }), []);
     const tint = useMemo(() => ({ a: new Color(), b: new Color() }), []);
     const kinds = useMemo(() => [bases, airbases], [bases, airbases]);
     useEffect(() => {
-        state.current = { standing: new Uint8Array(guards.length), painted: new Map(), left: 0 };
+        state.current = { standing: new Uint8Array(guards.length), painted: new Map(), left: 0, shrunk: new Map() };
         invalidateShadows(3);
         // Read by scripts/shot.mjs-style checks: triangles in the draped position meshes.
         document.body.dataset.positionTris = String([...bases.layers, ...airbases.layers].reduce((n, l) => n + l.mesh.geometry.attributes.position.count / 3, 0));
@@ -387,6 +412,7 @@ export function Positions({ slots, leftovers = [], ground, lod, clock }: { slots
 
     useFrame(() => {
         const t = clock.current;
+        let shrinking = false;
         for (const { mine, layers } of kinds) {
             for (let si = 0; si < mine.length; si++) {
                 const slot = mine[si];
@@ -404,6 +430,15 @@ export function Positions({ slots, leftovers = [], ground, lod, clock }: { slots
                 if (state.current.painted.get(slot.id) !== key) {
                     state.current.painted.set(slot.id, key);
                     paintSlot(layers, si, tint.a, light);
+                }
+                // A position captured last step makes way for its flag (design 6.1 item 10).
+                if (slot.retire === 'fading') {
+                    const k = fadeLeft(t);
+                    if (state.current.shrunk.get(slot.id) !== k) {
+                        state.current.shrunk.set(slot.id, k);
+                        shrinkSlot(layers, si, k);
+                        shrinking = true;
+                    }
                 }
             }
         }
@@ -437,8 +472,15 @@ export function Positions({ slots, leftovers = [], ground, lod, clock }: { slots
         let ng = n;
         for (const piece of left) {
             if (piece.fromSwitch && t < piece.switchAt) continue;
-            if (piece.kind === 'tank') tank.fleet.set(nt++, piece.m, LEFT_PAINT);
-            else gun.fleet.set(ng++, piece.m, LEFT_PAINT);
+            let m = piece.m;
+            if (piece.fading) {
+                const k = fadeLeft(t);
+                if (k <= 0.001) continue;
+                const c = piece.centre;
+                m = shrink.m.makeTranslation(-c.x, -c.y, -c.z).premultiply(shrink.s.makeScale(k, k, k)).premultiply(shrink.t.makeTranslation(c.x, c.y, c.z)).multiply(piece.m);
+            }
+            if (piece.kind === 'tank') tank.fleet.set(nt++, m, LEFT_PAINT);
+            else gun.fleet.set(ng++, m, LEFT_PAINT);
         }
         if (left.length && (state.current.left !== nt + ng)) {
             state.current.left = nt + ng;
@@ -452,7 +494,7 @@ export function Positions({ slots, leftovers = [], ground, lod, clock }: { slots
             if (slot && defended(slot, t)) sentry.fleet.set(ns++, st.m, regime);
         }
         sentry.fleet.commit(ns);
-        if (changed) invalidateShadows(2);
+        if (changed || shrinking) invalidateShadows(2);
     });
 
     return (

@@ -19,7 +19,8 @@ const control = unpackControl(controlJson as unknown as PackedControl);
 const steps = days.flatMap((d) => d.steps);
 /** Every step, then the memorial (nothing changes hands; everything in its final state). */
 const INDICES = [...steps.keys(), steps.length];
-const slotsAt = (index: number) => positionSlots({ days, index, actions: [], meta, control, reduced: false, live: index < steps.length });
+// The drawn pads: a captured position that is only its flag (retire 'gone', design 6.1 item 10) has no pad to lay out.
+const slotsAt = (index: number) => positionSlots({ days, index, actions: [], meta, control, reduced: false, live: index < steps.length }).filter((s) => s.retire !== 'gone');
 
 /** The barrel (and the tank) may be off the direction to the nearest hostile front by at most this. */
 const MAX_AIM_DEG = 30;

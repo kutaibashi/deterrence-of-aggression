@@ -3,7 +3,7 @@ import type { GeoDay, GeoEvent, TerrainMeta } from '../data/types';
 import daysJson from '../../public/data/days.json';
 import controlJson from '../../public/data/control.json';
 import type { Action } from '../story/choreograph';
-import { defended, displayedKey, impactCues, jetPlans, paintKey, positionSlots, STEP_END_MS, stepStartClock, townLeftovers } from './plans';
+import { defended, displayedKey, impactCues, jetPlans, paintKey, positionSlots, retirement, fadeLeft, FADE_AT, FADE_DUR, STEP_END_MS, stepStartClock, townLeftovers } from './plans';
 import { gateStands } from './layout';
 import { unpackControl, type PackedControl } from '../data/controlPack';
 
@@ -60,17 +60,18 @@ describe('positionSlots', () => {
         }
     });
     // Overlap and how far pads move: layout.test.ts (real footprints, every step).
-    it('carries the equipment the real data says was left at Nayrab airbase, from its capture (d4s1) on, and at no other position', () => {
+    it('carries the equipment the real data says was left at Nayrab airbase on its capture step (d4s1), fading with the base after, and at no other position', () => {
         const flat = days.flatMap((d) => d.steps);
         const at = flat.findIndex((st) => st.id === 'd4s1');
         const nayrab = flat[at].places.find((p) => p.kind === 'airport')!;
         const near = (x: { lon: number; lat: number }) => Math.hypot(x.lon - nayrab.lon, x.lat - nayrab.lat) < 0.03;
         expect(slotsAt(at - 1).find(near)!.abandoned).toEqual([]);
         expect(slotsAt(at).find(near)!.abandoned.length).toBeGreaterThan(0);
-        expect(slotsAt(at + 3).find(near)!.abandoned.length).toBe(slotsAt(at).find(near)!.abandoned.length);
+        expect(slotsAt(at + 1).find(near)!.abandoned.length).toBe(slotsAt(at).find(near)!.abandoned.length);
+        expect(slotsAt(at + 3).find(near)!.abandoned).toEqual([]);
         for (let i = 0; i <= 53; i++) expect(slotsAt(i).every((x) => near(x) || x.abandoned.length === 0)).toBe(true);
     });
-    it('leaves the equipment abandoned in Aleppo beside the city from the step it fell, when the city changes hands', () => {
+    it('leaves the equipment abandoned in Aleppo beside the city on the step it fell, fading on the next and gone after', () => {
         const flat = days.flatMap((d) => d.steps);
         const at = flat.findIndex((st) => st.id === 'd3s7');
         const left = (i: number, live = true) => townLeftovers({ days, index: i, actions: [], meta, reduced: false, live });
@@ -80,8 +81,61 @@ describe('positionSlots', () => {
         expect(now[0].pieces.length).toBeGreaterThan(0);
         expect(now[0].pieces.every((p) => p.fromSwitch)).toBe(true);
         expect(now[0].switchAt).toBeGreaterThan(0);
-        expect(left(at + 2)[0].pieces.every((p) => !p.fromSwitch)).toBe(true);
-        expect(left(at, false)[0].pieces.every((p) => !p.fromSwitch)).toBe(true);
+        expect(now[0].retire).toBe('standing');
+        expect(left(at + 1)[0].retire).toBe('fading');
+        expect(left(at + 1)[0].pieces.every((p) => !p.fromSwitch)).toBe(true);
+        expect(left(at + 2)).toEqual([]);
+        expect(left(at, false)).toEqual([]);
+    });
+    // Owner, 2026-12-03 (design 6.1 item 10): a captured base plays its fall in full, then makes way for its flag.
+    it('a captured base stands in full on the step it falls, fades on the next, and is only its flag after', () => {
+        for (let i = 1; i <= 53; i++) {
+            const prev = new Map(slotsAt(i - 1).map((s) => [s.id, s]));
+            for (const s of slotsAt(i)) {
+                const p = prev.get(s.id);
+                if (s.retire === 'gone') {
+                    expect(s.guard).toBeNull();
+                    expect(s.abandoned).toEqual([]);
+                    expect(s.before).toBe(s.after);
+                } else if (s.retire === 'fading') {
+                    expect(p?.retire).toBe('standing');
+                    expect(s.guard).toBeNull();
+                    expect(s.before).toBe(s.after);
+                } else if (p && s.before !== s.after) {
+                    expect(p.retire).toBe('standing');
+                }
+            }
+        }
+        // By the last step every captured base is gone or fading; on the memorial each captured one is its flag only.
+        const memorial = positionSlots({ days, index: 53, actions: [], meta, control, reduced: false, live: false });
+        expect(memorial.length).toBeGreaterThan(5);
+        expect(memorial.filter((s) => s.after?.lit === false).every((s) => s.retire === 'gone')).toBe(true);
+    });
+});
+
+describe('fadeLeft', () => {
+    it('is whole until the fade starts, eases down, and is nothing once it ends', () => {
+        expect(fadeLeft(0)).toBe(1);
+        expect(fadeLeft(FADE_AT)).toBe(1);
+        const mid = fadeLeft(FADE_AT + FADE_DUR / 2);
+        expect(mid).toBeGreaterThan(0.3);
+        expect(mid).toBeLessThan(0.7);
+        expect(fadeLeft(FADE_AT + FADE_DUR)).toBe(0);
+        expect(fadeLeft(99999)).toBe(0);
+        for (let t = 0; t < FADE_AT + FADE_DUR; t += 50) expect(fadeLeft(t + 50)).toBeLessThanOrEqual(fadeLeft(t));
+    });
+});
+
+describe('retirement', () => {
+    it('standing until and on its capture step, fading on the next, gone after; never fading with reduced motion or on the memorial', () => {
+        expect(retirement(null, 5, { live: true, reduced: false })).toBe('standing');
+        expect(retirement(5, 4, { live: true, reduced: false })).toBe('standing');
+        expect(retirement(5, 5, { live: true, reduced: false })).toBe('standing');
+        expect(retirement(5, 6, { live: true, reduced: false })).toBe('fading');
+        expect(retirement(5, 7, { live: true, reduced: false })).toBe('gone');
+        expect(retirement(5, 6, { live: true, reduced: true })).toBe('gone');
+        expect(retirement(5, 5, { live: false, reduced: false })).toBe('gone');
+        expect(retirement(null, 53, { live: false, reduced: false })).toBe('standing');
     });
 });
 

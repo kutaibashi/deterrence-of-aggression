@@ -83,8 +83,15 @@ const pick = (s: PositionSlot, list: [number, number][], better: (z: number, bes
     }
     return best;
 };
-/** Declutter rank of a base tab: after every city (ranks 1-3). */
+/** Declutter rank of a base tab: after every city (ranks 1-3); a captured base's quiet name gives way first. */
 const TAB_RANK = 10;
+const QUIET_RANK = 20;
+/**
+ * A captured base that is only its flag (design 6.1 item 10): a smaller flag on the spot itself, and its name a little
+ * nearer the viewer, below the flag.
+ */
+const LONE_FLAG = 0.75;
+const LONE_TAB_Z = 0.22;
 /**
  * Heights of the models the names keep off (LOD0 bounds of base.glb, airbase.glb, t72.glb, artillery.glb and
  * guard.glb, 2026-12-04), and a gate sentry's footprint.
@@ -177,15 +184,20 @@ export function Flags({ slots, ground, clock, focus, reduced }: { slots: Positio
     const feet = useMemo(
         () =>
             slots.slice(0, CAPACITY).map((s) => {
+                if (s.retire === 'gone') {
+                    const tz = s.z + LONE_TAB_Z;
+                    return { x: s.x, z: s.z, y: groundHeight(ground, s.x, s.z) + 0.004, tab: [s.x, groundHeight(ground, s.x, tz), tz] as [number, number, number], lone: true };
+                }
                 const [x, z] = pick(s, MAST_AT[s.kind], (z, best) => z < best);
                 const [tx, tz] = pick(s, PAD_CORNERS[s.kind], (z, best) => z > best);
-                return { x, z, y: groundHeight(ground, x, z) + 0.004, tab: [tx, groundHeight(ground, tx, tz), tz] as [number, number, number] };
+                return { x, z, y: groundHeight(ground, x, z) + 0.004, tab: [tx, groundHeight(ground, tx, tz), tz] as [number, number, number], lone: false };
             }),
         [slots, ground],
     );
     // The models the names must keep off (the declutter in Terrain.tsx): each pad, its guard and its gate sentries.
     useEffect(() => {
         modelFootprints.current = slots.flatMap((s) => {
+            if (s.retire === 'gone') return [];
             const y = groundHeight(ground, s.x, s.z);
             const boxes = [{ owner: s.id, host: true, corners: footprintCorners(s.x, s.z, s.yaw, padRect(s.kind, s.scale), y, MODEL_H[s.kind] * s.scale) }];
             if (s.guard)
@@ -227,15 +239,16 @@ export function Flags({ slots, ground, clock, focus, reduced }: { slots: Positio
             const fi = id ? FLAG_IDS.indexOf(id) : -1;
             if (!rescale && last.flag[i] === fi && Math.abs(last.hoist[i] - hoist) < 1e-4) continue;
             moved = true;
+            const sf = f.lone ? s * LONE_FLAG : s;
             if (rescale || last.flag[i] === -2) {
-                m.makeScale(s, MAST_H * s, s).setPosition(f.x, f.y, f.z);
+                m.makeScale(sf, MAST_H * sf, sf).setPosition(f.x, f.y, f.z);
                 masts.setMatrixAt(i, m);
             }
             last.flag[i] = fi;
             last.hoist[i] = hoist;
             const top = FOOT + CLOTH_H + hoist * (MAST_H - 0.015 - FOOT - CLOTH_H);
-            const k = fi < 0 ? 0 : s;
-            m.makeScale(k, k, k).setPosition(f.x + 0.012 * s, f.y + top * s, f.z);
+            const k = fi < 0 ? 0 : sf;
+            m.makeScale(k, k, k).setPosition(f.x + 0.012 * sf, f.y + top * sf, f.z);
             cloths.setMatrixAt(i, m);
             if (fi >= 0) {
                 const c = atlas.cells[fi];
@@ -262,12 +275,12 @@ export function Flags({ slots, ground, clock, focus, reduced }: { slots: Positio
                 <Html key={slots[i].id} position={f.tab} zIndexRange={[9, 0]} className="city-tab-anchor">
                     <span
                         ref={(el) => {
-                            if (el) extraTabs.set(el, { rank: TAB_RANK, owner: slots[i].id });
+                            if (el) extraTabs.set(el, { rank: f.lone ? QUIET_RANK : TAB_RANK, owner: slots[i].id });
                             return () => {
                                 if (el) extraTabs.delete(el);
                             };
                         }}
-                        className="city-tab city-tab--base"
+                        className={f.lone ? 'city-tab city-tab--base city-tab--quiet' : 'city-tab city-tab--base'}
                         lang="ar"
                         dir="rtl"
                     >
