@@ -109,12 +109,33 @@
     }
 }
 
+/* ---------- the dated front lines' date tabs (FrontHistory.tsx) ---------- */
+
+.city-tab--front {
+    padding: 0 4px 1px;
+    font-size: 10px;
+    font-weight: 400;
+    color: #f3ead2;
+    background: rgb(28 22 14 / 0.62);
+    box-shadow: none;
+}
+.city-tab--age2 {
+    opacity: 0.78;
+}
+.city-tab--age3 {
+    opacity: 0.58;
+}
+
 /* ---------- the place slip ---------- */
 
 /* The name tabs on the table open their place's slip (TabLayer.tsx). */
 .tab-layer .city-tab:not(.city-tab--off) {
     pointer-events: auto;
     cursor: pointer;
+}
+.tab-layer .city-tab.city-tab--front {
+    pointer-events: none;
+    cursor: default;
 }
 
 .slip {

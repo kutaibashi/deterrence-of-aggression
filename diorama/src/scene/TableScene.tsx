@@ -18,7 +18,8 @@ import { TabLayer, TabPlacer } from './TabLayer';
 import { PlacePicker } from './PlacePicker';
 import { placeIndex } from '../ui/places';
 export { preloadWood } from './Room';
-import { BLOCK_BASE, boardDepth, CityPins, Terrain, useTerrainAssets } from './Terrain';
+import { BLOCK_BASE, boardDepth, CityPins, Terrain, terrainSegments, useTerrainAssets } from './Terrain';
+import { FrontHistory } from './FrontHistory';
 import { useTierDowngrade } from './tier';
 import { useWashPainter } from './Wash';
 
@@ -119,6 +120,7 @@ function Scene({ data, tier, assetTier, playback, onReady, onShown, onOpened }: 
         return new Vector3(x, heightAt(x, z, assets.field, meta) * 0.5, z);
     }, [meta, assets.field]);
     const places = useMemo(() => placeIndex(data.days), [data.days]);
+    const ground = useMemo(() => ({ field: assets.field, meta, segments: terrainSegments(assetTier) }), [assets.field, meta, assetTier]);
     const board = useMemo(() => ({ width: WORLD_WIDTH, depth: boardDepth(meta), base: BLOCK_BASE }), [meta]);
     const prefersReduced = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
     const reducedMotion = playback.reduced ?? prefersReduced;
@@ -239,6 +241,7 @@ function Scene({ data, tier, assetTier, playback, onReady, onShown, onOpened }: 
                     focus={focus}
                 />
             </Terrain>
+            <FrontHistory days={data.days} index={index} control={data.control} ground={ground} />
             <CityPins basemap={basemap} field={assets.field} meta={meta} tier={tier} focus={focus} />
             {tier === 'high' && (
                 <Suspense fallback={null}>
