@@ -1,6 +1,7 @@
 // Screenshots of the built page (dist/) at desktop and phone size, into shots/.
 // Fails on any console error or page error, on a scene that never reports ready, and on a black canvas.
-// Usage: npx vite build && node scripts/shot.mjs [--swiftshader] [--query "day=1&step=1"]
+// Usage: npx vite build && node scripts/shot.mjs [--swiftshader] [--fallback] [--query "day=1&step=1"]
+// --fallback: Chrome without WebGL; checks the no-WebGL page (still + text record) instead of the scene.
 // Chrome: /usr/bin/google-chrome, or CHROME_PATH. The GPU path is tried first; --swiftshader forces software GL.
 
 import { spawn } from 'node:child_process';
@@ -15,16 +16,19 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'shots');
 const args = process.argv.slice(2);
 const swiftshader = args.includes('--swiftshader');
+const fallback = args.includes('--fallback');
 const qi = args.indexOf('--query');
 const extraQuery = qi >= 0 ? args[qi + 1] : '';
 /** Shots taken with --query get it in their file name, e.g. desktop-1920x1080--day1-step1.png. */
-const suffix = extraQuery ? `--${extraQuery.replace(/[=&]/g, (c) => (c === '&' ? '-' : '')).replace(/[^\w-]/g, '')}` : '';
+const suffix = (extraQuery ? `--${extraQuery.replace(/[=&]/g, (c) => (c === '&' ? '-' : '')).replace(/[^\w-]/g, '')}` : '') + (fallback ? '--nowebgl' : '');
 
-const SHOTS = [
+const ALL_SHOTS = [
     { name: 'desktop-1920x1080', width: 1920, height: 1080, scale: 1, mobile: false, query: '' },
     { name: 'phone-390x844', width: 390, height: 844, scale: 2, mobile: true, query: '' },
     { name: 'desktop-low-1920x1080', width: 1920, height: 1080, scale: 1, mobile: false, query: 'tier=low' },
 ];
+/** Without WebGL there is no tier to compare: desktop and phone only. */
+const SHOTS = fallback ? ALL_SHOTS.filter((s) => !s.query) : ALL_SHOTS;
 
 const freePort = () =>
     new Promise((resolve, reject) => {
@@ -79,7 +83,9 @@ const problems = [];
 
 try {
     await waitForServer(base);
-    const gpuArgs = swiftshader
+    const gpuArgs = fallback
+        ? ['--disable-webgl', '--disable-3d-apis']
+        : swiftshader
         ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']
         : ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=vulkan', '--enable-features=Vulkan'];
     const browser = await chromium.launch({
@@ -106,10 +112,20 @@ try {
         page.on('requestfailed', (r) => errors.push(`requestfailed: ${r.url()} ${r.failure()?.errorText}`));
         const query = [shot.query, extraQuery].filter(Boolean).join('&');
         await page.goto(base + (query ? `?${query}` : ''), { waitUntil: 'load' });
-        try {
-            await page.waitForFunction(() => document.body.dataset.sceneReady === '1', null, { timeout: 60000 });
-        } catch {
-            errors.push('scene never reported ready (body[data-scene-ready])');
+        if (fallback) {
+            try {
+                await page.waitForSelector('.page--fallback img[data-testid="still"]', { timeout: 20000 });
+                await page.waitForFunction(() => document.querySelector('.page--fallback img').complete, null, { timeout: 20000 });
+                if (await page.$('canvas')) errors.push('a canvas is mounted without WebGL');
+            } catch {
+                errors.push('no-WebGL page never showed the still');
+            }
+        } else {
+            try {
+                await page.waitForFunction(() => document.body.dataset.sceneReady === '1', null, { timeout: 60000 });
+            } catch {
+                errors.push('scene never reported ready (body[data-scene-ready])');
+            }
         }
         // Let shadows, AO and the dust settle for a moment.
         await page.waitForTimeout(1500);
@@ -137,9 +153,9 @@ try {
         const washMs = await page.evaluate(() => document.body.dataset.washMs || '-');
         const washPaints = await page.evaluate(() => document.body.dataset.washPaints || '0');
         const file = join(outDir, `${shot.name}${suffix}.png`);
-        const png = await page.screenshot({ path: file });
+        const png = await page.screenshot({ path: file, fullPage: fallback });
         const b = brightness(png);
-        const black = b.lit < 0.08;
+        const black = !fallback && b.lit < 0.08;
         console.log(`${shot.name}: ${file}  lit ${(b.lit * 100).toFixed(1)}%  mean ${b.mean.toFixed(1)}  tabs ${tabs.visible} shown / ${tabs.hidden} decluttered  wash paint ${washMs} ms, ${washPaints} painted incl. prewarm  renderer ${renderer}`);
         if (black) errors.push(`canvas looks black (${(b.lit * 100).toFixed(1)}% lit pixels)`);
         for (const e of errors) problems.push(`${shot.name}: ${e}`);

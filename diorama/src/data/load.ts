@@ -1,6 +1,6 @@
 import { decode } from 'fast-png';
 import { decodeHeight } from '../geo/world';
-import type { Basemap, ControlFile, GeoDay, HeightField, TerrainMeta } from './types';
+import type { Basemap, ControlFile, GeoDay, HeightField, Source, TerrainMeta } from './types';
 
 export interface Loaded {
     days: GeoDay[];
@@ -36,4 +36,10 @@ export async function loadAll(heightFile = 'height-2k.png'): Promise<Loaded> {
         loadField(`./terrain/${heightFile}`, meta),
     ]);
     return { days, control, basemap, terrain: { meta, field } };
+}
+
+/** The text layer: days and sources, small and loaded first, so the card and the text record show before the table. */
+export async function loadText(): Promise<{ days: GeoDay[]; sources: Source[] }> {
+    const [days, sources] = await Promise.all([json<GeoDay[]>('./data/days.json'), json<Source[]>('./data/sources.json')]);
+    return { days, sources };
 }

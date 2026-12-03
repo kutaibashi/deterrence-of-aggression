@@ -5,9 +5,18 @@
     <link rel="icon" href="data:," />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>تحرير سوريا — مجسّم المعركة</title>
+    <link rel="preload" href="./fonts/naskh.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/saira-stencil.woff2" as="font" type="font/woff2" crossorigin />
     <style>
-      html, body, #root { margin: 0; height: 100%; background: #070605; color: #e9dfc4; font-family: system-ui, sans-serif; }
-      .step-label { position: fixed; top: 12px; inset-inline-start: 16px; margin: 0; z-index: 20; }
+      /* Self-hosted, subset, SIL OFL 1.1 (licences beside the files in fonts/). */
+      @font-face { font-family: 'Diorama Naskh'; src: url('./fonts/naskh.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+      @font-face { font-family: 'Diorama Kufi'; src: url('./fonts/reem-kufi.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+      /* Stencil numerals only: digits and the signs around them. */
+      @font-face { font-family: 'Diorama Stencil'; src: url('./fonts/saira-stencil.woff2') format('woff2'); font-display: swap; unicode-range: U+0025, U+002B-002F, U+0030-003A; }
+    </style>
+    <style>
+      html, body, #root { margin: 0; height: 100%; background: #070605; color: #e9dfc4; font-family: 'Diorama Naskh', 'Noto Naskh Arabic', serif; }
+      .page-loading, .page-error { margin: 0; padding: 24px; font-size: 18px; }
       /* City names: small printed paper tabs above the brass pins. */
       /* drei Html puts the anchor's top-left on the pin head; the tab is centred on it and stands just above. */
       .city-tab-anchor { pointer-events: none; position: relative; width: 0; height: 0; direction: ltr; }

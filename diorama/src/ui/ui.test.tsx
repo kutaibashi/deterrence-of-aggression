@@ -1,0 +1,285 @@
+// @vitest-environment jsdom
+// The Arabic UI over the table: plate, card, playback keys and timer, presentation mode, the text record, the
+// no-WebGL and lost-context fallback, the memorial and the credits. The 3D scene is mocked (no WebGL in jsdom).
+
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import daysJson from '../../public/data/days.json';
+import sourcesJson from '../../public/data/sources.json';
+import type { GeoDay, Source } from '../data/types';
+import type { Playback } from '../scene/TableScene';
+
+const DAYS = daysJson as unknown as GeoDay[];
+const SOURCES = sourcesJson as unknown as Source[];
+const STEPS = DAYS.flatMap((d) => d.steps);
+
+/** Every playback the (mocked) table was given, in order. */
+const seen: Playback[] = [];
+
+vi.mock('../scene/TableScene', () => ({
+    TableScene: ({ playback }: { playback: Playback }) => {
+        seen.push(playback);
+        return <canvas data-testid="scene" />;
+    },
+}));
+
+vi.mock('../data/load', () => ({
+    loadText: () => Promise.resolve({ days: DAYS, sources: SOURCES }),
+    loadAll: () => Promise.resolve({ days: DAYS, control: {}, basemap: {}, terrain: { meta: {}, field: {} } }),
+}));
+
+const { App } = await import('../App');
+const { BrassPlate } = await import('./BrassPlate');
+const { PaperCard } = await import('./PaperCard');
+const { TextRecord } = await import('./TextRecord');
+const { Memorial } = await import('./Memorial');
+const { About } = await import('./About');
+
+const ARABIC_INDIC = /[٠-٩۰-۹]/;
+const realGetContext = HTMLCanvasElement.prototype.getContext;
+
+function withWebGL() {
+    (globalThis as Record<string, unknown>).WebGLRenderingContext = function WebGLRenderingContext() {};
+    HTMLCanvasElement.prototype.getContext = (() => ({ getExtension: () => null, getParameter: () => 'test' })) as never;
+}
+function withoutWebGL() {
+    delete (globalThis as Record<string, unknown>).WebGLRenderingContext;
+    HTMLCanvasElement.prototype.getContext = (() => null) as never;
+}
+const go = (query: string) => window.history.replaceState(null, '', `/${query}`);
+const step = () => new URLSearchParams(window.location.search).get('step');
+const day = () => new URLSearchParams(window.location.search).get('day');
+
+async function mount(query = '') {
+    go(query);
+    const r = render(<App tier="low" />);
+    // Text data, then scene data.
+    await act(async () => {
+        await Promise.resolve();
+        await Promise.resolve();
+    });
+    return r;
+}
+
+function setHidden(hidden: boolean) {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden });
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => (hidden ? 'hidden' : 'visible') });
+    act(() => {
+        document.dispatchEvent(new Event('visibilitychange'));
+    });
+}
+
+beforeEach(() => {
+    seen.length = 0;
+    withWebGL();
+});
+afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+    setHidden(false);
+    HTMLCanvasElement.prototype.getContext = realGetContext;
+});
+
+describe('the data', () => {
+    it('has the 53 steps the brief names', () => {
+        expect(STEPS.length).toBe(53);
+    });
+});
+
+describe('BrassPlate', () => {
+    it('shows the weekday, the date and the hour of the step in Western digits', () => {
+        render(<BrassPlate day={DAYS[0]} step={DAYS[0].steps[0]} total={DAYS.length} />);
+        const plate = screen.getByTestId('plate');
+        expect(plate.textContent).toContain('الأربعاء');
+        expect(plate.textContent).toContain('27 تشرين الثاني 2024');
+        expect(plate.textContent).toContain('06:35');
+        expect(plate.textContent).not.toMatch(ARABIC_INDIC);
+    });
+    it('says «خلال اليوم» when only the date is known', () => {
+        const d12 = DAYS[11];
+        render(<BrassPlate day={d12} step={d12.steps[0]} total={DAYS.length} />);
+        expect(screen.getByTestId('plate').textContent).toContain('خلال اليوم');
+    });
+});
+
+describe('PaperCard', () => {
+    it('shows the label, the sources by publisher and the disputed note', () => {
+        const s = STEPS.find((x) => x.id === 'd7s1')!;
+        render(<PaperCard step={s} sources={SOURCES} />);
+        const card = screen.getByTestId('card');
+        expect(card.textContent).toContain(s.labelAr);
+        expect(card.textContent).toContain('Wikipedia');
+        expect(card.textContent).toContain('ISW / CTP');
+        expect(card.textContent).toContain('مختلف عليه');
+        expect(card.textContent).toContain(s.disputed!);
+    });
+    it('names the army series by its citation and leaves out the note when there is none', () => {
+        render(<PaperCard step={STEPS[0]} sources={SOURCES} />);
+        const card = screen.getByTestId('card');
+        expect(card.textContent).toContain('الجيش العربي السوري');
+        expect(card.textContent).not.toContain('مختلف عليه');
+        const links = within(card).getAllByRole('link');
+        expect(links.length).toBe(STEPS[0].sources.length);
+    });
+});
+
+describe('TextRecord', () => {
+    it('lists every one of the 53 steps', () => {
+        render(<TextRecord days={DAYS} sources={SOURCES} visible />);
+        expect(screen.getByTestId('text-record').querySelectorAll('[data-step-id]').length).toBe(53);
+    });
+});
+
+describe('Memorial', () => {
+    it('shows «دمشق حرّة», the dedication and the shares 6% → 63% from the data', () => {
+        render(<Memorial shareStart={DAYS[0].shareStart} shareEnd={STEPS[STEPS.length - 1].share} onReplay={() => {}} />);
+        const m = screen.getByTestId('memorial');
+        expect(m.textContent).toContain('دمشق حرّة');
+        expect(m.textContent).toContain('إلى من قاتلوا واستشهدوا في هذه الأيام الاثني عشر');
+        expect(m.textContent).toContain('6%');
+        expect(m.textContent).toContain('63%');
+    });
+});
+
+describe('About', () => {
+    it('says the miniatures are illustrative and carries every credit', () => {
+        render(<About sources={SOURCES} open onClose={() => {}} />);
+        const t = screen.getByTestId('about').textContent ?? '';
+        expect(t).toContain('المجسّمات توضيحية');
+        expect(t).toContain('#هكذا_تحررت_سوريا');
+        expect(t).toContain('ويكيبيديا');
+        expect(t).toContain('CC BY-SA 4.0');
+        expect(t).toContain('geoBoundaries');
+        expect(t).toContain('Natural Earth');
+        expect(t).toContain('Mapzen');
+        expect(t).toContain('SRTM');
+        expect(t).toContain('Blender');
+        expect(t).toContain('Poly Haven');
+        expect(t).toContain('SIL OFL 1.1');
+        for (const banned of ['Reuters', 'رويترز', 'France 24', 'فرانس 24', 'AP ', 'The New Arab', 'العربي الجديد', 'VOA']) expect(t).not.toContain(banned);
+    });
+});
+
+describe('App', () => {
+    it('shows the plate and card of the step in the address', async () => {
+        await mount('?day=1&step=3');
+        expect(screen.getByTestId('card').textContent).toContain(DAYS[0].steps[2].labelAr);
+        expect(screen.getByTestId('plate').textContent).toContain('18:24');
+        expect(screen.getByTestId('scene')).toBeTruthy();
+    });
+
+    it('space toggles play; ArrowLeft is next and ArrowRight previous (right to left)', async () => {
+        await mount('?day=1&step=1');
+        expect(screen.getByRole('button', { name: 'تشغيل' })).toBeTruthy();
+        fireEvent.keyDown(window, { key: ' ' });
+        expect(screen.getByRole('button', { name: 'إيقاف مؤقت' })).toBeTruthy();
+        fireEvent.keyDown(window, { key: ' ' });
+        expect(screen.getByRole('button', { name: 'تشغيل' })).toBeTruthy();
+        fireEvent.keyDown(window, { key: 'ArrowLeft' });
+        expect(step()).toBe('2');
+        fireEvent.keyDown(window, { key: 'ArrowLeft' });
+        expect(step()).toBe('3');
+        fireEvent.keyDown(window, { key: 'ArrowRight' });
+        expect(step()).toBe('2');
+    });
+
+    it('?present=1 hides the controls and the timeline and plays on its own', async () => {
+        vi.useFakeTimers();
+        await mount('?present=1&day=1&step=1');
+        expect(screen.queryByRole('button', { name: /تشغيل|إيقاف مؤقت/ })).toBeNull();
+        expect(screen.queryByRole('navigation', { name: 'أيام المعركة' })).toBeNull();
+        expect(screen.getByTestId('card')).toBeTruthy();
+        act(() => {
+            vi.advanceTimersByTime(6100);
+        });
+        expect(step()).toBe('2');
+    });
+
+    it('a hidden tab stops the timer; coming back continues from the same step', async () => {
+        vi.useFakeTimers();
+        await mount('?present=1&day=1&step=1');
+        act(() => {
+            vi.advanceTimersByTime(4000);
+        });
+        setHidden(true);
+        act(() => {
+            vi.advanceTimersByTime(60000);
+        });
+        expect(step()).toBe('1');
+        expect(seen[seen.length - 1].paused).toBe(true);
+        setHidden(false);
+        expect(seen[seen.length - 1].paused).toBe(false);
+        act(() => {
+            vi.advanceTimersByTime(1500);
+        });
+        expect(step()).toBe('1');
+        act(() => {
+            vi.advanceTimersByTime(700);
+        });
+        expect(step()).toBe('2');
+    });
+
+    it('lists all steps as text, visually hidden while the table runs', async () => {
+        await mount('?day=1&step=1');
+        const record = screen.getByTestId('text-record');
+        expect(record.querySelectorAll('[data-step-id]').length).toBe(53);
+        expect(record.classList.contains('sr-only')).toBe(true);
+    });
+
+    it('without WebGL: the still and the text record show and the canvas is not mounted', async () => {
+        withoutWebGL();
+        await mount('?day=1&step=1');
+        expect(screen.queryByTestId('scene')).toBeNull();
+        expect(screen.getByTestId('still').getAttribute('src')).toMatch(/still\.webp$/);
+        expect(screen.getByTestId('text-record').classList.contains('sr-only')).toBe(false);
+        // Playback still works in text.
+        fireEvent.keyDown(window, { key: 'ArrowLeft' });
+        expect(step()).toBe('2');
+        expect(screen.getByTestId('card').textContent).toContain(DAYS[0].steps[1].labelAr);
+    });
+
+    it('a lost WebGL context switches to the same fallback', async () => {
+        await mount('?day=1&step=1');
+        const canvas = screen.getByTestId('scene');
+        act(() => {
+            canvas.dispatchEvent(new Event('webglcontextlost'));
+        });
+        expect(screen.queryByTestId('scene')).toBeNull();
+        expect(screen.getByTestId('still')).toBeTruthy();
+        expect(screen.getByTestId('text-record').classList.contains('sr-only')).toBe(false);
+    });
+
+    it('the memorial after the last step shows «دمشق حرّة» and the shares', async () => {
+        await mount(`?day=${DAYS.length + 1}&step=1`);
+        const m = screen.getByTestId('memorial');
+        expect(m.textContent).toContain('دمشق حرّة');
+        expect(m.textContent).toContain('6%');
+        expect(m.textContent).toContain('63%');
+        expect(screen.queryByTestId('card')).toBeNull();
+    });
+
+    it('a timeline jump paints the target wash ahead: warm holds it before the index switches', async () => {
+        vi.useFakeTimers();
+        await mount('?day=1&step=1');
+        const nav = screen.getByRole('navigation', { name: 'أيام المعركة' });
+        const target = DAYS[4].steps[0].control;
+        const targetIndex = DAYS.slice(0, 4).reduce((n, d) => n + d.steps.length, 0);
+        fireEvent.click(within(nav).getByRole('button', { name: new RegExp(`^اليوم 5:`) }));
+        act(() => {
+            vi.advanceTimersByTime(50);
+        });
+        expect(day()).toBe('5');
+        const firstAtTarget = seen.findIndex((p) => p.index === targetIndex);
+        expect(firstAtTarget).toBeGreaterThan(0);
+        const before = seen.slice(0, firstAtTarget);
+        expect(before.some((p) => p.index !== targetIndex && (p.warm ?? []).includes(target))).toBe(true);
+    });
+
+    it('About opens from its button and closes with Escape', async () => {
+        await mount('?day=1&step=1');
+        fireEvent.click(screen.getByRole('button', { name: 'عن البيانات' }));
+        expect(screen.getByTestId('about').textContent).toContain('المجسّمات توضيحية');
+        fireEvent.keyDown(window, { key: 'Escape' });
+        expect(screen.queryByRole('dialog')).toBeNull();
+    });
+});
