@@ -1,4 +1,5 @@
-// Things that fly (spec 5.3): Shaheen drones along the strike arrows, 1.5 above the terrain, with a faint shadow
+// Things that fly (spec 5.3): Shaheen drones along the strike arrows, taking off from the ground, cruising 1.5 above
+// the terrain and diving into the target (flight.ts), with a faint shadow
 // under them; and for each air-strike event a jet pass on a straight line that dives to end over the target at the
 // event's time, coming from Hmeimim's side, then pulls up and away. Impacts are Task 10's effects (see impactCues in
 // Director.tsx). Not drawn with reduced motion (the choreographer drops strikes and events then).
@@ -7,6 +8,7 @@ import { useFrame } from '@react-three/fiber';
 import { useMemo, type RefObject } from 'react';
 import { Matrix4, Quaternion, Vector3 } from 'three';
 import { along, type Path2 } from './fleet';
+import { DRONE_ALT, droneLift } from './flight';
 import { APPROACH_MS } from './plans';
 import { factionTint, groundHeight, standMatrix, useBlobs, useFleet, type Ground } from './models';
 
@@ -26,7 +28,19 @@ export interface JetPlan {
     at: number;
 }
 
-const DRONE_ALT = 1.5;
+/**
+ * Drone position at flight progress k: on the ground at both ends; in the air it holds its lift over the highest
+ * ground just around it, so a ridge never clips it, blending to the ground under it as it lands or takes off.
+ */
+function dronePoint(path: Path2, k: number, ground: Ground, out: Vector3): Vector3 {
+    const a = along(path, k * path.length);
+    const here = groundHeight(ground, a.x, a.z);
+    let ridge = here;
+    for (const o of [-0.8, 0.8]) ridge = Math.max(ridge, groundHeight(ground, a.x + a.dx * o, a.z + a.dz * o));
+    const lift = droneLift(k);
+    const w = lift / DRONE_ALT;
+    return out.set(a.x, here + (ridge - here) * w + lift, a.z);
+}
 /** The Shaheen is 0.25 long at its own scale, a speck from the table's edge; it flies a little larger. */
 const DRONE_SCALE = 1.8;
 /** Jet pass: approach length and time, then the exit. */
@@ -78,7 +92,7 @@ export function Aircraft({ drones, jets, ground, lod, clock }: { drones: DronePl
     const shaheen = useFleet('shaheen', lod, CAPACITY);
     const jet = useFleet('jet', lod, CAPACITY);
     const blobs = useBlobs(CAPACITY);
-    const v = useMemo(() => ({ p: new Vector3(), f: new Vector3(), m: new Matrix4() }), []);
+    const v = useMemo(() => ({ p: new Vector3(), q: new Vector3(), f: new Vector3(), m: new Matrix4() }), []);
 
     useFrame(() => {
         const t = clock.current;
@@ -88,13 +102,13 @@ export function Aircraft({ drones, jets, ground, lod, clock }: { drones: DronePl
         for (const d of drones) {
             const k = (t - d.at) / Math.max(d.dur, 1);
             if (k < 0 || k > 1) continue;
-            const s = k * d.path.length;
-            const a = along(d.path, s);
-            // Hold altitude over the highest ground just around it, so a ridge never clips it.
-            let h = groundHeight(ground, a.x, a.z);
-            for (const o of [-0.8, 0.8]) h = Math.max(h, groundHeight(ground, a.x + a.dx * o, a.z + a.dz * o));
-            v.p.set(a.x, h + DRONE_ALT, a.z);
-            v.f.set(a.dx, 0, a.dz);
+            // Take off from the ground, climb, cruise, dive into the target (flight.ts); the nose follows the
+            // climb and the dive.
+            dronePoint(d.path, k, ground, v.p);
+            dronePoint(d.path, Math.min(1, k + 0.01), ground, v.q);
+            if (k + 0.01 > 1) dronePoint(d.path, k - 0.01, ground, v.q).sub(v.p).negate().add(v.p);
+            v.f.subVectors(v.q, v.p);
+            const a = along(d.path, k * d.path.length);
             shaheen.fleet.set(nd++, flyMatrix(v.p, v.f, Math.sin(t * 0.004) * 0.12, v.m, DRONE_SCALE), factionTint('liberated'), 1);
             standMatrix(ground, a.x, a.z, a.dx, a.dz, v.m, { lift: 0.012, scaleXZ: [0.32 * DRONE_SCALE, 0.22 * DRONE_SCALE], reach: 0.3 });
             blobs.fleet.set(nb++, v.m);
