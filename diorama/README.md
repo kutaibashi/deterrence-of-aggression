@@ -25,6 +25,30 @@ plays on its own, `?tier=low|high` forces a performance tier, `?t=<ms>` freezes 
 `?motion=reduce` forces reduced motion, `?hud=0` hides the interface, `?opening=hold` holds the opening shot on its
 first pose (the loading pictures are shot so). On a first load (not with reduced motion or `?t=`) the camera starts
 standing in the operations room and glides down onto the step; the step's clock and playback wait for it.
+`?text=1` is the battle as text (`src/ui/BattleText.tsx`): the twelve days on one light, printable page without the
+table, with an anchor per day (`#d7`) and per step (`#d7s1`), which the cards and place slips link to.
+`?embed=1` is the board inside someone else's page (the share panel's `<iframe>` snippet): the card and the controls,
+links opening in a new tab, and «افتح الصفحة كاملة» to the full page.
+Anniversary: from 27 November to 8 December an address without `?day=` opens on today's day of the battle
+(`src/ui/anniversary.ts`).
+
+## What the visitor can do
+
+- **Hour strip** (`src/ui/HourStrip.tsx`, `hours.ts`): under the day buttons, the current day from 00:00 to 24:00
+  (right to left), one tick per step at its real hour; steps with no hour are hollow ticks spread between their
+  neighbours, never shown with an hour. A tick jumps to its step.
+- **Place slip** (`src/ui/PlaceSlip.tsx`, `places.ts`): a tap near a place on the table (screen-space nearest of the
+  projected places, `src/scene/PlacePicker.tsx`) or on its name tab opens a paper slip beside it (a bottom sheet on
+  phones): when and how it changed hands, to whom, the disputed note, the sources and a link into the full text.
+- **Dated front lines** (`src/scene/FrontHistory.tsx`, `fronts.ts`): the last three days' front lines stay on the
+  plate, faint and dashed with their date, newest strongest; none on day 1 or the memorial.
+- **Camera stops** (`src/story/stops.ts`): during playback the camera eases close to Aleppo, Hama, Daraa, Homs and
+  Damascus as each falls, holds 2.5 s under the city's name, then returns; playback waits for it. Not when stepping
+  by hand, with reduced motion or on a frozen `?t=` clock.
+- **Find a town** (`src/ui/PlaceSearch.tsx`): «ابحث عن بلدة» lists up to 8 places by name (Arabic-normalised), each
+  with its day; choosing one goes to its step, flies the camera to it and opens its slip.
+- **Lean while zooming** (`src/scene/tilt.ts`): zooming in flattens the pitch a few degrees, zooming out restores it;
+  off with reduced motion.
 
 ## Tests
 
