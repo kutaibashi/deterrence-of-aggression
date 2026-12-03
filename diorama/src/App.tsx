@@ -8,6 +8,7 @@ import type { Playback, Warmer } from './scene/TableScene';
 import { WARM_MAX } from './scene/washPainter';
 import { detectTier } from './scene/tier';
 import { About } from './ui/About';
+import { anniversarySearch, clock } from './ui/anniversary';
 import { BrassPlate } from './ui/BrassPlate';
 import { Controls } from './ui/Controls';
 import { hourOf } from './ui/format';
@@ -90,6 +91,11 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
         setDrawn(true);
         onDrawn?.();
     }, [onDrawn]);
+    // On the anniversary an address without a day opens on today's day of the battle (before useUrlStep reads it).
+    useState(() => {
+        const s = anniversarySearch(window.location.search, clock.now(), days.length);
+        if (s) window.history.replaceState(null, '', s + window.location.hash);
+    });
     const { state, dispatch, hidden } = useUrlStep(days, { autoplay: present, hold: present && webgl && !drawn });
     const [aboutOpen, setAboutOpen] = useState(false);
     const aboutButton = useRef<HTMLButtonElement>(null);

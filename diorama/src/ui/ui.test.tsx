@@ -70,6 +70,9 @@ const { PaperCard } = await import('./PaperCard');
 const { TextRecord } = await import('./TextRecord');
 const { Memorial } = await import('./Memorial');
 const { About } = await import('./About');
+const { clock } = await import('./anniversary');
+/** Outside the anniversary (27 Nov to 8 Dec), so an address without a day opens on day 1. */
+const OFF_SEASON = () => new Date(2026, 5, 15, 12, 0);
 
 const ARABIC_INDIC = /[٠-٩۰-۹]/;
 const realGetContext = HTMLCanvasElement.prototype.getContext;
@@ -125,6 +128,7 @@ beforeEach(() => {
     table.onReady = undefined;
     table.warms.length = 0;
     table.throwOnRender = false;
+    clock.now = OFF_SEASON;
     withWebGL();
 });
 afterEach(() => {
@@ -237,6 +241,33 @@ describe('About', () => {
 });
 
 describe('App', () => {
+    it('on the anniversary an address without a day opens on the matching day of the battle', async () => {
+        clock.now = () => new Date(2026, 11, 4, 9, 0);
+        await mount('');
+        expect(day()).toBe('8');
+        expect(step()).toBe('1');
+        expect(screen.getByTestId('card').textContent).toContain(DAYS[7].steps[0].labelAr);
+    });
+
+    it('on the anniversary a named day, ?present=1 and ?t= keep their own start', async () => {
+        clock.now = () => new Date(2026, 11, 4, 9, 0);
+        await mount('?day=2&step=3');
+        expect(day()).toBe('2');
+        expect(step()).toBe('3');
+        cleanup();
+        await mount('?present=1');
+        expect(day()).toBe('1');
+        cleanup();
+        await mount('?t=4400');
+        expect(day()).toBe('1');
+    });
+
+    it('off the anniversary an address without a day opens on day 1', async () => {
+        await mount('');
+        expect(day()).toBe('1');
+        expect(step()).toBe('1');
+    });
+
     it('shows the plate and card of the step in the address', async () => {
         await mount('?day=1&step=3');
         expect(screen.getByTestId('card').textContent).toContain(DAYS[0].steps[2].labelAr);
