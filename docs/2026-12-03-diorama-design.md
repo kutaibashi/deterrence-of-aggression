@@ -214,6 +214,10 @@ these were accepted ("all of them are good"):
    fast and runs on ordinary PCs and phones.
 9. Columns never set off from regime ground and never drive across it as if it were safe: a column starts inside
    its own side's ground at the step's start and only enters enemy ground on its attack leg to the target.
+10. Captured bases make way (owner, 2026-12-03: "hide the bases after they get captured … its more clean"; agreed
+    in its middle form): on the step a base falls it plays in full (lights out, old flag down, new flag up, any
+    abandoned equipment); from the next step on its pad, buildings and equipment fade away and only a small new flag
+    stays on the spot, with a quiet name or none. The last day's whole-table view becomes a field of liberation flags.
 
 ## 7. Left to the builder
 
