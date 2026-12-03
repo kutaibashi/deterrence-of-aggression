@@ -157,15 +157,19 @@ describe('BrassPlate', () => {
 });
 
 describe('PaperCard', () => {
-    it('shows the label, the sources by publisher and the disputed note', () => {
+    it('shows the label and the sources by publisher, and the disputed note only where one is kept', () => {
         const s = STEPS.find((x) => x.id === 'd7s1')!;
         render(<PaperCard step={s} sources={SOURCES} />);
         const card = screen.getByTestId('card');
         expect(card.textContent).toContain(s.labelAr);
         expect(card.textContent).toContain('ويكيبيديا');
         expect(card.textContent).toContain('معهد دراسة الحرب');
-        expect(card.textContent).toContain('مختلف عليه');
-        expect(card.textContent).toContain(s.disputed!);
+        expect(card.textContent).not.toContain('مختلف عليه');
+        cleanup();
+        const d = STEPS.find((x) => x.id === 'd8s1')!;
+        render(<PaperCard step={d} sources={SOURCES} />);
+        expect(screen.getByTestId('card').textContent).toContain('مختلف عليه');
+        expect(screen.getByTestId('card').textContent).toContain(d.disputed!);
     });
     it('names every source on every card in Arabic, with the link unchanged', () => {
         const byId = Object.fromEntries(SOURCES.map((x) => [x.id, x]));

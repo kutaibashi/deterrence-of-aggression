@@ -295,12 +295,13 @@
         "flips": [{ "lat": 35.413, "lon": 36.385, "radiusKm": 2, "actor": "liberated" }],
         "arrows": [{ "from": [36.55, 35.42], "to": [36.54, 35.385] }],
         "sources": ["series-d6", "wp-hama"] },
-      { "id": "d6s4", "time": null, "labelAr": "تقدم مسائي في الجبين وتل ملح وكرناز",
+      { "id": "d6s4", "time": null, "labelAr": "تقدم مسائي في كرناز وتل ملح، وتحرير صوران",
         "places": [
           { "nameAr": "الجبين", "lat": 35.339, "lon": 36.5133, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1201"] },
           { "nameAr": "تل ملح", "lat": 35.306, "lon": 36.519, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1201"] },
           { "nameAr": "بريديج", "lat": 35.387, "lon": 36.461, "actor": "liberated", "kind": "town" },
-          { "nameAr": "كرناز", "lat": 35.385, "lon": 36.488, "actor": "liberated", "kind": "town", "how": "fought" }
+          { "nameAr": "كرناز", "lat": 35.385, "lon": 36.488, "actor": "liberated", "kind": "town", "how": "fought" },
+          { "nameAr": "صوران", "lat": 35.291, "lon": 36.747, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought", "sources": ["stv-live-1202"] }
         ],
         "arrows": [], "sources": ["wp-hama"] }
     ]
@@ -308,30 +309,28 @@
   {
     "day": 7, "date": "2024-12-03", "weekdayAr": "الثلاثاء",
     "headlineAr": "على أبواب حماة",
-    "narrativeAr": "بعد صدّ الهجوم المعاكس استعادت القوات زمام المبادرة شمال حماة، فسيطرت على طيبة الإمام وحلفايا وصوران ومعردس وجبل كفراع، ووصلت إلى أطراف المدينة.",
+    "narrativeAr": "بعد صدّ الهجوم المعاكس استعادت القوات زمام المبادرة شمال حماة، فسيطرت على طيبة الإمام وحلفايا ومعردس وجبل كفراع، ووصلت إلى أطراف المدينة.",
     "steps": [
-      { "id": "d7s1", "time": null, "labelAr": "تحرير طيبة الإمام وحلفايا وصوران ومعردس وكفراع",
+      { "id": "d7s1", "time": null, "labelAr": "تحرير طيبة الإمام وحلفايا ومعردس وجبل كفراع",
         "places": [
           { "nameAr": "طيبة الإمام", "lat": 35.267, "lon": 36.711, "actor": "liberated", "kind": "town", "radiusKm": 4, "how": "fought", "sources": ["stv-live-1201"] },
           { "nameAr": "حلفايا", "lat": 35.261, "lon": 36.606, "actor": "liberated", "kind": "town", "radiusKm": 4, "how": "fought", "sources": ["stv-live-1201"] },
-          { "nameAr": "صوران", "lat": 35.291, "lon": 36.747, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought" },
           { "nameAr": "معردس", "lat": 35.258, "lon": 36.7558, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought", "sources": ["stv-live-1201"] },
-          { "nameAr": "كفراع", "lat": 35.2184, "lon": 36.8075, "actor": "liberated", "kind": "town", "radiusKm": 2 }
+          { "nameAr": "كفراع", "lat": 35.2184, "lon": 36.8075, "actor": "liberated", "kind": "town", "radiusKm": 2, "sources": ["stv-live-1203"] }
         ],
         "arrows": [{ "from": [36.7, 35.34], "to": [36.74, 35.22] }],
-        "sources": ["wp-hama", "isw-1203"],
-        "disputed": "تذكر ويكيبيديا دخول هذه البلدات في 30 تشرين الثاني، ثم استعادتها قوات النظام السابق في هجوم معاكس." }
+        "sources": ["wp-hama", "isw-1203"] }
     ]
   },
   {
     "day": 8, "date": "2024-12-04", "weekdayAr": "الأربعاء",
     "headlineAr": "حماة محاصرة من ثلاث جهات",
-    "narrativeAr": "شنّت قوات النظام السابق هجوماً معاكساً على كفراع، ثم قطعت القوات طريقي حماة الرقة وحماة حلب، وأصبحت على بعد نحو أربعة كيلومترات من المدينة.",
+    "narrativeAr": "أفاد المرصد السوري بهجوم معاكس لقوات النظام السابق على كفراع، ثم قطعت القوات طريقي حماة الرقة وحماة حلب، وأصبحت على بعد نحو أربعة كيلومترات من المدينة.",
     "steps": [
       { "id": "d8s1", "time": null, "labelAr": "هجوم معاكس لقوات النظام السابق على كفراع",
-        "places": [{ "nameAr": "كفراع", "lat": 35.2184, "lon": 36.8075, "actor": "regime", "kind": "town", "capture": false }],
-        "arrows": [], "sources": ["wp-hama"],
-        "disputed": "تذكر ويكيبيديا أن قوات النظام السابق استعادت كفراع لساعات، ولم نجد ذلك في مصدر آخر." },
+        "places": [{ "nameAr": "كفراع", "lat": 35.2184, "lon": 36.8075, "actor": "regime", "kind": "town", "capture": false, "sources": ["skynews-ar-1204", "stv-live-1203"] }],
+        "arrows": [], "sources": ["wp-offensives"],
+        "disputed": "ذكر المرصد السوري أن قوات النظام السابق استعادت كفراع ومعرشحور في هجوم معاكس بعد منتصف ليل 3 كانون الأول، ونفت إدارة العمليات العسكرية ذلك." },
       { "id": "d8s2", "time": null, "labelAr": "قطع طريقي حماة الرقة وحماة حلب",
         "places": [
           { "nameAr": "الشيخ هلال", "lat": 35.249, "lon": 37.503, "actor": "liberated", "kind": "town", "radiusKm": 5, "how": "fought", "sources": ["stv-live-1203"] },
@@ -385,8 +384,7 @@
         ],
         "flips": [{ "adm1": "Dar'a", "from": "regime", "actor": "liberated" }],
         "arrows": [],
-        "sources": ["wp-south", "aj-daraa-1207"],
-        "disputed": "تؤرّخ مصادر أخرى تحرير مدينة درعا بليلة 6 إلى 7 كانون الأول." },
+        "sources": ["wp-south", "aj-daraa-1207"] },
       { "id": "d10s3", "time": null, "labelAr": "فصائل السويداء تسيطر على المدينة",
         "places": [{ "nameAr": "السويداء", "lat": 32.709, "lon": 36.566, "actor": "liberated", "kind": "city", "how": "withdrawal", "retreatTo": [36.2913, 33.5131], "sources": ["aj-ar-story-1208"] }],
         "flips": [{ "adm1": "As-Sweida", "from": "regime", "actor": "liberated" }],
@@ -452,8 +450,7 @@
           { "nameAr": "حمص", "lat": 34.727, "lon": 36.724, "actor": "liberated", "kind": "city", "radiusKm": 9, "how": "withdrawal", "retreatTo": [35.8867, 34.889], "sources": ["stv-day12-recap"] },
           { "nameAr": "القصير", "lat": 34.509, "lon": 36.577, "actor": "liberated", "kind": "town", "radiusKm": 6, "approx": true, "how": "withdrawal", "retreatTo": [36.385, 34.394], "sources": ["stv-day12-recap"] }
         ],
-        "arrows": [], "sources": ["wp-homs", "isw-1208"],
-        "disputed": "تؤرّخ بعض المصادر اكتمال السيطرة على حمص بيوم 7 كانون الأول." },
+        "arrows": [], "sources": ["wp-homs", "isw-1208"] },
       { "id": "d12s2", "time": null, "labelAr": "دخول دمشق وفتح سجن صيدنايا",
         "places": [
           { "nameAr": "دمشق", "lat": 33.509, "lon": 36.2906, "actor": "liberated", "kind": "city", "radiusKm": 14, "how": "withdrawal" },
@@ -469,8 +466,7 @@
           { "nameAr": "جبلة", "lat": 35.361, "lon": 35.926, "actor": "liberated", "kind": "town", "how": "withdrawal", "sources": ["stv-jableh"] }
         ],
         "flips": [{ "all": "regime", "actor": "liberated" }],
-        "arrows": [], "sources": ["wp-damascus", "isw-1208"],
-        "disputed": "تؤرّخ بعض المصادر اكتمال السيطرة على اللاذقية وطرطوس بيوم 9 كانون الأول." },
+        "arrows": [], "sources": ["wp-damascus", "isw-1208"] },
       { "id": "d12s4", "time": null, "labelAr": "توغّل إسرائيلي في المنطقة العازلة وجبل الشيخ",
         "places": [{ "nameAr": "جبل الشيخ", "lat": 33.36, "lon": 35.88, "actor": "idf", "kind": "area", "radiusKm": 6, "approx": true, "how": "entered", "sources": ["aj-ar-hermon"] }],
         "arrows": [], "sources": ["wp-damascus", "aj-damascus-1208"] }
