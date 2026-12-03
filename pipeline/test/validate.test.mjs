@@ -141,3 +141,8 @@ test('rejects an event with unknown kind, by or Latin nameAr', () => {
     assert.match(errs, /event 1: by "sdf"/);
     assert.match(errs, /Latin/);
 });
+
+test('rejects an event without a string nameAr', () => {
+    assert.match(validate(withEvents([event({ nameAr: undefined })]), sources).join('\n'), /d1s1 event 1: nameAr missing/);
+    assert.match(validate(withEvents([event({ nameAr: 42 })]), sources).join('\n'), /event 1: nameAr missing/);
+});

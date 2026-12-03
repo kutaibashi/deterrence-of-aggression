@@ -61,7 +61,8 @@ export function validate(days, sources) {
                 if (!(e.lat >= EVENT_BOX.minLat && e.lat <= EVENT_BOX.maxLat && e.lon >= EVENT_BOX.minLon && e.lon <= EVENT_BOX.maxLon)) {
                     errs.push(`${where}: outside Syria (${e.lat}, ${e.lon})`);
                 }
-                arabicOnly(e.nameAr, `${where} name`, errs);
+                if (typeof e.nameAr !== 'string' || !e.nameAr.trim()) errs.push(`${where}: nameAr missing`);
+                else arabicOnly(e.nameAr, `${where} name`, errs);
                 if (!e.sources?.length) errs.push(`${where}: no sources`);
                 for (const s of e.sources ?? []) if (!sourceIds.has(s)) errs.push(`${where}: unknown source "${s}"`);
             });
