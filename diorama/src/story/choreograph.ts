@@ -161,11 +161,15 @@ export function choreograph(step: GeoStep, prev: GeoStep | null, opts: Choreogra
     return actions;
 }
 
-/** A column carries the actor of the place nearest its end; never idf (no Israeli miniatures). */
+/**
+ * A column carries the actor of the capturing place nearest its end; never idf (no Israeli miniatures). Marked-only
+ * places (capture false, e.g. the regime town an advance heads for) do not give the column their side.
+ */
 function arrowActor(step: GeoStep, to: LonLat): Actor {
     let best: GeoPlace | null = null;
     let bestD = Infinity;
     for (const p of step.places) {
+        if (p.capture === false) continue;
         const d = km([p.lon, p.lat], to);
         if (d < bestD) {
             bestD = d;

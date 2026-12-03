@@ -157,8 +157,11 @@ export interface TerrainProps {
     children?: ReactNode;
 }
 
+/** Quads per side of the terrain mesh; things standing on it sample the same mesh (surfaceAt). */
+export const terrainSegments = (tier: Tier) => (tier === 'high' ? 512 : 256);
+
 export function Terrain({ field, meta, baseTexture, regionTexture, normalTexture, tier, children }: TerrainProps) {
-    const segments = tier === 'high' ? 512 : 256;
+    const segments = terrainSegments(tier);
     const surface = useMemo(() => buildSurface(field, meta, segments), [field, meta, segments]);
     const skirt = useMemo(() => buildSkirt(field, meta, segments), [field, meta, segments]);
     const material = useMemo(

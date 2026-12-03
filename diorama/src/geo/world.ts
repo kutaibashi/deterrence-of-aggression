@@ -57,3 +57,36 @@ export function decodeHeight(img: HeightImage, meta: TerrainMeta): HeightField {
     }
     return { data: out, width, height };
 }
+
+/** World depth (north-south) of the bbox. */
+export function boardDepthOf(meta: TerrainMeta): number {
+    const g = geometry(meta);
+    return (g.north - g.south) * g.unitsPerDegree;
+}
+
+/**
+ * Height of the drawn terrain mesh at world (x, z): the PlaneGeometry of `segments` x `segments` quads whose vertices
+ * sit on heightAt, interpolated linearly inside its triangles (each quad split along the diagonal from (ix, iz+1) to
+ * (ix+1, iz)). Things standing on the terrain use this, so they neither float nor sink between vertices.
+ */
+export function surfaceAt(x: number, z: number, field: HeightField, meta: TerrainMeta, segments: number): number {
+    const depth = boardDepthOf(meta);
+    const cw = WORLD_WIDTH / segments;
+    const cd = depth / segments;
+    const gx = Math.min(Math.max((x + WORLD_WIDTH / 2) / cw, 0), segments);
+    const gz = Math.min(Math.max((z + depth / 2) / cd, 0), segments);
+    const ix = Math.min(Math.floor(gx), segments - 1);
+    const iz = Math.min(Math.floor(gz), segments - 1);
+    const u = gx - ix;
+    const v = gz - iz;
+    const vx = (i: number) => -WORLD_WIDTH / 2 + i * cw;
+    const vz = (i: number) => -depth / 2 + i * cd;
+    const hb = heightAt(vx(ix), vz(iz + 1), field, meta);
+    const hd = heightAt(vx(ix + 1), vz(iz), field, meta);
+    if (u + v <= 1) {
+        const ha = heightAt(vx(ix), vz(iz), field, meta);
+        return ha + u * (hd - ha) + v * (hb - ha);
+    }
+    const hc = heightAt(vx(ix + 1), vz(iz + 1), field, meta);
+    return hc + (1 - u) * (hb - hc) + (1 - v) * (hd - hc);
+}

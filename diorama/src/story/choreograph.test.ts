@@ -133,6 +133,11 @@ describe('choreograph', () => {
             expect(a.filter((x) => x.type === 'lightsOut'), id).toHaveLength(3);
         }
     });
+    it('d1s1: an arrow towards a marked regime town (capture false) is a liberated column, never a regime one', () => {
+        const cols = run(real('d1s1')).filter((x) => x.type === 'column');
+        expect(cols).toHaveLength(1);
+        expect(cols[0]).toMatchObject({ actor: 'liberated' });
+    });
     it('d11s4: sfa columns and lightsOut per place', () => {
         const a = run(real('d11s4'));
         const cols = a.filter((x) => x.type === 'column');

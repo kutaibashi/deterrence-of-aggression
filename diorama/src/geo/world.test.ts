@@ -65,3 +65,38 @@ describe('decodeHeight', () => {
         expect(() => decodeHeight({ data: [1, 2, 3], width: 2, height: 2 }, meta)).toThrow();
     });
 });
+
+describe('surfaceAt', () => {
+    // A 5x4 field with a ramp and a bump, so the mesh's triangles differ from the bilinear field between vertices.
+    const field = { width: 5, height: 4, data: Float32Array.from([0, 1, 2, 3, 4, 0, 5, 2, 3, 4, 1, 1, 9, 3, 4, 0, 2, 2, 3, 4]) };
+    const depth = 50;
+    const m: TerrainMeta = meta;
+    it('matches heightAt on the mesh vertices', async () => {
+        const { surfaceAt, boardDepthOf } = await import('./world');
+        const d = boardDepthOf(m);
+        expect(d).toBeGreaterThan(depth * 0.5);
+        const seg = 4;
+        for (let ix = 0; ix <= seg; ix++)
+            for (let iz = 0; iz <= seg; iz++) {
+                const x = -WORLD_WIDTH / 2 + (ix / seg) * WORLD_WIDTH;
+                const z = -d / 2 + (iz / seg) * d;
+                expect(surfaceAt(x, z, field, m, seg)).toBeCloseTo(heightAt(x, z, field, m), 5);
+            }
+    });
+    it('is linear inside each triangle (diagonal from (ix, iz+1) to (ix+1, iz), as PlaneGeometry builds it)', async () => {
+        const { surfaceAt, boardDepthOf } = await import('./world');
+        const d = boardDepthOf(m);
+        const seg = 4;
+        const cw = WORLD_WIDTH / seg;
+        const cd = d / seg;
+        const x0 = -WORLD_WIDTH / 2 + cw;
+        const z0 = -d / 2 + cd;
+        const h = (u: number, v: number) => heightAt(x0 + u * cw, z0 + v * cd, field, m);
+        // lower-left triangle: a(0,0) b(0,1) d(1,0)
+        expect(surfaceAt(x0 + 0.25 * cw, z0 + 0.25 * cd, field, m, seg)).toBeCloseTo(h(0, 0) + 0.25 * (h(1, 0) - h(0, 0)) + 0.25 * (h(0, 1) - h(0, 0)), 5);
+        // upper-right triangle: b(0,1) c(1,1) d(1,0)
+        const u = 0.8;
+        const v = 0.7;
+        expect(surfaceAt(x0 + u * cw, z0 + v * cd, field, m, seg)).toBeCloseTo(h(1, 1) + (1 - u) * (h(0, 1) - h(1, 1)) + (1 - v) * (h(1, 0) - h(1, 1)), 5);
+    });
+});
