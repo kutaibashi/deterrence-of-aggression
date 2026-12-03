@@ -47,12 +47,32 @@ export function jetPlans(actions: Action[], meta: TerrainMeta): JetPlan[] {
     });
 }
 
-/** Where and when Task 10's impact effects go: drone hits (end of flight), sourced jet strikes and shelling. */
-export function impactCues(actions: Action[]): { at: number; kind: GeoEvent['kind']; lon: number; lat: number }[] {
-    const out: { at: number; kind: GeoEvent['kind']; lon: number; lat: number }[] = [];
+export interface ImpactCue {
+    at: number;
+    kind: GeoEvent['kind'];
+    lon: number;
+    lat: number;
+}
+
+/**
+ * Where and when the impact effects go: drone hits (end of the drone's flight), sourced jet strikes and shelling, and
+ * sourced drone strikes no strike arrow reaches (no drone is flown for those, so they land at the event's time).
+ * Reduced motion has no drone or event actions, so no impacts.
+ */
+export function impactCues(actions: Action[]): ImpactCue[] {
+    const out: ImpactCue[] = [];
+    const droneEnds: [number, number][] = [];
     for (const a of actions) {
-        if (a.type === 'drone') out.push({ at: a.at + a.dur, kind: 'drone', lon: a.path[a.path.length - 1][0], lat: a.path[a.path.length - 1][1] });
-        if (a.type === 'event' && a.event.kind !== 'drone' && hasSource(a.event)) out.push({ at: a.at, kind: a.event.kind, lon: a.event.lon, lat: a.event.lat });
+        if (a.type !== 'drone') continue;
+        const end = a.path[a.path.length - 1];
+        droneEnds.push(end);
+        out.push({ at: a.at + a.dur, kind: 'drone', lon: end[0], lat: end[1] });
+    }
+    for (const a of actions) {
+        if (a.type !== 'event' || !hasSource(a.event)) continue;
+        const e = a.event;
+        if (e.kind === 'drone' && droneEnds.some((d) => km(d, [e.lon, e.lat]) < SAME_KM)) continue;
+        out.push({ at: a.at, kind: e.kind, lon: e.lon, lat: e.lat });
     }
     return out;
 }
@@ -125,7 +145,7 @@ export function positionSlots({ days, index, actions, meta, control, reduced, li
             const changing = live && e.taken?.index === index;
             const cue = changing ? cues.find((c) => km(c.at_, [e.lon, e.lat]) < SAME_KM) : undefined;
             const sw = cue ?? DEFAULT_SWITCH;
-            return { id: e.id, x, z, kind: e.kind, before: changing ? before : after, after, switchAt: sw.at, switchDur: reduced ? 0 : sw.dur };
+            return { id: e.id, lon: e.lon, lat: e.lat, x, z, kind: e.kind, before: changing ? before : after, after, switchAt: sw.at, switchDur: reduced ? 0 : sw.dur };
         }),
     );
     // A position taken by Israel is never drawn (spec 5.3.1).

@@ -1,8 +1,9 @@
 // Plays one step's timed actions (story/choreograph.ts) on a step clock: the control wash, the positions changing
 // hands, columns with dust, drones and jets. The clock runs in a ref (no React state per frame).
 // Render it inside <Terrain>: the wash paints into the terrain's material through its context.
-// Camera actions belong to the camera rig (Task 10); tracers, burn-outs, smoke and impacts are Task 10's effects
-// (impactCues in plans.ts lists where and when they go).
+// It also draws the fighting effects on the same clock: tracers, fire at burn-outs, smoke columns (with those of the
+// three steps before, thinning) and impacts, all aimed at the positions' slots. Camera actions belong to the
+// CameraRig (TableScene). With reduced motion none of the effects, dust or aircraft are drawn.
 
 import { useFrame } from '@react-three/fiber';
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -13,8 +14,14 @@ import { Aircraft, type DronePlan } from './Aircraft';
 import { Columns, type ColumnPlan } from './Columns';
 import { Dust } from './Dust';
 import { columnModels, makePath, type ModelName } from './fleet';
-import { preloadModels, type Ground } from './models';
-import { displayedKey, haltOutside, jetPlans, positionSlots, stepStartClock } from './plans';
+import { groundHeight, preloadModels, type Ground } from './models';
+import { displayedKey, haltOutside, impactCues, jetPlans, positionSlots, STEP_END_MS, stepStartClock } from './plans';
+import { aimAt, smokeColumns, tracerLanes } from '../fx/fxPlans';
+import { Fire, type FirePlan } from '../fx/Fire';
+import { share } from '../fx/gpu';
+import { Impact, type ImpactPlan } from '../fx/Impact';
+import { Smoke, type SmokePlan } from '../fx/Smoke';
+import { Tracers, type TracerPlan } from '../fx/Tracers';
 import { Positions } from './Positions';
 import type { Tier } from './Room';
 import { terrainSegments } from './Terrain';
@@ -133,13 +140,67 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
     );
     const jets = useMemo(() => jetPlans(actions, meta), [actions, meta]);
 
+    // ---------- fighting effects ----------
+    const low = tier === 'low';
+    const fx = useMemo(() => {
+        const lift = (x: number, z: number): [number, number, number] => [x, groundHeight(ground, x, z) + 0.1, z];
+        const tracers: TracerPlan[] = [];
+        const fires: FirePlan[] = [];
+        actions.forEach((a, i) => {
+            if (a.type === 'tracers') {
+                const line = a.along.map(([lon, lat]) => toWorld(lon, lat, meta));
+                let len = 0;
+                for (let k = 1; k < line.length; k++) len += Math.hypot(line[k][0] - line[k - 1][0], line[k][1] - line[k - 1][1]);
+                const count = share(Math.min(Math.max(Math.round(len * 14), 12), 56), low);
+                const lanes = tracerLanes(line, count, index * 37 + i).map((l) => ({ from: lift(...l.from), to: lift(...l.to), phase: l.phase, period: l.period }));
+                tracers.push({ lanes, at: a.at, dur: a.dur });
+            }
+            if (a.type === 'burnout') {
+                const [x, z] = aimAt(a.at_, slots, meta);
+                fires.push({ x, z, at: a.at, end: STEP_END_MS });
+            }
+        });
+        const impacts: ImpactPlan[] = impactCues(actions).map((c) => {
+            const [x, z] = aimAt([c.lon, c.lat], slots, meta);
+            return { x, z, at: c.at, kind: c.kind };
+        });
+        return { tracers, fires, impacts };
+    }, [actions, slots, meta, ground, low, index]);
+    const smokes = useMemo<SmokePlan[]>(
+        () =>
+            smokeColumns(days, index, { meta, control, reduced }).map((c) => {
+                const [x, z] = aimAt([c.lon, c.lat], slots, meta);
+                return { x, z, age: c.age, at: c.at };
+            }),
+        [days, index, meta, control, reduced, slots],
+    );
+
     useEffect(() => {
-        document.body.dataset.director = JSON.stringify({ step: step?.id ?? 'memorial', columns: columns.length, units: columns.reduce((n, c) => n + c.models.length, 0), drones: drones.length, jets: jets.length, positions: slots.length });
-    }, [step, columns, drones, jets, slots]);
+        document.body.dataset.director = JSON.stringify({
+            step: step?.id ?? 'memorial',
+            columns: columns.length,
+            units: columns.reduce((n, c) => n + c.models.length, 0),
+            drones: drones.length,
+            jets: jets.length,
+            positions: slots.length,
+            tracers: reduced ? 0 : fx.tracers.reduce((n, t) => n + t.lanes.length, 0),
+            fires: reduced ? 0 : fx.fires.length,
+            smokes: reduced ? 0 : smokes.length,
+            impacts: reduced ? 0 : fx.impacts.length,
+        });
+    }, [step, columns, drones, jets, slots, fx, smokes, reduced]);
 
     return (
         <>
             <Wash painter={painter} from={wash.from} to={wash.to} progress={progress} glow={glow} />
+            {!reduced && (
+                <>
+                    <Tracers plans={fx.tracers} clock={clock} />
+                    <Fire plans={fx.fires} ground={ground} low={low} clock={clock} />
+                    <Smoke plans={smokes} ground={ground} low={low} clock={clock} />
+                    <Impact plans={fx.impacts} ground={ground} low={low} clock={clock} />
+                </>
+            )}
             <Suspense fallback={null}>
                 <Positions slots={slots} ground={ground} lod={lod} clock={clock} />
                 <Columns columns={columns} ground={ground} lod={lod} clock={clock} />

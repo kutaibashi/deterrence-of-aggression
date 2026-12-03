@@ -1,0 +1,200 @@
+// The camera (spec 5.3 step 1, 5.5, 5.6): each step's `camera` action eases the camera to the step's front over its
+// duration (2000 ms), from wherever it is. The visitor may orbit and zoom within limits (polar 25-65 degrees,
+// distance 25-120; no panning); the next step brings the camera back to the story. Reduced motion: the choreographer
+// gives dur 0, so the camera cuts. The memorial (no action) returns to the whole table. No shake, ever.
+// The point the camera looks at is written into `focus` every frame, for depth of field and the city pins.
+
+import { useFrame, useThree } from '@react-three/fiber';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { PerspectiveCamera, Quaternion, Vector3 } from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import type { Basemap, HeightField, TerrainMeta } from '../data/types';
+import { heightAt, toWorld } from '../geo/world';
+import { fitView, type Vec3 } from './framing';
+import { tableRailCorners, type BoardSize } from './Room';
+
+export interface CameraAction {
+    /** lon, lat the camera looks at. */
+    target: [number, number];
+    /** Distance from the target, world units. */
+    distance: number;
+    /** Flight time, ms (0 = cut). */
+    dur: number;
+}
+
+export interface OrbitLimits {
+    minPolarDeg: number;
+    maxPolarDeg: number;
+    minDistance: number;
+    maxDistance: number;
+}
+
+export const ORBIT_LIMITS: OrbitLimits = { minPolarDeg: 25, maxPolarDeg: 65, minDistance: 25, maxDistance: 120 };
+/** The memorial's flight back to the whole table. */
+const HOME_MS = 2000;
+
+/** Smooth start and stop. */
+export const easeInOutCubic = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+
+interface Pose {
+    target: Vector3;
+    /** Camera position minus target. */
+    offset: Vector3;
+}
+interface Flight {
+    from: Pose;
+    to: Pose;
+    start: number;
+    dur: number;
+}
+
+export interface CameraRigProps {
+    /** This step's camera action, null on the memorial. */
+    action: CameraAction | null;
+    /** Changes with every step, so stepping to a step with the same framing still brings the camera back. */
+    stepKey: number;
+    orbitLimits?: OrbitLimits;
+    board: BoardSize;
+    meta: TerrainMeta;
+    basemap: Basemap;
+    field: HeightField;
+    reduced: boolean;
+    /** Written every frame: the point the camera looks at. */
+    focus: Vector3;
+    /** Test-only (?t=): the flight's progress follows this step-clock time instead of the wall clock. */
+    freezeAt?: number | null;
+}
+
+const _q = new Quaternion();
+const _qi = new Quaternion();
+const _a = new Vector3();
+const _b = new Vector3();
+const _t = new Vector3();
+const _o = new Vector3();
+
+export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, board, meta, basemap, field, reduced, focus, freezeAt = null }: CameraRigProps) {
+    const camera = useThree((s) => s.camera) as PerspectiveCamera;
+    const gl = useThree((s) => s.gl);
+    const size = useThree((s) => s.size);
+    const aspect = size.width / size.height;
+    const wide = aspect >= 1;
+
+    // Desktop: from the south, a little east, about 46 degrees down. Phone: from the south-west so the country's long
+    // SW-NE axis runs up the screen.
+    const view = useMemo(() => (wide ? { fov: 30, dir: new Vector3(0.1, 0.72, 0.69).normalize() } : { fov: 40, dir: new Vector3(-0.36, 0.84, 0.4).normalize() }), [wide]);
+
+    // Syria's own outline (every 4th vertex) frames the phone's whole-table view, so the coast is never cropped.
+    const syria = useMemo(
+        () =>
+            basemap.outline
+                .flat(2)
+                .filter((_, i) => i % 4 === 0)
+                .map(([lon, lat]) => {
+                    const [x, z] = toWorld(lon, lat, meta);
+                    return [x, 0.5, z] as Vec3;
+                }),
+        [basemap, meta],
+    );
+
+    /** The whole table (desktop) or the whole country (phone): the memorial's view and the opening pose. */
+    const home = useMemo<Pose>(() => {
+        const points = wide ? tableRailCorners(board) : syria;
+        const lo = points.reduce((a, p) => a.map((v, i) => Math.min(v, p[i])) as Vec3);
+        const hi = points.reduce((a, p) => a.map((v, i) => Math.max(v, p[i])) as Vec3);
+        const centre: Vec3 = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2];
+        const dir: Vec3 = [view.dir.x, view.dir.y, view.dir.z];
+        const { target, distance } = fitView(points, centre, dir, view.fov, aspect, wide ? 0.96 : 0.9);
+        return { target: new Vector3(target[0], centre[1], target[2]), offset: view.dir.clone().multiplyScalar(distance) };
+    }, [wide, board, syria, view, aspect]);
+
+    const goal = useMemo<Pose>(() => {
+        if (!action) return home;
+        const [x, z] = toWorld(action.target[0], action.target[1], meta);
+        return { target: new Vector3(x, heightAt(x, z, field, meta), z), offset: view.dir.clone().multiplyScalar(action.distance) };
+    }, [action, home, meta, field, view]);
+
+    const controls = useMemo(() => {
+        const c = new OrbitControls(camera, gl.domElement);
+        c.enablePan = false;
+        c.enableDamping = true;
+        c.dampingFactor = 0.08;
+        c.rotateSpeed = 0.5;
+        c.zoomSpeed = 0.7;
+        return c;
+    }, [camera, gl]);
+    useEffect(() => () => controls.dispose(), [controls]);
+
+    const flight = useRef<Flight | null>(null);
+    const started = useRef(false);
+    const limits = useRef(orbitLimits);
+    limits.current = orbitLimits;
+
+    /** Orbit limits; the distance range widens to include where the story put the camera (the whole-table view). */
+    const applyLimits = (distance: number) => {
+        const l = limits.current;
+        controls.minPolarAngle = (l.minPolarDeg * Math.PI) / 180;
+        controls.maxPolarAngle = (l.maxPolarDeg * Math.PI) / 180;
+        controls.minDistance = Math.min(l.minDistance, distance);
+        controls.maxDistance = Math.max(l.maxDistance, distance);
+    };
+
+    useEffect(() => {
+        // The visitor takes over: the flight stops where it is.
+        const take = () => {
+            if (!flight.current) return;
+            flight.current = null;
+            applyLimits(camera.position.distanceTo(controls.target));
+        };
+        controls.addEventListener('start', take);
+        return () => controls.removeEventListener('start', take);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [controls, camera]);
+
+    useLayoutEffect(() => {
+        camera.fov = view.fov;
+        camera.near = 0.5;
+        camera.far = 900;
+        camera.updateProjectionMatrix();
+    }, [camera, view]);
+
+    // A new step (or a new framing after a resize): fly from where the camera is now (the opening pose the first time).
+    useLayoutEffect(() => {
+        const from: Pose = started.current
+            ? { target: controls.target.clone(), offset: camera.position.clone().sub(controls.target) }
+            : { target: home.target.clone(), offset: home.offset.clone() };
+        started.current = true;
+        const dur = action ? action.dur : reduced ? 0 : HOME_MS;
+        flight.current = { from, to: { target: goal.target.clone(), offset: goal.offset.clone() }, start: performance.now(), dur };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [stepKey, goal]);
+
+    useFrame(() => {
+        const f = flight.current;
+        if (f) {
+            const raw = f.dur <= 0 ? 1 : (freezeAt != null ? freezeAt : performance.now() - f.start) / f.dur;
+            const k = Math.min(Math.max(raw, 0), 1);
+            const e = easeInOutCubic(k);
+            _t.lerpVectors(f.from.target, f.to.target, e);
+            // Swing the view direction (no straight cut through the table) and scale the distance evenly in log.
+            const la = f.from.offset.length();
+            const lb = f.to.offset.length();
+            _a.copy(f.from.offset).normalize();
+            _b.copy(f.to.offset).normalize();
+            _q.setFromUnitVectors(_a, _b);
+            _qi.identity().slerp(_q, e);
+            _o.copy(_a).applyQuaternion(_qi).multiplyScalar(Math.exp(Math.log(la) + (Math.log(lb) - Math.log(la)) * e));
+            camera.position.copy(_t).add(_o);
+            controls.target.copy(_t);
+            camera.lookAt(_t);
+            if (k >= 1) {
+                flight.current = null;
+                applyLimits(lb);
+                controls.update();
+            }
+        } else {
+            controls.update();
+        }
+        focus.copy(controls.target);
+    });
+    return null;
+}

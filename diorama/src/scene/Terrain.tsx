@@ -15,13 +15,15 @@ import {
     PlaneGeometry,
     RGBAFormat,
     SRGBColorSpace,
+    type Group,
     type Texture,
+    type Vector3,
 } from 'three';
 import type { Basemap, HeightField, TerrainMeta } from '../data/types';
 import { heightAt, toWorld, VERTICAL_EXAGGERATION, WORLD_WIDTH } from '../geo/world';
 import { clampSea, paintBase, paintRegions, waterMasks } from './basePaint';
 import { PALETTE } from './palette';
-import type { Tier } from './Room';
+import { invalidateShadows, type Tier } from './Room';
 import { createTerrainMaterial } from './terrainMaterial';
 import { TerrainMaterialContext } from './Wash';
 
@@ -188,6 +190,10 @@ export function Terrain({ field, meta, baseTexture, regionTexture, normalTexture
 }
 
 const PIN_HEIGHT = 2.6;
+/** Camera distance at and beyond which pins are drawn full size, the smallest scale, and the scale's step. */
+const PIN_FULL_AT = 150;
+const PIN_MIN_SCALE = 0.3;
+const PIN_SCALE_STEP = 0.05;
 /** Below this width (CSS px) only rank 1-2 cities get a pin, as on the low tier. */
 const NARROW = 600;
 
@@ -215,8 +221,28 @@ function useTabDeclutter(tabs: React.RefObject<(HTMLSpanElement | null)[]>, rank
     });
 }
 
-export function CityPins({ basemap, field, meta, tier }: { basemap: Basemap; field: HeightField; meta: TerrainMeta; tier: Tier }) {
+/**
+ * Pin size by camera distance: full size at the whole-table view, down to a third at the closest step views, so a
+ * pin never towers over the miniatures. Quantised, because pins cast into the baked shadow map, which is re-rendered
+ * on each change.
+ */
+export function pinScale(distance: number): number {
+    const s = Math.min(Math.max(distance / PIN_FULL_AT, PIN_MIN_SCALE), 1);
+    return Math.round(s / PIN_SCALE_STEP) * PIN_SCALE_STEP;
+}
+
+export function CityPins({ basemap, field, meta, tier, focus }: { basemap: Basemap; field: HeightField; meta: TerrainMeta; tier: Tier; focus?: Vector3 }) {
     const narrow = useThree((s) => s.size.width < NARROW);
+    const camera = useThree((s) => s.camera);
+    const scaled = useRef<(Group | null)[]>([]);
+    const scale = useRef(1);
+    useFrame(() => {
+        const s = pinScale(focus ? camera.position.distanceTo(focus) : PIN_FULL_AT);
+        if (s === scale.current) return;
+        scale.current = s;
+        for (const g of scaled.current) g?.scale.setScalar(s);
+        invalidateShadows();
+    });
     const maxRank = tier === 'high' && !narrow ? 3 : 2;
     const pins = useMemo(
         () =>
@@ -237,7 +263,14 @@ export function CityPins({ basemap, field, meta, tier }: { basemap: Basemap; fie
                 const h = PIN_HEIGHT * (p.rank === 1 ? 1.25 : p.rank === 2 ? 1 : 0.8);
                 const head = p.rank === 1 ? 0.42 : 0.32;
                 return (
-                    <group key={p.nameAr} position={[p.x, p.y, p.z]}>
+                    <group
+                        key={p.nameAr}
+                        position={[p.x, p.y, p.z]}
+                        scale={scale.current}
+                        ref={(g) => {
+                            scaled.current[i] = g;
+                        }}
+                    >
                         <mesh position={[0, h / 2, 0]} castShadow>
                             <cylinderGeometry args={[0.08, 0.05, h, 8]} />
                             <meshStandardMaterial color={PALETTE.brass} metalness={1} roughness={0.35} />

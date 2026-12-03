@@ -20,6 +20,9 @@ import type { Faction } from './palette';
 
 export interface PositionSlot {
     id: string;
+    /** Where the position is listed; x, z is where it stands after being pushed clear of its neighbours. */
+    lon: number;
+    lat: number;
     x: number;
     z: number;
     kind: 'base' | 'airport';

@@ -21,7 +21,8 @@ import {
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { PALETTE } from './palette';
 
-export type Tier = 'high' | 'low';
+export type { Tier } from './tier';
+import type { Tier } from './tier';
 
 /** Size of the relief block the table holds, in world units. */
 export interface BoardSize {
