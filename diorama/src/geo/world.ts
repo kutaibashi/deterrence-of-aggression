@@ -40,16 +40,20 @@ export function heightAt(x: number, z: number, field: HeightField, meta: Terrain
     return (top * (1 - fy) + bottom * fy) * VERTICAL_EXAGGERATION;
 }
 
+/** Metres of true elevation per scene unit (before vertical exaggeration). */
+export function metresPerUnit(meta: TerrainMeta): number {
+    return METRES_PER_DEGREE / geometry(meta).unitsPerDegree;
+}
+
 /** Decoded 16-bit greyscale pixels (0..65535) to heights in scene units at true scale. */
 export function decodeHeight(img: HeightImage, meta: TerrainMeta): HeightField {
     const { data, width, height } = img;
     if (data.length !== width * height) throw new Error(`height image size mismatch: ${data.length} != ${width}x${height}`);
-    const g = geometry(meta);
-    const metresPerUnit = METRES_PER_DEGREE / g.unitsPerDegree;
+    const mpu = metresPerUnit(meta);
     const out = new Float32Array(data.length);
     for (let i = 0; i < data.length; i++) {
         const metres = meta.minM + (data[i] / 65535) * (meta.maxM - meta.minM);
-        out[i] = metres / metresPerUnit;
+        out[i] = metres / mpu;
     }
     return { data: out, width, height };
 }

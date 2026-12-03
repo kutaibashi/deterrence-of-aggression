@@ -1,29 +1,35 @@
-import { Canvas } from '@react-three/fiber';
 import { useEffect, useState } from 'react';
 import { loadAll, type Loaded } from './data/load';
 import { positionOf } from './playback/playback';
 import { useUrlStep } from './playback/useUrlStep';
+import type { Tier } from './scene/Room';
+import { TableScene } from './scene/TableScene';
 
-function Board({ data }: { data: Loaded }) {
+/** Until runtime tier detection (Task 10), `?tier=low` forces the low tier; the default is high. */
+function initialTier(): Tier {
+    return new URLSearchParams(window.location.search).get('tier') === 'low' ? 'low' : 'high';
+}
+
+function Board({ data, tier }: { data: Loaded; tier: Tier }) {
     const { state } = useUrlStep(data.days);
     const p = positionOf(state.index, data.days);
-    const day = data.days.find((d) => d.day === p.day)!;
-    const step = day.steps[p.step - 1];
+    const day = data.days.find((d) => d.day === p.day);
+    const step = day?.steps[p.step - 1];
     return (
         <>
-            <Canvas camera={{ position: [0, 80, 80], fov: 40 }} />
-            <p style={{ position: 'fixed', top: 12, insetInlineStart: 16, margin: 0 }}>{step.labelAr}</p>
+            <TableScene data={data} tier={tier} />
+            {step && <p className="step-label">{step.labelAr}</p>}
         </>
     );
 }
 
-export function App() {
+export function App({ tier = initialTier() }: { tier?: Tier }) {
     const [data, setData] = useState<Loaded | null>(null);
     const [error, setError] = useState<string | null>(null);
     useEffect(() => {
-        loadAll().then(setData, (e: Error) => setError(e.message));
-    }, []);
+        loadAll(tier === 'high' ? 'height-2k.png' : 'height-1k.png').then(setData, (e: Error) => setError(e.message));
+    }, [tier]);
     if (error) return <p>{error}</p>;
-    if (!data) return <p>…</p>;
-    return <Board data={data} />;
+    if (!data) return <p className="loading">…</p>;
+    return <Board data={data} tier={tier} />;
 }
