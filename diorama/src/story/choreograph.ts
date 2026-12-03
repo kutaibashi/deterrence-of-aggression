@@ -26,6 +26,8 @@ const KM_PER_DEG = 111.32;
 const TRACER_REACH_KM = 15;
 const LEAD_IN_KM = 6;
 const HATCH_RADIUS_KM = 8;
+const ARROW_REACH_KM = 10;
+const MAX_SYNTHESISED = 4;
 
 const COLUMN_START = 1200;
 const COLUMN_END = 4200;
@@ -93,17 +95,15 @@ function camera(step: GeoStep, opts: ChoreographOptions): Action {
 function placeActions(step: GeoStep, p: GeoPlace, opts: ChoreographOptions): Action[] {
     const at_: [number, number] = [p.lon, p.lat];
     if (p.actor === 'idf') return [{ type: 'hatch', actor: 'idf', at_, at: 3000, dur: 1500, radiusKm: HATCH_RADIUS_KM }];
-    if (p.actor !== 'liberated' || p.capture === false) return [];
-    if (p.how === 'fought' && !p.quiet) {
+    if (p.capture === false || p.actor === 'regime' || p.actor === 'isis') return [];
+    if (p.actor === 'liberated' && p.how === 'fought' && !p.quiet && !opts.reduced) {
         const out: Action[] = [];
-        if (!opts.reduced) {
-            const runs = frontRuns(opts.snapshot, at_);
-            for (const along of runs.length ? runs : [leadIn(step, at_)]) {
-                out.push({ type: 'tracers', actor: 'liberated', along, at: 2600, dur: 2000 });
-            }
-            out.push({ type: 'burnout', at_, at: 3600, dur: 1200 });
-            out.push({ type: 'smoke', at_, fadeSteps: 3, at: 3600, dur: 1600 });
+        const runs = frontRuns(opts.snapshot, at_);
+        for (const along of runs.length ? runs : [leadIn(step, at_)]) {
+            out.push({ type: 'tracers', actor: 'liberated', along, at: 2600, dur: 2000 });
         }
+        out.push({ type: 'burnout', at_, at: 3600, dur: 1200 });
+        out.push({ type: 'smoke', at_, fadeSteps: 3, at: 3600, dur: 1600 });
         return out;
     }
     return [{ type: 'lightsOut', at_, at: 3600, dur: 1200 }];
@@ -131,9 +131,29 @@ export function choreograph(step: GeoStep, prev: GeoStep | null, opts: Choreogra
         });
     });
 
+    // Capturing places no arrow reaches still need a column driving in.
+    let synthesised = 0;
+    for (const p of step.places) {
+        if (synthesised >= MAX_SYNTHESISED) break;
+        if (p.capture === false || p.actor === 'idf') continue;
+        const at: LonLat = [p.lon, p.lat];
+        if (step.arrows.some((a) => a.kind !== 'strike' && km(a.to, at) <= ARROW_REACH_KM)) continue;
+        synthesised++;
+        const i = actions.filter((a) => a.type === 'column').length;
+        const stagger = Math.min(i, MAX_STAGGER) * COLUMN_STAGGER;
+        actions.push({
+            type: 'column',
+            actor: p.actor,
+            path: leadIn(step, at) as [number, number][],
+            units: 3,
+            at: COLUMN_START + stagger,
+            dur: opts.reduced ? 0 : COLUMN_END - COLUMN_START - stagger,
+        });
+    }
+
     for (const p of step.places) actions.push(...placeActions(step, p, opts));
 
-    (step.events ?? []).forEach((event, i) => {
+    (opts.reduced ? [] : step.events ?? []).forEach((event, i) => {
         actions.push({ type: 'event', event, at: 2400 + Math.min(i, 5) * 300, dur: 1200 });
     });
 

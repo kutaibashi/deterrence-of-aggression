@@ -111,15 +111,52 @@ describe('choreograph', () => {
         expect(arr.along[0][0]).toBeLessThan(37);
         expect(arr.along[0][0]).toBeGreaterThan(36.9);
     });
-    it('reduced mode: camera dur 0, no tracers, smoke, burnout, drone; columns dur 0', () => {
+    it('reduced mode: camera dur 0, no tracers, smoke, burnout, drone, event; columns dur 0; fought place gets lightsOut', () => {
+        const ev = { kind: 'airstrike' as const, by: 'x', lat: 35, lon: 36, nameAr: 'x', sources: [] };
         const s = mk({
             places: [place({ how: 'fought' })],
             arrows: [{ from: [36, 35], to: [37, 35.5] }, { from: [36, 36], to: [37, 36], kind: 'strike' }],
+            events: [ev],
         });
         const a = run(s, null, true);
         expect(a[0]).toMatchObject({ type: 'camera', dur: 0 });
-        for (const t of ['tracers', 'smoke', 'burnout', 'drone']) expect(types(a)).not.toContain(t);
+        for (const t of ['tracers', 'smoke', 'burnout', 'drone', 'event']) expect(types(a)).not.toContain(t);
         expect(a.filter((x) => x.type === 'column').every((x) => x.dur === 0)).toBe(true);
+        expect(a.filter((x) => x.type === 'lightsOut')).toHaveLength(1);
+    });
+    it('d4s8 and d10s4: one sdf column and one lightsOut per place, none fight', () => {
+        for (const id of ['d4s8', 'd10s4']) {
+            const a = run(real(id));
+            const cols = a.filter((x) => x.type === 'column');
+            expect(cols, id).toHaveLength(3);
+            expect(cols.every((c) => c.type === 'column' && c.actor === 'sdf' && c.units === 3)).toBe(true);
+            expect(a.filter((x) => x.type === 'lightsOut'), id).toHaveLength(3);
+        }
+    });
+    it('d11s4: sfa columns and lightsOut per place', () => {
+        const a = run(real('d11s4'));
+        const cols = a.filter((x) => x.type === 'column');
+        expect(cols).toHaveLength(3);
+        expect(cols.every((c) => c.type === 'column' && c.actor === 'sfa')).toBe(true);
+        expect(a.filter((x) => x.type === 'lightsOut')).toHaveLength(3);
+    });
+    it('d5s5: liberated columns and lightsOut, no tracers', () => {
+        const a = run(real('d5s5'));
+        const cols = a.filter((x) => x.type === 'column');
+        expect(cols).toHaveLength(2);
+        expect(cols.every((c) => c.type === 'column' && c.actor === 'liberated')).toBe(true);
+        expect(a.filter((x) => x.type === 'lightsOut')).toHaveLength(2);
+        expect(types(a)).not.toContain('tracers');
+    });
+    it('synthesised columns: lead-in ends at the place, at most 4 per step, reduced dur 0', () => {
+        const many = mk({ places: [0, 1, 2, 3, 4, 5].map((i) => place({ lon: 36 + i * 0.5, how: 'entered' })) });
+        const cols = run(many).filter((x) => x.type === 'column');
+        expect(cols).toHaveLength(4);
+        const c = cols[0];
+        expect(c.type === 'column' && c.path[1]).toEqual([36, 35.5]);
+        expect(run(many, null, true).filter((x) => x.type === 'column').every((x) => x.dur === 0)).toBe(true);
+        const near = mk({ places: [place({})], arrows: [{ from: [36, 35.5], to: [37.02, 35.5] }] });
+        expect(run(near).filter((x) => x.type === 'column')).toHaveLength(1);
     });
     it('every action of every real step ends before 5500 ms', () => {
         for (const s of steps) {
