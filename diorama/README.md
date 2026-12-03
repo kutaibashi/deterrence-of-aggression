@@ -1,0 +1,109 @@
+# ردع العدوان: مجسّم المعركة (the diorama)
+
+A standalone page: the twelve days of Operation Deterrence of Aggression (27 Nov – 8 Dec 2024) played step by step
+on a war-room table, a plaster relief of Syria with the control map washed over it, miniatures, and a paper card
+naming the sources of each step. Arabic, right to left. Vite + React 19 + React Three Fiber (three 0.187).
+
+The spec is `docs/2026-12-03-diorama-design.md` at the repo root.
+
+## Build and run
+
+From `diorama/` (Node 24, npm 11):
+
+```sh
+npm ci
+npx vite              # dev server
+npx vite build        # → dist/ (static; base './', so it can live in any folder)
+npx vite preview --port 8112
+```
+
+`dist/` is the whole site: `index.html`, two JS chunks (the page shell, then three and the scene, fetched after the
+text) and `public/` copied as is.
+
+Query parameters, for people and for the scripts: `?day=6&step=1` opens a step, `?present=1` hides the controls and
+plays on its own, `?tier=low|high` forces a performance tier, `?t=<ms>` freezes the step clock (shots),
+`?motion=reduce` forces reduced motion, `?hud=0` hides the interface.
+
+## Tests
+
+```sh
+npx vitest run        # unit tests (node and jsdom; the 3D scene is mocked in the UI tests)
+npx tsc --noEmit      # types
+npm run models:check  # the miniature GLBs: names, LODs, total ≤ 3 MB
+```
+
+The data pipeline has its own tests: `cd ../pipeline && npm test`.
+
+## Scripts (run after `npx vite build`; Chrome at `/usr/bin/google-chrome` or `CHROME_PATH`)
+
+- `node scripts/shot.mjs [--query "day=1&step=3&t=4400"] [--swiftshader] [--fallback]`: starts its own preview server
+  and saves screenshots to `shots/` at 1920×1080, 390×844 (2×) and 1920×1080 low tier. Fails on console errors,
+  a scene that never reports ready, a black canvas, or city tabs off their pins or overlapping. `--fallback` checks
+  the no-WebGL page instead.
+- `node scripts/load-check.mjs [url] [--size 1920x1080] [--query …]`: the first-screen gate against a running
+  preview (default `http://127.0.0.1:8112/`). Chrome over CDP with slow 4G (400 kbps, 400 ms RTT), 4× CPU throttle
+  and a cold cache, at 1920×1080 and 390×844. Prints the time to the paper card, to the first rendered frame, the
+  bytes moved and the largest files. Gate: card ≤ 10 s, transfer ≤ 15 MB.
+- `node scripts/fps-check.mjs [url] [--query …] [--seconds 30] [--headed]`: the frame rate over 30 s of
+  `?present=1` playback on the GPU, high tier, then `?tier=low` with a 4× CPU throttle. Gate: ≥ 55 and ≥ 30 fps.
+- `npm run models`: rebuilds the miniatures from code (see `blender/README.md`).
+
+## Loading order
+
+1. The page shell (React and the interface, about 90 KB gzipped), the fonts and `data/days.json` + `sources.json`:
+   the brass plate, the paper card and the controls show from these alone.
+2. Only then the scene chunk (three, R3F, the scene) and its data: `terrain/height-1k.png`, `data/control.json`,
+   `data/basemap.json` and the table's wood. The first frame is drawn from these.
+3. After the first frame: the miniatures (`models/*.glb`), and on the high tier `terrain/height-2k.png`, which then
+   replaces the 1k field.
+
+The tier is probed once from the GPU, memory and device. A frame-rate drop to the low tier later turns off the post
+effects, thins the particles and swaps to low-detail models, but keeps the terrain mesh, its textures and the wash
+size it started with, so nothing large is rebuilt mid-play.
+
+## Data refresh
+
+The data comes from `../pipeline` (Node ESM). From `pipeline/`:
+
+```sh
+npm run fetch      # downloads the raw inputs in sources.manifest.json into raw/ (skips files already there)
+npm run basemap    # out/basemap.json: neighbours, outline, governorates, Euphrates, M4/M5, cities
+npm run terrain    # public/terrain/height-1k.png, height-2k.png, terrain.json from cached elevation tiles
+                   # (heights rounded to whole metres; re-packed with oxipng when it is installed)
+npm run diorama    # public/data/: days.json, control.json, basemap.json, sources.json
+npm test
+```
+
+The story itself (12 days, 53 steps) is authored in `pipeline/content/days.json` and `sources.json`.
+`npm run assemble` builds the first board in `syrianzone/`, a separate project: its data must stay byte-identical.
+
+## Credits
+
+From the page's About panel («عن البيانات والمصادر»):
+
+- **Events.** The primary source for events and their times is the Syrian Arab Army series
+  [#هكذا_تحررت_سوريا](https://t.me/SyrArArmy), with Wikipedia, ISW / CTP, Al Jazeera Net, CNN, Anadolu, Shafaq News
+  (citing SOHR) and Rudaw. Disputed dates are marked on the step's card. The miniatures are illustrative: they show
+  the kinds of forces and equipment in the battle, not every unit.
+- **Map.** Control data from the Wikipedia
+  [Syrian Civil War overview map module](https://en.wikipedia.org/wiki/Module:Syrian_Civil_War_overview_map)
+  ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)) with daily corrections from the sources above;
+  the derived control data is under the same licence. Borders from [geoBoundaries](https://www.geoboundaries.org/)
+  (ODbL and CC BY 3.0 IGO), rivers from [Natural Earth](https://www.naturalearthdata.com/) (public domain). Front
+  lines are approximate.
+- **Terrain.** Elevation data published by Mapzen on [AWS Open Data](https://registry.opendata.aws/terrain-tiles/),
+  heights exaggerated 7×. Required attribution:
+  Mapzen; ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National
+  Science Foundation awards 1043681, 1559691, and 1542736; Australia terrain data © Commonwealth of Australia
+  (Geoscience Australia) 2017; Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM)
+  Österreich; Canada terrain data contains information licensed under the Open Government Licence – Canada; Europe
+  terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers; Global
+  ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration; Mexico terrain data source: INEGI,
+  Continental relief, 2016; New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New Zealand
+  and the New Zealand Government (All rights reserved); Norway terrain data © Kartverket; United Kingdom terrain data
+  © Environment Agency copyright and/or database right 2015. All rights reserved; United States 3DEP (formerly NED)
+  and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
+- **Miniatures, table and type.** Every miniature was made for this page in Blender. Table wood:
+  [Poly Haven black_walnut_veneer_02](https://polyhaven.com/a/black_walnut_veneer_02) (CC0), re-encoded as WebP.
+  Fonts: Reem Kufi, Noto Naskh Arabic and Saira Stencil One, all SIL OFL 1.1 (licences beside the files in
+  `public/fonts/`).
