@@ -265,7 +265,7 @@ export function App({ tier: forced }: { tier?: Tier }) {
         }
         if (!textIn) return;
         let live = true;
-        loadSceneCode().then((m) => m.preloadWood(tier), () => undefined);
+        loadSceneCode().catch(() => undefined);
         loadAll(FIRST_HEIGHTMAP, textDays.current ?? undefined).then(
             (d) => live && setScene(d),
             // The table could not be built: the text page still works.
@@ -274,7 +274,7 @@ export function App({ tier: forced }: { tier?: Tier }) {
         return () => {
             live = false;
         };
-    }, [webgl, textIn, tier]);
+    }, [webgl, textIn]);
     // The tier's own heightmap, fetched after the first frame. Its size is fixed by the first probe: a later drop to
     // low keeps whatever field is loaded (no second rebuild of the terrain).
     const [drawn, setDrawn] = useState(false);
