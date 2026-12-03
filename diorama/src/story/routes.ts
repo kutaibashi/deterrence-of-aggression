@@ -171,8 +171,9 @@ function nearestOwnCell(own: (i: number, j: number) => boolean, to: LonLat, maxK
 /**
  * An attack leg longer than this from the nearest own ground is not drawn as a drive: the fighters there rose where
  * they stood (Daraa, Suwayda, Quneitra, the Damascus countryside, the coast), or the side's own ground is a far-off
- * pocket. Their column appears at the place when it changes hands instead. A data arrow that already sets off from
- * its own ground keeps its drive whatever its length (the SFA from al-Tanf, through the desert the regime left).
+ * pocket. Their column appears at the place when it changes hands instead. A data arrow that sets off from its own
+ * ground keeps a drive whatever the length (the SFA from al-Tanf, through the desert the regime had left), still
+ * entering enemy ground only on the shortest leg from its front.
  */
 export const LOCAL_KM = 40;
 /** Leeway on the attack leg's length over the shortest way from the front to the target, km and share. */
@@ -249,7 +250,7 @@ export function routeColumn(path: LonLat[], actor: Actor, ground: GroundAt, { ta
     const j = judge(path, actor, ground);
     const keeps = j.startOwn && !j.reenters && j.enemyKm <= fKm * (1 + ATTACK_SLACK) + ATTACK_SLACK_KM;
     if (keeps && (fKm <= LOCAL_KM || fromData)) return { path, tail: tailOf(start, target, own, isOwn, tailKm), local: false };
-    if (!fCell || fKm > LOCAL_KM) {
+    if (!fCell || (fKm > LOCAL_KM && !(fromData && j.startOwn))) {
         // A local rising: a short stretch into the place, shown parked once the place changes hands.
         const from = path.length > 1 ? path[path.length - 2] : [target[0], target[1] + 0.05];
         const d = km(from as LonLat, target) || 1;
@@ -323,4 +324,93 @@ function tailOf(start: LonLat, target: LonLat, own: (i: number, j: number) => bo
     }
     const pulled = clean(pull(back, isOwn));
     return pulled.length > 1 && pathKm(pulled) > 0.5 ? pulled : [];
+}
+
+// ---------- ground of a snapshot, and the regime's retreats ----------
+
+const snapGrounds = new WeakMap<Snapshot, GroundAt>();
+/** Who holds a point in a snapshot (memoised per snapshot, so its grid cache is shared). */
+export function groundOf(snapshot: Snapshot | undefined): GroundAt {
+    if (!snapshot) return () => null;
+    let g = snapGrounds.get(snapshot);
+    if (!g) snapGrounds.set(snapshot, (g = snapshotHolder(snapshot)));
+    return g;
+}
+
+/** How far a retreat looks for ground the regime still holds, and how deep into it the column ends, km. */
+export const RETREAT_REACH_KM = 90;
+const RETREAT_DEPTH_KM = 8;
+
+/**
+ * A retreat from `at`: on the regime's ground as the step began, to `to` (a sourced retreat point) or else to the
+ * ground it still holds when the step ends, the nearest such ground weighed against heading toward the attackers
+ * (`attacker`'s nearest ground), and a little way into it. Null when it has no ground left within reach.
+ */
+export function retreatRoute(at: LonLat, attacker: Actor, start: GroundAt, end: GroundAt, to: LonLat | null): LonLat[] | null {
+    let goal = to;
+    if (!goal) {
+        const endOwn = ownCell(end, 'regime');
+        const aCell = nearestOwnCell(ownCell(start, attacker), at, RETREAT_REACH_KM);
+        let away: [number, number] | null = null;
+        if (aCell) {
+            const c = centre(...aCell);
+            const ax = (at[0] - c[0]) * COS_REF;
+            const ay = at[1] - c[1];
+            const l = Math.hypot(ax, ay);
+            if (l > 1e-9) away = [ax / l, ay / l];
+        }
+        const [ci, cj] = cellOf(at);
+        const rings = Math.ceil(RETREAT_REACH_KM / CELL_KM);
+        let best: [number, number] | null = null;
+        let bestScore = Infinity;
+        for (let r = 1; r <= rings; r++) {
+            // The best score at ring r is at least its distance: stop once that beats nothing.
+            if ((r - 1) * CELL_KM > bestScore) break;
+            for (let di = -r; di <= r; di++)
+                for (let dj = -r; dj <= r; dj++) {
+                    if (Math.max(Math.abs(di), Math.abs(dj)) !== r) continue;
+                    const i = ci + di;
+                    const j = cj + dj;
+                    const p = centre(i, j);
+                    const d = km(at, p);
+                    if (d > RETREAT_REACH_KM || d > bestScore || !endOwn(i, j)) continue;
+                    let cos = 0;
+                    if (away) {
+                        const dx = (p[0] - at[0]) * COS_REF;
+                        const dy = p[1] - at[1];
+                        const l = Math.hypot(dx, dy) || 1;
+                        cos = (dx * away[0] + dy * away[1]) / l;
+                    }
+                    const score = d * (1.6 - 0.6 * cos);
+                    if (score < bestScore) {
+                        bestScore = score;
+                        best = [i, j];
+                    }
+                }
+        }
+        if (!best) return null;
+        // A little way into that ground, the farthest from the place it left.
+        const { cells } = flood(endOwn, best, centre(...best), RETREAT_DEPTH_KM);
+        let deep = best;
+        let far = -1;
+        for (const c of cells.values()) {
+            const d = km(centre(...c), at);
+            if (d > far) {
+                far = d;
+                deep = c;
+            }
+        }
+        goal = centre(...deep);
+    }
+    // On the regime's own ground from where it was: a breadth-first way to the goal, straightened.
+    const own = ownCell(start, 'regime');
+    const isOwn = (p: LonLat) => start(...p) === 'regime';
+    const from = own(...cellOf(at)) ? cellOf(at) : nearestOwnCell(own, at, 6);
+    const gCell = cellOf(goal);
+    if (from && own(...gCell)) {
+        const sKey = key(...from);
+        const { parent, cells } = flood(own, gCell, goal, km(at, goal) + 40, sKey);
+        if (parent.has(sKey)) return clean(pull([at, ...trace(parent, cells, sKey), goal], isOwn));
+    }
+    return clean([at, goal]);
 }

@@ -1,7 +1,8 @@
 import type { Actor, GeoEvent, GeoPlace, GeoStep, LonLat, Snapshot, TerrainMeta } from '../data/types';
 import { metresPerUnit, toWorld } from '../geo/world';
 import { UNIT_SPACING } from '../scene/fleet';
-import { routeColumn, type GroundAt } from './routes';
+import { retreatPlans } from './collapse';
+import { groundOf, routeColumn, type GroundAt } from './routes';
 
 type Timing = { at: number; dur: number };
 export type Action = Timing &
@@ -18,6 +19,8 @@ export type Action = Timing &
               /** A local rising: the column does not drive; it appears at the place at this time (ms). */
               local?: true;
               appearAt?: number;
+              /** The regime pulling back from a place it gave up (collapse.ts), gone before the attackers arrive. */
+              retreat?: true;
           }
         | { type: 'drone'; path: [number, number][] }
         | { type: 'tracers'; actor: 'liberated'; along: number[][] }
@@ -48,6 +51,11 @@ const MAX_SYNTHESISED = 4;
 const TAIL_SLOTS = 9;
 /** A local rising shows up when its place changes hands. */
 const APPEAR_AT = 3600;
+
+/** A retreat sets off early and is gone before the attackers' columns arrive and the lights go out. */
+const RETREAT_AT = 300;
+const RETREAT_DUR = 2700;
+const RETREAT_UNITS = 3;
 
 const COLUMN_START = 1200;
 const COLUMN_END = 4200;
@@ -155,6 +163,13 @@ export function choreograph(step: GeoStep, prev: GeoStep | null, opts: Choreogra
         const i = actions.filter((a) => a.type === 'column').length;
         const stagger = Math.min(i, MAX_STAGGER) * COLUMN_STAGGER;
         actions.push(column(p.actor, leadIn(step, at) as [number, number][], 3, stagger, opts, false));
+    }
+
+    // The regime pulls back from the places it gives up by withdrawal (spec 6.1 item 2).
+    if (opts.ground && opts.snapshot) {
+        for (const r of retreatPlans(step, opts.ground, groundOf(opts.snapshot))) {
+            actions.push({ type: 'column', actor: 'regime', path: r.path, units: RETREAT_UNITS, retreat: true, at: RETREAT_AT, dur: opts.reduced ? 0 : RETREAT_DUR });
+        }
     }
 
     for (const p of step.places) actions.push(...placeActions(step, p, opts));

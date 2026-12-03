@@ -59,6 +59,20 @@ describe('positionSlots', () => {
         }
     });
     // Overlap and how far pads move: layout.test.ts (real footprints, every step).
+    it('carries the equipment left at a base that fell without a fight, from its capture on (fixture: Nayrab abandoned)', () => {
+        const fixture = structuredClone(days);
+        const flat = fixture.flatMap((d) => d.steps);
+        const at = flat.findIndex((st) => st.id === 'd4s1');
+        const nayrab = flat[at].places.find((p) => p.kind === 'airport')!;
+        (nayrab as typeof nayrab & { abandoned: true }).abandoned = true;
+        const near = (x: { lon: number; lat: number }) => Math.hypot(x.lon - nayrab.lon, x.lat - nayrab.lat) < 0.03;
+        const at_ = (i: number) => positionSlots({ days: fixture, index: i, actions: [], meta, control, reduced: false, live: true }).find(near)!;
+        expect(at_(at - 1).abandoned).toEqual([]);
+        expect(at_(at).abandoned.length).toBeGreaterThan(0);
+        expect(at_(at + 3).abandoned.length).toBe(at_(at).abandoned.length);
+        // and none anywhere in the real data today
+        for (let i = 0; i <= 53; i++) expect(slotsAt(i).every((x) => x.abandoned.length === 0)).toBe(true);
+    });
 });
 
 describe('paintKey', () => {

@@ -4,6 +4,7 @@
 // (not when the fight was quiet). Israel never gets a position (spec 5.3.1). Pure; no three.js.
 
 import type { Actor, ControlFile, GeoDay, How, MultiPolygon, Snapshot } from '../data/types';
+import { leftEquipment } from './fields';
 
 export type PositionKind = 'base' | 'airport';
 
@@ -30,7 +31,8 @@ export interface PositionEntry {
     /** Holder before the battle. */
     holder: Actor;
     /** The capture, if any: flat step index, new holder and how. */
-    taken: { index: number; actor: Actor; how: How; quiet: boolean } | null;
+    /** abandoned: the data says the regime left equipment there (collapse.leftEquipment). */
+    taken: { index: number; actor: Actor; how: How; quiet: boolean; abandoned?: true } | null;
 }
 
 export type HolderAt = (lon: number, lat: number) => Actor | null;
@@ -137,7 +139,7 @@ export function positionTimeline(days: GeoDay[], { holderAt, control }: Position
                     entries.push(e);
                 }
                 if (!e.taken && p.capture !== false && p.actor !== e.holder) {
-                    e.taken = { index, actor: p.actor, how: p.how ?? 'entered', quiet: !!p.quiet };
+                    e.taken = { index, actor: p.actor, how: p.how ?? 'entered', quiet: !!p.quiet, ...(leftEquipment(p) ? { abandoned: true as const } : {}) };
                 }
             }
             index++;

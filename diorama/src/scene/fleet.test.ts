@@ -68,6 +68,17 @@ describe('fighters on foot (spec 6.1 item 5)', () => {
     });
 });
 
+describe('retreat columns', () => {
+    it('the regime pulls back in tanks and pickups, no motorcycles, nobody on foot', () => {
+        const c = columnModels('regime', 3, 9, { retreat: true });
+        expect(c).toHaveLength(3);
+        expect(c).toContain('t72');
+        expect(c).toContain('technical');
+        expect(c).not.toContain('motorcycle');
+        expect(c).not.toContain('walker');
+    });
+});
+
 describe('column motion', () => {
     const path = makePath([
         [0, 0],

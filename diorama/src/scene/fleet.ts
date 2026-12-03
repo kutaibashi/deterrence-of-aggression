@@ -40,7 +40,9 @@ export const SNA_STEPS: ReadonlySet<string> = new Set(['d5s5']);
  * fighters on foot (a 'walker' slot, footFormation) between the motorcycles and the vehicles. Israel never gets
  * miniatures.
  */
-export function columnModels(actor: Actor, units: number, day: number, { sna = false }: { sna?: boolean } = {}): ModelName[] {
+export function columnModels(actor: Actor, units: number, day: number, { sna = false, retreat = false }: { sna?: boolean; retreat?: boolean } = {}): ModelName[] {
+    // The regime pulling back (spec 6.1 item 2): tanks with pickups between them.
+    if (retreat) return Array.from({ length: units }, (_, i) => (i % 2 ? 'technical' : 't72'));
     let order: ModelName[];
     switch (actor) {
         case 'liberated':

@@ -15,7 +15,7 @@ import { startGround } from '../story/routes';
 import { Aircraft, type DronePlan } from './Aircraft';
 import { Columns, type ColumnPlan } from './Columns';
 import { Dust } from './Dust';
-import { columnModels, footFormation, makePath, SNA_STEPS } from './fleet';
+import { columnModels, footFormation, makePath, SNA_STEPS, UNIT_SPACING } from './fleet';
 import { groundHeight, type Ground } from './models';
 import { displayedKey, haltOutside, impactCues, jetPlans, positionSlots, STEP_END_MS, stepStartClock } from './plans';
 import { aimAt, smokeColumns, tracerLanes } from '../fx/fxPlans';
@@ -77,8 +77,9 @@ function columnPlan(a: Extract<Action, { type: 'column' }>, models: ColumnPlan['
     const w = (p: [number, number]) => toWorld(p[0], p[1], meta);
     const drive = haltOutside(a.path.map(w), slots);
     const tail = (a.tail ?? []).slice(1).reverse().map(w);
-    const path = makePath([...tail, ...drive]);
-    const start = tail.length ? makePath([...tail, drive[0]]).length : 0;
+    // A retreat sets off from inside the place it gives up: its last unit there, the rest already on the way.
+    const path = makePath(a.retreat ? a.path.map(w) : [...tail, ...drive]);
+    const start = a.retreat ? Math.min((models.length - 1) * UNIT_SPACING, path.length * 0.4) : tail.length ? makePath([...tail, drive[0]]).length : 0;
     const foot = models.includes('walker') ? footFormation(a.units) : undefined;
     return { actor: a.actor, models, at: a.at, dur: a.dur, path, start, foot, ...(a.local ? { appearAt: a.appearAt, spacing: LOCAL_SPACING } : {}) };
 }
@@ -154,7 +155,7 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
         () =>
             actions.flatMap((a) => {
                 if (a.type !== 'column') return [];
-                const models = columnModels(a.actor, a.units, day, { sna: !!step && SNA_STEPS.has(step.id) });
+                const models = columnModels(a.actor, a.units, day, { sna: !!step && SNA_STEPS.has(step.id), retreat: !!a.retreat });
                 if (!models.length) return [];
                 return [columnPlan(a, models, meta, slots)];
             }),
