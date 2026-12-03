@@ -11,10 +11,11 @@ import type { Vector3 } from 'three';
 import type { ControlFile, GeoDay, GeoStep, HeightField, TerrainMeta } from '../data/types';
 import { toWorld } from '../geo/world';
 import { choreograph, type Action } from '../story/choreograph';
+import { startGround } from '../story/routes';
 import { Aircraft, type DronePlan } from './Aircraft';
 import { Columns, type ColumnPlan } from './Columns';
 import { Dust } from './Dust';
-import { columnModels, makePath, SNA_STEPS } from './fleet';
+import { columnModels, footFormation, makePath, SNA_STEPS, UNIT_SPACING } from './fleet';
 import { groundHeight, type Ground } from './models';
 import { displayedKey, haltOutside, impactCues, jetPlans, positionSlots, STEP_END_MS, stepStartClock } from './plans';
 import { aimAt, smokeColumns, tracerLanes } from '../fx/fxPlans';
@@ -71,10 +72,24 @@ export interface DirectorProps {
     focus?: Vector3;
 }
 
+/** A column action as the scene draws it: its tail (where the rest wait) joined before its drive, in world units. */
+function columnPlan(a: Extract<Action, { type: 'column' }>, models: ColumnPlan['models'], meta: TerrainMeta, slots: ReturnType<typeof positionSlots>): ColumnPlan {
+    const w = (p: [number, number]) => toWorld(p[0], p[1], meta);
+    const drive = haltOutside(a.path.map(w), slots);
+    const tail = (a.tail ?? []).slice(1).reverse().map(w);
+    // A retreat sets off from inside the place it gives up: its last unit there, the rest already on the way.
+    const path = makePath(a.retreat ? a.path.map(w) : [...tail, ...drive]);
+    const start = a.retreat ? Math.min((models.length - 1) * UNIT_SPACING, path.length * 0.4) : tail.length ? makePath([...tail, drive[0]]).length : 0;
+    const foot = models.includes('walker') ? footFormation(a.units) : undefined;
+    return { actor: a.actor, models, at: a.at, dur: a.dur, path, start, foot, ...(a.local ? { appearAt: a.appearAt, spacing: LOCAL_SPACING } : {}) };
+}
+/** A local rising stands parked closer together than a column on the move. */
+const LOCAL_SPACING = 0.55;
+
 export function Director({ days, index, step, prev, day, control, meta, field, tier, assetTier = tier, painter, reduced, paused, freezeAt = null, warm, models = true, focus }: DirectorProps) {
     const actions = useMemo(
-        () => (step ? choreograph(step, prev, { reduced, meta, snapshot: control[step.control] }) : []),
-        [step, prev, reduced, meta, control],
+        () => (step ? choreograph(step, prev, { reduced, meta, snapshot: control[step.control], ground: startGround(days.flatMap((d) => d.steps), index, control) }) : []),
+        [step, prev, reduced, meta, control, days, index],
     );
 
     // ---------- the clock ----------
@@ -140,10 +155,9 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
         () =>
             actions.flatMap((a) => {
                 if (a.type !== 'column') return [];
-                const models = columnModels(a.actor, a.units, day, { sna: !!step && SNA_STEPS.has(step.id) });
+                const models = columnModels(a.actor, a.units, day, { sna: !!step && SNA_STEPS.has(step.id), retreat: !!a.retreat });
                 if (!models.length) return [];
-                const pts = haltOutside(a.path.map(([lon, lat]) => toWorld(lon, lat, meta)), slots);
-                return [{ actor: a.actor, models, at: a.at, dur: a.dur, path: makePath(pts) }];
+                return [columnPlan(a, models, meta, slots)];
             }),
         [actions, day, meta, slots, step],
     );

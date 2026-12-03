@@ -1,7 +1,9 @@
 # Miniatures (Blender → GLB)
 
 Original painted miniatures for the diorama, built entirely from code. `build_models.py` is the
-only source; there is no `.blend` file to keep in sync. No people, ever: no crew, no figures.
+only source; there is no `.blend` file to keep in sync. People are painted-miniature figures (owner, 3 Dec
+2026: "add people and motorcycles"): riders on the motorcycles, a gunner in each technical, fighters on foot
+and defenders at the regime's gates. No bodies, blood or casualties.
 
 ## Rebuild
 
@@ -41,6 +43,8 @@ writes `shots/models/<name>.png` (LOD0, 768 px) and `<name>-lod1.png` (git-ignor
   - `light` — warm emissive (headlights, searchlights, runway and gate lamps, jet exhaust glow).
     Set its emissive to black when a position is taken.
   - `ground` — only in `base`, `airbase` and `artillery` (earth berms, concrete, runway). Never tint it.
+  - `cloth` — white matte; the figures' skin, head wraps, boots and rifle wood carry their colour in
+    `COLOR_0`. Never tint it (in `motorcycle`, `technical`, `walker`, `guard`).
 - Wear is baked into `COLOR_0` (per face corner, multiplied by the material colour by three.js):
   flat paint ≈ 0.55 linear, worn bevelled edges 1.0, a dark wash in recesses (ray-cast
   occlusion), sun-faded tops, dust on the lower parts of vehicles; ground parts carry their earth /
@@ -51,8 +55,8 @@ writes `shots/models/<name>.png` (LOD0, 768 px) and `<name>-lod1.png` (git-ignor
 
 | Model | What it is | L × W × H |
 |---|---|---|
-| motorcycle | dual-sport (enduro) bike: 21/18-inch knobby tyres, long forks, high front fender, narrow seat, high exhaust; **no rider**; drawn at 1.5× the vehicle scale | 0.25 × 0.09 × 0.16 |
-| technical | Hilux-class pickup, DShK-class HMG on a pedestal, gun shield | 0.41 × 0.15 × 0.17 |
+| motorcycle | dual-sport (enduro) bike: 21/18-inch knobby tyres, long forks, high front fender, narrow seat, high exhaust; its rider is part of the model (hands on the grips, rifle on his back); drawn at 1.5× the vehicle scale | 0.25 × 0.09 × 0.22 |
+| technical | Hilux-class pickup, DShK-class HMG on a pedestal, gun shield, a gunner standing in the bed (1.25× scale) | 0.41 × 0.15 × 0.19 |
 | rocket-pickup | same pickup, 12-tube 107 mm-class launcher | 0.41 × 0.15 × 0.14 |
 | armoured-car | generic 4×4 armoured car / MRAP with roof MG (SDF, SFA) | 0.47 × 0.18 × 0.29 |
 | bmp1 | BMP-1: ribbed shallow glacis, conical turret, 73 mm gun, Malyutka rail | 0.51 × 0.24 × 0.21 |
@@ -60,7 +64,9 @@ writes `shots/models/<name>.png` (LOD0, 768 px) and `<name>-lod1.png` (git-ignor
 | t72 | T-72: low wide turret with ERA, glacis ERA, 6 wheels, skirts, dozer blade | 0.78 × 0.28 × 0.24 |
 | artillery | D-30-class 122 mm howitzer, firing position, crates, horseshoe berm | 0.61 × 0.56 × 0.16 |
 | shaheen | small fixed-wing loitering drone, V-tail, pusher prop | 0.25 × 0.37 span × 0.07 |
-| jet | Su-24-class swing-wing strike jet, wings at 45°, bombs, **no markings** | 1.02 × 0.60 span × 0.24 |
+| walker | fighter on foot, mid-stride, rifle across the chest (columns); heroic proportions, 1.5× scale like the bikes | 0.16 × 0.07 × 0.20 |
+| guard | fighter standing on guard, rifle at the low ready (regime gates); same scale | 0.15 × 0.07 × 0.20 |
+| jet | Su-24 "Fencer": wide blunt nose with a light radome, side-by-side canopy, slab intake trunks with rectangular mouths, wings swept to 64°, one tall fin, two nozzles, drop tanks and bombs, **no markings** | 0.97 × 0.49 span × 0.25 |
 | base | fortified position: berm with gate, 3 bunkers, 2 towers, barracks, HQ, 3 revetments | 1.49 × 1.29 footprint, 0.42 high (mast) |
 | airbase | runway 3.0 long with edge lights, taxiway, apron, 4 hardened shelters, tower, hangar, 3 parked jets | 3.30 × 1.30 footprint |
 
@@ -73,5 +79,7 @@ drawn at 1.5× that scale (1 m = 0.1125): at true scale it is a 10-pixel sliver 
 
 All parts go through the `Builder` primitives (`box`, `tbox`, `extrude`, `cyl`, `dome`, `vault`,
 `loft`, `slab`, `wheel`, `track`); pass `lod=(0,)` for LOD0-only detail. Keep every model using all
-four required materials (the optimiser prunes unused ones and `check-models.mjs` fails). Never name
-a node, mesh or material after a person or role (the check rejects words like crew, driver, figure).
+four required materials (the optimiser prunes unused ones and `check-models.mjs` fails); the figures need
+paint, metal and cloth. Figures are built from joint positions (`figure()`, `*_joints()`): metres, +Y
+forward, feet on z = 0, 1.8 m tall with a big head and a thick rifle so a 6-pixel figure still reads.
+Never name anything like a body or a casualty (the check rejects such words).

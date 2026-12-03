@@ -89,7 +89,7 @@ holographic screen (science fiction, not "real stuff"). The owner chose the **mi
 
 | Side | Miniatures |
 |---|---|
-| Opposition (liberating forces) | dual-sport motorcycles at the head of each column (no riders; not the SNA's column); pickup technical with heavy machine gun; BMP-1; captured T-55/T-62 (from Hama onwards captured tanks join columns); small fixed-wing loitering drone (Shaheen units); pickup with rocket launcher |
+| Opposition (liberating forces) | dual-sport motorcycles with their riders at the head of each column, then a few fighters on foot (not the SNA's column); pickup technical with heavy machine gun and its gunner; BMP-1; captured T-55/T-62 (from Hama onwards captured tanks join columns); small fixed-wing loitering drone (Shaheen units); pickup with rocket launcher |
 | Regime and allies | fortified base (berms, bunkers, tower) for positions such as the 46th Regiment; airbase set (runway, hardened shelters, parked jets) for Nayrab, Kuweires, Hama, Mennagh; T-72 at positions; artillery battery; Su-24/Su-34 jets for the air strikes (Russian markings omitted) |
 | SDF / SFA | generic pickup and armoured-car miniatures in their colour, used only where the data has them (see 5.3.1) |
 | Israel | no miniatures (see 5.3.1) |

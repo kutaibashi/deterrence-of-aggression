@@ -107,6 +107,8 @@ export function Dust({ columns, ground, tier, clock }: { columns: ColumnPlan[]; 
             const c = columns[ci];
             puffRange(t, c.at, c.dur, every, DUST_LIFE_MS, range);
             for (let ui = 0; ui < c.models.length; ui++) {
+                // Fighters on foot raise no plume.
+                if (c.models[ui] === 'walker') continue;
                 const half = VEHICLE_SIZE[c.models[ui]]?.[0] ?? 0.25;
                 for (let slot = range.hi; slot >= range.lo; slot--) {
                     if (n >= capacity) break fill;

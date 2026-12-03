@@ -2,7 +2,8 @@
 // Run from diorama/: node scripts/check-models.mjs
 // Asserts per file: exists, has LOD0 and LOD1 nodes, LOD1 has clearly fewer triangles than LOD0,
 // LOD0 carries the baked wear (COLOR_0), the materials paint, metal, glass and light exist (light
-// is emissive), no node, mesh or material is named like a person. Asserts the total size is at most 3 MB. Exits 1 on any failure.
+// is emissive; the figures carry paint, metal and cloth instead). People are allowed since 2026-12-03 (spec 6.1
+// item 5); nothing may be named like a body or a casualty. Asserts the total size is at most 3 MB. Exits 1 on any failure.
 import { existsSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,18 +14,17 @@ import { MeshoptDecoder } from 'meshoptimizer';
 const DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'models');
 export const MODELS = [
   'motorcycle', 'technical', 'bmp1', 't55', 'shaheen', 'rocket-pickup', 't72',
-  'artillery', 'base', 'airbase', 'jet', 'armoured-car',
+  'artillery', 'base', 'airbase', 'jet', 'armoured-car', 'walker', 'guard',
 ];
+/** Figures on foot: no glass, no lamps; their skin, boots and wraps are cloth. */
+const FIGURES = new Set(['walker', 'guard']);
 const MATERIALS = ['paint', 'metal', 'glass', 'light'];
 const MAX_TOTAL = 3 * 1024 * 1024;
-const PERSON_WORDS = new Set([
-  'person', 'people', 'human', 'man', 'men', 'woman', 'soldier', 'soldiers', 'crew', 'figure',
-  'figures', 'pilot', 'driver', 'gunner', 'commander', 'infantry', 'troop', 'troops', 'trooper',
-  'head', 'torso', 'arm', 'leg', 'body', 'character', 'mannequin',
-]);
+/** No bodies, blood or casualties (spec 6.1 item 5). */
+const CASUALTY_WORDS = new Set(['body', 'bodies', 'corpse', 'dead', 'blood', 'casualty', 'wounded', 'killed']);
 
-function personLike(name) {
-  return name.toLowerCase().split(/[^a-z]+/).some((w) => PERSON_WORDS.has(w));
+function casualtyLike(name) {
+  return name.toLowerCase().split(/[^a-z]+/).some((w) => CASUALTY_WORDS.has(w));
 }
 
 function triangles(node) {
@@ -76,13 +76,13 @@ for (const name of MODELS) {
     failures.push(`${name}.glb: LOD0 has no COLOR_0 (baked wear)`);
   }
   const mats = new Map(root.listMaterials().map((m) => [m.getName(), m]));
-  for (const m of MATERIALS) if (!mats.has(m)) failures.push(`${name}.glb: no "${m}" material`);
+  for (const m of FIGURES.has(name) ? ["paint", "metal", "cloth"] : MATERIALS) if (!mats.has(m)) failures.push(`${name}.glb: no "${m}" material`);
   const light = mats.get('light');
   if (light && Math.max(...light.getEmissiveFactor()) <= 0) {
     failures.push(`${name}.glb: "light" material is not emissive`);
   }
   for (const n of [...nodes, ...root.listMeshes(), ...root.listMaterials()]) {
-    if (personLike(n.getName())) failures.push(`${name}.glb: "${n.getName()}" is named like a person`);
+    if (casualtyLike(n.getName())) failures.push(`${name}.glb: "${n.getName()}" is named like a casualty`);
   }
   console.log(`${name.padEnd(14)} ${(bytes / 1024).toFixed(1).padStart(7)} KB  LOD0 ${String(t0).padStart(6)}  LOD1 ${String(t1).padStart(6)}`);
 }

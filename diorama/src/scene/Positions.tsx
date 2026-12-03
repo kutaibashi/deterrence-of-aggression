@@ -14,12 +14,13 @@ import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, type RefObject } from 'react';
 import { BufferAttribute, BufferGeometry, Color, Matrix4, Mesh, MeshBasicMaterial, type Material } from 'three';
 import { WORLD_WIDTH } from '../geo/world';
+import type { AbandonedPiece } from '../story/collapse';
 import type { Position } from '../story/positions';
 import { invalidateShadows } from './Room';
 import { BURNT, factionTint, groundHeight, standMatrix, toFloat, useFleet, useModelParts, type Ground, type Part, type Role } from './models';
 import type { Faction } from './palette';
-import { paintKey } from './plans';
-import { guarded, type Guard } from './layout';
+import { defended, paintKey } from './plans';
+import { gateStands, toFrame, type Guard } from './layout';
 
 export interface PositionSlot {
     id: string;
@@ -39,9 +40,13 @@ export interface PositionSlot {
     yaw: number;
     /** Where its T-72 and gun stand and face while it is guarded (planned in plans.ts); null when it has none. */
     guard: Guard | null;
+    /** The regime's vehicles and guns left there after it fell (collapse.abandonedAt), in the pad's frame. */
+    abandoned: AbandonedPiece[];
 }
 
-const CAPACITY = 24;
+const CAPACITY = 48;
+/** Paint of equipment left behind: the regime's colour, dimmed and greyed (dust, no one tending it). */
+const LEFT_PAINT = factionTint('regime').clone().lerp(new Color(0.16, 0.15, 0.14), 0.55);
 
 const factionOf = (p: Position): Faction => (p.actor === 'isis' ? 'regime' : p.actor) as Faction;
 function tintOf(p: Position | null, out: Color): Color {
@@ -224,6 +229,7 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
     const airbases = useKind('airport', lod, slots, ground);
     const tank = useFleet('t72', lod, CAPACITY, { castShadow: true });
     const gun = useFleet('artillery', lod, CAPACITY, { castShadow: true });
+    const sentry = useFleet('guard', lod, CAPACITY * 3);
 
     // Guard matrices depend only on where the guards stand (planned per step); the slot (for its state) is looked up per frame.
     const sig = guardSignature(slots);
@@ -245,13 +251,42 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
         [sig, ground],
     );
 
+    // Defenders at each pad's gate (layout.gateStands), standing while the guard does; they depend only on the pads.
+    const pads = padSignature(slots);
+    const sentries = useMemo(
+        () =>
+            slotsRef.current.flatMap((slot) =>
+                gateStands(slot.kind).map((g) => {
+                    const [x, z] = toFrame(slot.x, slot.z, slot.yaw, g.x, g.z);
+                    const c = Math.cos(slot.yaw);
+                    const s = Math.sin(slot.yaw);
+                    return { id: slot.id, m: standMatrix(ground, x, z, g.dx * c + g.dz * s, -g.dx * s + g.dz * c, new Matrix4(), { reach: 0.05 }) };
+                }),
+            ),
+        [pads, ground],
+    );
+
+    // Equipment left behind, askew where it was abandoned; it depends only on the pads and the pieces.
+    const leftSig = slots.map((s) => (s.abandoned.length ? `${s.id}@${at(s)}~${s.yaw.toFixed(4)}:${s.abandoned.length}` : '')).join('|');
+    const left = useMemo(
+        () =>
+            slotsRef.current.flatMap((slot) =>
+                slot.abandoned.map((p) => {
+                    const [x, z] = toFrame(slot.x, slot.z, slot.yaw, p.x, p.z);
+                    const h = slot.yaw + p.heading;
+                    return { id: slot.id, kind: p.kind, fromSwitch: p.fromSwitch, m: standMatrix(ground, x, z, Math.sin(h), Math.cos(h), new Matrix4(), { reach: p.kind === 'tank' ? 0.38 : 0.3 }) };
+                }),
+            ),
+        [leftSig, ground],
+    );
+
     const byId = useMemo(() => new Map(slots.map((s) => [s.id, s])), [slots]);
     // What was last drawn: each slot's paint key, and which guards stood (1 per guard), so nothing is rebuilt per frame.
-    const state = useRef({ standing: new Uint8Array(0), painted: new Map<string, number>() });
+    const state = useRef({ standing: new Uint8Array(0), painted: new Map<string, number>(), left: 0 });
     const tint = useMemo(() => ({ a: new Color(), b: new Color() }), []);
     const kinds = useMemo(() => [bases, airbases], [bases, airbases]);
     useEffect(() => {
-        state.current = { standing: new Uint8Array(guards.length), painted: new Map() };
+        state.current = { standing: new Uint8Array(guards.length), painted: new Map(), left: 0 };
         invalidateShadows(3);
         // Read by scripts/shot.mjs-style checks: triangles in the draped position meshes.
         document.body.dataset.positionTris = String([...bases.layers, ...airbases.layers].reduce((n, l) => n + l.mesh.geometry.attributes.position.count / 3, 0));
@@ -285,8 +320,7 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
         for (let gi = 0; gi < guards.length; gi++) {
             const g = guards[gi];
             const slot = byId.get(g.id);
-            const standing = slot ? (slot.before !== slot.after && t < slot.switchAt ? slot.before : slot.after) : null;
-            const up = slot && guarded(standing) ? 1 : 0;
+            const up = slot && defended(slot, t) ? 1 : 0;
             if (stood[gi] !== up) {
                 stood[gi] = up;
                 changed = true;
@@ -296,8 +330,26 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
             gun.fleet.set(n, g.gun, regime);
             n++;
         }
-        tank.fleet.commit(n);
-        gun.fleet.commit(n);
+        let nt = n;
+        let ng = n;
+        for (const piece of left) {
+            const slot = byId.get(piece.id);
+            if (!slot || (piece.fromSwitch && t < slot.switchAt)) continue;
+            if (piece.kind === 'tank') tank.fleet.set(nt++, piece.m, LEFT_PAINT);
+            else gun.fleet.set(ng++, piece.m, LEFT_PAINT);
+        }
+        if (left.length && (state.current.left !== nt + ng)) {
+            state.current.left = nt + ng;
+            changed = true;
+        }
+        tank.fleet.commit(nt);
+        gun.fleet.commit(ng);
+        let ns = 0;
+        for (const st of sentries) {
+            const slot = byId.get(st.id);
+            if (slot && defended(slot, t)) sentry.fleet.set(ns++, st.m, regime);
+        }
+        sentry.fleet.commit(ns);
         if (changed) invalidateShadows(2);
     });
 
@@ -308,6 +360,7 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
             ))}
             {tank.element}
             {gun.element}
+            {sentry.element}
         </group>
     );
 }

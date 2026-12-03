@@ -5,6 +5,7 @@
 import type { Actor, ControlFile, GeoDay, GeoEvent, Snapshot, TerrainMeta } from '../data/types';
 import { fromWorld, toWorld } from '../geo/world';
 import type { Action } from '../story/choreograph';
+import { abandonedAt } from '../story/collapse';
 import { positionState, positionTimeline, snapshotHolder, type HolderAt, type Position } from '../story/positions';
 import type { JetPlan } from './Aircraft';
 import { footprint, guarded, nearestOn, penetration, placeGuard, separate, yawFacing, yawOf, type Guard, type Lines } from './layout';
@@ -137,7 +138,8 @@ export function positionSlots({ days, index, actions, meta, control, reduced, li
         const ctx = { actor: state.actor, front: hostileFront(snapshot, state.actor, meta), inside: insideOf(snapshot, state.actor, meta), guarded: guarded(from) || guarded(after) };
         const toward = nearestOn(ctx.front, x, z);
         const yaw = toward && Math.hypot(toward[0] - x, toward[1] - z) > 1e-6 ? yawFacing(e.kind, toward[0] - x, toward[1] - z) : yawOf(e.id);
-        const slot: PositionSlot = { id: e.id, lon: e.lon, lat: e.lat, x, z, kind: e.kind, before: from, after, switchAt: sw.at, switchDur: reduced ? 0 : sw.dur, yaw, guard: null };
+        const abandoned = abandonedAt(e, index).map((p) => (live ? p : { ...p, fromSwitch: false }));
+        const slot: PositionSlot = { id: e.id, lon: e.lon, lat: e.lat, x, z, kind: e.kind, before: from, after, switchAt: sw.at, switchDur: reduced ? 0 : sw.dur, yaw, guard: null, abandoned };
         return [{ slot, ctx }];
     });
     layOut(slots);
@@ -231,4 +233,13 @@ export function haltOutside(pts: [number, number][], slots: PositionSlot[]): [nu
  */
 export function paintKey(hex: number, light: number): number {
     return hex * 1001 + Math.round(Math.min(Math.max(light, 0), 1) * 1000);
+}
+
+/**
+ * Whether a position's guard (its tank, gun and defenders at the gate) stands at clock `t`: while the regime holds
+ * it with its lamps on, until the capture's switch. They simply go when it falls; nothing is left lying there.
+ */
+export function defended(slot: Pick<PositionSlot, 'before' | 'after' | 'switchAt'>, t: number): boolean {
+    const standing = slot.before !== slot.after && t < slot.switchAt ? slot.before : slot.after;
+    return guarded(standing);
 }
