@@ -14,6 +14,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { Basemap, HeightField, TerrainMeta } from '../data/types';
 import { heightAt, toWorld } from '../geo/world';
 import { fitView, fitViewClear, hudBoxes, type Vec3 } from './framing';
+import { closePolarDeg } from '../story/stops';
 import { OPENING_MS, openingPose, rigFlight } from './rigPlan';
 
 export interface CameraAction {
@@ -22,6 +23,19 @@ export interface CameraAction {
     /** Distance from the target, world units. */
     distance: number;
     /** Flight time, ms (0 = cut). */
+    dur: number;
+}
+
+/**
+ * A close framing that takes over from the step's: a camera stop on a big moment, or a place found by the search.
+ * A new `key` flies to it over `dur` ms; going back to null flies back to the step's framing.
+ */
+export interface CloseUp {
+    /** lon, lat of the place. */
+    target: [number, number];
+    /** Distance from it, world units. */
+    distance: number;
+    key: string;
     dur: number;
 }
 
@@ -35,6 +49,8 @@ export interface OrbitLimits {
 export const ORBIT_LIMITS: OrbitLimits = { minPolarDeg: 25, maxPolarDeg: 65, minDistance: 25, maxDistance: 120 };
 /** The memorial's flight back to the whole table. */
 const HOME_MS = 2000;
+/** The flight from a close framing back to the step's. */
+const CLOSE_BACK_MS = 1600;
 /** How much farther than the tightest clear framing the desktop whole-country view stands: the table shows round it. */
 const WIDE_ROOM = 1.25;
 
@@ -78,6 +94,8 @@ export interface CameraRigProps {
     opening?: 'off' | 'hold' | 'go';
     /** Called once the opening is over (at once, on the first frame, when there is none). */
     onOpened?: () => void;
+    /** A close framing over the step's (a camera stop, a searched place), or null. */
+    closeUp?: CloseUp | null;
 }
 
 const _q = new Quaternion();
@@ -87,7 +105,7 @@ const _b = new Vector3();
 const _t = new Vector3();
 const _o = new Vector3();
 
-export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, meta, basemap, field, reduced, focus, freezeAt = null, opening = 'off', onOpened }: CameraRigProps) {
+export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, meta, basemap, field, reduced, focus, freezeAt = null, opening = 'off', onOpened, closeUp = null }: CameraRigProps) {
     const camera = useThree((s) => s.camera) as PerspectiveCamera;
     const gl = useThree((s) => s.gl);
     const size = useThree((s) => s.size);
@@ -128,14 +146,24 @@ export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, meta, b
         return { target: new Vector3(target[0], centre[1], target[2]), offset: view.dir.clone().multiplyScalar(distance) };
     }, [wide, syria, view, aspect, size.width, size.height]);
 
+    const closeKey = closeUp?.key ?? null;
     const goal = useMemo<Pose>(() => {
+        if (closeUp) {
+            // Closer and a little lower than the step views, from the same side; inside the orbit's polar limit.
+            const [x, z] = toWorld(closeUp.target[0], closeUp.target[1], meta);
+            const polar = (closePolarDeg((Math.acos(view.dir.y) * 180) / Math.PI, orbitLimits.maxPolarDeg) * Math.PI) / 180;
+            const az = Math.atan2(view.dir.x, view.dir.z);
+            const dir = new Vector3(Math.sin(polar) * Math.sin(az), Math.cos(polar), Math.sin(polar) * Math.cos(az));
+            return { target: new Vector3(x, heightAt(x, z, field, meta), z), offset: dir.multiplyScalar(closeUp.distance) };
+        }
         if (!action) return home;
         const [x, z] = toWorld(action.target[0], action.target[1], meta);
         return { target: new Vector3(x, heightAt(x, z, field, meta), z), offset: view.dir.clone().multiplyScalar(action.distance) };
-    }, [action, home, meta, field, view]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [action, home, meta, field, view, closeKey, orbitLimits.maxPolarDeg]);
     // Latest values for the effects below, which must not re-run when only their identity changes.
-    const latest = useRef({ goal, home, action, reduced, onOpened, view });
-    latest.current = { goal, home, action, reduced, onOpened, view };
+    const latest = useRef({ goal, home, action, reduced, onOpened, view, closeUp });
+    latest.current = { goal, home, action, reduced, onOpened, view, closeUp };
     /** 'hold' / 'glide' while the opening shot runs, 'done' after (or from the start when there is none). */
     const phase = useRef<'hold' | 'glide' | 'done'>(opening === 'off' ? 'done' : 'hold');
     const reported = useRef(false);
@@ -241,6 +269,21 @@ export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, meta, b
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stepKey]);
 
+    // A close framing comes or goes: fly to it, or back to the step's framing (after the step's own flight when both
+    // change at once, a search's jump: the same goal).
+    const closeMounted = useRef(false);
+    useLayoutEffect(() => {
+        if (!closeMounted.current) {
+            closeMounted.current = true;
+            return;
+        }
+        if (phase.current !== 'done') return;
+        const { goal: g, reduced: r, closeUp: cu } = latest.current;
+        visitorMoved.current = false;
+        startFlight(g, r ? 0 : cu ? cu.dur : CLOSE_BACK_MS);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [closeKey]);
+
     // The scene says go: the opening glides from its pose down onto the step's framing.
     useEffect(() => {
         if (opening !== 'go' || phase.current !== 'hold') return;
@@ -259,7 +302,7 @@ export function CameraRig({ action, stepKey, orbitLimits = ORBIT_LIMITS, meta, b
         }
         const { goal: g, action: a } = latest.current;
         if (phase.current !== 'done') return;
-        if (rigFlight({ stepChanged: false, hasAction: !!a, visitorMoved: visitorMoved.current }) === 'reframe') startFlight(g, 0);
+        if (rigFlight({ stepChanged: false, hasAction: !!a || !!latest.current.closeUp, visitorMoved: visitorMoved.current }) === 'reframe') startFlight(g, 0);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [home, view]);
 

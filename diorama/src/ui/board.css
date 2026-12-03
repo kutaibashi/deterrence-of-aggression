@@ -272,3 +272,70 @@
         border-bottom: 0;
     }
 }
+
+/* ---------- a camera stop's caption (the fall of a big city) ---------- */
+
+.stop-caption {
+    position: fixed;
+    z-index: 12;
+    left: 50%;
+    top: 57%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    max-width: min(720px, calc(100vw - 32px));
+    padding: 12px 48px 16px;
+    text-align: center;
+    background: radial-gradient(ellipse at center, rgb(10 8 5 / 0.62), rgb(10 8 5 / 0.3) 55%, transparent 72%);
+    animation: stop-caption-in 900ms ease-out 1000ms both;
+}
+.stop-caption p {
+    margin: 0;
+}
+.stop-caption__city {
+    font-family: var(--font-display);
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #f3ead2;
+    text-shadow: 0 2px 14px rgb(0 0 0 / 0.75);
+}
+.stop-caption__label {
+    margin-top: 4px !important;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--field-text);
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.8);
+}
+.stop-caption--out {
+    animation: stop-caption-out 600ms ease-in both;
+}
+@keyframes stop-caption-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%);
+    }
+}
+@keyframes stop-caption-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+@media (max-width: 640px) {
+    .stop-caption {
+        top: 25%;
+        padding: 8px 24px 12px;
+    }
+    .stop-caption__city {
+        font-size: 42px;
+    }
+    .stop-caption__label {
+        font-size: 15px;
+    }
+}

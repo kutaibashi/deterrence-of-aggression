@@ -709,6 +709,70 @@ describe('App', () => {
     });
 });
 
+describe('camera stops on the big moments', () => {
+    const latest = () => seen[seen.length - 1];
+    async function playTo(query: string) {
+        vi.useFakeTimers();
+        await mount(query);
+        sceneDrawn();
+        fireEvent.click(screen.getByRole('button', { name: 'تشغيل' }));
+    }
+    const advance = (ms: number) =>
+        act(() => {
+            vi.advanceTimersByTime(ms);
+        });
+
+    it('playback reaching the fall of Hama flies close, holds with the caption, flies back, then goes on', async () => {
+        await playTo('?day=9&step=1');
+        advance(6000);
+        expect(step()).toBe('2');
+        expect(latest().closeUp ?? null).toBeNull();
+        advance(6000);
+        expect(step()).toBe('3');
+        expect(latest().closeUp?.key).toBe(`stop:${DAYS.slice(0, 8).reduce((n, d) => n + d.steps.length, 0) + 2}`);
+        expect(screen.getByTestId('stop-caption').textContent).toContain('حماة');
+        // Playback waits for the hold: no step moves while the camera is close.
+        advance(4200);
+        expect(step()).toBe('3');
+        advance(200);
+        expect(latest().closeUp ?? null).toBeNull();
+        expect(screen.getByTestId('stop-caption').className).toContain('stop-caption--out');
+        advance(1700);
+        expect(screen.queryByTestId('stop-caption')).toBeNull();
+        expect(day()).toBe('9');
+        // Then the step's own full hold (a new day follows: 9 s).
+        advance(8800);
+        expect(day()).toBe('9');
+        advance(400);
+        expect(day()).toBe('10');
+    });
+
+    it('no stop when the visitor steps onto the moment by hand', async () => {
+        vi.useFakeTimers();
+        await mount('?day=9&step=2');
+        sceneDrawn();
+        fireEvent.keyDown(window, { key: 'ArrowLeft' });
+        expect(step()).toBe('3');
+        expect(latest().closeUp ?? null).toBeNull();
+        expect(screen.queryByTestId('stop-caption')).toBeNull();
+    });
+
+    it('no stop with reduced motion', async () => {
+        await playTo('?day=9&step=2&motion=reduce');
+        advance(6000);
+        expect(step()).toBe('3');
+        expect(latest().closeUp ?? null).toBeNull();
+    });
+
+    it('a pause during the hold ends the stop', async () => {
+        await playTo('?day=9&step=2');
+        advance(6000);
+        expect(latest().closeUp).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: 'إيقاف مؤقت' }));
+        expect(latest().closeUp ?? null).toBeNull();
+    });
+});
+
 describe('the place slip', () => {
     const pick = (name: string) => act(() => scenePort.onPick?.(normalizeAr(name)));
 

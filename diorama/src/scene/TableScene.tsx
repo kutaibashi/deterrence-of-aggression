@@ -9,7 +9,7 @@ import { positionOf } from '../playback/playback';
 import { choreograph } from '../story/choreograph';
 import { hourOf, MEMORIAL_HOUR } from './daylight';
 import { openingPlays, ROOM_WAIT_MS, STILL_FADE_MS } from './rigPlan';
-import { CameraRig, ORBIT_LIMITS, type CameraAction } from './CameraRig';
+import { CameraRig, ORBIT_LIMITS, type CameraAction, type CloseUp } from './CameraRig';
 import { Director } from './Director';
 import type { ModelName } from './fleet';
 import { preloadModels } from './models';
@@ -98,6 +98,8 @@ export interface Playback {
     warmer?: Warmer;
     /** Test-only (?opening=hold): the opening shot stays on its first pose (the loading pictures are shot so). */
     openingHold?: boolean;
+    /** A close framing over the step's: a camera stop on a big moment, or a place found by the search. */
+    closeUp?: CloseUp | null;
 }
 
 /** Filled by the scene once its wash painter exists; prewarm resolves when the key's wash is painted. */
@@ -206,6 +208,7 @@ function Scene({ data, tier, assetTier, playback, onReady, onShown, onOpened }: 
                 freezeAt={playback.freezeAt ?? null}
                 opening={!opens ? 'off' : go ? 'go' : 'hold'}
                 onOpened={landed}
+                closeUp={playback.closeUp ?? null}
             />
             <Room
                 board={board}

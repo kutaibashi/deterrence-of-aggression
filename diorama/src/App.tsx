@@ -4,7 +4,9 @@ import type { GeoDay, Source } from './data/types';
 import { indexOf, positionOf } from './playback/playback';
 import { useUrlStep } from './playback/useUrlStep';
 import type { Tier } from './scene/Room';
+import type { CloseUp } from './scene/CameraRig';
 import type { Playback, Warmer } from './scene/TableScene';
+import { cameraStops, STOP, stopPlays } from './story/stops';
 import { STILL_FADE_MS } from './scene/rigPlan';
 import { WARM_MAX } from './scene/washPainter';
 import { detectTier } from './scene/tier';
@@ -105,7 +107,9 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
         const s = anniversarySearch(window.location.search, clock.now(), days.length);
         if (s) window.history.replaceState(null, '', s + window.location.hash);
     });
-    const { state, dispatch, hidden } = useUrlStep(days, { autoplay: present, hold: webgl && !opened });
+    // A camera stop on a big moment holds playback while the camera flies in, holds and flies back (story/stops.ts).
+    const [stop, setStop] = useState<{ index: number; phase: 'in' | 'back' } | null>(null);
+    const { state, dispatch, hidden } = useUrlStep(days, { autoplay: present, hold: (webgl && !opened) || stop !== null });
     // The loading picture (a still of the table as the opening shot first frames it) covers the empty window while the
     // table loads, and fades into the live canvas once the scene is ready to be seen; then it leaves the page.
     const [shown, setShown] = useState(false);
@@ -181,7 +185,37 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
     );
     const jumpDay = useCallback((d: number) => jumpTo(indexOf(d, 1, days)), [days, jumpTo]);
 
-    const playback = useMemo<Playback>(() => ({ index: state.index, paused: hidden, warm, warmer, ...testPlayback() }), [state.index, hidden, warm, warmer]);
+    // ---------- camera stops ----------
+    const stops = useMemo(() => cameraStops(days), [days]);
+    const [motion] = useState(() => {
+        const t = testPlayback();
+        return { reduced: t.reduced ?? window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false, frozen: t.freezeAt != null };
+    });
+    const last = useRef({ index: state.index, playing: state.playing });
+    useEffect(() => {
+        const was = last.current;
+        last.current = { index: state.index, playing: state.playing };
+        if (state.index === was.index) {
+            // A pause ends a stop where it is.
+            if (!state.playing) setStop(null);
+            return;
+        }
+        const advancedByPlayback = state.playing && was.playing && state.index === was.index + 1;
+        const plays = stops.has(state.index) && stopPlays({ advancedByPlayback, reduced: motion.reduced, frozen: motion.frozen, table: webgl && opened });
+        setStop(plays ? { index: state.index, phase: 'in' } : null);
+    }, [state.index, state.playing, stops, motion, webgl, opened]);
+    useEffect(() => {
+        if (!stop) return;
+        const id = window.setTimeout(() => setStop(stop.phase === 'in' ? { ...stop, phase: 'back' } : null), stop.phase === 'in' ? STOP.flyMs + STOP.holdMs : STOP.backMs);
+        return () => window.clearTimeout(id);
+    }, [stop]);
+    const stopAt = stop ? stops.get(stop.index) : undefined;
+    const closeUp = useMemo<CloseUp | null>(
+        () => (stop?.phase === 'in' && stopAt ? { target: [stopAt.lon, stopAt.lat], distance: STOP.distance, key: `stop:${stop.index}`, dur: STOP.flyMs } : null),
+        [stop, stopAt],
+    );
+
+    const playback = useMemo<Playback>(() => ({ index: state.index, paused: hidden, warm, warmer, closeUp, ...testPlayback() }), [state.index, hidden, warm, warmer, closeUp]);
 
     const closeAbout = useCallback(() => {
         setAboutOpen(false);
@@ -242,6 +276,13 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
                     <source media="(max-aspect-ratio: 1/1)" srcSet="./still-open-phone.webp" />
                     <img data-testid="loading-still" src="./still-open-desktop.webp" alt="" decoding="async" />
                 </picture>
+            )}
+            {stopAt && (
+                // The calm caption of a camera stop (the card says the same to screen readers).
+                <div className={`stop-caption${stop?.phase === 'back' ? ' stop-caption--out' : ''}`} aria-hidden="true" data-testid="stop-caption">
+                    <p className="stop-caption__city">{stopAt.nameAr}</p>
+                    <p className="stop-caption__label">{stopAt.label}</p>
+                </div>
             )}
             <h1 className="sr-only">ردع العدوان: مجسّم المعركة</h1>
             {!webgl && (
