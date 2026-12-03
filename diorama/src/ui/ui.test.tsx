@@ -162,10 +162,23 @@ describe('PaperCard', () => {
         render(<PaperCard step={s} sources={SOURCES} />);
         const card = screen.getByTestId('card');
         expect(card.textContent).toContain(s.labelAr);
-        expect(card.textContent).toContain('Wikipedia');
-        expect(card.textContent).toContain('ISW / CTP');
+        expect(card.textContent).toContain('ويكيبيديا');
+        expect(card.textContent).toContain('معهد دراسة الحرب');
         expect(card.textContent).toContain('مختلف عليه');
         expect(card.textContent).toContain(s.disputed!);
+    });
+    it('names every source on every card in Arabic, with the link unchanged', () => {
+        const byId = Object.fromEntries(SOURCES.map((x) => [x.id, x]));
+        for (const s of STEPS) {
+            render(<PaperCard step={s} sources={SOURCES} />);
+            const links = within(screen.getByTestId('card')).getAllByRole('link');
+            links.forEach((a, i) => {
+                const shown = [...a.childNodes].filter((n) => !(n instanceof HTMLElement && n.classList.contains('sr-only'))).map((n) => n.textContent).join('');
+                expect(shown, `${s.id}: ${shown}`).not.toMatch(/[A-Za-z]/);
+                expect(a.getAttribute('href')).toBe(byId[s.sources[i]].url);
+            });
+            cleanup();
+        }
     });
     it('names the army series by its citation and leaves out the note when there is none', () => {
         render(<PaperCard step={STEPS[0]} sources={SOURCES} />);

@@ -8,8 +8,6 @@ import { publisherName } from './format';
  * are left out of the list of other event sources. */
 const NOT_EVENTS = new Set(['الجيش العربي السوري', 'Wikipedia contributors', 'Natural Earth']);
 const isMapData = (p: string) => p.startsWith('geoBoundaries') || NOT_EVENTS.has(p);
-/** One name per publisher in the list: the Latin spelling where the data also has the Arabic one. */
-const ALIAS: Record<string, string> = { Wikipedia: 'ويكيبيديا', 'Al Jazeera': 'الجزيرة نت' };
 const FOCUSABLE = 'a[href], button:not([disabled])';
 
 /** Tab and Shift+Tab wrap inside the dialog (it is modal: aria-modal). */
@@ -48,7 +46,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
 export function About({ sources, open, onClose }: { sources: Source[]; open: boolean; onClose: () => void }) {
     const panel = useRef<HTMLDivElement>(null);
-    const publishers = useMemo(() => [...new Set(sources.map((s) => ALIAS[s.publisher] ?? s.publisher))].filter((p) => !isMapData(p)).map(publisherName), [sources]);
+    const publishers = useMemo(() => [...new Set(sources.map((s) => s.publisher).filter((p) => !isMapData(p)).map(publisherName))], [sources]);
     useEffect(() => {
         if (open) panel.current?.focus();
     }, [open]);
