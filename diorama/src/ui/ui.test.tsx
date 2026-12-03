@@ -75,6 +75,9 @@ const { PaperCard } = await import('./PaperCard');
 const { TextRecord } = await import('./TextRecord');
 const { Memorial } = await import('./Memorial');
 const { About } = await import('./About');
+const { clock } = await import('./anniversary');
+/** Outside the anniversary (27 Nov to 8 Dec), so an address without a day opens on day 1. */
+const OFF_SEASON = () => new Date(2026, 5, 15, 12, 0);
 
 const ARABIC_INDIC = /[٠-٩۰-۹]/;
 const realGetContext = HTMLCanvasElement.prototype.getContext;
@@ -134,6 +137,7 @@ beforeEach(() => {
     table.onOpened = undefined;
     table.warms.length = 0;
     table.throwOnRender = false;
+    clock.now = OFF_SEASON;
     withWebGL();
 });
 afterEach(() => {
@@ -247,6 +251,95 @@ describe('About', () => {
 });
 
 describe('App', () => {
+    it('on the anniversary an address without a day opens on the matching day of the battle', async () => {
+        clock.now = () => new Date(2026, 11, 4, 9, 0);
+        await mount('');
+        expect(day()).toBe('8');
+        expect(step()).toBe('1');
+        expect(screen.getByTestId('card').textContent).toContain(DAYS[7].steps[0].labelAr);
+    });
+
+    it('on the anniversary a named day, ?present=1 and ?t= keep their own start', async () => {
+        clock.now = () => new Date(2026, 11, 4, 9, 0);
+        await mount('?day=2&step=3');
+        expect(day()).toBe('2');
+        expect(step()).toBe('3');
+        cleanup();
+        await mount('?present=1');
+        expect(day()).toBe('1');
+        cleanup();
+        await mount('?t=4400');
+        expect(day()).toBe('1');
+    });
+
+    it('?text=1 shows the battle as text and never loads the table', async () => {
+        await mount('?text=1');
+        expect(screen.getByRole('heading', { level: 1, name: 'معركة ردع العدوان' })).toBeTruthy();
+        expect(document.getElementById('d7s1')).not.toBeNull();
+        expect(screen.queryByTestId('scene')).toBeNull();
+        expect(screen.queryByTestId('card')).toBeNull();
+        expect(loads.all).toEqual([]);
+    });
+
+    it('the card links to its step in the text, and «النص الكامل» to the day', async () => {
+        await mount('?day=7&step=1');
+        const card = screen.getByTestId('card');
+        expect(within(card).getByRole('link', { name: 'اقرأ الخطوة في النص الكامل' }).getAttribute('href')).toBe('?text=1#d7s1');
+        expect(screen.getByRole('link', { name: 'النص الكامل' }).getAttribute('href')).toBe('?text=1#d7');
+    });
+
+    it('«مشاركة» opens a modal panel: two picture sizes and an embed snippet for the current step', async () => {
+        await mount('?day=7&step=1');
+        const button = screen.getByRole('button', { name: 'مشاركة' });
+        fireEvent.click(button);
+        const panel = screen.getByRole('dialog', { name: /مشاركة اليوم 7/ });
+        expect(panel.getAttribute('aria-modal')).toBe('true');
+        expect(within(panel).getByRole('button', { name: 'صورة طولية للهاتف' })).toBeTruthy();
+        expect(within(panel).getByRole('button', { name: 'صورة عريضة للشاشة' })).toBeTruthy();
+        const code = within(panel).getByRole('textbox', { name: 'رمز التضمين' }) as HTMLTextAreaElement;
+        expect(code.value).toMatch(/^<iframe src="[^"]*\?day=7&amp;step=1&amp;embed=1" title="ردع العدوان: مجسّم المعركة" loading="lazy"/);
+        // Page keys wait while it is open; Escape closes it.
+        fireEvent.keyDown(panel, { key: 'ArrowLeft' });
+        expect(day()).toBe('7');
+        fireEvent.keyDown(panel, { key: 'Escape' });
+        expect(screen.queryByTestId('share')).toBeNull();
+        fireEvent.keyDown(window, { key: 'ArrowLeft' });
+        expect(day()).toBe('8');
+    });
+
+    it('About and the share panel never stand open together', async () => {
+        await mount('?day=1&step=1');
+        fireEvent.click(screen.getByRole('button', { name: 'مشاركة' }));
+        fireEvent.click(screen.getByRole('button', { name: 'عن البيانات والمصادر' }));
+        expect(screen.queryByTestId('share')).toBeNull();
+        expect(screen.getByTestId('about')).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: 'مشاركة' }));
+        expect(screen.queryByTestId('about')).toBeNull();
+        expect(screen.getByTestId('share')).toBeTruthy();
+    });
+
+    it('?embed=1 keeps the card and the controls, drops the panels and links to the full page', async () => {
+        await mount('?embed=1&day=7&step=1');
+        expect(document.querySelector('.page--embed')).not.toBeNull();
+        expect(screen.getByTestId('card')).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'تشغيل' })).toBeTruthy();
+        expect(screen.queryByRole('button', { name: 'عن البيانات والمصادر' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'مشاركة' })).toBeNull();
+        expect(screen.queryByRole('link', { name: 'النص الكامل' })).toBeNull();
+        const full = screen.getByRole('link', { name: 'افتح الصفحة كاملة' });
+        expect(full.getAttribute('href')).toBe('./?day=7&step=1');
+        expect(full.getAttribute('target')).toBe('_blank');
+        fireEvent.keyDown(window, { key: 'ArrowLeft' });
+        expect(screen.getByRole('link', { name: 'افتح الصفحة كاملة' }).getAttribute('href')).toBe('./?day=8&step=1');
+        expect(within(screen.getByTestId('card')).getByRole('link', { name: 'اقرأ الخطوة في النص الكامل' }).getAttribute('target')).toBe('_blank');
+    });
+
+    it('off the anniversary an address without a day opens on day 1', async () => {
+        await mount('');
+        expect(day()).toBe('1');
+        expect(step()).toBe('1');
+    });
+
     it('shows the plate and card of the step in the address', async () => {
         await mount('?day=1&step=3');
         expect(screen.getByTestId('card').textContent).toContain(DAYS[0].steps[2].labelAr);

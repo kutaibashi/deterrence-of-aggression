@@ -9,12 +9,15 @@ import { STILL_FADE_MS } from './scene/rigPlan';
 import { WARM_MAX } from './scene/washPainter';
 import { detectTier } from './scene/tier';
 import { About } from './ui/About';
+import { anniversarySearch, clock } from './ui/anniversary';
+import { TextPage } from './ui/BattleText';
 import { BrassPlate } from './ui/BrassPlate';
 import { Controls } from './ui/Controls';
 import { hourOf } from './ui/format';
 import { Legend } from './ui/Legend';
 import { Memorial } from './ui/Memorial';
 import { PaperCard } from './ui/PaperCard';
+import { SharePanel } from './ui/SharePanel';
 import { TextRecord } from './ui/TextRecord';
 import { Timeline } from './ui/Timeline';
 import { hasWebGL } from './ui/webgl';
@@ -83,6 +86,8 @@ const noop = () => undefined;
 function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail = noop }: PageProps) {
     const [present] = useState(() => query().get('present') === '1');
     const [hud] = useState(() => query().get('hud') !== '0');
+    // ?embed=1: the board inside someone else's page (the card and the controls, a link to the full page).
+    const [embed] = useState(() => query().get('embed') === '1');
     const [tier, setTier] = useState(initialTier);
     const toLow = useCallback(() => setTier('low'), []);
     const onReady = useCallback(() => onDrawn?.(), [onDrawn]);
@@ -90,6 +95,11 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
     // opening shot has landed (at once without WebGL).
     const [opened, setOpened] = useState(false);
     const onOpened = useCallback(() => setOpened(true), []);
+    // On the anniversary an address without a day opens on today's day of the battle (before useUrlStep reads it).
+    useState(() => {
+        const s = anniversarySearch(window.location.search, clock.now(), days.length);
+        if (s) window.history.replaceState(null, '', s + window.location.hash);
+    });
     const { state, dispatch, hidden } = useUrlStep(days, { autoplay: present, hold: webgl && !opened });
     // The loading picture (a still of the table as the opening shot first frames it) covers the empty window while the
     // table loads, and fades into the live canvas once the scene is ready to be seen; then it leaves the page.
@@ -103,6 +113,8 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
     }, [shown]);
     const [aboutOpen, setAboutOpen] = useState(false);
     const aboutButton = useRef<HTMLButtonElement>(null);
+    const [shareOpen, setShareOpen] = useState(false);
+    const shareButton = useRef<HTMLButtonElement>(null);
     const playRef = useRef<HTMLButtonElement>(null);
 
     const p = positionOf(state.index, days);
@@ -151,6 +163,10 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
         setAboutOpen(false);
         requestAnimationFrame(() => aboutButton.current?.focus());
     }, []);
+    const closeShare = useCallback(() => {
+        setShareOpen(false);
+        requestAnimationFrame(() => shareButton.current?.focus());
+    }, []);
 
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => {
@@ -158,10 +174,11 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
             const t = e.target instanceof Element ? e.target : null;
             if (e.key === 'Escape') {
                 if (aboutOpen) closeAbout();
+                if (shareOpen) closeShare();
                 return;
             }
-            // The About dialog is modal: the page keys wait until it is closed.
-            if (aboutOpen) return;
+            // The About and share dialogs are modal: the page keys wait until they are closed.
+            if (aboutOpen || shareOpen) return;
             if (t?.closest('input, textarea, select, [contenteditable="true"]')) return;
             if (e.key === 'ArrowLeft') dispatch({ type: 'next' });
             else if (e.key === 'ArrowRight') dispatch({ type: 'prev' });
@@ -171,14 +188,14 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-    }, [dispatch, state.playing, aboutOpen, closeAbout]);
+    }, [dispatch, state.playing, aboutOpen, closeAbout, shareOpen, closeShare]);
 
     const progress = p.memorial ? 1 : (p.day - 1 + (p.step - 1) / day.steps.length) / Math.max(days.length - 1, 1);
     // Deliberately silent while playing: announcing every step every 6 s would talk over the reader.
     const live = state.playing ? '' : p.memorial ? 'دمشق حرّة' : `اليوم ${day.day}، ${hourOf(step.time)}: ${step.labelAr}`;
 
     return (
-        <div className={`page ${webgl ? 'page--live' : 'page--fallback'}${present ? ' page--present' : ''}${hud ? '' : ' page--bare'}${p.memorial ? ' page--memorial' : ''}`}>
+        <div className={`page ${webgl ? 'page--live' : 'page--fallback'}${present ? ' page--present' : ''}${hud ? '' : ' page--bare'}${p.memorial ? ' page--memorial' : ''}${embed ? ' page--embed' : ''}`}>
             {webgl && scene && (
                 <SceneBoundary onFail={onSceneFail}>
                     <Suspense fallback={null}>
@@ -224,15 +241,29 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
                         ) : (
                             <>
                                 <BrassPlate day={day} step={step} total={days.length} />
-                                <PaperCard step={step} sources={sources} />
+                                <PaperCard step={step} sources={sources} textHref={`?text=1#${step.id}`} linkTarget={embed ? '_blank' : undefined} />
                             </>
                         )}
                     </div>
                     {!present && (
                         <div className="hud__aside">
-                            <button ref={aboutButton} type="button" className="btn btn--dark" aria-expanded={aboutOpen} onClick={() => (aboutOpen ? closeAbout() : setAboutOpen(true))}>
+                            {embed ? (
+                                <a className="btn btn--dark btn--link btn--full" href={`./?day=${p.memorial ? days.length + 1 : p.day}&step=${p.step}`} target="_blank" rel="noopener">
+                                    افتح الصفحة كاملة
+                                </a>
+                            ) : (
+                            <>
+                            <button ref={aboutButton} type="button" className="btn btn--dark" aria-expanded={aboutOpen} onClick={() => (aboutOpen ? closeAbout() : (setShareOpen(false), setAboutOpen(true)))}>
                                 عن البيانات والمصادر
                             </button>
+                            <a className="btn btn--dark btn--link" href={`?text=1#${p.memorial ? 'end' : `d${p.day}`}`}>
+                                النص الكامل
+                            </a>
+                            <button ref={shareButton} type="button" className="btn btn--dark" aria-expanded={shareOpen} onClick={() => (shareOpen ? closeShare() : (setAboutOpen(false), setShareOpen(true)))}>
+                                مشاركة
+                            </button>
+                            </>
+                            )}
                             {webgl && !scene && <p className="hud__loading">جارٍ تحميل الطاولة…</p>}
                         </div>
                     )}
@@ -257,6 +288,7 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
                 </div>
             </div>
             <About sources={sources} open={aboutOpen} onClose={closeAbout} />
+            <SharePanel day={day} total={days.length} memorial={p.memorial} open={shareOpen} onClose={closeShare} />
             <p className="sr-only">السهم الأيسر للخطوة التالية، والأيمن للسابقة، ومفتاح المسافة للتشغيل أو الإيقاف المؤقت.</p>
             <p aria-live="polite" className="sr-only">
                 {live}
@@ -266,7 +298,12 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
     );
 }
 
-export function App({ tier: forced }: { tier?: Tier }) {
+/** ?text=1 is the battle as text: its own light page, rendered without the table, its code or its data. */
+export function App(props: { tier?: Tier }) {
+    return query().get('text') === '1' ? <TextPage /> : <Board {...props} />;
+}
+
+function Board({ tier: forced }: { tier?: Tier }) {
     const [webgl, setWebgl] = useState(() => hasWebGL());
     // Probed once; the heightmap size follows this tier even if the frame rate later drops the scene to low.
     const [tier] = useState<Tier>(() => forced ?? (webgl ? detectTier() : 'low'));
