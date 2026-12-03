@@ -83,7 +83,8 @@ function ShadowBaker({ tier }: { tier: Tier }) {
     return null;
 }
 
-const woodUrl = (k: string) => `./textures/black_walnut_veneer_02_${k}_1k.jpg`;
+/** The 1k JPGs re-encoded as WebP (colour and roughness q82, normal q90): 1.6 MB down to 0.23 MB. */
+const woodUrl = (k: string) => `./textures/black_walnut_veneer_02_${k}_1k.webp`;
 
 /**
  * The walnut maps with their own repeat. useTexture caches by URL, so each use gets clones: setting repeat on the

@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { loadAll, loadText, type Loaded } from './data/load';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { loadAll, loadField, loadText, type Loaded } from './data/load';
 import type { GeoDay, Source } from './data/types';
 import { indexOf, positionOf } from './playback/playback';
 import { useUrlStep } from './playback/useUrlStep';
 import type { Tier } from './scene/Room';
-import { TableScene, type Playback, type Warmer } from './scene/TableScene';
+import type { Playback, Warmer } from './scene/TableScene';
 import { WARM_MAX } from './scene/washPainter';
 import { detectTier } from './scene/tier';
 import { About } from './ui/About';
@@ -35,6 +35,14 @@ const watchFps = () => {
 };
 
 const query = () => new URLSearchParams(window.location.search);
+
+/** three, R3F and the scene are a separate chunk, fetched after the text so the card shows first on a slow line. */
+const loadSceneCode = () => import('./scene/TableScene');
+const TableScene = lazy(() => loadSceneCode().then((m) => ({ default: m.TableScene })));
+
+/** Every tier draws its first frame from the 1k heightmap; the high tier swaps in the 2k one once that frame is up. */
+export const FIRST_HEIGHTMAP = 'height-1k.png';
+export const SHARP_HEIGHTMAP = 'height-2k.png';
 /** Longest a timeline jump waits for its target's wash to be painted. */
 const JUMP_WAIT_MS = 300;
 
@@ -44,16 +52,21 @@ interface PageProps {
     scene: Loaded | null;
     webgl: boolean;
     initialTier: Tier;
+    /** The table has drawn its first frame (the high tier then fetches the sharper heightmap). */
+    onDrawn?: () => void;
 }
 
-function Page({ days, sources, scene, webgl, initialTier }: PageProps) {
+function Page({ days, sources, scene, webgl, initialTier, onDrawn }: PageProps) {
     const [present] = useState(() => query().get('present') === '1');
     const [hud] = useState(() => query().get('hud') !== '0');
     const [tier, setTier] = useState(initialTier);
     const toLow = useCallback(() => setTier('low'), []);
     // Presentation mode starts its clock only once the table has drawn (at once without WebGL).
     const [drawn, setDrawn] = useState(false);
-    const onReady = useCallback(() => setDrawn(true), []);
+    const onReady = useCallback(() => {
+        setDrawn(true);
+        onDrawn?.();
+    }, [onDrawn]);
     const { state, dispatch, hidden } = useUrlStep(days, { autoplay: present, hold: present && webgl && !drawn });
     const [aboutOpen, setAboutOpen] = useState(false);
     const aboutButton = useRef<HTMLButtonElement>(null);
@@ -133,7 +146,11 @@ function Page({ days, sources, scene, webgl, initialTier }: PageProps) {
 
     return (
         <div className={`page ${webgl ? 'page--live' : 'page--fallback'}${present ? ' page--present' : ''}${hud ? '' : ' page--bare'}${p.memorial ? ' page--memorial' : ''}`}>
-            {webgl && scene && <TableScene data={scene} tier={tier} playback={playback} onLowFps={watchFps() ? toLow : undefined} onReady={onReady} />}
+            {webgl && scene && (
+                <Suspense fallback={null}>
+                    <TableScene data={scene} tier={tier} assetTier={initialTier} playback={playback} onLowFps={watchFps() ? toLow : undefined} onReady={onReady} />
+                </Suspense>
+            )}
             <h1 className="sr-only">ردع العدوان: مجسّم المعركة</h1>
             {!webgl && (
                 <figure className="still">
@@ -201,7 +218,7 @@ function Page({ days, sources, scene, webgl, initialTier }: PageProps) {
 
 export function App({ tier: forced }: { tier?: Tier }) {
     const [webgl, setWebgl] = useState(() => hasWebGL());
-    // Probed once; the heightmap loads at this tier even if the frame rate later drops the scene to low.
+    // Probed once; the heightmap size follows this tier even if the frame rate later drops the scene to low.
     const [tier] = useState<Tier>(() => forced ?? (webgl ? detectTier() : 'low'));
     const [text, setText] = useState<{ days: GeoDay[]; sources: Source[] } | null>(null);
     const [scene, setScene] = useState<Loaded | null>(null);
@@ -210,14 +227,18 @@ export function App({ tier: forced }: { tier?: Tier }) {
     useEffect(() => {
         loadText().then(setText, (e: Error) => setError(e.message));
     }, []);
+    // The scene's code and data load only once the text is in, so the card never queues behind the heightmap.
+    const textIn = text !== null;
     useEffect(() => {
         // Fallback: drop the scene data (the heightmap and control snapshots are large).
         if (!webgl) {
             setScene(null);
             return;
         }
+        if (!textIn) return;
         let live = true;
-        loadAll(tier === 'high' ? 'height-2k.png' : 'height-1k.png').then(
+        loadSceneCode().catch(() => undefined);
+        loadAll(FIRST_HEIGHTMAP).then(
             (d) => live && setScene(d),
             // The table could not be built: the text page still works.
             () => live && setWebgl(false),
@@ -225,7 +246,24 @@ export function App({ tier: forced }: { tier?: Tier }) {
         return () => {
             live = false;
         };
-    }, [webgl, tier]);
+    }, [webgl, textIn]);
+    // The high tier's sharper heightmap, fetched after the first frame. Its size is fixed by the first probe: a later
+    // drop to low keeps whatever field is loaded (no second rebuild of the terrain).
+    const [drawn, setDrawn] = useState(false);
+    const onDrawn = useCallback(() => setDrawn(true), []);
+    const sharpen = webgl && drawn && tier === 'high';
+    useEffect(() => {
+        if (!sharpen) return;
+        let live = true;
+        loadField(SHARP_HEIGHTMAP).then(
+            (field) => live && setScene((s) => (s ? { ...s, terrain: { ...s.terrain, field } } : s)),
+            // The 1k field stays: the table is already drawn.
+            () => undefined,
+        );
+        return () => {
+            live = false;
+        };
+    }, [sharpen]);
     // A lost GL context (driver reset, GPU memory pressure) falls back to the still and the text. The event does not
     // bubble, so it is caught on its way down; a canvas already taken out of the page (unmount) does not count.
     useEffect(() => {
@@ -238,5 +276,5 @@ export function App({ tier: forced }: { tier?: Tier }) {
 
     if (error) return <p className="page-error">تعذّر تحميل البيانات. يُرجى إعادة تحميل الصفحة.</p>;
     if (!text) return <p className="page-loading">جارٍ تحميل الطاولة…</p>;
-    return <Page days={text.days} sources={text.sources} scene={scene} webgl={webgl} initialTier={tier} />;
+    return <Page days={text.days} sources={text.sources} scene={scene} webgl={webgl} initialTier={tier} onDrawn={onDrawn} />;
 }

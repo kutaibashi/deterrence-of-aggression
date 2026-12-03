@@ -1,11 +1,14 @@
 // Bakes the diorama's heightmaps from AWS Terrarium elevation tiles (Mapzen / AWS Open Data; see sources.manifest.json).
 // Tiles are cached in raw/terrain/ and only ever decoded as PNG data with pngjs. The mosaic (Web Mercator) is resampled
 // bilinearly to an equirectangular grid over DIORAMA_BBOX, one sample per pixel centre, and written to
-// diorama/public/terrain/ as 16-bit grey PNGs: grey 0 = minM, 65535 = maxM (metres, recorded in terrain.json).
-import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
+// diorama/public/terrain/ as 16-bit grey PNGs: grey 0 = minM, 65535 = maxM (metres, recorded in terrain.json), heights
+// rounded to whole metres (lib/terrain.mjs).
+import { readFile, writeFile, mkdir, access, stat } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { PNG } from 'pngjs';
+import { toGrey } from './lib/terrain.mjs';
 import { DIORAMA_BBOX } from './lib/basemap.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -108,14 +111,22 @@ const maxM = Math.ceil(hi);
 
 await mkdir(OUT_DIR, { recursive: true });
 for (const { file, width, height, heights } of grids) {
-    const grey = new Uint16Array(width * height);
-    for (let k = 0; k < grey.length; k++) grey[k] = Math.round(((heights[k] - minM) / (maxM - minM)) * 65535);
+    const grey = toGrey(heights, minM, maxM);
     const bytes = PNG.sync.write(
         { width, height, data: Buffer.from(grey.buffer) },
         { colorType: 0, inputColorType: 0, bitDepth: 16, inputHasAlpha: false },
     );
-    await writeFile(join(OUT_DIR, file), bytes);
-    console.log(`${file} ${width}×${height}, ${(bytes.length / 1024).toFixed(0)} KB`);
+    const out = join(OUT_DIR, file);
+    await writeFile(out, bytes);
+    // pngjs deflates poorly; oxipng (when installed) re-packs the same pixels about 25% smaller. Lossless.
+    let packed = '';
+    try {
+        execFileSync('oxipng', ['-o', '2', '--strip', 'safe', '-q', out]);
+        packed = `, ${((await stat(out)).size / 1024).toFixed(0)} KB after oxipng`;
+    } catch {
+        packed = ' (oxipng not found: left as pngjs wrote it)';
+    }
+    console.log(`${file} ${width}×${height}, ${(bytes.length / 1024).toFixed(0)} KB${packed}`);
 }
 const meta = { bbox: [west, south, east, north], minM, maxM };
 await writeFile(join(OUT_DIR, 'terrain.json'), `${JSON.stringify(meta)}\n`);

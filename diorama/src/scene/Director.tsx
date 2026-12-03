@@ -13,8 +13,8 @@ import { choreograph, type Action } from '../story/choreograph';
 import { Aircraft, type DronePlan } from './Aircraft';
 import { Columns, type ColumnPlan } from './Columns';
 import { Dust } from './Dust';
-import { columnModels, makePath, type ModelName } from './fleet';
-import { groundHeight, preloadModels, type Ground } from './models';
+import { columnModels, makePath } from './fleet';
+import { groundHeight, type Ground } from './models';
 import { displayedKey, haltOutside, impactCues, jetPlans, positionSlots, STEP_END_MS, stepStartClock } from './plans';
 import { aimAt, smokeColumns, tracerLanes } from '../fx/fxPlans';
 import { Fire, type FirePlan } from '../fx/Fire';
@@ -26,8 +26,6 @@ import { Positions } from './Positions';
 import type { Tier } from './Room';
 import { terrainSegments } from './Terrain';
 import { GLOW_MS, glowEnvelope, Wash, type WashPainter } from './Wash';
-
-preloadModels(['base', 'airbase', 't72', 'artillery', 'technical', 'bmp1', 'rocket-pickup', 't55', 'armoured-car', 'shaheen', 'jet'] as ModelName[]);
 
 /** Wash timing when the shown wash differs from the step's but the choreographer gave no wash action (a jump). */
 const JUMP_WASH = { at: 3800, dur: 1400 };
@@ -46,6 +44,8 @@ export interface DirectorProps {
     /** The terrain's (sea-clamped) height field, as drawn. */
     field: HeightField;
     tier: Tier;
+    /** The probed tier the terrain mesh was built at (its segments); defaults to `tier`. */
+    assetTier?: Tier;
     painter: WashPainter;
     reduced: boolean;
     /**
@@ -60,9 +60,14 @@ export interface DirectorProps {
     freezeAt?: number | null;
     /** Control keys to paint ahead: the next and previous steps and any jump targets (TableScene passes them). */
     warm?: (string | null)[];
+    /**
+     * Whether the miniatures may load and draw. TableScene holds them back until the table's first frame, so on a
+     * slow line the GLBs never compete with the heightmap and the wood (the wash and effects need no download).
+     */
+    models?: boolean;
 }
 
-export function Director({ days, index, step, prev, day, control, meta, field, tier, painter, reduced, paused, freezeAt = null, warm }: DirectorProps) {
+export function Director({ days, index, step, prev, day, control, meta, field, tier, assetTier = tier, painter, reduced, paused, freezeAt = null, warm, models = true }: DirectorProps) {
     const actions = useMemo(
         () => (step ? choreograph(step, prev, { reduced, meta, snapshot: control[step.control] }) : []),
         [step, prev, reduced, meta, control],
@@ -119,7 +124,7 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
     }, [painter, warm]);
 
     // ---------- what stands on the table ----------
-    const ground = useMemo<Ground>(() => ({ field, meta, segments: terrainSegments(tier) }), [field, meta, tier]);
+    const ground = useMemo<Ground>(() => ({ field, meta, segments: terrainSegments(assetTier) }), [field, meta, assetTier]);
     const lod: 0 | 1 = tier === 'high' ? 0 : 1;
     const slots = useMemo(() => positionSlots({ days, index, actions, meta, control, reduced, live: step !== null }), [days, index, actions, meta, control, reduced, step]);
 
@@ -201,12 +206,14 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
                     <Impact plans={fx.impacts} ground={ground} low={low} clock={clock} />
                 </>
             )}
-            <Suspense fallback={null}>
-                <Positions slots={slots} ground={ground} lod={lod} clock={clock} />
-                <Columns columns={columns} ground={ground} lod={lod} clock={clock} />
-                {!reduced && <Dust columns={columns} ground={ground} tier={tier} clock={clock} />}
-                {!reduced && <Aircraft drones={drones} jets={jets} ground={ground} lod={lod} clock={clock} />}
-            </Suspense>
+            {models && (
+                <Suspense fallback={null}>
+                    <Positions slots={slots} ground={ground} lod={lod} clock={clock} />
+                    <Columns columns={columns} ground={ground} lod={lod} clock={clock} />
+                    {!reduced && <Dust columns={columns} ground={ground} tier={tier} clock={clock} />}
+                    {!reduced && <Aircraft drones={drones} jets={jets} ground={ground} lod={lod} clock={clock} />}
+                </Suspense>
+            )}
         </>
     );
 }

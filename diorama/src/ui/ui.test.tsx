@@ -17,10 +17,18 @@ const STEPS = DAYS.flatMap((d) => d.steps);
 const seen: Playback[] = [];
 /** The table's first-frame callback, and the prewarms it was asked for (resolved by the test). */
 const table: { onReady?: () => void; warms: { key: string; resolve: () => void }[] } = { warms: [] };
+/** The height field of every scene data the table was given, in order. */
+const sceneFields: unknown[] = [];
+/** The tiers of every render of the table: the live one and the asset one, and the frame-rate callback. */
+const sceneTiers: { tier?: string; assetTier?: string }[] = [];
+const fps: { onLowFps?: () => void } = {};
 
 vi.mock('../scene/TableScene', () => ({
-    TableScene: ({ playback, onReady }: { playback: Playback; onReady?: () => void }) => {
+    TableScene: ({ playback, onReady, data, tier, assetTier, onLowFps }: { playback: Playback; onReady?: () => void; data: { terrain: { field: unknown } }; tier?: string; assetTier?: string; onLowFps?: () => void }) => {
         seen.push(playback);
+        sceneTiers.push({ tier, assetTier });
+        fps.onLowFps = onLowFps;
+        sceneFields.push(data.terrain.field);
         table.onReady = onReady;
         if (playback.warmer)
             playback.warmer.prewarm = (key: string) =>
@@ -31,9 +39,23 @@ vi.mock('../scene/TableScene', () => ({
     },
 }));
 
+/** Scene data loads: the heightmap file each loadAll / loadField was asked for (the field carries its file name). */
+const loads = vi.hoisted(() => ({
+    text: null as null | Promise<unknown>,
+    all: [] as string[],
+    fields: [] as string[],
+}));
+
 vi.mock('../data/load', () => ({
-    loadText: () => Promise.resolve({ days: DAYS, sources: SOURCES }),
-    loadAll: () => Promise.resolve({ days: DAYS, control: {}, basemap: {}, terrain: { meta: {}, field: {} } }),
+    loadText: () => loads.text ?? Promise.resolve({ days: DAYS, sources: SOURCES }),
+    loadAll: (heightFile: string) => {
+        loads.all.push(heightFile);
+        return Promise.resolve({ days: DAYS, control: {}, basemap: {}, terrain: { meta: {}, field: { file: heightFile } } });
+    },
+    loadField: (heightFile: string) => {
+        loads.fields.push(heightFile);
+        return Promise.resolve({ file: heightFile });
+    },
 }));
 
 const { App } = await import('../App');
@@ -58,14 +80,18 @@ const go = (query: string) => window.history.replaceState(null, '', `/${query}`)
 const step = () => new URLSearchParams(window.location.search).get('step');
 const day = () => new URLSearchParams(window.location.search).get('day');
 
-async function mount(query = '') {
-    go(query);
-    const r = render(<App tier="low" />);
-    // Text data, then scene data.
+/** Lets promises (data loads, the scene's code chunk) settle. */
+async function settle() {
     await act(async () => {
-        await Promise.resolve();
-        await Promise.resolve();
+        for (let i = 0; i < 20; i++) await Promise.resolve();
     });
+}
+
+async function mount(query = '', tier: 'low' | 'high' = 'low') {
+    go(query);
+    const r = render(<App tier={tier} />);
+    // Text data, then the scene's code and data.
+    await settle();
     return r;
 }
 
@@ -84,6 +110,12 @@ function setHidden(hidden: boolean) {
 
 beforeEach(() => {
     seen.length = 0;
+    sceneFields.length = 0;
+    sceneTiers.length = 0;
+    fps.onLowFps = undefined;
+    loads.text = null;
+    loads.all.length = 0;
+    loads.fields.length = 0;
     table.onReady = undefined;
     table.warms.length = 0;
     withWebGL();
@@ -391,5 +423,45 @@ describe('App', () => {
     it('names the play button by its visible text, «من البداية» on the memorial', async () => {
         await mount(`?day=${DAYS.length + 1}&step=1`);
         expect(screen.getByRole('button', { name: /من البداية/ })).toBeTruthy();
+    });
+
+    it('the scene data waits for the text: the card comes first on a slow line', async () => {
+        let release!: (v: unknown) => void;
+        loads.text = new Promise((r) => {
+            release = r;
+        });
+        go('?day=1&step=1');
+        render(<App tier="low" />);
+        await settle();
+        expect(loads.all).toEqual([]);
+        release({ days: DAYS, sources: SOURCES });
+        await settle();
+        expect(screen.getByTestId('card')).toBeTruthy();
+        expect(loads.all).toEqual(['height-1k.png']);
+    });
+
+    it('the high tier starts from the 1k heightmap and swaps in the 2k one after the first frame', async () => {
+        await mount('?day=1&step=1', 'high');
+        expect(loads.all).toEqual(['height-1k.png']);
+        expect(loads.fields).toEqual([]);
+        sceneDrawn();
+        await settle();
+        expect(loads.fields).toEqual(['height-2k.png']);
+        expect(sceneFields.at(-1)).toEqual({ file: 'height-2k.png' });
+    });
+
+    it('the low tier never loads the 2k heightmap', async () => {
+        await mount('?day=1&step=1', 'low');
+        sceneDrawn();
+        await settle();
+        expect(loads.all).toEqual(['height-1k.png']);
+        expect(loads.fields).toEqual([]);
+    });
+
+    it('a frame-rate drop to low keeps the probed asset tier, so the terrain and the washes are not rebuilt', async () => {
+        await mount('?day=1&step=1', 'high');
+        expect(sceneTiers.at(-1)).toEqual({ tier: 'high', assetTier: 'high' });
+        act(() => fps.onLowFps?.());
+        expect(sceneTiers.at(-1)).toEqual({ tier: 'low', assetTier: 'high' });
     });
 });

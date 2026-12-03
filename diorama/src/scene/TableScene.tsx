@@ -1,7 +1,7 @@
 // The whole first scene: room, table, relief model, pins, the camera rig, effects and post by tier.
 
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Suspense, useEffect, useMemo, useRef } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ACESFilmicToneMapping, Vector3 } from 'three';
 import type { Loaded } from '../data/load';
 import { heightAt, toWorld, WORLD_WIDTH } from '../geo/world';
@@ -9,11 +9,16 @@ import { positionOf } from '../playback/playback';
 import { choreograph } from '../story/choreograph';
 import { CameraRig, ORBIT_LIMITS, type CameraAction } from './CameraRig';
 import { Director } from './Director';
+import type { ModelName } from './fleet';
+import { preloadModels } from './models';
 import { PostFx } from './PostFx';
 import { Room, type Tier } from './Room';
 import { BLOCK_BASE, boardDepth, CityPins, Terrain, useTerrainAssets } from './Terrain';
 import { useTierDowngrade } from './tier';
 import { useWashPainter } from './Wash';
+
+/** Every miniature, fetched once the table has drawn (the step on show asks for its own first). */
+const ALL_MODELS: ModelName[] = ['base', 'airbase', 't72', 'artillery', 'technical', 'bmp1', 'rocket-pickup', 't55', 'armoured-car', 'shaheen', 'jet'];
 
 /** Centre of Syria on the table, where the lamp points. */
 const FOCUS_LONLAT: [number, number] = [38.6, 34.9];
@@ -88,10 +93,11 @@ export interface Warmer {
     prewarm: ((key: string) => Promise<void>) | null;
 }
 
-function Scene({ data, tier, playback, onReady }: { data: Loaded; tier: Tier; playback: Playback; onReady?: () => void }) {
+function Scene({ data, tier, assetTier, playback, onReady }: { data: Loaded; tier: Tier; assetTier: Tier; playback: Playback; onReady?: () => void }) {
     const { basemap } = data;
     const { meta } = data.terrain;
-    const assets = useTerrainAssets(basemap, data.terrain.field, meta, tier);
+    // Texture sizes and the terrain mesh follow the probed tier only, so a frame-rate drop does not rebuild them.
+    const assets = useTerrainAssets(basemap, data.terrain.field, meta, assetTier);
     const lamp = useMemo<[number, number, number]>(() => {
         const [x, z] = toWorld(...FOCUS_LONLAT, meta);
         return [x, 0, z];
@@ -121,8 +127,17 @@ function Scene({ data, tier, playback, onReady }: { data: Loaded; tier: Tier; pl
         const cam = choreograph(where.step, where.prev, { reduced: reducedMotion, meta }).find((a) => a.type === 'camera');
         return cam && cam.type === 'camera' ? { target: cam.target, distance: cam.distance, dur: cam.dur } : null;
     }, [where, reducedMotion, meta]);
-    const painter = useWashPainter(data.control, meta, tier === 'high' ? 2048 : 1024);
+    const painter = useWashPainter(data.control, meta, assetTier === 'high' ? 2048 : 1024);
     const { warmer } = playback;
+    // The miniatures wait for the first frame (see Director's `models`).
+    const [drawn, setDrawn] = useState(false);
+    const ready = useCallback(() => {
+        setDrawn(true);
+        onReady?.();
+    }, [onReady]);
+    useEffect(() => {
+        if (drawn) preloadModels(ALL_MODELS);
+    }, [drawn]);
     useEffect(() => {
         if (!warmer) return;
         warmer.prewarm = (key) => painter.prewarm(key);
@@ -145,7 +160,7 @@ function Scene({ data, tier, playback, onReady }: { data: Loaded; tier: Tier; pl
                 freezeAt={playback.freezeAt ?? null}
             />
             <Room board={board} tier={tier} focus={lamp} reducedMotion={reducedMotion} />
-            <Terrain field={assets.field} meta={meta} baseTexture={assets.baseTexture} regionTexture={assets.regionTexture} normalTexture={assets.normalTexture} tier={tier}>
+            <Terrain field={assets.field} meta={meta} baseTexture={assets.baseTexture} regionTexture={assets.regionTexture} normalTexture={assets.normalTexture} tier={assetTier}>
                 <Director
                     days={data.days}
                     index={index}
@@ -156,26 +171,44 @@ function Scene({ data, tier, playback, onReady }: { data: Loaded; tier: Tier; pl
                     meta={meta}
                     field={assets.field}
                     tier={tier}
+                    assetTier={assetTier}
                     painter={painter}
                     reduced={reducedMotion}
                     paused={!!playback.paused}
                     freezeAt={playback.freezeAt ?? null}
                     warm={warm}
+                    models={drawn}
                 />
             </Terrain>
             <CityPins basemap={basemap} field={assets.field} meta={meta} tier={tier} focus={focus} />
             {tier === 'high' && <PostFx focus={focus} />}
-            <ReadyFlag tier={tier} onReady={onReady} />
+            <ReadyFlag tier={tier} onReady={ready} />
         </>
     );
 }
 
 /**
  * `playback.index` is the flat step index (positionOf); the Director plays that step's actions from t = 0.
+ * `tier` is the live tier (post, particles, model detail); `assetTier` the probed one, which fixes the terrain mesh and
+ * texture sizes and the wash size (defaults to `tier`).
  * `onLowFps` (when given) is called once if the frame rate stays under 40 fps for 3 s; the caller drops to `low`.
  * `onReady` is called once the scene has drawn its first frames (presentation mode starts its clock then).
  */
-export function TableScene({ data, tier = 'high', playback, onLowFps, onReady }: { data: Loaded; tier?: Tier; playback: Playback; onLowFps?: () => void; onReady?: () => void }) {
+export function TableScene({
+    data,
+    tier = 'high',
+    assetTier = tier,
+    playback,
+    onLowFps,
+    onReady,
+}: {
+    data: Loaded;
+    tier?: Tier;
+    assetTier?: Tier;
+    playback: Playback;
+    onLowFps?: () => void;
+    onReady?: () => void;
+}) {
     return (
         <Canvas
             shadows="percentage"
@@ -185,7 +218,7 @@ export function TableScene({ data, tier = 'high', playback, onLowFps, onReady }:
             style={{ position: 'fixed', inset: 0 }}
         >
             <Suspense fallback={null}>
-                <Scene data={data} tier={tier} playback={playback} onReady={onReady} />
+                <Scene data={data} tier={tier} assetTier={assetTier} playback={playback} onReady={onReady} />
             </Suspense>
             {tier === 'high' && onLowFps && <FpsWatch onLow={onLowFps} />}
         </Canvas>

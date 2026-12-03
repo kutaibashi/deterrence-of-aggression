@@ -19,7 +19,7 @@ async function json<T>(url: string): Promise<T> {
  * Canvas getImageData is 8-bit, so the 16-bit greyscale PNG is decoded with fast-png,
  * which keeps the full 0..65535 range in a Uint16Array.
  */
-async function loadField(url: string, meta: TerrainMeta): Promise<HeightField> {
+async function decodeField(url: string, meta: TerrainMeta): Promise<HeightField> {
     const res = await fetch(url);
     if (!res.ok) throw new Error(`${url}: ${res.status}`);
     const png = decode(new Uint8Array(await res.arrayBuffer()));
@@ -27,13 +27,28 @@ async function loadField(url: string, meta: TerrainMeta): Promise<HeightField> {
     return decodeHeight({ data: png.data as Uint16Array, width: png.width, height: png.height }, meta);
 }
 
-export async function loadAll(heightFile = 'height-2k.png'): Promise<Loaded> {
-    const meta = await json<TerrainMeta>('./terrain/terrain.json');
+let metaOnce: Promise<TerrainMeta> | null = null;
+/** terrain.json, fetched once (the first field and a later sharper one share it). */
+function terrainMeta(): Promise<TerrainMeta> {
+    metaOnce ??= json<TerrainMeta>('./terrain/terrain.json').catch((e) => {
+        metaOnce = null;
+        throw e;
+    });
+    return metaOnce;
+}
+
+/** One heightmap of terrain/ (e.g. the 2k one swapped in after the first frame), decoded against terrain.json. */
+export async function loadField(heightFile: string): Promise<HeightField> {
+    return decodeField(`./terrain/${heightFile}`, await terrainMeta());
+}
+
+export async function loadAll(heightFile = 'height-1k.png'): Promise<Loaded> {
+    const meta = await terrainMeta();
     const [days, control, basemap, field] = await Promise.all([
         json<GeoDay[]>('./data/days.json'),
         json<ControlFile>('./data/control.json'),
         json<Basemap>('./data/basemap.json'),
-        loadField(`./terrain/${heightFile}`, meta),
+        decodeField(`./terrain/${heightFile}`, meta),
     ]);
     return { days, control, basemap, terrain: { meta, field } };
 }
