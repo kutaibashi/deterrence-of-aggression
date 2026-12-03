@@ -1,0 +1,250 @@
+// The bases' flags and name tabs (the owner's 3 Dec request). Each drawn position has a metal mast inside a corner of
+// its pad flying its holder's flag (flags.ts flagFor); at a capture the old flag comes down the mast and the new one
+// goes up, on the slot's switch cue (flagState). Under the pad's near corner, a small printed tab with the position's name, in
+// the city tabs' style but lighter; it joins the cities' declutter (extraTabs), where city tabs win.
+//
+// Draw calls: one instanced mesh for every mast and one for every cloth. The cloths read one canvas atlas drawn at
+// startup (no image files) and wave in the vertex shader. Masts and flags grow with camera distance (flagScale),
+// like the city pins, so they read from afar and stay miniature-sized up close. Nothing here casts into the baked
+// shadow map. Instances are rewritten only when a flag moves or the scale steps, never allocated per frame.
+
+import { Html } from '@react-three/drei';
+import { useFrame, useThree } from '@react-three/fiber';
+import { useEffect, useMemo, type RefObject } from 'react';
+import {
+    CanvasTexture,
+    CylinderGeometry,
+    DoubleSide,
+    DynamicDrawUsage,
+    InstancedBufferAttribute,
+    InstancedMesh,
+    LinearMipmapLinearFilter,
+    Matrix4,
+    MeshStandardMaterial,
+    PlaneGeometry,
+    SRGBColorSpace,
+    type Vector3,
+} from 'three';
+import { atlasLayout, drawFlags, FLAG_IDS, flagFor, flagScale, flagState, tabLabel, type FlagId } from './flags';
+import { PAD, toFrame } from './layout';
+import { groundHeight, type Ground } from './models';
+import { PALETTE } from './palette';
+import type { PositionSlot } from './Positions';
+import { extraTabs } from './Terrain';
+
+const CAPACITY = 24;
+/** Mast height, the cloth's size (2:3) and the lowest the cloth comes, at scale 1 (scene units). */
+const MAST_H = 0.56;
+const CLOTH_W = 0.3;
+const CLOTH_H = 0.2;
+const FOOT = 0.05;
+/**
+ * Where the mast may stand in the pad's own frame (measured from base.glb / airbase.glb LOD0, 2026-12-03): the base's
+ * two corners without a watch tower (the towers stand at (0.6, -0.5) and (-0.6, 0.5), the radio mast at (0, -0.4)),
+ * the airbase's hangar-side ends (its runway is on +X), set in from the edge. Of the two, the one farther from the
+ * viewer (smaller world z: the camera leans over the table from the south), so the cloth flies over the pad's back.
+ */
+const MAST_AT: Record<PositionSlot['kind'], [number, number][]> = {
+    base: [
+        [0.6, 0.5],
+        [-0.6, -0.5],
+    ],
+    airport: [
+        [-0.5, -1.45],
+        [-0.5, 1.45],
+    ],
+};
+/**
+ * The name tab hangs under the pad's corner nearest the viewer, on the ground: it labels the pad from below like a
+ * map label, and covers neither the pad nor its guard (which stand on the pad's axis, front and back).
+ */
+const PAD_CORNERS: Record<PositionSlot['kind'], [number, number][]> = {
+    base: [
+        [PAD.base.minX, PAD.base.minZ],
+        [PAD.base.maxX, PAD.base.minZ],
+        [PAD.base.minX, PAD.base.maxZ],
+        [PAD.base.maxX, PAD.base.maxZ],
+    ],
+    airport: [
+        [PAD.airport.minX, PAD.airport.minZ],
+        [PAD.airport.maxX, PAD.airport.minZ],
+        [PAD.airport.minX, PAD.airport.maxZ],
+        [PAD.airport.maxX, PAD.airport.maxZ],
+    ],
+};
+const pick = (s: PositionSlot, list: [number, number][], better: (z: number, best: number) => boolean): [number, number] => {
+    let best: [number, number] = toFrame(s.x, s.z, s.yaw, ...list[0]);
+    for (const [lx, lz] of list.slice(1)) {
+        const w = toFrame(s.x, s.z, s.yaw, lx, lz);
+        if (better(w[1], best[1])) best = w;
+    }
+    return best;
+};
+/** Declutter rank of a base tab: after every city (ranks 1-3). */
+const TAB_RANK = 10;
+
+/** The flags drawn once into a canvas, one 3:2 cell each (flags.ts atlasLayout). */
+function buildAtlas() {
+    const layout = atlasLayout(FLAG_IDS.length, 192, 128, 4);
+    const c = document.createElement('canvas');
+    c.width = layout.width;
+    c.height = layout.height;
+    const g = c.getContext('2d')!;
+    drawFlags(g, layout);
+    const t = new CanvasTexture(c);
+    t.colorSpace = SRGBColorSpace;
+    t.anisotropy = 8;
+    t.minFilter = LinearMipmapLinearFilter;
+    return { texture: t, cells: layout.cells };
+}
+
+const WAVE_GLSL = /* glsl */ `
+attribute vec4 aUv;
+uniform float uTime;
+uniform float uAmp;
+// The cloth's sideways offset at x (0 at the mast, growing toward the fly end), and its slope.
+float clothPhase(float x) { return x * 26.0 - uTime * 4.2 + instanceMatrix[3].x * 3.1 + instanceMatrix[3].z * 1.7; }
+float clothWave(float x) { return sin(clothPhase(x)) * uAmp * (x / ${CLOTH_W.toFixed(3)}); }
+float clothSlope(float x) { return cos(clothPhase(x)) * 26.0 * uAmp * (x / ${CLOTH_W.toFixed(3)}) + sin(clothPhase(x)) * uAmp / ${CLOTH_W.toFixed(3)}; }
+`;
+
+function clothMaterial(texture: CanvasTexture) {
+    const m = new MeshStandardMaterial({ map: texture, roughness: 0.85, metalness: 0, side: DoubleSide, name: 'flag' });
+    const uniforms = { uTime: { value: 0 }, uAmp: { value: 0.012 } };
+    m.onBeforeCompile = (shader) => {
+        Object.assign(shader.uniforms, uniforms);
+        shader.vertexShader = shader.vertexShader
+            .replace('#include <common>', `#include <common>\n${WAVE_GLSL}`)
+            .replace('#include <uv_vertex>', '#include <uv_vertex>\nvMapUv = mix(aUv.xy, aUv.zw, uv);')
+            .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = normalize(vec3(-clothSlope(position.x), 0.0, 1.0));')
+            .replace(
+                '#include <begin_vertex>',
+                'vec3 transformed = position;\ntransformed.z += clothWave(position.x);\ntransformed.y -= 0.12 * position.x * position.x / ' + CLOTH_W.toFixed(3) + ';',
+            );
+    };
+    m.customProgramCacheKey = () => 'flag-cloth';
+    return { material: m, uniforms };
+}
+
+export function Flags({ slots, ground, clock, focus, reduced }: { slots: PositionSlot[]; ground: Ground; clock: RefObject<number>; focus?: Vector3; reduced: boolean }) {
+    const camera = useThree((s) => s.camera);
+    const atlas = useMemo(buildAtlas, []);
+    const meshes = useMemo(() => {
+        const mastGeo = new CylinderGeometry(0.011, 0.014, 1, 6, 1);
+        mastGeo.translate(0, 0.5, 0);
+        const masts = new InstancedMesh(mastGeo, new MeshStandardMaterial({ color: PALETTE.gunmetal, metalness: 0.85, roughness: 0.38, name: 'mast' }), CAPACITY);
+        const clothGeo = new PlaneGeometry(CLOTH_W, CLOTH_H, 10, 2);
+        // The hoist edge on the mast (x = 0), the top edge at the attachment point (y = 0).
+        clothGeo.translate(CLOTH_W / 2, -CLOTH_H / 2, 0);
+        const cloth = clothMaterial(atlas.texture);
+        const cloths = new InstancedMesh(clothGeo, cloth.material, CAPACITY);
+        const uv = new InstancedBufferAttribute(new Float32Array(CAPACITY * 4), 4);
+        uv.setUsage(DynamicDrawUsage);
+        clothGeo.setAttribute('aUv', uv);
+        for (const im of [masts, cloths]) {
+            im.instanceMatrix.setUsage(DynamicDrawUsage);
+            im.count = 0;
+            im.frustumCulled = false;
+            im.castShadow = false;
+            im.receiveShadow = true;
+        }
+        masts.name = 'flags:masts';
+        cloths.name = 'flags:cloths';
+        return { masts, cloths, uv, uniforms: cloth.uniforms };
+    }, [atlas]);
+    useEffect(
+        () => () => {
+            for (const im of [meshes.masts, meshes.cloths]) {
+                im.geometry.dispose();
+                (im.material as MeshStandardMaterial).dispose();
+                im.dispose();
+            }
+            atlas.texture.dispose();
+        },
+        [meshes, atlas],
+    );
+
+    // Where each mast and name tab stand (world), from the slot's pad; only changes when the pads move.
+    const feet = useMemo(
+        () =>
+            slots.slice(0, CAPACITY).map((s) => {
+                const [x, z] = pick(s, MAST_AT[s.kind], (z, best) => z < best);
+                const [tx, tz] = pick(s, PAD_CORNERS[s.kind], (z, best) => z > best);
+                return { x, z, y: groundHeight(ground, x, z) + 0.004, tab: [tx, groundHeight(ground, tx, tz), tz] as [number, number, number] };
+            }),
+        [slots, ground],
+    );
+    // What was last written per mast: the cloth's flag (index, -1 none) and hoist, and the scale.
+    const last = useMemo(() => ({ flag: new Int8Array(CAPACITY).fill(-2), hoist: new Float32Array(CAPACITY).fill(-1), scale: 0 }), [feet]);
+    const m = useMemo(() => new Matrix4(), []);
+
+    useFrame((state) => {
+        const t = clock.current;
+        const s = flagScale(focus ? camera.position.distanceTo(focus) : 150);
+        const rescale = s !== last.scale;
+        if (rescale) last.scale = s;
+        meshes.uniforms.uTime.value = reduced ? 0 : state.clock.elapsedTime;
+        const { masts, cloths, uv } = meshes;
+        let moved = false;
+        for (let i = 0; i < feet.length; i++) {
+            const slot = slots[i];
+            const f = feet[i];
+            const before = flagFor(slot.before?.actor);
+            const after = flagFor(slot.after?.actor);
+            const st = slot.before === slot.after || before === after ? null : flagState(t, slot.switchAt, slot.switchDur);
+            const id: FlagId | null = st && st.show === 'old' ? before : after;
+            const hoist = st ? st.hoist : 1;
+            const fi = id ? FLAG_IDS.indexOf(id) : -1;
+            if (!rescale && last.flag[i] === fi && Math.abs(last.hoist[i] - hoist) < 1e-4) continue;
+            moved = true;
+            if (rescale || last.flag[i] === -2) {
+                m.makeScale(s, MAST_H * s, s).setPosition(f.x, f.y, f.z);
+                masts.setMatrixAt(i, m);
+            }
+            last.flag[i] = fi;
+            last.hoist[i] = hoist;
+            const top = FOOT + CLOTH_H + hoist * (MAST_H - 0.015 - FOOT - CLOTH_H);
+            const k = fi < 0 ? 0 : s;
+            m.makeScale(k, k, k).setPosition(f.x + 0.012 * s, f.y + top * s, f.z);
+            cloths.setMatrixAt(i, m);
+            if (fi >= 0) {
+                const c = atlas.cells[fi];
+                uv.setXYZW(i, c.u0, c.v0, c.u1, c.v1);
+            }
+        }
+        if (masts.count !== feet.length) {
+            masts.count = cloths.count = feet.length;
+            moved = true;
+        }
+        if (moved) {
+            masts.instanceMatrix.needsUpdate = true;
+            cloths.instanceMatrix.needsUpdate = true;
+            uv.needsUpdate = true;
+        }
+    });
+
+    return (
+        <group name="flags">
+            <primitive object={meshes.masts} />
+            <primitive object={meshes.cloths} />
+            {feet.map((f, i) => (
+                // The tab's top centre sits on the corner (see .city-tab--base).
+                <Html key={slots[i].id} position={f.tab} zIndexRange={[9, 0]} className="city-tab-anchor">
+                    <span
+                        ref={(el) => {
+                            if (el) extraTabs.set(el, TAB_RANK);
+                            return () => {
+                                if (el) extraTabs.delete(el);
+                            };
+                        }}
+                        className="city-tab city-tab--base"
+                        lang="ar"
+                        dir="rtl"
+                    >
+                        {tabLabel(slots[i].after ?? slots[i].before)}
+                    </span>
+                </Html>
+            ))}
+        </group>
+    );
+}

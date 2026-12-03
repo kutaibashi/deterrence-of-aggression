@@ -7,6 +7,7 @@
 
 import { useFrame } from '@react-three/fiber';
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type { Vector3 } from 'three';
 import type { ControlFile, GeoDay, GeoStep, HeightField, TerrainMeta } from '../data/types';
 import { toWorld } from '../geo/world';
 import { choreograph, type Action } from '../story/choreograph';
@@ -22,6 +23,7 @@ import { share } from '../fx/gpu';
 import { Impact, type ImpactPlan } from '../fx/Impact';
 import { Smoke, type SmokePlan } from '../fx/Smoke';
 import { Tracers, type TracerPlan } from '../fx/Tracers';
+import { Flags } from './Flags';
 import { Positions } from './Positions';
 import type { Tier } from './Room';
 import { terrainSegments } from './Terrain';
@@ -65,9 +67,11 @@ export interface DirectorProps {
      * slow line the GLBs never compete with the heightmap and the wood (the wash and effects need no download).
      */
     models?: boolean;
+    /** Where the camera looks (the rig writes it every frame): flags and their name tabs size by its distance. */
+    focus?: Vector3;
 }
 
-export function Director({ days, index, step, prev, day, control, meta, field, tier, assetTier = tier, painter, reduced, paused, freezeAt = null, warm, models = true }: DirectorProps) {
+export function Director({ days, index, step, prev, day, control, meta, field, tier, assetTier = tier, painter, reduced, paused, freezeAt = null, warm, models = true, focus }: DirectorProps) {
     const actions = useMemo(
         () => (step ? choreograph(step, prev, { reduced, meta, snapshot: control[step.control] }) : []),
         [step, prev, reduced, meta, control],
@@ -213,6 +217,7 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
             {models && (
                 <Suspense fallback={null}>
                     <Positions slots={slots} ground={ground} lod={lod} clock={clock} />
+                    <Flags slots={slots} ground={ground} clock={clock} focus={focus} reduced={reduced} />
                     <Columns columns={columns} ground={ground} lod={lod} clock={clock} />
                     {!reduced && <Dust columns={columns} ground={ground} tier={tier} clock={clock} />}
                     {!reduced && <Aircraft drones={drones} jets={jets} ground={ground} lod={lod} clock={clock} />}

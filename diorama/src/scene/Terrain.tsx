@@ -24,6 +24,7 @@ import { heightAt, toWorld, VERTICAL_EXAGGERATION, WORLD_WIDTH } from '../geo/wo
 import { clampSea, paintBase, paintRegions, waterMasks } from './basePaint';
 import { PALETTE } from './palette';
 import type { Tier } from './Room';
+import { PIN_FULL_AT, pinScale } from './pinScale';
 import { createTerrainMaterial } from './terrainMaterial';
 import { TerrainMaterialContext } from './Wash';
 
@@ -190,45 +191,46 @@ export function Terrain({ field, meta, baseTexture, regionTexture, normalTexture
 }
 
 const PIN_HEIGHT = 2.6;
-/** Camera distance at and beyond which pins are drawn full size, the smallest scale, and the scale's step. */
-const PIN_FULL_AT = 150;
-const PIN_MIN_SCALE = 0.3;
-const PIN_SCALE_STEP = 0.05;
 /** Below this width (CSS px) only rank 1-2 cities get a pin, as on the low tier. */
 const NARROW = 600;
 
 /**
- * Hides any tab that overlaps a tab already placed, placing by rank (capitals first), so no name ever sits hidden
- * under another. Runs every few frames, so it follows camera moves.
+ * Other tabs that join the cities' declutter (the bases' name tabs, Flags.tsx), each with its rank: a higher rank
+ * than any city's, so city tabs always win.
+ */
+export const extraTabs = new Map<HTMLElement, number>();
+
+/**
+ * Hides any tab that overlaps a tab already placed, placing by rank (capitals first, the bases' tabs last), so no name
+ * ever sits hidden under another. Runs every few frames, so it follows camera moves.
  */
 function useTabDeclutter(tabs: React.RefObject<(HTMLSpanElement | null)[]>, ranks: number[]) {
     const frame = useRef(0);
+    const order = useRef<{ el: HTMLElement; rank: number; i: number }[]>([]);
+    const placed = useRef<DOMRect[]>([]);
     useFrame(() => {
         if (frame.current++ % 10 !== 0) return;
         const els = tabs.current;
-        const order = ranks.map((r, i) => [r, i] as const).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-        const placed: DOMRect[] = [];
-        for (const [, i] of order) {
+        const list = order.current;
+        list.length = 0;
+        ranks.forEach((rank, i) => {
             const el = els[i];
-            if (!el) continue;
+            if (el) list.push({ el, rank, i });
+        });
+        let i = ranks.length;
+        for (const [el, rank] of extraTabs) list.push({ el, rank, i: i++ });
+        list.sort((a, b) => a.rank - b.rank || a.i - b.i);
+        const done = placed.current;
+        done.length = 0;
+        for (const { el } of list) {
             el.style.visibility = 'visible';
             const r = el.getBoundingClientRect();
             const pad = 2;
-            const hit = placed.some((p) => r.left < p.right + pad && r.right > p.left - pad && r.top < p.bottom + pad && r.bottom > p.top - pad);
+            const hit = done.some((p) => r.left < p.right + pad && r.right > p.left - pad && r.top < p.bottom + pad && r.bottom > p.top - pad);
             if (hit) el.style.visibility = 'hidden';
-            else placed.push(r);
+            else done.push(r);
         }
     });
-}
-
-/**
- * Pin size by camera distance: full size at the whole-table view, down to a third at the closest step views, so a
- * pin never towers over the miniatures. Pins do not cast into the baked shadow map (scaling them would re-bake it on
- * every flight and zoom); a pin stands in the relief, which grounds it. Quantised so the scale only changes in steps.
- */
-export function pinScale(distance: number): number {
-    const s = Math.min(Math.max(distance / PIN_FULL_AT, PIN_MIN_SCALE), 1);
-    return Math.round(s / PIN_SCALE_STEP) * PIN_SCALE_STEP;
 }
 
 export function CityPins({ basemap, field, meta, tier, focus }: { basemap: Basemap; field: HeightField; meta: TerrainMeta; tier: Tier; focus?: Vector3 }) {

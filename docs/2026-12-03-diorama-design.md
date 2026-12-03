@@ -94,6 +94,7 @@ holographic screen (science fiction, not "real stuff"). The owner chose the **mi
 | Israel | no miniatures (see 5.3.1) |
 
 Miniatures carry their side's colour as paint (not flags): faction colours are part of the military palette (5.4).
+Exception (owner, 3 Dec): each base and airbase flies its holder's flag on a mast in a corner of its pad (the regime the pre-2024 flag, the liberating forces including the SNA and SFA the independence flag, the SDF a plain yellow field with a thin green border; no flag for Israel or ISIS). At a capture the old flag comes down and the new one goes up on the lights-out / burn-out cue; reduced motion swaps at once. Each pad also has a small name tab under its near corner, below the city tabs in the declutter.
 Each model has two levels of detail; total model weight ≤ 3 MB.
 
 ### 5.3 What happens in a step

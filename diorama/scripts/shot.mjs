@@ -129,7 +129,7 @@ try {
         }
         // Let shadows, AO and the dust settle for a moment.
         await page.waitForTimeout(1500);
-        // City tabs: centred over their pin anchor, and no visible tab overlapping another.
+        // City and base tabs: centred on their anchor, and no visible tab overlapping another.
         const tabs = await page.evaluate(() => {
             const out = { misaligned: [], overlaps: [], visible: 0, hidden: 0 };
             const rects = [];
@@ -141,7 +141,9 @@ try {
                 out.visible++;
                 const r = el.getBoundingClientRect();
                 const a = el.parentElement.getBoundingClientRect();
-                if (Math.abs((r.left + r.right) / 2 - a.left) > 1.5 || r.bottom > a.top + 0.5) out.misaligned.push(el.textContent);
+                // A city tab stands on its pin head; a base's tab hangs under its pad's corner (Flags.tsx).
+                const hangs = el.classList.contains('city-tab--base');
+                if (Math.abs((r.left + r.right) / 2 - a.left) > 1.5 || (hangs ? r.top < a.top - 0.5 : r.bottom > a.top + 0.5)) out.misaligned.push(el.textContent);
                 for (const [name, q] of rects) if (r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top) out.overlaps.push(`${el.textContent}/${name}`);
                 rects.push([el.textContent, r]);
             }

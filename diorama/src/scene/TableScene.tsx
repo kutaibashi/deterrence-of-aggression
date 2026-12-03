@@ -178,6 +178,7 @@ function Scene({ data, tier, assetTier, playback, onReady }: { data: Loaded; tie
                     freezeAt={playback.freezeAt ?? null}
                     warm={warm}
                     models={drawn}
+                    focus={focus}
                 />
             </Terrain>
             <CityPins basemap={basemap} field={assets.field} meta={meta} tier={tier} focus={focus} />
