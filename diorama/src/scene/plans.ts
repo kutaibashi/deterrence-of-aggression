@@ -176,3 +176,11 @@ export function haltOutside(pts: [number, number][], slots: PositionSlot[]): [nu
     }
     return pts;
 }
+
+/**
+ * What a position's paint was last written with, as one number (no per-frame string): the colour's 24-bit hex and
+ * the lamp light rounded to 0.001. Positions repaints a slot only when this changes.
+ */
+export function paintKey(hex: number, light: number): number {
+    return hex * 1001 + Math.round(Math.min(Math.max(light, 0), 1) * 1000);
+}

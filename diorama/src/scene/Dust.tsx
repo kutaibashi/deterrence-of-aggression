@@ -6,7 +6,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, type RefObject } from 'react';
 import { BufferAttribute, BufferGeometry, Color, DynamicDrawUsage, NormalBlending, Points, ShaderMaterial, type PerspectiveCamera } from 'three';
 import { unitPose, VEHICLE_SIZE, type ColumnPlan } from './Columns';
-import { DUST_LIFE_MS, dustPuffs, leaderSpeed, PUFF_MS } from './fleet';
+import { DUST_LIFE_MS, leaderSpeed, puffRange, PUFF_MS } from './fleet';
 import { groundHeight, type Ground } from './models';
 import { PALETTE } from './palette';
 import type { Tier } from './Room';
@@ -91,6 +91,9 @@ export function Dust({ columns, ground, tier, clock }: { columns: ColumnPlan[]; 
         [points],
     );
 
+    // Scratch reused every frame: the puff range and a unit's pose.
+    const scratch = useMemo(() => ({ range: { lo: 0, hi: -1 }, pose: { x: 0, z: 0, dx: 0, dz: 0 } }), []);
+
     useFrame(() => {
         const t = clock.current;
         const g = points.geometry;
@@ -98,29 +101,36 @@ export function Dust({ columns, ground, tier, clock }: { columns: ColumnPlan[]; 
         const age = g.attributes.aAge as BufferAttribute;
         const strength = g.attributes.aStrength as BufferAttribute;
         const seed = g.attributes.aSeed as BufferAttribute;
+        const { range, pose: p } = scratch;
         let n = 0;
-        columns.forEach((c, ci) => {
-            c.models.forEach((model, ui) => {
-                const half = VEHICLE_SIZE[model]?.[0] ?? 0.25;
-                for (const puff of dustPuffs(t, c.at, c.dur, every)) {
-                    if (n >= capacity) return;
-                    const p = unitPose(c, ui, puff.te);
-                    const s = hash(ci, ui, puff.te);
-                    const k = puff.age / DUST_LIFE_MS;
-                    const side = (hash(ui, puff.te, ci) - 0.5) * 0.25;
+        fill: for (let ci = 0; ci < columns.length; ci++) {
+            const c = columns[ci];
+            puffRange(t, c.at, c.dur, every, DUST_LIFE_MS, range);
+            for (let ui = 0; ui < c.models.length; ui++) {
+                const half = VEHICLE_SIZE[c.models[ui]]?.[0] ?? 0.25;
+                for (let slot = range.hi; slot >= range.lo; slot--) {
+                    if (n >= capacity) break fill;
+                    const te = slot * every;
+                    unitPose(c, ui, te, p);
+                    const s = hash(ci, ui, te);
+                    const k = (t - te) / DUST_LIFE_MS;
+                    const side = (hash(ui, te, ci) - 0.5) * 0.25;
                     const back = half + 0.05 + k * 0.25;
                     const x = p.x - p.dx * back - p.dz * side;
                     const z = p.z - p.dz * back + p.dx * side;
                     pos.setXYZ(n, x, groundHeight(ground, x, z) + 0.06 + k * 0.32, z);
                     age.setX(n, k);
-                    strength.setX(n, 0.35 + 0.65 * leaderSpeed(puff.te, c.at, c.dur));
+                    strength.setX(n, 0.35 + 0.65 * leaderSpeed(te, c.at, c.dur));
                     seed.setX(n, s);
                     n++;
                 }
-            });
-        });
+            }
+        }
         g.setDrawRange(0, n);
-        for (const a of [pos, age, strength, seed]) a.needsUpdate = true;
+        pos.needsUpdate = true;
+        age.needsUpdate = true;
+        strength.needsUpdate = true;
+        seed.needsUpdate = true;
         const m = points.material as ShaderMaterial;
         m.uniforms.uScale.value = gl.domElement.height / (2 * Math.tan((camera.fov * Math.PI) / 360));
     });

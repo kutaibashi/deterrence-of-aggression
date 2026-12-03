@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { along, columnModels, dustPuffs, leaderProgress, makePath, UNIT_SPACING, unitDistance } from './fleet';
+import { along, alongInto, columnModels, dustPuffs, leaderProgress, makePath, puffRange, UNIT_SPACING, unitDistance } from './fleet';
 
 describe('columnModels', () => {
     it('liberated columns: technical, BMP-1, rocket pickup; T-55 joins from day 8 (Hama)', () => {
@@ -57,5 +57,39 @@ describe('dustPuffs', () => {
         expect(dustPuffs(4400, 1200, 3000).length).toBeGreaterThan(0);
         expect(dustPuffs(7000, 1200, 3000)).toEqual([]);
         expect(dustPuffs(2000, 1200, 0)).toEqual([]);
+    });
+});
+
+describe('allocation-free forms (used every frame)', () => {
+    const path = makePath([
+        [0, 0],
+        [3, 0],
+        [3, 4],
+    ]);
+    it('alongInto writes the same pose as along into the object it is given, and returns it', () => {
+        const out = { x: 0, z: 0, dx: 0, dz: 0 };
+        for (const s of [-1.6, 0, 1.5, 3, 5, 8]) {
+            const r = alongInto(path, s, out);
+            expect(r).toBe(out);
+            expect({ ...out }).toEqual(along(path, s));
+        }
+    });
+    it('puffRange spans exactly the emission slots dustPuffs lists (te = n * every, newest first)', () => {
+        const range = { lo: 0, hi: -1 };
+        for (const [t, at, dur, every] of [
+            [1000, 1200, 3000, 90],
+            [2000, 1200, 3000, 90],
+            [2016, 1200, 3000, 270],
+            [4400, 1200, 3000, 90],
+            [7000, 1200, 3000, 90],
+            [2000, 1200, 0, 90],
+            [1300, 1250, 500, 90],
+        ]) {
+            expect(puffRange(t, at, dur, every, undefined, range)).toBe(range);
+            const want = dustPuffs(t, at, dur, every).map((p) => p.te);
+            const got: number[] = [];
+            for (let n = range.hi; n >= range.lo; n--) got.push(n * every);
+            expect(got).toEqual(want);
+        }
     });
 });

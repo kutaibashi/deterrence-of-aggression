@@ -17,6 +17,7 @@ import type { Position } from '../story/positions';
 import { invalidateShadows } from './Room';
 import { BURNT, factionTint, groundHeight, standMatrix, toFloat, useFleet, useModelParts, type Ground, type Part, type Role } from './models';
 import type { Faction } from './palette';
+import { paintKey } from './plans';
 
 export interface PositionSlot {
     id: string;
@@ -250,10 +251,12 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
     );
 
     const byId = useMemo(() => new Map(slots.map((s) => [s.id, s])), [slots]);
-    const state = useRef({ guards: '', painted: new Map<string, string>() });
+    // What was last drawn: each slot's paint key, and which guards stood (1 per guard), so nothing is rebuilt per frame.
+    const state = useRef({ standing: new Uint8Array(0), painted: new Map<string, number>() });
     const tint = useMemo(() => ({ a: new Color(), b: new Color() }), []);
+    const kinds = useMemo(() => [bases, airbases], [bases, airbases]);
     useEffect(() => {
-        state.current = { guards: '', painted: new Map() };
+        state.current = { standing: new Uint8Array(guards.length), painted: new Map() };
         invalidateShadows(3);
         // Read by scripts/shot.mjs-style checks: triangles in the draped position meshes.
         document.body.dataset.positionTris = String([...bases.layers, ...airbases.layers].reduce((n, l) => n + l.mesh.geometry.attributes.position.count / 3, 0));
@@ -261,8 +264,9 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
 
     useFrame(() => {
         const t = clock.current;
-        for (const { mine, layers } of [bases, airbases]) {
-            mine.forEach((slot, si) => {
+        for (const { mine, layers } of kinds) {
+            for (let si = 0; si < mine.length; si++) {
+                const slot = mine[si];
                 const changing = slot.before !== slot.after;
                 const k = changing ? Math.min(Math.max((t - slot.switchAt) / Math.max(slot.switchDur, 1), 0), 1) : 1;
                 const ease = k * k * (3 - 2 * k);
@@ -272,32 +276,34 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
                 tintOf(to, tint.b);
                 tint.a.lerp(tint.b, ease);
                 const light = (from?.lit ? 1 : 0) * (1 - ease) + (to?.lit ? 1 : 0) * ease;
-                const key = `${tint.a.getHexString()}${light.toFixed(3)}`;
+                const key = paintKey(tint.a.getHex(), light);
                 if (state.current.painted.get(slot.id) !== key) {
                     state.current.painted.set(slot.id, key);
                     paintSlot(layers, si, tint.a, light);
                 }
-            });
+            }
         }
         let n = 0;
-        let guardKey = '';
-        for (const g of guards) {
+        let changed = false;
+        const { standing: stood } = state.current;
+        const regime = factionTint('regime');
+        for (let gi = 0; gi < guards.length; gi++) {
+            const g = guards[gi];
             const slot = byId.get(g.id);
-            if (!slot) continue;
-            const standing = slot.before !== slot.after && t < slot.switchAt ? slot.before : slot.after;
-            if (!guarded(standing)) continue;
-            const regime = factionTint('regime');
+            const standing = slot ? (slot.before !== slot.after && t < slot.switchAt ? slot.before : slot.after) : null;
+            const up = slot && guarded(standing) ? 1 : 0;
+            if (stood[gi] !== up) {
+                stood[gi] = up;
+                changed = true;
+            }
+            if (!up) continue;
             tank.fleet.set(n, g.tank, regime);
             gun.fleet.set(n, g.gun, regime);
             n++;
-            guardKey += slot.id;
         }
         tank.fleet.commit(n);
         gun.fleet.commit(n);
-        if (guardKey !== state.current.guards) {
-            state.current.guards = guardKey;
-            invalidateShadows(2);
-        }
+        if (changed) invalidateShadows(2);
     });
 
     return (

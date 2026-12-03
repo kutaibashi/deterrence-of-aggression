@@ -59,8 +59,20 @@ export function makePath(pts: [number, number][]): Path2 {
     return { pts, cum, length: cum[cum.length - 1] };
 }
 
+export interface Pose2 {
+    x: number;
+    z: number;
+    dx: number;
+    dz: number;
+}
+
 /** Point and unit direction at distance `s`; before the start and past the end it runs on along the end segments. */
-export function along(path: Path2, s: number): { x: number; z: number; dx: number; dz: number } {
+export function along(path: Path2, s: number): Pose2 {
+    return alongInto(path, s, { x: 0, z: 0, dx: 0, dz: 0 });
+}
+
+/** along() written into `out` (no allocation, for per-frame loops); returns `out`. */
+export function alongInto(path: Path2, s: number, out: Pose2): Pose2 {
     const { pts, cum } = path;
     let i = 0;
     while (i < pts.length - 2 && s > cum[i + 1]) i++;
@@ -70,7 +82,11 @@ export function along(path: Path2, s: number): { x: number; z: number; dx: numbe
     const dx = (x1 - x0) / len;
     const dz = (z1 - z0) / len;
     const d = s - cum[i];
-    return { x: x0 + dx * d, z: z0 + dz * d, dx, dz };
+    out.x = x0 + dx * d;
+    out.z = z0 + dz * d;
+    out.dx = dx;
+    out.dz = dz;
+    return out;
 }
 
 /** Distance along the path of unit `i` when the leader has covered `progress` (0..1) of it. */
@@ -105,5 +121,19 @@ export function dustPuffs(t: number, at: number, dur: number, every = PUFF_MS, l
         if (te < at) break;
         out.push({ te, age: t - te });
     }
+    return out;
+}
+
+/**
+ * The same puffs as dustPuffs, as a range of grid slots written into `out`: puff n was raised at te = n * every, for
+ * n from out.hi down to out.lo (empty when lo > hi). No allocation, for the per-frame dust loop.
+ */
+export function puffRange(t: number, at: number, dur: number, every = PUFF_MS, life = DUST_LIFE_MS, out = { lo: 0, hi: -1 }): { lo: number; hi: number } {
+    out.lo = 0;
+    out.hi = -1;
+    if (dur <= 0) return out;
+    out.hi = Math.floor(Math.min(t, at + dur) / every);
+    // te >= at, and te > t - life (alive).
+    out.lo = Math.max(Math.ceil(at / every), Math.floor((t - life) / every) + 1);
     return out;
 }

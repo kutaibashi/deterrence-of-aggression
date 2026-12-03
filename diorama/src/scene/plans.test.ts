@@ -3,7 +3,7 @@ import type { GeoDay, GeoEvent, TerrainMeta } from '../data/types';
 import daysJson from '../../public/data/days.json';
 import controlJson from '../../public/data/control.json';
 import type { Action } from '../story/choreograph';
-import { displayedKey, impactCues, jetPlans, positionSlots, STEP_END_MS, stepStartClock } from './plans';
+import { displayedKey, impactCues, jetPlans, paintKey, positionSlots, STEP_END_MS, stepStartClock } from './plans';
 
 const meta: TerrainMeta = { bbox: [34, 31, 43, 38], minM: -2190, maxM: 3573 };
 const days = daysJson as unknown as GeoDay[];
@@ -54,5 +54,17 @@ describe('positionSlots', () => {
         const s = slotsAt(0);
         for (let i = 0; i < s.length; i++)
             for (let j = i + 1; j < s.length; j++) expect(Math.hypot(s[i].x - s[j].x, s[i].z - s[j].z)).toBeGreaterThan(1.8);
+    });
+});
+
+describe('paintKey', () => {
+    it('is a number that changes with the 8-bit colour or the lamp light to 0.001, and only then', () => {
+        expect(typeof paintKey(0xa23313, 1)).toBe('number');
+        expect(paintKey(0xa23313, 0.5)).toBe(paintKey(0xa23313, 0.5004));
+        expect(paintKey(0xa23313, 0.5)).not.toBe(paintKey(0xa23313, 0.501));
+        expect(paintKey(0xa23313, 1)).not.toBe(paintKey(0xa23314, 1));
+        expect(paintKey(0xffffff, 1)).not.toBe(paintKey(0, 1));
+        // No two (colour, light) pairs share a key: light 1 of one colour is not light 0 of the next.
+        expect(paintKey(0x000001, 0)).not.toBe(paintKey(0x000000, 1));
     });
 });
