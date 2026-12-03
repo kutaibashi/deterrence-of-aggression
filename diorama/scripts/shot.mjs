@@ -111,12 +111,32 @@ try {
         }
         // Let shadows, AO and the dust settle for a moment.
         await page.waitForTimeout(1500);
+        // City tabs: centred over their pin anchor, and no visible tab overlapping another.
+        const tabs = await page.evaluate(() => {
+            const out = { misaligned: [], overlaps: [], visible: 0, hidden: 0 };
+            const rects = [];
+            for (const el of document.querySelectorAll('.city-tab')) {
+                if (getComputedStyle(el).visibility === 'hidden') {
+                    out.hidden++;
+                    continue;
+                }
+                out.visible++;
+                const r = el.getBoundingClientRect();
+                const a = el.parentElement.getBoundingClientRect();
+                if (Math.abs((r.left + r.right) / 2 - a.left) > 1.5 || r.bottom > a.top + 0.5) out.misaligned.push(el.textContent);
+                for (const [name, q] of rects) if (r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top) out.overlaps.push(`${el.textContent}/${name}`);
+                rects.push([el.textContent, r]);
+            }
+            return out;
+        });
+        if (tabs.misaligned.length) errors.push(`city tabs not centred on their pins: ${tabs.misaligned.join(', ')}`);
+        if (tabs.overlaps.length) errors.push(`city tabs overlap: ${tabs.overlaps.join(', ')}`);
         const renderer = await page.evaluate(() => document.body.dataset.renderer || 'unknown');
         const file = join(outDir, `${shot.name}.png`);
         const png = await page.screenshot({ path: file });
         const b = brightness(png);
         const black = b.lit < 0.08;
-        console.log(`${shot.name}: ${file}  lit ${(b.lit * 100).toFixed(1)}%  mean ${b.mean.toFixed(1)}  renderer ${renderer}`);
+        console.log(`${shot.name}: ${file}  lit ${(b.lit * 100).toFixed(1)}%  mean ${b.mean.toFixed(1)}  tabs ${tabs.visible} shown / ${tabs.hidden} decluttered  renderer ${renderer}`);
         if (black) errors.push(`canvas looks black (${(b.lit * 100).toFixed(1)}% lit pixels)`);
         for (const e of errors) problems.push(`${shot.name}: ${e}`);
         await context.close();

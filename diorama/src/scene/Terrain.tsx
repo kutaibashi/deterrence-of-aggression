@@ -2,7 +2,8 @@
 // heightmap at x7, its cut edges showing the plaster section, with brass pins and printed name tabs on the cities.
 
 import { Html } from '@react-three/drei';
-import { useEffect, useMemo } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { useEffect, useMemo, useRef } from 'react';
 import {
     BufferAttribute,
     BufferGeometry,
@@ -181,22 +182,54 @@ export function Terrain({ field, meta, baseTexture, regionTexture, normalTexture
 }
 
 const PIN_HEIGHT = 2.6;
+/** Below this width (CSS px) only rank 1-2 cities get a pin, as on the low tier. */
+const NARROW = 600;
+
+/**
+ * Hides any tab that overlaps a tab already placed, placing by rank (capitals first), so no name ever sits hidden
+ * under another. Runs every few frames, so it follows camera moves.
+ */
+function useTabDeclutter(tabs: React.RefObject<(HTMLSpanElement | null)[]>, ranks: number[]) {
+    const frame = useRef(0);
+    useFrame(() => {
+        if (frame.current++ % 10 !== 0) return;
+        const els = tabs.current;
+        const order = ranks.map((r, i) => [r, i] as const).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+        const placed: DOMRect[] = [];
+        for (const [, i] of order) {
+            const el = els[i];
+            if (!el) continue;
+            el.style.visibility = 'visible';
+            const r = el.getBoundingClientRect();
+            const pad = 2;
+            const hit = placed.some((p) => r.left < p.right + pad && r.right > p.left - pad && r.top < p.bottom + pad && r.bottom > p.top - pad);
+            if (hit) el.style.visibility = 'hidden';
+            else placed.push(r);
+        }
+    });
+}
 
 export function CityPins({ basemap, field, meta, tier }: { basemap: Basemap; field: HeightField; meta: TerrainMeta; tier: Tier }) {
+    const narrow = useThree((s) => s.size.width < NARROW);
+    const maxRank = tier === 'high' && !narrow ? 3 : 2;
     const pins = useMemo(
         () =>
             basemap.cities
-                .filter((c) => tier === 'high' || c.rank <= 2)
+                .filter((c) => c.rank <= maxRank)
                 .map((c) => {
                     const [x, z] = toWorld(c.lon, c.lat, meta);
                     return { ...c, x, z, y: heightAt(x, z, field, meta) };
                 }),
-        [basemap, field, meta, tier],
+        [basemap, field, meta, maxRank],
     );
+    const tabs = useRef<(HTMLSpanElement | null)[]>([]);
+    const ranks = useMemo(() => pins.map((p) => p.rank), [pins]);
+    useTabDeclutter(tabs, ranks);
     return (
         <group>
-            {pins.map((p) => {
+            {pins.map((p, i) => {
                 const h = PIN_HEIGHT * (p.rank === 1 ? 1.25 : p.rank === 2 ? 1 : 0.8);
+                const head = p.rank === 1 ? 0.42 : 0.32;
                 return (
                     <group key={p.nameAr} position={[p.x, p.y, p.z]}>
                         <mesh position={[0, h / 2, 0]} castShadow>
@@ -204,11 +237,19 @@ export function CityPins({ basemap, field, meta, tier }: { basemap: Basemap; fie
                             <meshStandardMaterial color={PALETTE.brass} metalness={1} roughness={0.35} />
                         </mesh>
                         <mesh position={[0, h, 0]} castShadow>
-                            <sphereGeometry args={[p.rank === 1 ? 0.42 : 0.32, 20, 14]} />
+                            <sphereGeometry args={[head, 20, 14]} />
                             <meshStandardMaterial color={PALETTE.brass} metalness={1} roughness={0.28} />
                         </mesh>
-                        <Html position={[0, h + 0.5, 0]} center zIndexRange={[10, 0]} className="city-tab-anchor">
-                            <span className={`city-tab city-tab--r${p.rank}`} lang="ar" dir="rtl">
+                        {/* The anchor is the top of the pin head; the tab's bottom centre sits on it (see .city-tab). */}
+                        <Html position={[0, h + head, 0]} zIndexRange={[10, 0]} className="city-tab-anchor">
+                            <span
+                                ref={(el) => {
+                                    tabs.current[i] = el;
+                                }}
+                                className={`city-tab city-tab--r${p.rank}`}
+                                lang="ar"
+                                dir="rtl"
+                            >
                                 {p.nameAr}
                             </span>
                         </Html>

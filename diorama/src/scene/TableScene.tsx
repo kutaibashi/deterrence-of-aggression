@@ -7,40 +7,59 @@ import { Suspense, useLayoutEffect, useMemo, useRef } from 'react';
 import { AgXToneMapping, PerspectiveCamera, Vector3 } from 'three';
 import type { Loaded } from '../data/load';
 import { heightAt, toWorld, WORLD_WIDTH } from '../geo/world';
-import { Room, type Tier } from './Room';
+import type { Basemap, TerrainMeta } from '../data/types';
+import { fitView, type Vec3 } from './framing';
+import { Room, tableRailCorners, type BoardSize, type Tier } from './Room';
 import { BLOCK_BASE, boardDepth, CityPins, Terrain, useTerrainAssets } from './Terrain';
 
 /** Centre of Syria on the table, where the lamp points and the camera looks. */
 const FOCUS_LONLAT: [number, number] = [38.6, 34.9];
 
-function CameraRig({ focus }: { focus: Vector3 }) {
+function CameraRig({ board, meta, basemap }: { board: BoardSize; meta: TerrainMeta; basemap: Basemap }) {
+    // Syria's own outline (every 4th vertex) frames the phone view, so the coast is never cropped.
+    const syria = useMemo(
+        () =>
+            basemap.outline
+                .flat(2)
+                .filter((_, i) => i % 4 === 0)
+                .map(([lon, lat]) => {
+                    const [x, z] = toWorld(lon, lat, meta);
+                    return [x, 0.5, z] as Vec3;
+                }),
+        [basemap, meta],
+    );
     const camera = useThree((s) => s.camera) as PerspectiveCamera;
     const size = useThree((s) => s.size);
     useLayoutEffect(() => {
         const aspect = size.width / size.height;
+        let points: Vec3[];
+        let dir: Vec3;
         if (aspect >= 1) {
-            // Desktop: from the south, a little east, looking down at about 52 degrees; the whole block and the
-            // table's front rail in frame, Syria the largest thing in it.
+            // Desktop: from the south, a little east, looking down at about 46 degrees; the whole table, brass rail
+            // included, in frame.
             camera.fov = 30;
-            const d = 300 / Math.min(aspect, 1.9);
-            camera.position.set(focus.x + 10, focus.y + d * 0.79, focus.z + d * 0.62);
+            points = tableRailCorners(board);
+            dir = [0.1, 0.72, 0.69];
         } else {
-            // Phone: from the south-west so the country's long SW-NE axis runs up the screen, steeper and wider.
+            // Phone: from the south-west so the country's long SW-NE axis runs up the screen; Syria and its coast
+            // in frame, the table edges may fall outside.
             camera.fov = 40;
-            const d = 225;
-            const aim = focus.clone().add(new Vector3(-7, 0, 2));
-            camera.position.set(aim.x - d * 0.34, aim.y + d * 0.84, aim.z + d * 0.42);
-            camera.lookAt(aim);
-            camera.near = 1;
-            camera.far = 900;
-            camera.updateProjectionMatrix();
-            return;
+            points = syria;
+            dir = [-0.36, 0.84, 0.4];
         }
+        const lo = points.reduce((a, p) => a.map((v, i) => Math.min(v, p[i])) as Vec3);
+        const hi = points.reduce((a, p) => a.map((v, i) => Math.max(v, p[i])) as Vec3);
+        const target: Vec3 = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2];
+        const { target: aim, distance: d } = fitView(points, target, dir, camera.fov, aspect, aspect >= 1 ? 0.96 : 0.9);
+        target[0] = aim[0];
+        target[2] = aim[2];
+        const len = Math.hypot(...dir);
+        camera.position.set(target[0] + (dir[0] / len) * d, target[1] + (dir[1] / len) * d, target[2] + (dir[2] / len) * d);
         camera.near = 1;
         camera.far = 900;
-        camera.lookAt(focus);
+        camera.lookAt(...target);
         camera.updateProjectionMatrix();
-    }, [camera, size, focus]);
+    }, [camera, size, board, meta, syria]);
     return null;
 }
 
@@ -84,7 +103,7 @@ function Scene({ data, tier }: { data: Loaded; tier: Tier }) {
     const reducedMotion = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
     return (
         <>
-            <CameraRig focus={focus} />
+            <CameraRig board={board} meta={meta} basemap={basemap} />
             <Room board={board} tier={tier} focus={focusArr} reducedMotion={reducedMotion} />
             <Terrain field={assets.field} meta={meta} baseTexture={assets.baseTexture} regionTexture={assets.regionTexture} normalTexture={assets.normalTexture} tier={tier} />
             <CityPins basemap={basemap} field={assets.field} meta={meta} tier={tier} />

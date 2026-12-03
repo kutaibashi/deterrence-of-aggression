@@ -1,13 +1,16 @@
 // The piece's colours (spec 5.4). Faction colours are validated with the dataviz palette validator against the
 // sand mid-tone; the record of that run is in palette.test.ts. Change one and re-run the validator.
 
-/** Faction washes. sdf and idf are also drawn hatched. idf is a dark plum-slate: the validator's chroma floor rules out a true grey. */
+/**
+ * Faction washes. sdf and idf are also drawn hatched. idf is the spec's dark neutral grey (OKLab L 0.39), always
+ * hatched; it is the documented exception to the validator's chroma floor (see palette.test.ts).
+ */
 export const FACTIONS = {
-    liberated: '#658642',
-    regime: '#a62f04',
-    sdf: '#c5901f',
-    sfa: '#4d84c2',
-    idf: '#734f8e',
+    liberated: '#568749',
+    regime: '#a23313',
+    sdf: '#c5960f',
+    sfa: '#4c91c1',
+    idf: '#454545',
 } as const;
 
 export type Faction = keyof typeof FACTIONS;
@@ -29,7 +32,7 @@ export const PALETTE = {
     brass: '#b08d57',
     parchment: '#e9dfc4',
     /** Unpainted neighbours. */
-    plaster: '#aaa59b',
+    plaster: '#8d8a84',
     /** The sea: dark resin. */
     resin: '#14262b',
     /** River and lake resin, glossy. */

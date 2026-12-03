@@ -16,6 +16,7 @@ import {
     SpotLight,
     SRGBColorSpace,
     type Texture,
+    type WebGLRenderer,
 } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { PALETTE } from './palette';
@@ -31,24 +32,78 @@ export interface BoardSize {
 }
 
 const PLINTH = 0.5;
-const MARGIN_X = 22;
-const MARGIN_Z = 18;
+const MARGIN_X = 14;
+const MARGIN_Z = 9;
 const TABLE_THICK = 3.2;
 const RAIL_R = 0.42;
 
-const woodUrl = (k: string) => `./textures/wood_table_001_${k}_1k.jpg`;
+/** Poly Haven black_walnut_veneer_02 (CC0), 1k. */
+/** The outer corners of the table's brass rail (top of the rail), for camera framing. */
+export function tableRailCorners(board: BoardSize): [number, number, number][] {
+    const hx = board.width / 2 + MARGIN_X;
+    const hz = board.depth / 2 + MARGIN_Z;
+    const y = board.base - PLINTH + RAIL_R * 1.6;
+    return [
+        [-hx, y, -hz],
+        [hx, y, -hz],
+        [hx, y, hz],
+        [-hx, y, hz],
+    ];
+}
 
-function useWood(repeatX: number, repeatY: number) {
-    const [map, roughnessMap, normalMap] = useTexture([woodUrl('diff'), woodUrl('rough'), woodUrl('nor_gl')]) as Texture[];
-    useMemo(() => {
-        for (const t of [map, roughnessMap, normalMap]) {
-            t.wrapS = t.wrapT = RepeatWrapping;
-            t.repeat.set(repeatX, repeatY);
-            t.anisotropy = 8;
+// Shadows are baked: the scene is static, so the shadow map renders only when something asks for it.
+let shadowRenderer: WebGLRenderer | null = null;
+let shadowFrames = 0;
+
+/** Ask for the shadow map to be re-rendered (call when a shadow caster moves, appears or disappears). */
+export function invalidateShadows(frames = 2) {
+    shadowFrames = Math.max(shadowFrames, frames);
+    if (shadowRenderer) shadowRenderer.shadowMap.needsUpdate = true;
+}
+
+/** Turns off per-frame shadow rendering and re-renders the shadow map on mount, resize and tier change. */
+function ShadowBaker({ tier }: { tier: Tier }) {
+    const gl = useThree((s) => s.gl);
+    const size = useThree((s) => s.size);
+    useEffect(() => {
+        gl.shadowMap.autoUpdate = false;
+        shadowRenderer = gl;
+        return () => {
+            if (shadowRenderer === gl) shadowRenderer = null;
+        };
+    }, [gl]);
+    useEffect(() => invalidateShadows(3), [size.width, size.height, tier]);
+    useFrame(() => {
+        if (shadowFrames > 0) {
+            gl.shadowMap.needsUpdate = true;
+            shadowFrames--;
         }
+    });
+    return null;
+}
+
+const woodUrl = (k: string) => `./textures/black_walnut_veneer_02_${k}_1k.jpg`;
+
+/**
+ * The walnut maps with their own repeat. useTexture caches by URL, so each use gets clones: setting repeat on the
+ * shared textures would let the last caller's repeat win everywhere.
+ */
+function useWood(repeatX: number, repeatY: number) {
+    const shared = useTexture([woodUrl('diff'), woodUrl('rough'), woodUrl('nor_gl')]) as Texture[];
+    const maps = useMemo(() => {
+        const [map, roughnessMap, normalMap] = shared.map((t) => {
+            const c = t.clone();
+            c.wrapS = c.wrapT = RepeatWrapping;
+            c.repeat.set(repeatX, repeatY);
+            c.anisotropy = 8;
+            c.needsUpdate = true;
+            return c;
+        });
         map.colorSpace = SRGBColorSpace;
-    }, [map, roughnessMap, normalMap, repeatX, repeatY]);
-    return { map, roughnessMap, normalMap };
+        return { map, roughnessMap, normalMap };
+    }, [shared, repeatX, repeatY]);
+    useEffect(() => () => Object.values(maps).forEach((t) => t.dispose()), [maps]);
+    return maps;
 }
 
 function Table({ board }: { board: BoardSize }) {
@@ -81,12 +136,12 @@ function Table({ board }: { board: BoardSize }) {
             {/* Table top, the wood darkened and oiled. */}
             <mesh position={[0, top - TABLE_THICK / 2, 0]} receiveShadow castShadow>
                 <boxGeometry args={[w, TABLE_THICK, d]} />
-                <meshStandardMaterial attach="material-0" {...edgeWood} color="#6b4a33" roughness={0.6} />
-                <meshStandardMaterial attach="material-1" {...edgeWood} color="#6b4a33" roughness={0.6} />
-                <meshStandardMaterial attach="material-2" {...wood} color="#7a5a42" roughness={0.55} />
-                <meshStandardMaterial attach="material-3" {...wood} color="#7a5a42" />
-                <meshStandardMaterial attach="material-4" {...edgeWood} color="#6b4a33" roughness={0.6} />
-                <meshStandardMaterial attach="material-5" {...edgeWood} color="#6b4a33" roughness={0.6} />
+                <meshStandardMaterial attach="material-0" {...edgeWood} color="#9c8f84" roughness={0.75} />
+                <meshStandardMaterial attach="material-1" {...edgeWood} color="#9c8f84" roughness={0.75} />
+                <meshStandardMaterial attach="material-2" {...wood} color="#a89a8c" roughness={0.7} />
+                <meshStandardMaterial attach="material-3" {...wood} color="#a89a8c" />
+                <meshStandardMaterial attach="material-4" {...edgeWood} color="#9c8f84" roughness={0.75} />
+                <meshStandardMaterial attach="material-5" {...edgeWood} color="#9c8f84" roughness={0.75} />
             </mesh>
             {/* Brass rail along the table edge. */}
             <mesh position={[0, rails.y, rails.hz]} rotation={[0, 0, Math.PI / 2]} castShadow>
@@ -114,7 +169,7 @@ function Table({ board }: { board: BoardSize }) {
             {/* The plinth the relief block stands on: dark stained wood. */}
             <mesh position={[0, board.base - PLINTH / 2, 0]} castShadow receiveShadow>
                 <boxGeometry args={[board.width + 1.6, PLINTH, board.depth + 1.6]} />
-                <meshStandardMaterial {...edgeWood} color="#3a271b" roughness={0.5} />
+                <meshStandardMaterial {...edgeWood} color="#5a4a40" roughness={0.6} />
             </mesh>
             {/* Brass plate on the plinth's front edge (UI may write on it later). */}
             <mesh position={[0, board.base - PLINTH / 2, board.depth / 2 + 0.81]}>
@@ -248,7 +303,7 @@ export function Room({ board, tier, focus, reducedMotion = false }: RoomProps) {
     const dpr = useThree((s) => s.viewport.dpr);
     useEffect(() => {
         // Aim a little north-east of the focus so the pool sits on Syria and the plaster foreground falls off.
-        target.position.set(focus[0] + 6, focus[1], focus[2] - 6);
+        target.position.set(focus[0] + 1, focus[1], focus[2] + 1);
         target.updateMatrixWorld();
         if (spot.current) spot.current.target = target;
     }, [focus, target]);
@@ -264,11 +319,11 @@ export function Room({ board, tier, focus, reducedMotion = false }: RoomProps) {
                 ref={spot}
                 position={lamp}
                 color="#ffd6a3"
-                intensity={5}
+                intensity={5.5}
                 decay={0}
                 distance={0}
-                angle={0.42}
-                penumbra={0.75}
+                angle={0.36}
+                penumbra={0.8}
                 castShadow
                 shadow-mapSize-width={shadowSize}
                 shadow-mapSize-height={shadowSize}
@@ -282,6 +337,7 @@ export function Room({ board, tier, focus, reducedMotion = false }: RoomProps) {
             {/* Cool rim from behind the table. */}
             <directionalLight position={[focus[0] + 30, 40, focus[2] - 120]} color="#8fb0d8" intensity={0.55} />
             <Table board={board} />
+            <ShadowBaker tier={tier} />
             <Walls board={board} />
             {!reducedMotion && <Dust count={tier === 'high' ? 700 : 230} lamp={lamp} aim={focus} dpr={dpr} />}
         </>

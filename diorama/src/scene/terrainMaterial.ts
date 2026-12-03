@@ -116,24 +116,30 @@ float fbm(vec2 p) {
     float jazira = smoothstep(36.15, 36.9, lat + (n1 - 0.5) * 0.4) * smoothstep(38.6, 40.0, lon);
     float wet = clamp(max(west, jazira * 0.75), 0.0, 1.0);
 
-    vec3 ground = mix(uSand, uSandLight, smoothstep(0.3, 0.8, n1) * (1.0 - wet) * 0.45);
-    ground = mix(ground, uKhaki, smoothstep(0.45, 0.85, n2) * 0.18);
-    float scrub = wet * smoothstep(0.25, 0.65, n2 + wet * 0.3) * (1.0 - smoothstep(0.3, 0.55, slope));
-    ground = mix(ground, mix(uScrub, uOlive, n2), scrub * 0.85);
-    float rock = max(smoothstep(0.22, 0.5, slope + (n2 - 0.5) * 0.15), smoothstep(1300.0, 2300.0, h + n1 * 300.0));
-    ground = mix(ground, uRock * (0.85 + 0.3 * n2), rock * 0.8);
-    // Fine brush grain, and a dry-brushed lighter coat on the high ground, as a model painter would.
-    float grain = vnoise(np * 14.0) - 0.5;
-    ground *= 1.0 + grain * 0.07;
-    ground = mix(ground, uSandLight, smoothstep(500.0, 1400.0, h) * (1.0 - rock) * 0.35);
-    // Valleys hold a little darker, wetter paint.
-    ground *= 0.92 + 0.12 * smoothstep(0.0, 900.0, h);
+    // The paint follows the land, not a noise field: noise only roughens the edges between coats.
+    // Flat open desert takes the pale sand coat; gentle slopes and low ground stay the sand mid-tone.
+    float flatness = 1.0 - smoothstep(0.02, 0.12, slope);
+    float lowland = 1.0 - smoothstep(250.0, 700.0, h);
+    float desert = (1.0 - wet) * flatness * smoothstep(300.0, 600.0, h + (n2 - 0.5) * 120.0) * (1.0 - smoothstep(900.0, 1300.0, h));
+    vec3 ground = mix(uSand, uSandLight, desert * 0.4);
+    // Scrub on wet, gentle ground; thinning with height.
+    float scrub = wet * (1.0 - smoothstep(0.25, 0.45, slope + (n2 - 0.5) * 0.1)) * (1.0 - smoothstep(900.0, 1600.0, h)) * smoothstep(0.35, 0.6, wet + (n2 - 0.5) * 0.25);
+    ground = mix(ground, mix(uScrub, uOlive, smoothstep(0.0, 600.0, h)), scrub * 0.8);
+    // Rock on steep and high ground.
+    float rock = max(smoothstep(0.2, 0.45, slope + (n2 - 0.5) * 0.06), smoothstep(1400.0, 2300.0, h));
+    ground = mix(ground, uRock, rock * 0.75);
+    // Dry-brushed lighter coat on ridges and high ground, as a model painter would; fine brush grain.
+    ground = mix(ground, uSandLight, smoothstep(600.0, 1500.0, h) * (1.0 - rock) * 0.3);
+    ground *= 1.0 + (vnoise(np * 14.0) - 0.5) * 0.04;
+    // Valleys and the river plains hold slightly darker, wetter paint.
+    ground *= 0.94 + 0.06 * (1.0 - lowland);
+    ground = mix(ground, uKhaki, lowland * wet * 0.15);
 
     // The painted furniture (borders, roads, river) is darker or more saturated than the ground coat: keep it.
     float furniture = clamp(distance(base.rgb, uSand) * 3.0, 0.0, 1.0);
     vec3 painted = mix(ground, base.rgb, furniture);
 
-    vec3 plaster = base.rgb * (0.94 + 0.08 * n2);
+    vec3 plaster = base.rgb * (0.97 + 0.04 * n2);
     vec3 col = mix(plaster, painted, syria * (1.0 - sea));
     col = mix(col, base.rgb, max(sea, tGloss));
     if (uHasWash > 0.5) {
