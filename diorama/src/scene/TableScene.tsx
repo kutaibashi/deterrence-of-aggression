@@ -15,6 +15,7 @@ import type { ModelName } from './fleet';
 import { preloadModels } from './models';
 import { Room, type Tier } from './Room';
 import { TabLayer, TabPlacer } from './TabLayer';
+export { preloadWood } from './Room';
 import { BLOCK_BASE, boardDepth, CityPins, Terrain, useTerrainAssets } from './Terrain';
 import { useTierDowngrade } from './tier';
 import { useWashPainter } from './Wash';
