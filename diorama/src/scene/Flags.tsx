@@ -73,9 +73,9 @@ const PAD_CORNERS: Record<PositionSlot['kind'], [number, number][]> = {
     ],
 };
 const pick = (s: PositionSlot, list: [number, number][], better: (z: number, best: number) => boolean): [number, number] => {
-    let best: [number, number] = toFrame(s.x, s.z, s.yaw, ...list[0]);
+    let best: [number, number] = toFrame(s.x, s.z, s.yaw, list[0][0] * s.scale, list[0][1] * s.scale);
     for (const [lx, lz] of list.slice(1)) {
-        const w = toFrame(s.x, s.z, s.yaw, lx, lz);
+        const w = toFrame(s.x, s.z, s.yaw, lx * s.scale, lz * s.scale);
         if (better(w[1], best[1])) best = w;
     }
     return best;

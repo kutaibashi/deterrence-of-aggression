@@ -40,6 +40,11 @@ export interface PositionSlot {
     switchDur: number;
     /** Turn of the pad about +Y (radians): its local +Z points at (sin yaw, cos yaw). */
     yaw: number;
+    /**
+     * Size the pad is drawn at (1 as built): smaller only where its holder's ground has no room for it at full size
+     * (layout.fitPad). Scales the pad and everything placed in its frame (gate sentries, flag, name tab, leftovers).
+     */
+    scale: number;
     /** Where its T-72 and gun stand and face while it is guarded (planned in plans.ts); null when it has none. */
     guard: Guard | null;
     /** The regime's vehicles and guns left there after it fell (collapse.abandonedAt), in the pad's frame. */
@@ -139,13 +144,14 @@ function buildLayers(parts: Part[], slots: PositionSlot[], ground: Ground): Laye
         const ranges: Layer['ranges'] = [];
         slots.forEach((slot, si) => {
             const yaw = slot.yaw;
+            const k = slot.scale;
             const c = Math.cos(yaw);
             const s = Math.sin(yaw);
             const o = si * per * 3;
             for (let i = 0; i < per; i++) {
-                const lx = p0.array[i * 3];
-                const ly = p0.array[i * 3 + 1];
-                const lz = p0.array[i * 3 + 2];
+                const lx = p0.array[i * 3] * k;
+                const ly = p0.array[i * 3 + 1] * k;
+                const lz = p0.array[i * 3 + 2] * k;
                 const wx = slot.x + lx * c + lz * s;
                 const wz = slot.z - lx * s + lz * c;
                 pos[o + i * 3] = wx;
@@ -203,7 +209,7 @@ function paintSlot(layers: Layer[], si: number, tint: Color, light: number) {
 const at = (p: { x: number; z: number }) => `${p.x.toFixed(3)},${p.z.toFixed(3)}`;
 const standSig = (p: { x: number; z: number; dx: number; dz: number }) => `${at(p)}>${p.dx.toFixed(3)},${p.dz.toFixed(3)}`;
 /** Where each pad stands and which way it is turned: the draped meshes depend only on this. */
-const padSignature = (slots: PositionSlot[]) => slots.map((s) => `${s.id}@${at(s)}~${s.yaw.toFixed(4)}`).join('|');
+const padSignature = (slots: PositionSlot[]) => slots.map((s) => `${s.id}@${at(s)}~${s.yaw.toFixed(4)}x${s.scale}`).join('|');
 /** Where each guard stands and faces: the guard matrices depend only on this. */
 const guardSignature = (slots: PositionSlot[]) => slots.map((s) => (s.guard ? `${s.id}:${standSig(s.guard.tank)}|${standSig(s.guard.gun)}` : '')).join('|');
 
@@ -338,7 +344,7 @@ export function Positions({ slots, leftovers = [], ground, lod, clock }: { slots
         () =>
             slotsRef.current.flatMap((slot) =>
                 gateStands(slot.kind).map((g) => {
-                    const [x, z] = toFrame(slot.x, slot.z, slot.yaw, g.x, g.z);
+                    const [x, z] = toFrame(slot.x, slot.z, slot.yaw, g.x * slot.scale, g.z * slot.scale);
                     const c = Math.cos(slot.yaw);
                     const s = Math.sin(slot.yaw);
                     return { id: slot.id, m: standMatrix(ground, x, z, g.dx * c + g.dz * s, -g.dx * s + g.dz * c, new Matrix4(), { reach: 0.05 }) };
@@ -350,16 +356,16 @@ export function Positions({ slots, leftovers = [], ground, lod, clock }: { slots
     // Equipment left behind, askew where it was abandoned; it depends only on the pads and the pieces.
     // Cities where equipment was abandoned (Aleppo) carry theirs around the city, with no pad (yaw 0).
     const leftSig =
-        slots.map((s) => (s.abandoned.length ? `${s.id}@${at(s)}~${s.yaw.toFixed(4)}:${s.abandoned.length}/${s.switchAt}` : '')).join('|') +
+        slots.map((s) => (s.abandoned.length ? `${s.id}@${at(s)}~${s.yaw.toFixed(4)}x${s.scale}:${s.abandoned.length}/${s.switchAt}` : '')).join('|') +
         '#' +
         leftovers.map((t) => `${t.id}@${at(t)}:${t.pieces.length}/${t.switchAt}:${t.pieces.map((p) => +p.fromSwitch).join('')}`).join('|');
     const leftoversRef = useRef(leftovers);
     leftoversRef.current = leftovers;
     const left = useMemo(
         () =>
-            [...slotsRef.current, ...leftoversRef.current.map((t) => ({ ...t, yaw: 0, abandoned: t.pieces }))].flatMap((slot) =>
+            [...slotsRef.current, ...leftoversRef.current.map((t) => ({ ...t, yaw: 0, scale: 1, abandoned: t.pieces }))].flatMap((slot) =>
                 slot.abandoned.map((p) => {
-                    const [x, z] = toFrame(slot.x, slot.z, slot.yaw, p.x, p.z);
+                    const [x, z] = toFrame(slot.x, slot.z, slot.yaw, p.x * slot.scale, p.z * slot.scale);
                     const h = slot.yaw + p.heading;
                     return { kind: p.kind, fromSwitch: p.fromSwitch, switchAt: slot.switchAt, m: standMatrix(ground, x, z, Math.sin(h), Math.cos(h), new Matrix4(), { reach: p.kind === 'tank' ? 0.38 : 0.3 }) };
                 }),

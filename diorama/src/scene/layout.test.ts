@@ -8,7 +8,7 @@ import controlJson from '../../public/data/control.json';
 import terrainJson from '../../public/terrain/terrain.json';
 import { fromWorld, toWorld } from '../geo/world';
 import { snapshotHolder } from '../story/positions';
-import { guarded, PAD, UNIT, type Rect, type Stand } from './layout';
+import { fitPad, guarded, PAD_SCALES, padInside, padRect, UNIT, type Rect, type Stand } from './layout';
 import { positionSlots } from './plans';
 import type { PositionSlot } from './Positions';
 
@@ -137,7 +137,7 @@ function overlaps(a: Pt[], b: Pt[], eps = 1e-6): boolean {
 
 /** Everything a position puts on the ground: its pad, and its tank and gun when guarded. */
 function shapes(s: PositionSlot): { what: string; quad: Pt[] }[] {
-    const out = [{ what: 'pad', quad: corners(PAD[s.kind], s.x, s.z, s.yaw) }];
+    const out = [{ what: 'pad', quad: corners(padRect(s.kind, s.scale), s.x, s.z, s.yaw) }];
     if (s.guard)
         for (const [what, u] of Object.entries(s.guard) as ['tank' | 'gun', Stand][]) out.push({ what, quad: corners(UNIT[what], u.x, u.z, Math.atan2(u.dx, u.dz)) });
     return out;
@@ -173,5 +173,83 @@ describe('footprints', () => {
                 worst = Math.max(worst, Math.hypot(s.x - x, s.z - z));
             }
         expect(worst).toBeLessThanOrEqual(MAX_SHIFT);
+    });
+});
+
+// ---------- pads on their own ground ----------
+
+/** Points around a quad's edges (corners included), `n` per side. */
+function rim(q: Pt[], n = 6): Pt[] {
+    const out: Pt[] = [];
+    for (let i = 0; i < q.length; i++) {
+        const [x1, z1] = q[i];
+        const [x2, z2] = q[(i + 1) % q.length];
+        for (let k = 0; k < n; k++) out.push([x1 + ((x2 - x1) * k) / n, z1 + ((z2 - z1) * k) / n]);
+    }
+    return out;
+}
+
+describe('fitting a pad on its own ground', () => {
+    const west = (x: number) => x < 0;
+    it('padInside sees a pad astride a line and one clear of it', () => {
+        expect(padInside('base', -0.3, 0, 0, (x) => west(x))).toBe(false);
+        expect(padInside('base', -0.9, 0, 0, (x) => west(x))).toBe(true);
+        // Turned a quarter, the base is 1.29 wide across x.
+        expect(padInside('base', -0.7, 0, Math.PI / 2, (x) => west(x))).toBe(true);
+        expect(padInside('airport', -0.7, 0, Math.PI / 2, (x) => west(x))).toBe(false);
+    });
+
+    it('fitPad leaves a pad that already fits where it is', () => {
+        expect(fitPad({ kind: 'base', x: -2, z: 1, yaw: 0.3, inside: west, maxShift: 1.8 })).toEqual({ x: -2, z: 1, yaw: 0.3, scale: 1 });
+    });
+
+    it('fitPad draws a pad smaller only when its ground has no room for it at full size', () => {
+        // A pocket 1 across: the base (1.49 x 1.29) fits only at 0.6 of its size.
+        const pocket = (x: number, z: number) => Math.hypot(x - 0.5, z) < 0.5;
+        expect(fitPad({ kind: 'base', x: 0, z: 0, yaw: 0, inside: pocket, maxShift: 1.8 })).toBeNull();
+        const f = fitPad({ kind: 'base', x: 0, z: 0, yaw: 0, inside: pocket, maxShift: 1.8, scales: PAD_SCALES })!;
+        expect(f.scale).toBeLessThan(1);
+        expect(padInside('base', f.x, f.z, f.yaw, pocket, f.scale)).toBe(true);
+        expect(padInside('base', f.x, f.z, f.yaw, pocket, PAD_SCALES[PAD_SCALES.indexOf(f.scale) - 1])).toBe(false);
+        // Room enough: full size, even though smaller sizes are allowed.
+        expect(fitPad({ kind: 'base', x: -0.3, z: 0, yaw: 0, inside: west, maxShift: 1.8, scales: PAD_SCALES })!.scale).toBe(1);
+    });
+
+    it('fitPad moves a pad astride the line the least distance onto its side, keeping its turn when it can', () => {
+        const f = fitPad({ kind: 'base', x: -0.3, z: 0, yaw: 0, inside: west, maxShift: 1.8 })!;
+        expect(f).not.toBeNull();
+        expect(padInside('base', f.x, f.z, f.yaw, west)).toBe(true);
+        expect(f.yaw).toBe(0);
+        expect(Math.hypot(f.x + 0.3, f.z)).toBeLessThan(0.6);
+    });
+
+    it('fitPad turns a pad when no spot within reach fits at its own turn', () => {
+        // A corridor 1.5 wide along z: the airbase fits only with its long side along z.
+        const corridor = (x: number) => Math.abs(x) < 0.75;
+        const f = fitPad({ kind: 'airport', x: 0, z: 0, yaw: Math.PI / 2, inside: corridor, maxShift: 1 })!;
+        expect(f).not.toBeNull();
+        expect(padInside('airport', f.x, f.z, f.yaw, corridor)).toBe(true);
+        expect(Math.abs(Math.sin(f.yaw))).toBeLessThan(0.3);
+    });
+
+    it('fitPad keeps clear of what `clear` refuses, and gives up when nothing within reach fits', () => {
+        const f = fitPad({ kind: 'base', x: -0.3, z: 0, yaw: 0, inside: west, maxShift: 3, clear: (p) => p.z > 1 })!;
+        expect(f.z).toBeGreaterThan(1);
+        expect(fitPad({ kind: 'base', x: 0, z: 0, yaw: 0, inside: (x) => Math.abs(x) < 0.3, maxShift: 2 })).toBeNull();
+    });
+});
+
+describe('pads off the front', () => {
+    it('every pad lies entirely inside its holder’s area at the end of every step (none straddles the front)', () => {
+        const bad: string[] = [];
+        for (const i of INDICES) {
+            const holder = snapshotHolder(control[(steps[i] ?? steps[steps.length - 1]).control]);
+            for (const s of slotsAt(i)) {
+                const actor = s.after!.actor;
+                const off = rim(corners(padRect(s.kind, s.scale), s.x, s.z, s.yaw)).filter(([x, z]) => holder(...fromWorld(x, z, meta)) !== actor);
+                if (off.length) bad.push(`step ${i} ${s.id} (${actor}): ${off.length} rim points off`);
+            }
+        }
+        expect(bad).toEqual([]);
     });
 });

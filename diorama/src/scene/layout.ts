@@ -176,6 +176,8 @@ export interface GuardInput {
     front: Lines;
     /** Whether world (x, z) is the holder's own ground. */
     inside: (x: number, z: number) => boolean;
+    /** The pad's size (padRect); 1 when omitted. */
+    scale?: number;
 }
 
 /** Turns tried around the pad, in order, when a unit's preferred spot is not on its holder's own ground. */
@@ -187,8 +189,8 @@ const TURNS = Array.from({ length: 25 }, (_, i) => (i === 0 ? 0 : (Math.ceil(i /
  * around the pad, 15 degrees at a time either way, to the nearest one on it. No guard when either unit has nowhere
  * to stand (a position surrounded by enemy ground).
  */
-export function placeGuard({ kind, x, z, yaw, front, inside }: GuardInput): Guard | null {
-    const pad: Placed = { x, z, yaw, rect: PAD[kind] };
+export function placeGuard({ kind, x, z, yaw, front, inside, scale = 1 }: GuardInput): Guard | null {
+    const pad: Placed = { x, z, yaw, rect: padRect(kind, scale) };
     const ahead = frontHeading(kind, yaw);
     const facing = (ux: number, uz: number, fallback: number): [number, number] => {
         const f = nearestOn(front, ux, uz);
@@ -224,8 +226,8 @@ export function placeGuard({ kind, x, z, yaw, front, inside }: GuardInput): Guar
  * A position's footprint, in its pad's frame: the pad and its guard units, grown by half the gap between footprints
  * (so two footprints that just touch leave FOOTPRINT_GAP between what they hold).
  */
-export function footprint(kind: PadKind, x: number, z: number, yaw: number, guard: Guard | null): Placed {
-    const r = { ...PAD[kind] };
+export function footprint(kind: PadKind, x: number, z: number, yaw: number, guard: Guard | null, scale = 1): Placed {
+    const r = padRect(kind, scale);
     if (guard) {
         const c = Math.cos(yaw);
         const s = Math.sin(yaw);
@@ -247,6 +249,136 @@ export function footprint(kind: PadKind, x: number, z: number, yaw: number, guar
     }
     const g = FOOTPRINT_GAP / 2;
     return { x, z, yaw, rect: { minX: r.minX - g, maxX: r.maxX + g, minZ: r.minZ - g, maxZ: r.maxZ + g } };
+}
+
+// ---------- pads on their own ground ----------
+
+/** A pad's ground rectangle at `scale` (1 is the model as built). */
+export function padRect(kind: PadKind, scale = 1): Rect {
+    const r = PAD[kind];
+    return { minX: r.minX * scale, maxX: r.maxX * scale, minZ: r.minZ * scale, maxZ: r.maxZ * scale };
+}
+
+/**
+ * Points a pad is tested at, as fractions (u across, v along) of its rectangle: its centre, corners, a 3 x 3 interior
+ * grid and SIDE_SAMPLES points along each side. Centre and corners first, as they reject most spots.
+ */
+const SIDE_SAMPLES = 12;
+const SAMPLE_UV: [number, number][] = (() => {
+    const out: [number, number][] = [
+        [0.5, 0.5],
+        [0, 0],
+        [1, 0],
+        [1, 1],
+        [0, 1],
+    ];
+    for (let k = 1; k < SIDE_SAMPLES; k++) {
+        const t = k / SIDE_SAMPLES;
+        out.push([t, 0], [1, t], [1 - t, 1], [0, 1 - t]);
+    }
+    for (const u of [0.25, 0.5, 0.75]) for (const v of [0.25, 0.5, 0.75]) if (u !== 0.5 || v !== 0.5) out.push([u, v]);
+    return out;
+})();
+
+/** Whether the whole pad, at `scale`, turned by `yaw` and centred on (x, z), stands on ground `inside` accepts. */
+export function padInside(kind: PadKind, x: number, z: number, yaw: number, inside: (x: number, z: number) => boolean, scale = 1): boolean {
+    const r = padRect(kind, scale);
+    return SAMPLE_UV.every(([u, v]) => inside(...toFrame(x, z, yaw, r.minX + (r.maxX - r.minX) * u, r.minZ + (r.maxZ - r.minZ) * v)));
+}
+
+/** Farthest a pad is looked for from where it stands, and the grid it is looked for on (scene units). */
+const FIT_REACH = 3;
+const FIT_GRID = 0.1;
+/** Turns tried, as whole YAW_STEPs either way, and what one step costs against moving (scene units). */
+const FIT_TURNS = 6;
+const TURN_COST = 0.1;
+/**
+ * Sizes a pad may be drawn at, largest first, when it fits nowhere within reach at full size: a pocket of ground
+ * smaller than the model (the SDF's pocket around Menagh) gets a smaller pad rather than one astride the front.
+ */
+export const PAD_SCALES = [1, 0.85, 0.7, 0.6, 0.5, 0.4, 0.35];
+
+/** Every offset (dx, dz, turn steps) within FIT_REACH, cheapest first: distance moved plus TURN_COST per step. */
+const FIT_OFFSETS: { dx: number; dz: number; d: number; turn: number; cost: number }[] = (() => {
+    const out: { dx: number; dz: number; d: number; turn: number; cost: number }[] = [];
+    const n = Math.round(FIT_REACH / FIT_GRID);
+    for (let i = -n; i <= n; i++)
+        for (let j = -n; j <= n; j++) {
+            const d = Math.hypot(i, j) * FIT_GRID;
+            if (d > FIT_REACH) continue;
+            for (let t = -FIT_TURNS; t <= FIT_TURNS; t++) out.push({ dx: i * FIT_GRID, dz: j * FIT_GRID, d, turn: t, cost: d + Math.abs(t) * TURN_COST });
+        }
+    return out.sort((a, b) => a.cost - b.cost || Math.abs(a.turn) - Math.abs(b.turn));
+})();
+
+/**
+ * `inside` remembered on a grid of `cell`-sized cells within `reach` of (x0, z0) (asked at the nearest cell centre;
+ * exact beyond): a quick, approximate first look before the exact test.
+ */
+export function gridded(inside: (x: number, z: number) => boolean, x0: number, z0: number, reach: number, cell = FIT_GRID / 2): (x: number, z: number) => boolean {
+    const n = Math.ceil(reach / cell);
+    const side = 2 * n + 1;
+    const memo = new Int8Array(side * side);
+    return (x, z) => {
+        const i = Math.round((x - x0) / cell) + n;
+        const j = Math.round((z - z0) / cell) + n;
+        if (i < 0 || j < 0 || i >= side || j >= side) return inside(x, z);
+        const k = j * side + i;
+        if (!memo[k]) memo[k] = inside(x0 + (i - n) * cell, z0 + (j - n) * cell) ? 1 : -1;
+        return memo[k] > 0;
+    };
+}
+
+export interface FitInput {
+    kind: PadKind;
+    x: number;
+    z: number;
+    yaw: number;
+    /** Whether world (x, z) is the holder's own ground. */
+    inside: (x: number, z: number) => boolean;
+    /** How far the pad may end from `origin` (default: from where it stands). */
+    maxShift: number;
+    origin?: [number, number];
+    /** Sizes to try, largest first (default: full size only). */
+    scales?: number[];
+    /** A quick, approximate `inside` for the first look (gridded); built here when omitted. */
+    quick?: (x: number, z: number) => boolean;
+    /** Refuses a spot (say, one on another position's footprint). */
+    clear?: (pad: Placed, scale: number) => boolean;
+}
+
+export interface Fit {
+    x: number;
+    z: number;
+    yaw: number;
+    scale: number;
+}
+
+/**
+ * The nearest spot and turn at which a pad stands wholly on its holder's own ground: where it is when it already
+ * does, else the cheapest move (and, failing that, turn in whole YAW_STEPs, up to 90 degrees either way) that does,
+ * within `maxShift` of its origin and accepted by `clear`; at the largest of `scales` that fits anywhere. Null when
+ * none does.
+ */
+export function fitPad({ kind, x, z, yaw, inside, quick: given, maxShift, origin = [x, z], scales = [1], clear }: FitInput): Fit | null {
+    const reach = Math.min(FIT_REACH, maxShift + Math.hypot(x - origin[0], z - origin[1]));
+    const r = PAD[kind];
+    const quick = given ?? gridded(inside, x, z, reach + Math.hypot(r.maxX - r.minX, r.maxZ - r.minZ));
+    for (const scale of scales)
+        for (const o of FIT_OFFSETS) {
+            if (o.cost > reach + FIT_TURNS * TURN_COST + 1e-9) break;
+            if (o.d > reach + 1e-9) continue;
+            const px = x + o.dx;
+            const pz = z + o.dz;
+            if (Math.hypot(px - origin[0], pz - origin[1]) > maxShift + 1e-9) continue;
+            const py = yaw + o.turn * YAW_STEP;
+            // Cheapest test first: the remembered grid, then the neighbours, then the exact ground.
+            if (!padInside(kind, px, pz, py, quick, scale)) continue;
+            if (clear && !clear({ x: px, z: pz, yaw: py, rect: padRect(kind, scale) }, scale)) continue;
+            if (!padInside(kind, px, pz, py, inside, scale)) continue;
+            return { x: px, z: pz, yaw: py, scale };
+        }
+    return null;
 }
 
 // ---------- keeping positions apart ----------
