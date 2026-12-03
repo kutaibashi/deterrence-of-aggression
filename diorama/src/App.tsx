@@ -254,6 +254,9 @@ export function App({ tier: forced }: { tier?: Tier }) {
     }, []);
     // The scene's code and data load only once the text is in, so the card never queues behind the heightmap.
     const textIn = text !== null;
+    // The scene reuses the days the text layer already has (no second download on the way to the first frame).
+    const textDays = useRef<GeoDay[] | null>(null);
+    textDays.current = text?.days ?? null;
     useEffect(() => {
         // Fallback: drop the scene data (the heightmap and control snapshots are large).
         if (!webgl) {
@@ -263,7 +266,7 @@ export function App({ tier: forced }: { tier?: Tier }) {
         if (!textIn) return;
         let live = true;
         loadSceneCode().catch(() => undefined);
-        loadAll(FIRST_HEIGHTMAP).then(
+        loadAll(FIRST_HEIGHTMAP, textDays.current ?? undefined).then(
             (d) => live && setScene(d),
             // The table could not be built: the text page still works.
             () => live && setWebgl(false),
