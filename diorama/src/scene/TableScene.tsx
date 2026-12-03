@@ -91,7 +91,7 @@ function Effects({ focus }: { focus: Vector3 }) {
     );
 }
 
-function Scene({ data, tier, control }: { data: Loaded; tier: Tier; control: string | null }) {
+function Scene({ data, tier, control, next }: { data: Loaded; tier: Tier; control: string | null; next: string | null }) {
     const { basemap } = data;
     const { meta } = data.terrain;
     const assets = useTerrainAssets(basemap, data.terrain.field, meta, tier);
@@ -108,7 +108,7 @@ function Scene({ data, tier, control }: { data: Loaded; tier: Tier; control: str
             <CameraRig board={board} meta={meta} basemap={basemap} />
             <Room board={board} tier={tier} focus={focusArr} reducedMotion={reducedMotion} />
             <Terrain field={assets.field} meta={meta} baseTexture={assets.baseTexture} regionTexture={assets.regionTexture} normalTexture={assets.normalTexture} tier={tier}>
-                <StepWash painter={painter} control={control} reducedMotion={reducedMotion} />
+                <StepWash painter={painter} control={control} next={next} reducedMotion={reducedMotion} />
             </Terrain>
             <CityPins basemap={basemap} field={assets.field} meta={meta} tier={tier} />
             {tier === 'high' && <Effects focus={focus} />}
@@ -117,8 +117,9 @@ function Scene({ data, tier, control }: { data: Loaded; tier: Tier; control: str
     );
 }
 
-/** `control` is the current step's key into control.json; the terrain wash follows it. */
-export function TableScene({ data, tier = 'high', control = null }: { data: Loaded; tier?: Tier; control?: string | null }) {
+/** `control` is the current step's key into control.json; the terrain wash follows it. `next` (the upcoming step's
+ * key) is painted ahead when idle. */
+export function TableScene({ data, tier = 'high', control = null, next = null }: { data: Loaded; tier?: Tier; control?: string | null; next?: string | null }) {
     return (
         <Canvas
             shadows="percentage"
@@ -128,7 +129,7 @@ export function TableScene({ data, tier = 'high', control = null }: { data: Load
             style={{ position: 'fixed', inset: 0 }}
         >
             <Suspense fallback={null}>
-                <Scene data={data} tier={tier} control={control} />
+                <Scene data={data} tier={tier} control={control} next={next} />
             </Suspense>
         </Canvas>
     );

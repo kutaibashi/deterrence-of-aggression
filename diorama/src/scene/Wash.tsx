@@ -3,23 +3,28 @@
 //
 // Two ways to drive it:
 // - controlled: <Wash painter from to progress glow /> (keys into control.json; progress 0 = from, 1 = to;
-//   glow 0..1 lights the gain of `to`). A director can run its own clock from a `wash` action and render this.
-// - by step: <StepWash painter control reducedMotion /> cross-fades over WASH_FADE_MS whenever `control` changes and
-//   plays the gain glow over GLOW_MS; reduced motion swaps at once with no glow. useWashTransition is the same clock
-//   as a hook.
+//   glow 0..1 lights the gain of `to`). progress and glow may be numbers or refs ({ current }); refs are read every
+//   frame without re-rendering. A director can run its own clock from a `wash` action and render this, calling
+//   painter.prewarm(key) for the upcoming step so the change only swaps textures.
+// - by step: <StepWash painter control next reducedMotion /> cross-fades over WASH_FADE_MS whenever `control` changes
+//   and plays the gain glow over GLOW_MS; reduced motion swaps at once with no glow. It prewarms `next`.
+//   useWashTransition is the same clock as a hook.
+// React state changes only when the from/to keys change; the fade and glow run in refs and the uniforms are written
+// in useFrame.
 
-import { useFrame } from '@react-three/fiber';
-import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { CanvasTexture, LinearFilter, LinearMipmapLinearFilter, SRGBColorSpace, type MeshStandardMaterial, type Texture } from 'three';
 import type { ControlFile, TerrainMeta } from '../data/types';
 import type { CreateCanvas } from './basePaint';
 import { setWash } from './terrainMaterial';
-import { paintGlow, paintWash, type HatchSpot } from './wash';
+import type { HatchSpot } from './wash';
+import { createWashPainter, type WashPainter } from './washPainter';
+
+export type { WashPainter } from './washPainter';
 
 export const WASH_FADE_MS = 1400;
 export const GLOW_MS = 2600;
-/** Painted snapshots kept besides the two on show. */
-const CACHE = 4;
 /** Stable default, so the painter (and its cache) is not rebuilt on every render. */
 const NO_HATCHES: Record<string, HatchSpot[]> = {};
 
@@ -44,71 +49,44 @@ function texture(canvas: HTMLCanvasElement, mipmaps: boolean): Texture {
     return t;
 }
 
-export interface WashTextures {
-    wash: Texture;
-    glow: Texture | null;
-}
-
-export interface WashPainter {
-    /** Textures of a control key, painted on first use and cached. Null for a key with no snapshot. */
-    get(key: string): WashTextures | null;
-    /** Milliseconds the last paint took (wash + glow, canvas only). */
-    lastPaintMs: number;
-}
-
 /**
- * Paints and caches wash textures: `size` px wide for the wash, half that for the glow. `hatches` adds Israeli-held
- * spots (from `hatch` actions) to a key's wash; pass a stable object, as a new one repaints everything. Textures are
- * disposed when evicted and on unmount.
+ * The wash painter for this scene: `size` px wide for the wash, half that for the glow. Prewarmed textures are
+ * uploaded to the GPU when idle (renderer.initTexture), so a step change neither paints nor uploads. `hatches` adds
+ * Israeli-held spots (from `hatch` actions) to a key's wash; pass a stable object, as a new one repaints everything.
  */
 export function useWashPainter(control: ControlFile, meta: TerrainMeta, size: number, hatches: Record<string, HatchSpot[]> = NO_HATCHES): WashPainter {
-    const painter = useMemo(() => {
-        const cache = new Map<string, WashTextures>();
-        const p: WashPainter & { dispose(): void } = {
-            lastPaintMs: 0,
-            get(key) {
-                const hit = cache.get(key);
-                if (hit) {
-                    cache.delete(key);
-                    cache.set(key, hit); // most recent last
-                    return hit;
-                }
-                const snapshot = control[key];
-                if (!snapshot) return null;
-                const t0 = performance.now();
-                const washCanvas = paintWash(snapshot, meta, size, domCanvas, hatches[key]);
-                const glowCanvas = paintGlow(snapshot, meta, size / 2, domCanvas);
-                p.lastPaintMs = performance.now() - t0;
-                const entry = { wash: texture(washCanvas, true), glow: glowCanvas ? texture(glowCanvas, false) : null };
-                cache.set(key, entry);
-                while (cache.size > CACHE + 2) {
-                    const [oldKey, old] = cache.entries().next().value!;
-                    cache.delete(oldKey);
-                    old.wash.dispose();
-                    old.glow?.dispose();
-                }
-                return entry;
-            },
-            dispose() {
-                for (const e of cache.values()) {
-                    e.wash.dispose();
-                    e.glow?.dispose();
-                }
-                cache.clear();
-            },
-        };
-        return p;
-    }, [control, meta, size, hatches]);
+    const gl = useThree((s) => s.gl);
+    const painter = useMemo(
+        () => {
+            const p = createWashPainter({
+                control,
+                meta,
+                size,
+                hatches,
+                createCanvas: domCanvas,
+                makeTexture: texture,
+                upload: (t) => {
+                    gl.initTexture(t);
+                    document.body.dataset.washPaints = String(p.paints); // read by scripts/shot.mjs
+                },
+            });
+            return p;
+        },
+        [control, meta, size, hatches, gl],
+    );
     useEffect(() => () => painter.dispose(), [painter]);
     return painter;
 }
+
+type Value = number | RefObject<number>;
+const read = (v: Value) => (typeof v === 'number' ? v : v.current);
 
 export interface WashProps {
     painter: WashPainter;
     from: string | null;
     to: string | null;
-    progress: number;
-    glow?: number;
+    progress: Value;
+    glow?: Value;
 }
 
 /** Controlled wash: shows `from` cross-faded into `to` at `progress`, the gain of `to` lit at `glow`. */
@@ -116,10 +94,19 @@ export function Wash({ painter, from, to, progress, glow = 0 }: WashProps) {
     const material = useContext(TerrainMaterialContext);
     const a = useMemo(() => (from ? painter.get(from) : null), [painter, from]);
     const b = useMemo(() => (to ? painter.get(to) : null), [painter, to]);
-    useLayoutEffect(() => {
+    const last = useRef({ p: NaN, g: NaN });
+    const apply = () => {
         if (!material) return;
-        setWash(material, { from: a?.wash ?? null, to: b?.wash ?? null, progress, glow: b?.glow ?? null, glowAmount: glow });
-    }, [material, a, b, progress, glow]);
+        const p = read(progress);
+        const g = read(glow);
+        setWash(material, { from: a?.wash ?? null, to: b?.wash ?? null, progress: p, glow: b?.glow ?? null, glowAmount: g });
+        last.current = { p, g };
+    };
+    // New textures (or plain-number props) apply at once; ref values are picked up each frame below.
+    useLayoutEffect(apply);
+    useFrame(() => {
+        if (read(progress) !== last.current.p || read(glow) !== last.current.g) apply();
+    });
     useEffect(() => {
         if (to) document.body.dataset.washMs = painter.lastPaintMs.toFixed(1);
     }, [painter, to]);
@@ -137,22 +124,37 @@ export function glowEnvelope(t: number): number {
 export interface WashTransition {
     from: string | null;
     to: string | null;
-    progress: number;
-    glow: number;
+    /** 0..1, updated every frame without re-rendering. */
+    progress: RefObject<number>;
+    /** 0..1, updated every frame without re-rendering. */
+    glow: RefObject<number>;
 }
 
 /**
  * The step clock of the wash: when `control` changes, fades from the previous key over WASH_FADE_MS and plays the
- * glow over GLOW_MS (also on first show). Reduced motion: an instant swap, no glow.
+ * glow over GLOW_MS (also on first show). Reduced motion: an instant swap, no glow. Re-renders only on a key change
+ * and once when the fade ends.
  */
 export function useWashTransition(control: string | null, reducedMotion: boolean): WashTransition {
-    const [state, setState] = useState<WashTransition>({ from: null, to: control, progress: 1, glow: 0 });
+    const [keys, setKeys] = useState<{ from: string | null; to: string | null }>({ from: null, to: control });
+    const progress = useRef(1);
+    const glow = useRef(0);
     const elapsed = useRef<number | null>(reducedMotion ? null : 0);
-    if (control !== state.to) {
-        // Adjust state during render on a new key (React's "storing information from previous renders").
-        const from = state.progress >= 0.5 ? state.to : state.from;
-        setState(reducedMotion ? { from: null, to: control, progress: 1, glow: 0 } : { from, to: control, progress: 0, glow: 0 });
-        elapsed.current = reducedMotion ? null : 0;
+    if (control !== keys.to) {
+        // Adjust state during render on a new key (React's "storing information from previous renders"): fade from
+        // whichever wash dominates now.
+        const from = progress.current >= 0.5 ? keys.to : keys.from;
+        if (reducedMotion) {
+            setKeys({ from: null, to: control });
+            progress.current = 1;
+            glow.current = 0;
+            elapsed.current = null;
+        } else {
+            setKeys({ from, to: control });
+            progress.current = from ? 0 : 1;
+            glow.current = 0;
+            elapsed.current = 0;
+        }
     }
     useFrame((_, delta) => {
         if (elapsed.current === null) return;
@@ -160,20 +162,21 @@ export function useWashTransition(control: string | null, reducedMotion: boolean
         elapsed.current += Math.min(delta, 0.05) * 1000;
         const ms = elapsed.current;
         const t = Math.min(ms / WASH_FADE_MS, 1);
-        const progress = state.from ? t * t * (3 - 2 * t) : 1;
-        const glow = glowEnvelope(ms / GLOW_MS);
+        progress.current = keys.from ? t * t * (3 - 2 * t) : 1;
+        glow.current = glowEnvelope(ms / GLOW_MS);
         if (ms >= Math.max(WASH_FADE_MS, GLOW_MS)) {
             elapsed.current = null;
-            setState((s) => ({ from: null, to: s.to, progress: 1, glow: 0 }));
-            return;
+            progress.current = 1;
+            glow.current = 0;
+            if (keys.from) setKeys((k) => ({ from: null, to: k.to })); // let the old texture go
         }
-        setState((s) => ({ ...s, progress, glow }));
     });
-    return state;
+    return { from: keys.from, to: keys.to, progress, glow };
 }
 
-/** The wash following the current step's control key. */
-export function StepWash({ painter, control, reducedMotion }: { painter: WashPainter; control: string | null; reducedMotion: boolean }) {
+/** The wash following the current step's control key; paints `next` (the upcoming step's key) when idle. */
+export function StepWash({ painter, control, next = null, reducedMotion }: { painter: WashPainter; control: string | null; next?: string | null; reducedMotion: boolean }) {
     const t = useWashTransition(control, reducedMotion);
+    useEffect(() => painter.prewarm(next), [painter, next]);
     return <Wash painter={painter} from={t.from} to={t.to} progress={t.progress} glow={t.glow} />;
 }

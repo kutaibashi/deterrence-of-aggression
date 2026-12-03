@@ -15,9 +15,11 @@ function Board({ data, tier }: { data: Loaded; tier: Tier }) {
     const p = positionOf(state.index, data.days);
     const day = data.days.find((d) => d.day === p.day);
     const step = day?.steps[p.step - 1];
+    const n = positionOf(state.index + 1, data.days);
+    const next = n.memorial ? null : data.days.find((d) => d.day === n.day)?.steps[n.step - 1]?.control ?? null;
     return (
         <>
-            <TableScene data={data} tier={tier} control={step?.control ?? null} />
+            <TableScene data={data} tier={tier} control={step?.control ?? null} next={next} />
             {step && <p className="step-label">{step.labelAr}</p>}
         </>
     );

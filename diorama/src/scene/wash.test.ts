@@ -105,6 +105,24 @@ describe('paintWash', () => {
         expect(best).toBeLessThan(30);
     });
 
+    it('hatches the idf area of d12s4 (the buffer zone east of Quneitra) in idf grey', () => {
+        const c = paintWash(control.d12s4, meta, 2048, factory);
+        const [x, y] = xy(c, 35.87, 33.37);
+        const row = c.getContext('2d')!.getImageData(x - 8, y, 16, 1).data;
+        const px = Array.from({ length: 16 }, (_, i) => Array.from(row.slice(i * 4, i * 4 + 4)));
+        const stripe = px.filter((p) => p[3] > 230);
+        const coat = px.filter((p) => p[3] > 100 && p[3] < 220);
+        expect(stripe.length).toBeGreaterThan(0);
+        expect(coat.length).toBeGreaterThan(0);
+        // neutral grey: the idf coat, or its stripes (antialiased stripe pixels are a darker grey)
+        const [g] = rgb(FACTIONS.idf);
+        for (const p of coat) {
+            expect(Math.max(p[0], p[1], p[2]) - Math.min(p[0], p[1], p[2])).toBeLessThan(6);
+            expect(p[0]).toBeLessThanOrEqual(g + 4);
+            expect(p[0]).toBeGreaterThan(g * 0.5);
+        }
+    });
+
     it('paints nothing for an empty actor path', () => {
         const empty: Snapshot = { liberated: [], regime: [], front: [], gain: [] };
         const data = allPixels(paintWash(empty, meta, 256, factory));

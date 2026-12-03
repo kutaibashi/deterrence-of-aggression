@@ -15,8 +15,8 @@ export const WASH_ALPHA = 0.55;
 export const FRONT_COLOUR = '#f3ead2';
 /** Drawn hatched as well as tinted. */
 const HATCHED: ReadonlySet<Faction> = new Set(['sdf', 'idf']);
-/** Paint order: liberated last, so its edge reads on top where coats meet. */
-const ORDER: Faction[] = ['regime', 'sfa', 'sdf', 'idf', 'liberated'];
+/** Paint order: liberated over the other coats so its edge reads where they meet; Israel's small patches last, so no coat or edge covers them. */
+const ORDER: Faction[] = ['regime', 'sfa', 'sdf', 'liberated', 'idf'];
 const STRIPE_ALPHA = 0.85;
 const EDGE_ALPHA = 0.9;
 /** A band of stronger coat just inside each edge, as a map painter would, so pale coats still read as an area. */
