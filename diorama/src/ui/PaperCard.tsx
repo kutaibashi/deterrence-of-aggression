@@ -24,7 +24,8 @@ export function SourceList({ ids, sources, tabbable = true }: { ids: string[]; s
     );
 }
 
-export function PaperCard({ step, sources }: { step: GeoStep; sources: Source[] }) {
+/** `textHref` (the page passes `?text=1#<step id>`) adds a link to the same step in the battle as text. */
+export function PaperCard({ step, sources, textHref, linkTarget }: { step: GeoStep; sources: Source[]; textHref?: string; linkTarget?: string }) {
     return (
         <article className="card" data-testid="card">
             <h2 className="card__label">{step.labelAr}</h2>
@@ -36,6 +37,13 @@ export function PaperCard({ step, sources }: { step: GeoStep; sources: Source[] 
             )}
             <h3 className="sr-only">المصادر</h3>
             <SourceList ids={step.sources} sources={sources} />
+            {textHref && (
+                <p className="card__text">
+                    <a href={textHref} target={linkTarget} rel={linkTarget ? 'noopener' : undefined}>
+                        اقرأ الخطوة في النص الكامل
+                    </a>
+                </p>
+            )}
         </article>
     );
 }

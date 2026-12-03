@@ -262,6 +262,22 @@ describe('App', () => {
         expect(day()).toBe('1');
     });
 
+    it('?text=1 shows the battle as text and never loads the table', async () => {
+        await mount('?text=1');
+        expect(screen.getByRole('heading', { level: 1, name: 'معركة ردع العدوان' })).toBeTruthy();
+        expect(document.getElementById('d7s1')).not.toBeNull();
+        expect(screen.queryByTestId('scene')).toBeNull();
+        expect(screen.queryByTestId('card')).toBeNull();
+        expect(loads.all).toEqual([]);
+    });
+
+    it('the card links to its step in the text, and «النص الكامل» to the day', async () => {
+        await mount('?day=7&step=1');
+        const card = screen.getByTestId('card');
+        expect(within(card).getByRole('link', { name: 'اقرأ الخطوة في النص الكامل' }).getAttribute('href')).toBe('?text=1#d7s1');
+        expect(screen.getByRole('link', { name: 'النص الكامل' }).getAttribute('href')).toBe('?text=1#d7');
+    });
+
     it('off the anniversary an address without a day opens on day 1', async () => {
         await mount('');
         expect(day()).toBe('1');

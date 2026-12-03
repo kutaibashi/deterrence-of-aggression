@@ -9,6 +9,7 @@ import { WARM_MAX } from './scene/washPainter';
 import { detectTier } from './scene/tier';
 import { About } from './ui/About';
 import { anniversarySearch, clock } from './ui/anniversary';
+import { TextPage } from './ui/BattleText';
 import { BrassPlate } from './ui/BrassPlate';
 import { Controls } from './ui/Controls';
 import { hourOf } from './ui/format';
@@ -205,7 +206,7 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
                         ) : (
                             <>
                                 <BrassPlate day={day} step={step} total={days.length} />
-                                <PaperCard step={step} sources={sources} />
+                                <PaperCard step={step} sources={sources} textHref={`?text=1#${step.id}`} />
                             </>
                         )}
                     </div>
@@ -214,6 +215,9 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
                             <button ref={aboutButton} type="button" className="btn btn--dark" aria-expanded={aboutOpen} onClick={() => (aboutOpen ? closeAbout() : setAboutOpen(true))}>
                                 عن البيانات والمصادر
                             </button>
+                            <a className="btn btn--dark btn--link" href={`?text=1#${p.memorial ? 'end' : `d${p.day}`}`}>
+                                النص الكامل
+                            </a>
                             {webgl && !scene && <p className="hud__loading">جارٍ تحميل الطاولة…</p>}
                         </div>
                     )}
@@ -247,7 +251,12 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
     );
 }
 
-export function App({ tier: forced }: { tier?: Tier }) {
+/** ?text=1 is the battle as text: its own light page, rendered without the table, its code or its data. */
+export function App(props: { tier?: Tier }) {
+    return query().get('text') === '1' ? <TextPage /> : <Board {...props} />;
+}
+
+function Board({ tier: forced }: { tier?: Tier }) {
     const [webgl, setWebgl] = useState(() => hasWebGL());
     // Probed once; the heightmap size follows this tier even if the frame rate later drops the scene to low.
     const [tier] = useState<Tier>(() => forced ?? (webgl ? detectTier() : 'low'));
