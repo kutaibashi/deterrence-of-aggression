@@ -22,6 +22,8 @@ const sceneFields: unknown[] = [];
 /** The tiers of every render of the table: the live one and the asset one, and the frame-rate callback. */
 const sceneTiers: { tier?: string; assetTier?: string }[] = [];
 const fps: { onLowFps?: () => void } = {};
+/** The tiers the page asked the scene module to preload the table's wood for. */
+const woodPreloads: string[] = [];
 
 /** The mocked table module; the asset-failure tests swap it out and put it back. */
 function mockTableSceneModule() {
@@ -41,6 +43,7 @@ function mockTableSceneModule() {
         if (table.throwOnRender) throw new Error('asset failed to load');
         return <canvas data-testid="scene" />;
     },
+    preloadWood: (tier: string) => woodPreloads.push(tier),
     };
 }
 vi.mock('../scene/TableScene', () => mockTableSceneModule());
@@ -468,6 +471,12 @@ describe('App', () => {
         await settle();
         expect(loads.fields).toEqual(['height-2k.png']);
         expect(sceneFields.at(-1)).toEqual({ file: 'height-2k.png' });
+    });
+
+    it('starts the table wood of the tier downloading as soon as the scene code is in', async () => {
+        woodPreloads.length = 0;
+        await mount('?day=1&step=1', 'low');
+        expect(woodPreloads).toEqual(['low']);
     });
 
     it('the low tier starts from the 512 heightmap, swaps in the 1k one after the first frame and never loads the 2k', async () => {
