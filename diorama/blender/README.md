@@ -1,0 +1,75 @@
+# Miniatures (Blender → GLB)
+
+Original painted miniatures for the diorama, built entirely from code. `build_models.py` is the
+only source; there is no `.blend` file to keep in sync. No people, ever: no crew, no figures.
+
+## Rebuild
+
+From `diorama/` (Blender 5.2.3 at `~/.local/bin/blender`, or set `BLENDER=/path/to/blender`):
+
+```sh
+npm run models            # = the three steps below
+npm run models:blender    # blender -b … -P blender/build_models.py -- --out blender/build/raw
+npm run models:optimize   # gltf-transform optimize → public/models/*.glb (meshopt, webp)
+npm run models:check      # node scripts/check-models.mjs (the test: names, LODs, ≤ 3 MB)
+```
+
+The build is deterministic: the same script gives byte-identical GLBs (seeded per model, no
+random-order bmesh operators). `blender/build/` is git-ignored; `public/models/` is committed.
+One model only: `… -P blender/build_models.py -- --out blender/build/raw --only t55,t72`.
+
+Look-check stills (Cycles + OptiX, paint tinted in the faction colour the model mostly carries):
+
+```sh
+~/.local/bin/blender -b --factory-startup --python-exit-code 2 -P blender/render_models.py -- \
+  --in blender/build/raw --out shots/models [--only t55] [--angle 32] [--azimuth -40]
+```
+
+writes `shots/models/<name>.png` (LOD0, 768 px) and `<name>-lod1.png` (git-ignored).
+
+## What is in each GLB
+
+- Node tree: root `<name>` → `LOD0`, `LOD1` (both visible; the scene picks one). LOD1 has
+  15–40 % of LOD0's triangles (vehicles about a fifth) (no bevels, fewer segments, small fittings dropped).
+- Facing: the model's front is **+Z**, up is +Y, origin on the ground at its centre (`Object3D.lookAt`
+  points +Z at the target). The drone and the jet have their origin at their centre (they fly).
+- Materials (all single-sided, no textures):
+  - `paint` — light neutral (0.8 linear), roughness 0.74, matte enamel. The scene tints it per
+    faction: liberated `#568749`, regime `#a23313`, SDF `#c5960f`, SFA `#4c91c1`.
+  - `metal` — dark gunmetal (tracks, tyres, guns, rockets, grilles).
+  - `glass` — dark glossy (windows, sights, canopies).
+  - `light` — warm emissive (headlights, searchlights, runway and gate lamps, jet exhaust glow).
+    Set its emissive to black when a position is taken.
+  - `ground` — only in `base`, `airbase` and `artillery` (earth berms, concrete, runway). Never tint it.
+- Wear is baked into `COLOR_0` (per face corner, multiplied by the material colour by three.js):
+  flat paint ≈ 0.55 linear, worn bevelled edges 1.0, a dark wash in recesses (ray-cast
+  occlusion), sun-faded tops, dust on the lower parts of vehicles; ground parts carry their earth /
+  concrete / asphalt colour in it. Because flat areas sit at ≈ 0.55, the faction colour shows at
+  full strength only on the worn edges; brighten the tint (×1.2–1.4) if it reads too dark.
+
+## Sizes (scene units)
+
+| Model | What it is | L × W × H |
+|---|---|---|
+| technical | Hilux-class pickup, DShK-class HMG on a pedestal, gun shield | 0.41 × 0.15 × 0.17 |
+| rocket-pickup | same pickup, 12-tube 107 mm-class launcher | 0.41 × 0.15 × 0.14 |
+| armoured-car | generic 4×4 armoured car / MRAP with roof MG (SDF, SFA) | 0.47 × 0.18 × 0.29 |
+| bmp1 | BMP-1: ribbed shallow glacis, conical turret, 73 mm gun, Malyutka rail | 0.51 × 0.24 × 0.21 |
+| t55 | T-55 (also T-62 and captured tanks): dome turret, gap after 1st wheel, rear drums | 0.73 × 0.27 × 0.25 |
+| t72 | T-72: low wide turret with ERA, glacis ERA, 6 wheels, skirts, dozer blade | 0.78 × 0.28 × 0.24 |
+| artillery | D-30-class 122 mm howitzer, firing position, crates, horseshoe berm | 0.61 × 0.56 × 0.16 |
+| shaheen | small fixed-wing loitering drone, V-tail, pusher prop | 0.25 × 0.37 span × 0.07 |
+| jet | Su-24-class swing-wing strike jet, wings at 45°, bombs, **no markings** | 1.02 × 0.60 span × 0.24 |
+| base | fortified position: berm with gate, 3 bunkers, 2 towers, barracks, HQ, 3 revetments | 1.49 × 1.29 footprint, 0.42 high (mast) |
+| airbase | runway 3.0 long with edge lights, taxiway, apron, 4 hardened shelters, tower, hangar, 3 parked jets | 3.30 × 1.30 footprint |
+
+Vehicles share one scale (1 m = 0.075 units), so they read in proportion to each other; guns,
+barrels and small fittings are thickened so they survive at miniature size. The jet uses
+1 m = 0.04, the drone 1 m = 0.15; the set pieces are drawn in scene units.
+
+## Editing
+
+All parts go through the `Builder` primitives (`box`, `tbox`, `extrude`, `cyl`, `dome`, `vault`,
+`loft`, `slab`, `wheel`, `track`); pass `lod=(0,)` for LOD0-only detail. Keep every model using all
+four required materials (the optimiser prunes unused ones and `check-models.mjs` fails). Never name
+a node, mesh or material after a person or role (the check rejects words like crew, driver, figure).
