@@ -22,7 +22,9 @@ after the text; the high tier's post effects on their own) and `public/` copied 
 
 Query parameters, for people and for the scripts: `?day=6&step=1` opens a step, `?present=1` hides the controls and
 plays on its own, `?tier=low|high` forces a performance tier, `?t=<ms>` freezes the step clock (shots),
-`?motion=reduce` forces reduced motion, `?hud=0` hides the interface.
+`?motion=reduce` forces reduced motion, `?hud=0` hides the interface, `?opening=hold` holds the opening shot on its
+first pose (the loading pictures are shot so). On a first load (not with reduced motion or `?t=`) the camera starts
+standing in the operations room and glides down onto the step; the step's clock and playback wait for it.
 
 ## Tests
 
@@ -40,6 +42,10 @@ The data pipeline has its own tests: `cd ../pipeline && npm test`.
   and saves screenshots to `shots/` at 1920×1080, 390×844 (2×) and 1920×1080 low tier. Fails on console errors,
   a scene that never reports ready, a black canvas, or city tabs off their pins or overlapping. `--fallback` checks
   the no-WebGL page instead.
+- `node scripts/still.mjs`: re-shoots the loading pictures (`public/still-open-desktop.webp`, `still-open-phone.webp`)
+  from the built page held on the opening pose; build again afterwards.
+- `node scripts/tab-check.mjs [--loads 6]`: repeated cold loads at desktop and phone size, checking that Damascus's
+  name tab is in the page every time and on show wherever the whole country is in view.
 - `node scripts/load-check.mjs [url] [--size 1920x1080] [--query …]`: the first-screen gate against a running
   preview (default `http://127.0.0.1:8112/`). Chrome over CDP with slow 4G (400 kbps, 400 ms RTT), 4× CPU throttle
   and a cold cache, at 1920×1080 and 390×844. Prints the time to the paper card, to the first rendered frame, the
@@ -51,10 +57,11 @@ The data pipeline has its own tests: `cd ../pipeline && npm test`.
 ## Loading order
 
 1. The page shell (React and the interface, about 90 KB gzipped), the fonts and `data/days.json` + `sources.json`:
-   the brass plate, the paper card and the controls show from these alone.
+   the brass plate, the paper card and the controls show from these alone, over the loading picture (about 30 KB,
+   one for wide screens and one for portrait), which fades into the live table once it is ready to be seen.
 2. Only then the scene chunks (three; R3F and the scene) and its data: `terrain/height-512.png`, `data/control.json`
    (packed: shared vertices and rings, decoded by `src/data/controlPack.ts`), `data/basemap.json` and the table's wood
-   (the 512 maps on the low tier). The first frame is drawn from these.
+   (the 512 maps on the low tier; requested as soon as the scene code is in). The first frame is drawn from these.
 3. After the first frame: the tier's own heightmap, which replaces the 512 field (`height-2k.png` on the high tier,
    `height-1k.png` on the low tier), the operations room (`room/`, 2048 or 1024 atlases by tier), the miniatures
    (`models/*.glb`) and, on the high tier, the post-effects chunk.
