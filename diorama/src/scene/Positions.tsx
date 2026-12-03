@@ -18,8 +18,8 @@ import type { Position } from '../story/positions';
 import { invalidateShadows } from './Room';
 import { BURNT, factionTint, groundHeight, standMatrix, toFloat, useFleet, useModelParts, type Ground, type Part, type Role } from './models';
 import type { Faction } from './palette';
-import { paintKey } from './plans';
-import { guarded, type Guard } from './layout';
+import { defended, paintKey } from './plans';
+import { gateStands, toFrame, type Guard } from './layout';
 
 export interface PositionSlot {
     id: string;
@@ -224,6 +224,7 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
     const airbases = useKind('airport', lod, slots, ground);
     const tank = useFleet('t72', lod, CAPACITY, { castShadow: true });
     const gun = useFleet('artillery', lod, CAPACITY, { castShadow: true });
+    const sentry = useFleet('guard', lod, CAPACITY * 3);
 
     // Guard matrices depend only on where the guards stand (planned per step); the slot (for its state) is looked up per frame.
     const sig = guardSignature(slots);
@@ -243,6 +244,21 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
                 ];
             }),
         [sig, ground],
+    );
+
+    // Defenders at each pad's gate (layout.gateStands), standing while the guard does; they depend only on the pads.
+    const pads = padSignature(slots);
+    const sentries = useMemo(
+        () =>
+            slotsRef.current.flatMap((slot) =>
+                gateStands(slot.kind).map((g) => {
+                    const [x, z] = toFrame(slot.x, slot.z, slot.yaw, g.x, g.z);
+                    const c = Math.cos(slot.yaw);
+                    const s = Math.sin(slot.yaw);
+                    return { id: slot.id, m: standMatrix(ground, x, z, g.dx * c + g.dz * s, -g.dx * s + g.dz * c, new Matrix4(), { reach: 0.05 }) };
+                }),
+            ),
+        [pads, ground],
     );
 
     const byId = useMemo(() => new Map(slots.map((s) => [s.id, s])), [slots]);
@@ -285,8 +301,7 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
         for (let gi = 0; gi < guards.length; gi++) {
             const g = guards[gi];
             const slot = byId.get(g.id);
-            const standing = slot ? (slot.before !== slot.after && t < slot.switchAt ? slot.before : slot.after) : null;
-            const up = slot && guarded(standing) ? 1 : 0;
+            const up = slot && defended(slot, t) ? 1 : 0;
             if (stood[gi] !== up) {
                 stood[gi] = up;
                 changed = true;
@@ -298,6 +313,12 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
         }
         tank.fleet.commit(n);
         gun.fleet.commit(n);
+        let ns = 0;
+        for (const st of sentries) {
+            const slot = byId.get(st.id);
+            if (slot && defended(slot, t)) sentry.fleet.set(ns++, st.m, regime);
+        }
+        sentry.fleet.commit(ns);
         if (changed) invalidateShadows(2);
     });
 
@@ -308,6 +329,7 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
             ))}
             {tank.element}
             {gun.element}
+            {sentry.element}
         </group>
     );
 }

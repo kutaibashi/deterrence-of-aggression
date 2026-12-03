@@ -18,7 +18,7 @@ import { useTierDowngrade } from './tier';
 import { useWashPainter } from './Wash';
 
 /** Every miniature, fetched once the table has drawn (the step on show asks for its own first). */
-const ALL_MODELS: ModelName[] = ['base', 'airbase', 't72', 'artillery', 'motorcycle', 'technical', 'bmp1', 'rocket-pickup', 't55', 'armoured-car', 'shaheen', 'jet'];
+const ALL_MODELS: ModelName[] = ['base', 'airbase', 't72', 'artillery', 'motorcycle', 'technical', 'bmp1', 'rocket-pickup', 't55', 'armoured-car', 'shaheen', 'jet', 'walker', 'guard'];
 
 /** Centre of Syria on the table, where the lamp points. */
 const FOCUS_LONLAT: [number, number] = [38.6, 34.9];

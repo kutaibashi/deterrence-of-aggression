@@ -10,7 +10,8 @@ Every GLB: root empty <model> with two mesh children LOD0 and LOD1. Materials: p
 neutral, tinted per faction at runtime), metal, glass, light (warm emissive); base and airbase
 also carry ground (earth / concrete, never tinted). Wear is baked into the COLOR_0 vertex colour
 (face-corner): chipped highlights on bevelled edges, a dark wash in recesses (ray-cast occlusion),
-sun-faded tops and dust on the lower parts. No textures. No people, ever: no crew, no figures.
+sun-faded tops and dust on the lower parts. No textures. People are painted figures (riders, gunners,
+fighters on foot, defenders); no bodies or casualties.
 
 Authoring convention: metres (set pieces: scene units), +Y forward, Z up, origin at the ground
 centre. Each model is then scaled and turned so that it faces Blender -Y, which the glTF
@@ -26,7 +27,7 @@ import zlib
 from mathutils import Matrix, Vector, Euler
 from mathutils.bvhtree import BVHTree
 
-MATS = ['paint', 'metal', 'glass', 'light', 'ground']
+MATS = ['paint', 'metal', 'glass', 'light', 'ground', 'cloth']
 MI = {n: i for i, n in enumerate(MATS)}
 
 EARTH = (0.56, 0.40, 0.25)
@@ -336,6 +337,187 @@ def hemisphere(n):
 
 
 # =============================================================================================
+# People: painted-miniature figures (owner, 3 Dec: "add people and motorcycles"). Heroic proportions, as
+# wargaming figures are sculpted: a big head, thick limbs and a chunky rifle, so a 6-pixel figure still reads as a
+# head, a body and a gun. Clothes take the faction paint (a darker chest rig over it); skin, head wrap, boots and
+# the rifle's wood are `cloth` (colour in COLOR_0, never tinted). Metres, +Y forward, feet on z = 0, 1.8 m tall.
+# =============================================================================================
+
+SKIN = (1.0, 0.70, 0.50)
+WRAP = (0.13, 0.12, 0.11)     # dark head wrap / cap
+BOOT = (0.08, 0.07, 0.065)
+WOOD = (0.62, 0.36, 0.18)
+BEARD = (0.16, 0.13, 0.11)
+
+
+def along_z(p1, p2, hint=(0, 1, 0)):
+    """Matrix at p1 whose +Z runs to p2 and whose +Y is as near `hint` as it can be."""
+    p1, p2 = Vector(p1), Vector(p2)
+    z = (p2 - p1).normalized()
+    y = Vector(hint)
+    if abs(y.normalized().dot(z)) > 0.98:
+        y = Vector((0, 0, 1)) if abs(z.z) < 0.9 else Vector((0, 1, 0))
+    y = (y - z * y.dot(z)).normalized()
+    x = y.cross(z)
+    m = Matrix((x, y, z)).transposed().to_4x4()
+    m.translation = p1
+    return m
+
+
+def limb(b, p1, p2, r, r2=None, mat='paint', tint=None, seg=10, lod=(0, 1)):
+    """Tapered cylinder from p1 (radius r) to p2 (radius r2)."""
+    ln = (Vector(p2) - Vector(p1)).length
+    b.push(along_z(p1, p2))
+    b.cyl(r, ln, (0, 0, ln / 2), seg=seg, r2=r if r2 is None else r2, mat=mat, tint=tint, lod=lod)
+    b.pop()
+
+
+def ball(b, r, loc, mat='paint', tint=None, seg=12, squash=1.0, lod=(0, 1)):
+    b.dome(r, r, r * squash, loc, seg=seg, mat=mat, tint=tint, lod=lod)
+    b.dome(r, r, r * squash, loc, seg=seg, rot=(180, 0, 0), mat=mat, tint=tint, lod=lod)
+
+
+def rifle(b, grip, direction, up=(0, 0, 1)):
+    """AK-pattern rifle, thickened: the pistol grip at `grip`, the barrel along `direction`."""
+    d = Vector(direction).normalized()
+    u = Vector(up)
+    u = (u - d * u.dot(d)).normalized()
+    x = d.cross(u)
+    m = Matrix((x, d, u)).transposed().to_4x4()
+    m.translation = Vector(grip)
+    b.push(m)
+    b.box((0.075, 0.44, 0.11), (0, 0.1, 0.09), mat='metal', bev=0.012)                  # receiver
+    b.tbox((0.065, 0.34, 0.1), (0, -0.27, 0.06), top=(1.0, 0.8), rot=(-8, 0, 0), mat='cloth', tint=WOOD,
+           bev=0.01)                                                                     # stock
+    b.box((0.07, 0.24, 0.085), (0, 0.42, 0.09), mat='cloth', tint=WOOD, bev=0.01)        # handguard
+    b.cyl(0.024, 0.42, (0, 0.74, 0.1), axis='y', seg=8, mat='metal')                     # barrel
+    b.box((0.055, 0.09, 0.22), (0, 0.2, -0.04), rot=(22, 0, 0), mat='metal')             # magazine
+    b.box((0.05, 0.06, 0.12), (0, 0.0, -0.02), rot=(-15, 0, 0), mat='metal', lod=(0,))  # pistol grip
+    b.pop()
+
+
+def figure(b, J):
+    """A fighter from joint positions J (see the poses below)."""
+    v = {k: Vector(p) for k, p in J.items() if not k.startswith('_')}
+    seg = 10
+    for s in ('L', 'R'):
+        limb(b, v['hip' + s], v['knee' + s], 0.088, 0.072, seg=seg)                     # thigh
+        ball(b, 0.072, v['knee' + s], seg=seg, lod=(0,))
+        limb(b, v['knee' + s], v['ankle' + s], 0.07, 0.058, seg=seg)                     # shin
+        # boot, pointing where the foot points (forward unless given)
+        fwd = Vector(J.get('foot' + s, (0, 1, 0))).normalized()
+        b.push(along_z(v['ankle' + s] - fwd * 0.06, v['ankle' + s] + fwd * 0.22, hint=(0, 0, 1)))
+        b.tbox((0.12, 0.13, 0.28), (0, -0.01, 0.14), top=(0.9, 0.7), mat='cloth', tint=BOOT, bev=0.02)
+        b.pop()
+    # pelvis and torso along the spine, a chest rig over it
+    pel, chest = v['pelvis'], v['chest']
+    spine = (chest - pel).length
+    b.push(along_z(pel, chest))
+    b.tbox((0.34, 0.23, 0.22), (0, 0, 0.0), top=(1.05, 1.0), bev=0.03)
+    b.tbox((0.36, 0.23, spine), (0, 0, spine / 2), top=(1.18, 1.08), bev=0.04)
+    b.tbox((0.4, 0.29, spine * 0.55), (0, 0.005, spine * 0.62), top=(1.08, 1.0), tint=(0.62, 0.62, 0.62),
+           bev=0.03)                                                                     # chest rig
+    for x in (-0.1, 0.0, 0.1):                                                           # magazine pouches
+        b.box((0.08, 0.06, 0.12), (x, 0.17, spine * 0.5), tint=(0.55, 0.55, 0.55), bev=0.01, lod=(0,))
+    b.box((0.38, 0.25, 0.05), (0, 0, 0.1), mat='cloth', tint=BOOT, lod=(0,))            # belt
+    b.pop()
+    # neck and head: skin face, beard, dark wrap
+    head = v['head']
+    limb(b, chest, head, 0.06, 0.055, mat='cloth', tint=SKIN, seg=8)
+    ball(b, 0.135, head, mat='cloth', tint=SKIN, seg=14, squash=1.1)
+    b.dome(0.145, 0.15, 0.13, head + Vector((0, -0.01, 0.02)), seg=14, mat='cloth', tint=WRAP)
+    look = Vector(J.get('look', (0, 1, 0))).normalized()
+    chin = head + look * 0.07 + Vector((0, 0, -0.075))
+    b.push(along_z(chin - look * 0.04, chin + look * 0.05, hint=(0, 0, 1)))
+    b.box((0.15, 0.09, 0.08), (0, 0, 0.04), mat='cloth', tint=BEARD, bev=0.02, lod=(0,))  # beard
+    b.pop()
+    # arms
+    for s in ('L', 'R'):
+        sh, el, ha = v['shoulder' + s], v['elbow' + s], v['hand' + s]
+        ball(b, 0.08, sh, seg=seg)
+        limb(b, sh, el, 0.068, 0.058, seg=seg)
+        ball(b, 0.058, el, seg=seg, lod=(0,))
+        limb(b, el, ha, 0.057, 0.048, seg=seg)
+        ball(b, 0.055, ha, mat='cloth', tint=SKIN, seg=8)
+
+
+def walker_joints():
+    """Mid-stride, leaning into the walk, rifle held across the chest muzzle forward and up."""
+    hand_r = Vector((0.1, 0.26, 1.06))
+    d = Vector((-0.28, 1.0, 0.36)).normalized()
+    return {
+        'ankleL': (-0.12, 0.3, 0.09), 'kneeL': (-0.12, 0.2, 0.5), 'footL': (0, 1, -0.05),
+        'ankleR': (0.12, -0.26, 0.13), 'kneeR': (0.12, -0.07, 0.5), 'footR': (0, 1, -0.35),
+        'hipL': (-0.11, 0.0, 0.92), 'hipR': (0.11, 0.0, 0.92), 'pelvis': (0, 0.0, 0.94),
+        'chest': (0, 0.09, 1.4), 'head': (0, 0.14, 1.62),
+        'shoulderL': (-0.21, 0.08, 1.37), 'shoulderR': (0.21, 0.08, 1.37),
+        'elbowR': (0.25, 0.06, 1.1), 'elbowL': (-0.24, 0.28, 1.12),
+        'handR': tuple(hand_r), 'handL': tuple(hand_r + d * 0.36),
+        '_rifle': (tuple(hand_r), tuple(d)),
+    }
+
+
+def guard_joints():
+    """Standing on guard, feet apart, rifle at the low ready: muzzle forward and a little down."""
+    hand_r = Vector((0.12, 0.2, 1.04))
+    d = Vector((-0.22, 1.0, -0.3)).normalized()
+    return {
+        'ankleL': (-0.16, 0.02, 0.09), 'kneeL': (-0.14, 0.03, 0.5), 'footL': (-0.25, 1, 0),
+        'ankleR': (0.16, -0.04, 0.09), 'kneeR': (0.14, -0.01, 0.5), 'footR': (0.3, 1, 0),
+        'hipL': (-0.11, 0.0, 0.92), 'hipR': (0.11, 0.0, 0.92), 'pelvis': (0, 0.0, 0.94),
+        'chest': (0, 0.03, 1.42), 'head': (0, 0.05, 1.64),
+        'shoulderL': (-0.21, 0.03, 1.39), 'shoulderR': (0.21, 0.03, 1.39),
+        'elbowR': (0.26, 0.02, 1.1), 'elbowL': (-0.22, 0.26, 1.12),
+        'handR': tuple(hand_r), 'handL': tuple(hand_r + d * 0.36),
+        '_rifle': (tuple(hand_r), tuple(d)),
+    }
+
+
+def gunner_joints():
+    """Standing in a pickup's bed, both hands forward on the machine gun's spade grips (0.36 ahead, 0.96 up; the
+    gunner is drawn 1.25 times the pickup's scale, like the riders, so he is not a speck behind the gun)."""
+    return {
+        'ankleL': (-0.15, 0.0, 0.09), 'kneeL': (-0.13, 0.06, 0.5),
+        'ankleR': (0.15, -0.05, 0.09), 'kneeR': (0.13, 0.02, 0.5),
+        'hipL': (-0.11, -0.02, 0.92), 'hipR': (0.11, -0.02, 0.92), 'pelvis': (0, -0.02, 0.94),
+        'chest': (0, 0.07, 1.4), 'head': (0, 0.1, 1.62),
+        'shoulderL': (-0.21, 0.06, 1.37), 'shoulderR': (0.21, 0.06, 1.37),
+        'elbowL': (-0.25, 0.2, 1.08), 'elbowR': (0.25, 0.2, 1.08),
+        'handL': (-0.09, 0.36, 0.96), 'handR': (0.09, 0.36, 0.96),
+    }
+
+
+def rider_joints():
+    """Seated on the dual-sport motorcycle (its metres): hands on the grips, feet on the pegs, rifle on the back."""
+    return {
+        'hipL': (-0.12, -0.24, 1.08), 'hipR': (0.12, -0.24, 1.08), 'pelvis': (0, -0.26, 1.1),
+        'kneeL': (-0.2, 0.12, 0.98), 'kneeR': (0.2, 0.12, 0.98),
+        'ankleL': (-0.18, -0.08, 0.5), 'ankleR': (0.18, -0.08, 0.5),
+        'chest': (0, -0.06, 1.58), 'head': (0, 0.0, 1.8), 'look': (0, 1, -0.15),
+        'shoulderL': (-0.21, -0.06, 1.55), 'shoulderR': (0.21, -0.06, 1.55),
+        'elbowL': (-0.33, 0.12, 1.36), 'elbowR': (0.33, 0.12, 1.36),
+        'handL': (-0.33, 0.33, 1.21), 'handR': (0.33, 0.33, 1.21),
+        '_rifle': ((-0.2, -0.3, 1.12), (0.62, 0.0, 0.78), (0, -1, 0)),
+    }
+
+
+def add_figure(b, joints):
+    figure(b, joints)
+    if '_rifle' in joints:
+        rifle(b, *joints['_rifle'])
+
+
+def build_walker(b):
+    """A fighter on foot walking with a liberating column."""
+    add_figure(b, walker_joints())
+
+
+def build_guard(b):
+    """A fighter standing on guard (the regime's defenders at a base's gate)."""
+    add_figure(b, guard_joints())
+
+
+# =============================================================================================
 # Models. Each takes a Builder and adds parts, in metres (set pieces: scene units), +Y forward.
 # Guns, barrels and small fittings are deliberately thickened: they must read at miniature size.
 # =============================================================================================
@@ -387,6 +569,10 @@ def build_technical(b):
     b.box((0.18, 0.24, 0.18), (0.2, -1.4, 1.92), mat='paint', bev=0.015)  # ammunition box
     b.cyl(0.03, 0.22, (0, -1.85, 1.98), axis='x', seg=8, mat='metal', lod=(0,))  # spade grips
     b.box((0.32, 0.3, 0.2), (0.45, -2.15, 0.9), bev=0.02, lod=(0,))    # stowage in the bed
+    # the gunner, standing in the bed behind the gun with his hands on its spade grips
+    b.push(mat4((0, -2.3, 0.78), scale=(1.25, 1.25, 1.25)))
+    figure(b, gunner_joints())
+    b.pop()
 
 
 def build_rocket_pickup(b):
@@ -603,7 +789,7 @@ def build_artillery(b):
 
 def build_motorcycle(b):
     """Dual-sport (enduro) motorcycle: 21/18-inch knobby tyres, long-travel forks, high front fender, slim tank,
-    long narrow seat, high exhaust, upswept tail. No rider (no people, ever). Tyres and tubes are thickened a little,
+    long narrow seat, high exhaust, upswept tail, and its rider. Tyres and tubes are thickened a little,
     and the whole bike is drawn at 1.5 times the vehicle scale (MODELS), so it survives at miniature size."""
     def tube(p1, p2, r, x=0.0, mat='metal', seg=10, lod=(0, 1)):
         dy, dz = p2[0] - p1[0], p2[1] - p1[1]
@@ -675,6 +861,8 @@ def build_motorcycle(b):
     tube((0.2, 0.66), (0.0, 0.55), 0.024, x=0.12, lod=(0,))
     tube((0.0, 0.55), (-0.3, 0.8), 0.026, x=0.13)
     b.cyl(0.05, 0.42, (0.14, -0.52, 0.86), axis='y', seg=12, rot=(-90 + 12, 0, 0), mat='metal', bev=0.01)
+    # the rider (people allowed since 3 Dec): part of the bike, so every bike has one at no extra draw call
+    add_figure(b, rider_joints())
 
 
 def build_shaheen(b):
@@ -860,6 +1048,8 @@ MODELS = {
     't72': (build_t72, 0.075, 0.9, 0.6),
     'artillery': (build_artillery, 0.075, 0.8, 0.5),
     'shaheen': (build_shaheen, 0.15, 0.25, 0.0),
+    'walker': (build_walker, 0.075 * 1.5, 0.35, 0.35),
+    'guard': (build_guard, 0.075 * 1.5, 0.35, 0.35),
     'jet': (build_jet, 0.04, 2.0, 0.0),
     'base': (build_base, 1.0, 0.06, 0.0),
     'airbase': (build_airbase, 1.0, 0.06, 0.0),
@@ -885,6 +1075,7 @@ def make_materials():
     principled('glass', (0.03, 0.045, 0.055), 0.12)
     principled('light', (1.0, 0.72, 0.4), 0.4, emit=(1.0, 0.62, 0.28))
     principled('ground', (0.9, 0.9, 0.9), 0.92)
+    principled('cloth', (1.0, 1.0, 1.0), 0.86)            # figures' skin, boots, head wraps: colour in COLOR_0
 
 
 def build_model(name, out_dir):

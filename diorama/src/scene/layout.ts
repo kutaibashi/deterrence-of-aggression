@@ -284,3 +284,23 @@ export function separate(boxes: Placed[], inside: ((x: number, z: number) => boo
     }
     return at.map((b) => [b.x, b.z]);
 }
+
+// ---------- defenders ----------
+
+/**
+ * Where a held position's defenders stand, in its pad's frame (x across, z along its +Z, facing out): two at a
+ * base's gate (the gap in the middle of its +Z berm) and one in it; two by an airbase's control tower, facing the
+ * runway. Measured against base.glb and airbase.glb (gate at z 0.59, tower at x -0.45, z 0.62).
+ */
+export function gateStands(kind: PadKind): Stand[] {
+    if (kind === 'base')
+        return [
+            { x: -0.17, z: 0.68, dx: -0.12, dz: 0.99 },
+            { x: 0.17, z: 0.68, dx: 0.12, dz: 0.99 },
+            { x: 0.02, z: 0.62, dx: 0, dz: 1 },
+        ];
+    return [
+        { x: -0.3, z: 0.74, dx: 1, dz: 0.1 },
+        { x: -0.3, z: 0.5, dx: 1, dz: -0.1 },
+    ];
+}

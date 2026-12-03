@@ -22,6 +22,8 @@ export interface ColumnPlan {
     appearAt?: number;
     /** Centre-to-centre distance between units; default UNIT_SPACING. */
     spacing?: number;
+    /** Where the fighters of its 'walker' slot walk around it (fleet.footFormation): [along, aside]. */
+    foot?: [number, number][];
 }
 
 const CAPACITY = 40;
@@ -37,6 +39,9 @@ export const VEHICLE_SIZE: Partial<Record<ModelName, [number, number]>> = {
     t72: [0.39, 0.14],
 };
 const VEHICLES = Object.keys(VEHICLE_SIZE) as ModelName[];
+/** Half length and width of one fighter on foot (walker.glb at the bikes' 1.5x scale). */
+const FIGURE_SIZE: [number, number] = [0.06, 0.04];
+const FOOT_CAPACITY = 64;
 
 const tintFor = (actor: Actor) => factionTint((actor === 'isis' ? 'regime' : actor) as Faction);
 
@@ -55,13 +60,15 @@ export function Columns({ columns, ground, lod, clock }: { columns: ColumnPlan[]
         t55: useFleet('t55', lod, CAPACITY),
         t72: useFleet('t72', lod, CAPACITY),
     };
-    const blobs = useBlobs(CAPACITY * 2);
+    const walkers = useFleet('walker', lod, FOOT_CAPACITY);
+    const blobs = useBlobs(CAPACITY * 2 + FOOT_CAPACITY);
     // Scratch reused every frame (no per-frame garbage): matrices, the pose, the copies per model and stand options.
     const m = useMemo(
         () => ({
             unit: new Matrix4(),
             blob: new Matrix4(),
             pose: { x: 0, z: 0, dx: 0, dz: 0 },
+            fig: { x: 0, z: 0, dx: 0, dz: 0 },
             counts: Object.fromEntries(VEHICLES.map((v) => [v, 0])) as Record<string, number>,
             unitOpts: { reach: 0, scale: 1 },
             blobOpts: { reach: 0, lift: 0.012, scaleXZ: [0, 0] as [number, number] },
@@ -71,9 +78,10 @@ export function Columns({ columns, ground, lod, clock }: { columns: ColumnPlan[]
 
     useFrame(() => {
         const t = clock.current;
-        const { counts, pose: p, unitOpts, blobOpts } = m;
+        const { counts, pose: p, fig, unitOpts, blobOpts } = m;
         for (const name of VEHICLES) counts[name] = 0;
         let nBlob = 0;
+        let nFoot = 0;
         for (const c of columns) {
             if (c.appearAt != null && t < c.appearAt) continue;
             // A local rising grows in over APPEAR_MS where it stands.
@@ -82,6 +90,25 @@ export function Columns({ columns, ground, lod, clock }: { columns: ColumnPlan[]
             const tint = tintFor(c.actor);
             for (let i = 0; i < c.models.length; i++) {
                 const model = c.models[i];
+                if (model === 'walker') {
+                    // The group on foot: each fighter at its place in the block, along the path and to its side.
+                    const progress = leaderProgress(t, c.at, c.dur);
+                    const d = unitDistance(c.path, i, progress, c.start, c.spacing);
+                    for (const [a, side] of c.foot ?? []) {
+                        alongInto(c.path, d + a, fig);
+                        const x = fig.x - fig.dz * side;
+                        const z = fig.z + fig.dx * side;
+                        unitOpts.reach = FIGURE_SIZE[0];
+                        standMatrix(ground, x, z, fig.dx, fig.dz, m.unit, unitOpts);
+                        walkers.fleet.set(nFoot++, m.unit, tint);
+                        blobOpts.reach = FIGURE_SIZE[0];
+                        blobOpts.scaleXZ[0] = FIGURE_SIZE[1] * 3;
+                        blobOpts.scaleXZ[1] = FIGURE_SIZE[0] * 2.4;
+                        standMatrix(ground, x, z, fig.dx, fig.dz, m.blob, blobOpts);
+                        blobs.fleet.set(nBlob++, m.blob);
+                    }
+                    continue;
+                }
                 const size = VEHICLE_SIZE[model];
                 const f = fleets[model];
                 if (!size || !f) continue;
@@ -99,6 +126,7 @@ export function Columns({ columns, ground, lod, clock }: { columns: ColumnPlan[]
             }
         }
         for (const name of VEHICLES) fleets[name].fleet.commit(counts[name]);
+        walkers.fleet.commit(nFoot);
         blobs.fleet.commit(nBlob);
     });
 
@@ -107,6 +135,7 @@ export function Columns({ columns, ground, lod, clock }: { columns: ColumnPlan[]
             {VEHICLES.map((n) => (
                 <group key={n}>{fleets[n].element}</group>
             ))}
+            {walkers.element}
             {blobs.element}
         </group>
     );

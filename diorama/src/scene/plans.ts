@@ -232,3 +232,12 @@ export function haltOutside(pts: [number, number][], slots: PositionSlot[]): [nu
 export function paintKey(hex: number, light: number): number {
     return hex * 1001 + Math.round(Math.min(Math.max(light, 0), 1) * 1000);
 }
+
+/**
+ * Whether a position's guard (its tank, gun and defenders at the gate) stands at clock `t`: while the regime holds
+ * it with its lamps on, until the capture's switch. They simply go when it falls; nothing is left lying there.
+ */
+export function defended(slot: Pick<PositionSlot, 'before' | 'after' | 'switchAt'>, t: number): boolean {
+    const standing = slot.before !== slot.after && t < slot.switchAt ? slot.before : slot.after;
+    return guarded(standing);
+}

@@ -15,7 +15,7 @@ import { startGround } from '../story/routes';
 import { Aircraft, type DronePlan } from './Aircraft';
 import { Columns, type ColumnPlan } from './Columns';
 import { Dust } from './Dust';
-import { columnModels, makePath, SNA_STEPS } from './fleet';
+import { columnModels, footFormation, makePath, SNA_STEPS } from './fleet';
 import { groundHeight, type Ground } from './models';
 import { displayedKey, haltOutside, impactCues, jetPlans, positionSlots, STEP_END_MS, stepStartClock } from './plans';
 import { aimAt, smokeColumns, tracerLanes } from '../fx/fxPlans';
@@ -79,7 +79,8 @@ function columnPlan(a: Extract<Action, { type: 'column' }>, models: ColumnPlan['
     const tail = (a.tail ?? []).slice(1).reverse().map(w);
     const path = makePath([...tail, ...drive]);
     const start = tail.length ? makePath([...tail, drive[0]]).length : 0;
-    return { actor: a.actor, models, at: a.at, dur: a.dur, path, start, ...(a.local ? { appearAt: a.appearAt, spacing: LOCAL_SPACING } : {}) };
+    const foot = models.includes('walker') ? footFormation(a.units) : undefined;
+    return { actor: a.actor, models, at: a.at, dur: a.dur, path, start, foot, ...(a.local ? { appearAt: a.appearAt, spacing: LOCAL_SPACING } : {}) };
 }
 /** A local rising stands parked closer together than a column on the move. */
 const LOCAL_SPACING = 0.55;

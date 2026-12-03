@@ -3,7 +3,8 @@ import type { GeoDay, GeoEvent, TerrainMeta } from '../data/types';
 import daysJson from '../../public/data/days.json';
 import controlJson from '../../public/data/control.json';
 import type { Action } from '../story/choreograph';
-import { displayedKey, impactCues, jetPlans, paintKey, positionSlots, STEP_END_MS, stepStartClock } from './plans';
+import { defended, displayedKey, impactCues, jetPlans, paintKey, positionSlots, STEP_END_MS, stepStartClock } from './plans';
+import { gateStands } from './layout';
 
 const meta: TerrainMeta = { bbox: [34, 31, 43, 38], minM: -2190, maxM: 3573 };
 const days = daysJson as unknown as GeoDay[];
@@ -69,5 +70,31 @@ describe('paintKey', () => {
         expect(paintKey(0xffffff, 1)).not.toBe(paintKey(0, 1));
         // No two (colour, light) pairs share a key: light 1 of one colour is not light 0 of the next.
         expect(paintKey(0x000001, 0)).not.toBe(paintKey(0x000000, 1));
+    });
+});
+
+describe('defenders at the gates', () => {
+    const slot = (over: object) => ({ before: { actor: 'regime', lit: true }, after: { actor: 'liberated', lit: false }, switchAt: 3600, ...over }) as unknown as Parameters<typeof defended>[0];
+    it('stand while the regime holds the position and go when it falls (no bodies left behind)', () => {
+        expect(defended(slot({}), 0)).toBe(true);
+        expect(defended(slot({}), 3599)).toBe(true);
+        expect(defended(slot({}), 3600)).toBe(false);
+        const held = { actor: 'regime', lit: true };
+        expect(defended(slot({ before: held, after: held }), 5000)).toBe(true);
+        const taken = { actor: 'liberated', lit: false };
+        expect(defended(slot({ before: taken, after: taken }), 0)).toBe(false);
+    });
+    it('a few stand at a base’s gate and by an airbase’s tower, facing out', () => {
+        for (const kind of ['base', 'airport'] as const) {
+            const g = gateStands(kind);
+            expect(g.length).toBeGreaterThanOrEqual(2);
+            expect(g.length).toBeLessThanOrEqual(4);
+        }
+        for (const s of gateStands('base')) {
+            // the gate is the middle of the pad's +Z side
+            expect(Math.abs(s.x)).toBeLessThan(0.25);
+            expect(s.z).toBeGreaterThan(0.55);
+            expect(s.dz).toBeGreaterThan(0.9);
+        }
     });
 });
