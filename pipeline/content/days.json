@@ -256,9 +256,9 @@
         "places": [{ "nameAr": "طيبة الاسم", "lat": 35.318, "lon": 36.863, "actor": "liberated", "kind": "town" }],
         "flips": [{ "lat": 35.38, "lon": 36.923, "radiusKm": 2, "actor": "liberated" }],
         "arrows": [], "sources": ["series-d5"] },
-      { "id": "d5s5", "time": null, "labelAr": "الجيش الوطني يسيطر على تل رفعت ومطار منغ بعد انسحاب قسد منهما",
-        "places": [{ "nameAr": "تل رفعت", "lat": 36.473, "lon": 37.097, "actor": "liberated", "kind": "town", "radiusKm": 10, "approx": true, "how": "fought", "quiet": true, "sources": ["aa-minnigh", "shafaq-tellrifaat", "rudaw-0112"] },
-          { "nameAr": "مطار منغ", "lat": 36.52, "lon": 37.04, "actor": "liberated", "kind": "airport", "radiusKm": 3, "how": "fought", "quiet": true, "sources": ["aa-minnigh", "shafaq-tellrifaat", "rudaw-0112"] }],
+      { "id": "d5s5", "time": "18:34", "labelAr": "الجيش الوطني يسيطر على تل رفعت ومطار منغ بعد انسحاب قسد منهما",
+        "places": [{ "nameAr": "تل رفعت", "lat": 36.473, "lon": 37.097, "actor": "liberated", "kind": "town", "radiusKm": 10, "approx": true, "how": "fought", "quiet": true, "sources": ["aa-minnigh", "shafaq-tellrifaat", "rudaw-0112", "stv-live-1202"] },
+          { "nameAr": "مطار منغ", "lat": 36.52, "lon": 37.04, "actor": "liberated", "kind": "airport", "radiusKm": 3, "how": "fought", "quiet": true, "sources": ["aa-minnigh", "shafaq-tellrifaat", "rudaw-0112", "stv-live-1202"] }],
         "arrows": [], "sources": ["wp-dawn"] }
     ]
   },
@@ -295,7 +295,7 @@
         "flips": [{ "lat": 35.413, "lon": 36.385, "radiusKm": 2, "actor": "liberated" }],
         "arrows": [{ "from": [36.55, 35.42], "to": [36.54, 35.385] }],
         "sources": ["series-d6", "wp-hama"] },
-      { "id": "d6s4", "time": null, "labelAr": "تقدم مسائي في كرناز وتل ملح، وتحرير صوران",
+      { "id": "d6s4", "time": "21:56", "labelAr": "تقدم مسائي في كرناز وتل ملح، وتحرير صوران",
         "places": [
           { "nameAr": "الجبين", "lat": 35.339, "lon": 36.5133, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1201"] },
           { "nameAr": "تل ملح", "lat": 35.306, "lon": 36.519, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1201"] },
@@ -311,9 +311,9 @@
     "headlineAr": "على أبواب حماة",
     "narrativeAr": "بعد صدّ الهجوم المعاكس استعادت القوات زمام المبادرة شمال حماة، فسيطرت على طيبة الإمام وحلفايا ومعردس وجبل كفراع، ووصلت إلى أطراف المدينة.",
     "steps": [
-      { "id": "d7s1", "time": null, "labelAr": "تحرير طيبة الإمام وحلفايا ومعردس وجبل كفراع",
+      { "id": "d7s1", "time": "03:20", "labelAr": "تحرير طيبة الإمام وحلفايا ومعردس وجبل كفراع",
         "places": [
-          { "nameAr": "طيبة الإمام", "lat": 35.267, "lon": 36.711, "actor": "liberated", "kind": "town", "radiusKm": 4, "how": "fought", "sources": ["stv-live-1201"] },
+          { "nameAr": "طيبة الإمام", "lat": 35.267, "lon": 36.711, "actor": "liberated", "kind": "town", "radiusKm": 4, "how": "fought", "sources": ["stv-live-1201", "stv-live-1202"] },
           { "nameAr": "حلفايا", "lat": 35.261, "lon": 36.606, "actor": "liberated", "kind": "town", "radiusKm": 4, "how": "fought", "sources": ["stv-live-1201"] },
           { "nameAr": "معردس", "lat": 35.258, "lon": 36.7558, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought", "sources": ["stv-live-1201"] },
           { "nameAr": "كفراع", "lat": 35.2184, "lon": 36.8075, "actor": "liberated", "kind": "town", "radiusKm": 2, "sources": ["stv-live-1203"] }
@@ -331,7 +331,7 @@
         "places": [{ "nameAr": "كفراع", "lat": 35.2184, "lon": 36.8075, "actor": "regime", "kind": "town", "capture": false, "sources": ["skynews-ar-1204", "stv-live-1203"] }],
         "arrows": [], "sources": ["wp-offensives"],
         "disputed": "ذكر المرصد السوري أن قوات النظام السابق استعادت كفراع ومعرشحور في هجوم معاكس بعد منتصف ليل 3 كانون الأول، ونفت إدارة العمليات العسكرية ذلك." },
-      { "id": "d8s2", "time": null, "labelAr": "قطع طريقي حماة الرقة وحماة حلب",
+      { "id": "d8s2", "time": "15:51", "labelAr": "قطع طريقي حماة الرقة وحماة حلب",
         "places": [
           { "nameAr": "الشيخ هلال", "lat": 35.249, "lon": 37.503, "actor": "liberated", "kind": "town", "radiusKm": 5, "how": "fought", "sources": ["stv-live-1203"] },
           { "nameAr": "خطاب", "lat": 35.197, "lon": 36.667, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought" },
@@ -345,22 +345,22 @@
   {
     "day": 9, "date": "2024-12-05", "weekdayAr": "الخميس",
     "headlineAr": "تحرير مدينة حماة",
-    "narrativeAr": "دخلت القوات حماة من الشمال الشرقي صباحاً، وبعد الظهر أعلنت السيطرة الكاملة عليها وعلى مطارها العسكري وسجنها المركزي. ومساءً دخلت السلمية دون قتال باتفاق مع وجهائها.",
+    "narrativeAr": "دخلت القوات حماة من الشمال الشرقي صباحاً، وبعد الظهر دخلت سجنها المركزي. وقبيل المساء بدأت دخول السلمية دون قتال باتفاق مع وجهائها، ثم أعلنت السيطرة الكاملة على حماة ومطارها العسكري.",
     "steps": [
-      { "id": "d9s1", "time": null, "labelAr": "السيطرة على اللواء 66 والدخول إلى حماة",
-        "places": [{ "nameAr": "اللواء 66", "lat": 35.2929, "lon": 37.038, "actor": "liberated", "kind": "base", "radiusKm": 4 }],
+      { "id": "d9s1", "time": "10:38", "labelAr": "السيطرة على اللواء 66 والدخول إلى حماة",
+        "places": [{ "nameAr": "اللواء 66", "lat": 35.2929, "lon": 37.038, "actor": "liberated", "kind": "base", "radiusKm": 4, "sources": ["stv-live-1205"] }],
         "arrows": [{ "from": [36.95, 35.25], "to": [36.79, 35.15] }],
         "sources": ["wp-hama", "isw-1205"] },
-      { "id": "d9s2", "time": null, "labelAr": "السيطرة الكاملة على مدينة حماة ومطارها",
+      { "id": "d9s3", "time": "17:41", "labelAr": "دخول السلمية دون قتال",
+        "places": [{ "nameAr": "السلمية", "lat": 35.012, "lon": 37.053, "actor": "liberated", "kind": "city", "radiusKm": 8, "how": "entered", "sources": ["stv-live-1205"] }],
+        "arrows": [{ "from": [36.85, 35.1], "to": [37.03, 35.02] }],
+        "sources": ["wp-hama"] },
+      { "id": "d9s2", "time": "18:48", "labelAr": "السيطرة الكاملة على مدينة حماة ومطارها",
         "places": [
-          { "nameAr": "حماة", "lat": 35.132, "lon": 36.758, "actor": "liberated", "kind": "city", "radiusKm": 9, "how": "fought", "retreatTo": [36.7135, 34.7308], "sources": ["stv-day9-recap"] },
+          { "nameAr": "حماة", "lat": 35.132, "lon": 36.758, "actor": "liberated", "kind": "city", "radiusKm": 9, "how": "fought", "retreatTo": [36.7135, 34.7308], "sources": ["stv-day9-recap", "stv-live-1205"] },
           { "nameAr": "مطار حماة العسكري", "lat": 35.119, "lon": 36.711, "actor": "liberated", "kind": "airport", "radiusKm": 3, "how": "withdrawal" }
         ],
-        "arrows": [], "sources": ["cnn-1205", "wp-hama"] },
-      { "id": "d9s3", "time": null, "labelAr": "دخول السلمية دون قتال",
-        "places": [{ "nameAr": "السلمية", "lat": 35.012, "lon": 37.053, "actor": "liberated", "kind": "city", "radiusKm": 8, "how": "entered" }],
-        "arrows": [{ "from": [36.85, 35.1], "to": [37.03, 35.02] }],
-        "sources": ["wp-hama"] }
+        "arrows": [], "sources": ["cnn-1205", "wp-hama"] }
     ]
   },
   {
@@ -368,25 +368,25 @@
     "headlineAr": "انهيار على أربع جبهات",
     "narrativeAr": "تقدّمت القوات إلى الرستن وتلبيسة شمال حمص. وفي الجنوب حرّرت غرفة عمليات الجنوب معظم محافظة درعا ومعبر نصيب، وسيطرت فصائل السويداء على مدينتها، بينما انسحب النظام السابق من دير الزور فدخلتها قسد.",
     "steps": [
-      { "id": "d10s1", "time": null, "labelAr": "الرستن وتلبيسة شمال حمص",
+      { "id": "d10s1", "time": "12:44", "labelAr": "الرستن وتلبيسة شمال حمص",
         "places": [
-          { "nameAr": "الرستن", "lat": 34.922, "lon": 36.735, "actor": "liberated", "kind": "city", "radiusKm": 5, "how": "withdrawal" },
+          { "nameAr": "الرستن", "lat": 34.922, "lon": 36.735, "actor": "liberated", "kind": "city", "radiusKm": 5, "how": "withdrawal", "sources": ["stv-live-1206"] },
           { "nameAr": "تلبيسة", "lat": 34.841, "lon": 36.729, "actor": "liberated", "kind": "town", "radiusKm": 4, "how": "withdrawal", "retreatTo": [36.7135, 34.7308], "sources": ["wp-ar-offensive"] }
         ],
         "arrows": [{ "from": [36.75, 35.06], "to": [36.73, 34.86] }],
         "sources": ["wp-homs"] },
-      { "id": "d10s2", "time": null, "labelAr": "غرفة عمليات الجنوب تحرّر درعا ومعبر نصيب",
+      { "id": "d10s2", "time": "16:19", "labelAr": "غرفة عمليات الجنوب تحرّر درعا ومعبر نصيب",
         "places": [
           { "nameAr": "درعا", "lat": 32.619, "lon": 36.106, "actor": "liberated", "kind": "city", "how": "withdrawal", "retreatTo": [36.252, 32.869], "sources": ["aj-ar-1207"] },
-          { "nameAr": "معبر نصيب", "lat": 32.523, "lon": 36.188, "actor": "liberated", "kind": "crossing", "how": "entered", "sources": ["stv-day10-recap"] },
+          { "nameAr": "معبر نصيب", "lat": 32.523, "lon": 36.188, "actor": "liberated", "kind": "crossing", "how": "entered", "sources": ["stv-day10-recap", "stv-live-1206"] },
           { "nameAr": "إزرع", "lat": 32.869, "lon": 36.252, "actor": "liberated", "kind": "town", "how": "withdrawal", "retreatTo": [36.2913, 33.5131], "sources": ["stv-day10-recap"] },
           { "nameAr": "إنخل", "lat": 33.017, "lon": 36.128, "actor": "liberated", "kind": "town", "how": "withdrawal", "retreatTo": [36.184, 33.072], "sources": ["stv-day9-recap"] }
         ],
         "flips": [{ "adm1": "Dar'a", "from": "regime", "actor": "liberated" }],
         "arrows": [],
         "sources": ["wp-south", "aj-daraa-1207"] },
-      { "id": "d10s3", "time": null, "labelAr": "فصائل السويداء تسيطر على المدينة",
-        "places": [{ "nameAr": "السويداء", "lat": 32.709, "lon": 36.566, "actor": "liberated", "kind": "city", "how": "withdrawal", "retreatTo": [36.2913, 33.5131], "sources": ["aj-ar-story-1208"] }],
+      { "id": "d10s3", "time": "19:25", "labelAr": "فصائل السويداء تسيطر على المدينة",
+        "places": [{ "nameAr": "السويداء", "lat": 32.709, "lon": 36.566, "actor": "liberated", "kind": "city", "how": "withdrawal", "retreatTo": [36.2913, 33.5131], "sources": ["aj-ar-story-1208", "stv-live-1206"] }],
         "flips": [{ "adm1": "As-Sweida", "from": "regime", "actor": "liberated" }],
         "arrows": [], "sources": ["wp-south"] },
       { "id": "d10s4", "time": null, "labelAr": "قسد تدخل دير الزور والبوكمال وتتسلّم مواقع النظام السابق شرق الفرات",
@@ -408,16 +408,23 @@
     "headlineAr": "الطريق إلى دمشق",
     "narrativeAr": "دخلت القوات حمص من الشمال والشرق، وتساقطت مواقع النظام السابق في القنيطرة وريف دمشق حتى صارت الفصائل على بعد عشرة كيلومترات من العاصمة. وفي ساعة متأخرة من الليل غادر بشار الأسد دمشق.",
     "steps": [
-      { "id": "d11s1", "time": null, "labelAr": "تحرير القنيطرة والصنمين",
+      { "id": "d11s1", "time": "11:50", "labelAr": "تحرير القنيطرة والصنمين",
         "places": [
-          { "nameAr": "القنيطرة", "lat": 33.125, "lon": 35.825, "actor": "liberated", "kind": "city", "how": "withdrawal", "retreatTo": [36.039, 33.302], "sources": ["stv-day11-recap"] },
+          { "nameAr": "القنيطرة", "lat": 33.125, "lon": 35.825, "actor": "liberated", "kind": "city", "how": "withdrawal", "retreatTo": [36.039, 33.302], "sources": ["stv-day11-recap", "stv-live-1207"] },
           { "nameAr": "الصنمين", "lat": 33.072, "lon": 36.184, "actor": "liberated", "kind": "town", "radiusKm": 5, "how": "withdrawal", "sources": ["shafaq-sanamayn"] }
         ],
         "flips": [{ "adm1": "Quneitra", "from": "regime", "actor": "liberated" }],
         "arrows": [], "sources": ["wp-damascus", "wp-south"] },
-      { "id": "d11s2", "time": null, "labelAr": "انسحاب قوات النظام السابق من بلدات ريف دمشق",
+      { "id": "d11s4", "time": "12:25", "labelAr": "جيش سوريا الحرة يدخل تدمر والسخنة والقريتين",
         "places": [
-          { "nameAr": "داريا", "lat": 33.459, "lon": 36.2405, "actor": "liberated", "kind": "town", "radiusKm": 4, "how": "withdrawal" },
+          { "nameAr": "تدمر", "lat": 34.56, "lon": 38.267, "actor": "sfa", "kind": "city", "radiusKm": 15, "how": "entered" },
+          { "nameAr": "السخنة", "lat": 34.884, "lon": 38.874, "actor": "sfa", "kind": "town", "radiusKm": 15, "how": "entered" },
+          { "nameAr": "القريتين", "lat": 34.228, "lon": 37.239, "actor": "sfa", "kind": "town", "radiusKm": 15, "how": "entered", "sources": ["stv-live-1207"] }
+        ],
+        "arrows": [{ "from": [38.6, 33.6], "to": [38.3, 34.5] }], "sources": ["wp-damascus", "isw-1208"] },
+      { "id": "d11s2", "time": "13:51", "labelAr": "انسحاب قوات النظام السابق من بلدات ريف دمشق",
+        "places": [
+          { "nameAr": "داريا", "lat": 33.459, "lon": 36.2405, "actor": "liberated", "kind": "town", "radiusKm": 4, "how": "withdrawal", "sources": ["stv-live-1207"] },
           { "nameAr": "قطنا", "lat": 33.433, "lon": 36.082, "actor": "liberated", "kind": "town", "radiusKm": 5, "how": "withdrawal", "retreatTo": [36.2913, 33.5131], "sources": ["stv-day11-recap"] },
           { "nameAr": "الكسوة", "lat": 33.358, "lon": 36.238, "actor": "liberated", "kind": "town", "radiusKm": 5, "how": "withdrawal", "retreatTo": [36.2913, 33.5131], "sources": ["stv-day11-recap"] },
           { "nameAr": "الضمير", "lat": 33.644, "lon": 36.694, "actor": "liberated", "kind": "town", "radiusKm": 6, "how": "withdrawal" },
@@ -430,36 +437,29 @@
       { "id": "d11s3", "time": null, "labelAr": "دخول حمص من الشمال والشرق",
         "places": [{ "nameAr": "أحياء حمص الشمالية", "lat": 34.755, "lon": 36.725, "actor": "liberated", "kind": "area", "radiusKm": 3, "approx": true, "how": "fought" }],
         "arrows": [{ "from": [36.73, 34.84], "to": [36.725, 34.765] }],
-        "sources": ["wp-homs", "isw-1207"] },
-      { "id": "d11s4", "time": null, "labelAr": "جيش سوريا الحرة يدخل تدمر والسخنة والقريتين",
-        "places": [
-          { "nameAr": "تدمر", "lat": 34.56, "lon": 38.267, "actor": "sfa", "kind": "city", "radiusKm": 15, "how": "entered" },
-          { "nameAr": "السخنة", "lat": 34.884, "lon": 38.874, "actor": "sfa", "kind": "town", "radiusKm": 15, "how": "entered" },
-          { "nameAr": "القريتين", "lat": 34.228, "lon": 37.239, "actor": "sfa", "kind": "town", "radiusKm": 15, "how": "entered" }
-        ],
-        "arrows": [{ "from": [38.6, 33.6], "to": [38.3, 34.5] }], "sources": ["wp-damascus", "isw-1208"] }
+        "sources": ["wp-homs", "isw-1207"] }
     ]
   },
   {
     "day": 12, "date": "2024-12-08", "weekdayAr": "الأحد",
     "headlineAr": "دمشق حرّة",
-    "narrativeAr": "اكتملت السيطرة على حمص فجراً، ودخلت الفصائل دمشق وفتحت سجن صيدنايا. وفي الصباح أُعلن على التلفزيون الرسمي سقوط النظام، ثم دخلت القوات مدن الساحل، فيما توغّل الجيش الإسرائيلي في المنطقة العازلة وجبل الشيخ.",
+    "narrativeAr": "اكتملت السيطرة على حمص بعد منتصف الليل، ودخلت الفصائل دمشق وفتحت سجن صيدنايا. وفي الصباح أُعلن على التلفزيون الرسمي سقوط النظام، ثم دخلت القوات مدن الساحل، فيما توغّل الجيش الإسرائيلي في المنطقة العازلة وجبل الشيخ.",
     "steps": [
-      { "id": "d12s1", "time": null, "labelAr": "اكتمال السيطرة على حمص والقصير",
+      { "id": "d12s1", "time": "01:15", "labelAr": "اكتمال السيطرة على حمص والقصير",
         "places": [
           { "nameAr": "حمص", "lat": 34.727, "lon": 36.724, "actor": "liberated", "kind": "city", "radiusKm": 9, "how": "withdrawal", "retreatTo": [35.8867, 34.889], "sources": ["stv-day12-recap"] },
           { "nameAr": "القصير", "lat": 34.509, "lon": 36.577, "actor": "liberated", "kind": "town", "radiusKm": 6, "approx": true, "how": "withdrawal", "retreatTo": [36.385, 34.394], "sources": ["stv-day12-recap"] }
         ],
         "arrows": [], "sources": ["wp-homs", "isw-1208"] },
-      { "id": "d12s2", "time": null, "labelAr": "دخول دمشق وفتح سجن صيدنايا",
+      { "id": "d12s2", "time": "04:45", "labelAr": "دخول دمشق وفتح سجن صيدنايا",
         "places": [
-          { "nameAr": "دمشق", "lat": 33.509, "lon": 36.2906, "actor": "liberated", "kind": "city", "radiusKm": 14, "how": "withdrawal" },
+          { "nameAr": "دمشق", "lat": 33.509, "lon": 36.2906, "actor": "liberated", "kind": "city", "radiusKm": 14, "how": "withdrawal", "sources": ["stv-day12-recap", "stv-live-1207"] },
           { "nameAr": "سجن صيدنايا", "lat": 33.666, "lon": 36.33, "actor": "liberated", "kind": "base", "radiusKm": 3, "approx": true, "how": "withdrawal", "sources": ["aj-ar-saydnaya"] },
           { "nameAr": "السيدة زينب", "lat": 33.444, "lon": 36.341, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "withdrawal", "sources": ["aawsat-zainab"] }
         ],
         "arrows": [{ "from": [36.24, 33.36], "to": [36.285, 33.49] }, { "from": [36.7, 34.6], "to": [36.35, 33.6] }],
         "sources": ["wp-damascus", "aj-damascus-1208", "isw-1208"] },
-      { "id": "d12s3", "time": null, "labelAr": "إعلان سقوط النظام، ودخول مدن الساحل",
+      { "id": "d12s3", "time": "05:08", "labelAr": "إعلان سقوط النظام، ودخول مدن الساحل",
         "places": [
           { "nameAr": "اللاذقية", "lat": 35.525, "lon": 35.793, "actor": "liberated", "kind": "city", "how": "entered" },
           { "nameAr": "طرطوس", "lat": 34.893, "lon": 35.887, "actor": "liberated", "kind": "city", "how": "entered" },
@@ -467,8 +467,8 @@
         ],
         "flips": [{ "all": "regime", "actor": "liberated" }],
         "arrows": [], "sources": ["wp-damascus", "isw-1208"] },
-      { "id": "d12s4", "time": null, "labelAr": "توغّل إسرائيلي في المنطقة العازلة وجبل الشيخ",
-        "places": [{ "nameAr": "جبل الشيخ", "lat": 33.36, "lon": 35.88, "actor": "idf", "kind": "area", "radiusKm": 6, "approx": true, "how": "entered", "sources": ["aj-ar-hermon"] }],
+      { "id": "d12s4", "time": "16:02", "labelAr": "توغّل إسرائيلي في المنطقة العازلة وجبل الشيخ",
+        "places": [{ "nameAr": "جبل الشيخ", "lat": 33.36, "lon": 35.88, "actor": "idf", "kind": "area", "radiusKm": 6, "approx": true, "how": "entered", "sources": ["aj-ar-hermon", "stv-live-1207"] }],
         "arrows": [], "sources": ["wp-damascus", "aj-damascus-1208"] }
     ]
   }

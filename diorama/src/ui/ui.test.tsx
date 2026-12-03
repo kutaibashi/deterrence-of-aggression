@@ -150,8 +150,9 @@ describe('BrassPlate', () => {
         expect(plate.textContent).not.toMatch(ARABIC_INDIC);
     });
     it('says «خلال اليوم» when only the date is known', () => {
-        const d12 = DAYS[11];
-        render(<BrassPlate day={d12} step={d12.steps[0]} total={DAYS.length} />);
+        const day = DAYS.find((d) => d.steps.some((s) => s.time === null))!;
+        const step = day.steps.find((s) => s.time === null)!;
+        render(<BrassPlate day={day} step={step} total={DAYS.length} />);
         expect(screen.getByTestId('plate').textContent).toContain('خلال اليوم');
     });
 });
