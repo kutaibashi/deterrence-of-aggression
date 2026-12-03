@@ -83,15 +83,16 @@ function ShadowBaker({ tier }: { tier: Tier }) {
     return null;
 }
 
-/** The 1k JPGs re-encoded as WebP (colour and roughness q82, normal q90): 1.6 MB down to 0.23 MB. */
-const woodUrl = (k: string) => `./textures/black_walnut_veneer_02_${k}_1k.webp`;
+/** The 1k JPGs re-encoded as WebP (colour and roughness q82, normal q90): 1.6 MB down to 0.23 MB. The low tier
+ * (phones) loads 512 copies of them (Lanczos, q85: 51 KB), which hold up at its pixel ratio and table size. */
+const woodUrl = (k: string, tier: Tier) => `./textures/black_walnut_veneer_02_${k}_${tier === 'high' ? '1k' : '512'}.webp`;
 
 /**
  * The walnut maps with their own repeat. useTexture caches by URL, so each use gets clones: setting repeat on the
  * shared textures would let the last caller's repeat win everywhere.
  */
-function useWood(repeatX: number, repeatY: number) {
-    const shared = useTexture([woodUrl('diff'), woodUrl('rough'), woodUrl('nor_gl')]) as Texture[];
+function useWood(repeatX: number, repeatY: number, tier: Tier) {
+    const shared = useTexture([woodUrl('diff', tier), woodUrl('rough', tier), woodUrl('nor_gl', tier)]) as Texture[];
     const maps = useMemo(() => {
         const [map, roughnessMap, normalMap] = shared.map((t) => {
             const c = t.clone();
@@ -108,12 +109,12 @@ function useWood(repeatX: number, repeatY: number) {
     return maps;
 }
 
-function Table({ board }: { board: BoardSize }) {
+function Table({ board, tier }: { board: BoardSize; tier: Tier }) {
     const w = board.width + MARGIN_X * 2;
     const d = board.depth + MARGIN_Z * 2;
     const top = board.base - PLINTH;
-    const wood = useWood(w / 26, d / 26);
-    const edgeWood = useWood(w / 26, 0.25);
+    const wood = useWood(w / 26, d / 26, tier);
+    const edgeWood = useWood(w / 26, 0.25, tier);
     const rails = useMemo(() => {
         const y = top + RAIL_R * 0.55;
         const hx = w / 2 - RAIL_R * 1.4;
@@ -296,6 +297,9 @@ function Dust({ count, lamp, aim, dpr }: { count: number; lamp: [number, number,
 export interface RoomProps {
     board: BoardSize;
     tier: Tier;
+    /** The probed tier, which picks the texture sizes (wood, room atlases): a frame-rate drop does not reload them.
+     * Defaults to `tier`. */
+    assetTier?: Tier;
     /** Where the lamp points (the centre of Syria on the table). */
     focus: [number, number, number];
     reducedMotion?: boolean;
@@ -308,7 +312,7 @@ export interface RoomProps {
     showRoom?: boolean;
 }
 
-export function Room({ board, tier, focus, reducedMotion = false, hour, stepKey, paused = false, freezeAt = null, showRoom = false }: RoomProps) {
+export function Room({ board, tier, assetTier = tier, focus, reducedMotion = false, hour, stepKey, paused = false, freezeAt = null, showRoom = false }: RoomProps) {
     const dpr = useThree((s) => s.viewport.dpr);
     const env = useRef(0.12);
     const onEnv = useCallback((v: number) => {
@@ -322,12 +326,12 @@ export function Room({ board, tier, focus, reducedMotion = false, hour, stepKey,
             <fog attach="fog" args={['#070605', 150, 420]} />
             <DimEnvironment level={env} />
             <Daylight focus={focus} tier={tier} hour={hour} stepKey={stepKey} reduced={reducedMotion} paused={paused} freezeAt={freezeAt} onEnv={onEnv} />
-            <Table board={board} />
+            <Table board={board} tier={assetTier} />
             <ShadowBaker tier={tier} />
             {!roomReady && <Walls board={board} />}
             {showRoom && (
                 <Suspense fallback={null}>
-                    <OpsRoom tier={tier} onReady={roomLoaded} />
+                    <OpsRoom tier={assetTier} onReady={roomLoaded} />
                 </Suspense>
             )}
             {!reducedMotion && <Dust count={tier === 'high' ? 700 : 230} lamp={PENDANT_WEST} aim={focus} dpr={dpr} />}
