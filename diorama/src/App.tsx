@@ -14,6 +14,7 @@ import { TextPage } from './ui/BattleText';
 import { BrassPlate } from './ui/BrassPlate';
 import { Controls } from './ui/Controls';
 import { hourOf } from './ui/format';
+import { HourStrip } from './ui/HourStrip';
 import { Legend } from './ui/Legend';
 import { Memorial } from './ui/Memorial';
 import { PaperCard } from './ui/PaperCard';
@@ -22,6 +23,7 @@ import { TextRecord } from './ui/TextRecord';
 import { Timeline } from './ui/Timeline';
 import { hasWebGL } from './ui/webgl';
 import './ui/ui.css';
+import './ui/board.css';
 
 /** Test-only queries for shots: ?t=<ms> freezes the step clock (and the camera flight) there; ?motion=reduce forces
  * reduced motion; ?hud=0 hides the interface (the no-WebGL still is shot that way). */
@@ -140,22 +142,28 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
         },
         [days],
     );
-    const jumpDay = useCallback(
-        (d: number) => {
-            const key = days[d - 1]?.steps[0]?.control;
+    /** Jumps to a flat step index once its wash is painted (or after JUMP_WAIT_MS at the latest). */
+    const jumpTo = useCallback(
+        (index: number) => {
+            const key = days.flatMap((d) => d.steps)[index]?.control;
             let gone = false;
             const go = () => {
                 if (gone) return;
                 gone = true;
-                dispatch({ type: 'goto', index: indexOf(d, 1, days) });
+                dispatch({ type: 'goto', index });
             };
             if (!key) return go();
-            warmDay(d);
+            if (!warmRef.current.includes(key)) {
+                const next = [...warmRef.current.slice(-(WARM_MAX - 1)), key];
+                warmRef.current = next;
+                setWarm(next);
+            }
             (warmer.prewarm?.(key) ?? Promise.resolve()).then(go);
             window.setTimeout(go, JUMP_WAIT_MS);
         },
-        [days, dispatch, warmDay, warmer],
+        [days, dispatch, warmer],
     );
+    const jumpDay = useCallback((d: number) => jumpTo(indexOf(d, 1, days)), [days, jumpTo]);
 
     const playback = useMemo<Playback>(() => ({ index: state.index, paused: hidden, warm, warmer, ...testPlayback() }), [state.index, hidden, warm, warmer]);
 
@@ -281,7 +289,10 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
                                 onPrev={() => dispatch({ type: 'prev' })}
                                 onNext={() => dispatch({ type: 'next' })}
                             />
-                            <Timeline days={days} currentDay={p.day} memorial={p.memorial} progress={progress} onDay={jumpDay} onWarm={warmDay} />
+                            <div className="hud__time">
+                                <Timeline days={days} currentDay={p.day} memorial={p.memorial} progress={progress} onDay={jumpDay} onWarm={warmDay} />
+                                {!p.memorial && <HourStrip day={day} currentStep={p.step} onStep={(n) => jumpTo(indexOf(day.day, n, days))} />}
+                            </div>
                         </div>
                     )}
                     <Legend />

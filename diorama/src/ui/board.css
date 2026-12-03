@@ -1,0 +1,110 @@
+/* The board's newer pieces (hour strip, place slip, search, the camera stops' caption). Same tokens as ui.css
+   (parchment, ink, brass, the dark field panels); kept in their own file so ui.css stays as it is. */
+
+/* ---------- the hour strip under the day buttons ---------- */
+
+.hud__time {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+.hours {
+    position: relative;
+    height: 32px;
+    margin-inline: 11px;
+}
+.hours__line {
+    position: absolute;
+    top: 10px;
+    inset-inline: 0;
+    height: 1px;
+    background: rgb(233 223 196 / 0.28);
+}
+.hours__mark {
+    position: absolute;
+    top: 21px;
+    width: 22px;
+    margin-inline-start: -11px;
+    font-size: 10px;
+    line-height: 1;
+    text-align: center;
+    color: var(--field-muted);
+    opacity: 0.85;
+}
+.hours__mark::before {
+    content: '';
+    position: absolute;
+    top: -9px;
+    inset-inline-start: 50%;
+    width: 1px;
+    height: 5px;
+    background: rgb(233 223 196 / 0.28);
+}
+.hours__ticks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.hours__ticks li {
+    position: absolute;
+    top: 0;
+    width: 22px;
+    height: 22px;
+    margin-inline-start: -11px;
+}
+.hours__tick {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 3px;
+    cursor: pointer;
+}
+.hours__tick::before {
+    content: '';
+    width: 2px;
+    height: 12px;
+    border-radius: 1px;
+    background: var(--brass-hi);
+    opacity: 0.75;
+}
+.hours__tick--untimed::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1.5px dotted var(--brass-hi);
+}
+.hours__tick:hover::before {
+    opacity: 1;
+}
+.hours__tick.is-current::before {
+    width: 4px;
+    height: 18px;
+    opacity: 1;
+    background: var(--brass-hi);
+    box-shadow: 0 0 6px rgb(226 197 127 / 0.8);
+}
+.hours__tick--untimed.is-current::before {
+    width: 10px;
+    height: 10px;
+    background: rgb(226 197 127 / 0.35);
+    border: 2px dotted var(--brass-hi);
+}
+
+@media (max-width: 640px) {
+    .hud__time {
+        gap: 10px;
+    }
+    .hours {
+        height: 28px;
+    }
+    .hours__mark {
+        top: 19px;
+        font-size: 9px;
+    }
+}

@@ -490,6 +490,21 @@ describe('App', () => {
         expect(day()).toBe('5');
     });
 
+    it('the hour strip jumps to a step of the day like the timeline does (paint first, 300 ms at most)', async () => {
+        vi.useFakeTimers();
+        await mount('?day=2&step=1');
+        const strip = screen.getByRole('group', { name: /اليوم 2/ });
+        fireEvent.click(within(strip).getAllByRole('button')[4]);
+        await act(async () => {
+            vi.advanceTimersByTime(350);
+            await Promise.resolve();
+            await Promise.resolve();
+        });
+        expect(day()).toBe('2');
+        expect(step()).toBe('5');
+        expect(within(screen.getByRole('group', { name: /اليوم 2/ })).getAllByRole('button')[4].getAttribute('aria-current')).toBe('step');
+    });
+
     it('?present=1 waits for the table: no step moves until the canvas has drawn', async () => {
         vi.useFakeTimers();
         await mount('?present=1&day=1&step=1');
