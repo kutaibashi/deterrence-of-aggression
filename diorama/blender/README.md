@@ -51,6 +51,7 @@ writes `shots/models/<name>.png` (LOD0, 768 px) and `<name>-lod1.png` (git-ignor
 
 | Model | What it is | L × W × H |
 |---|---|---|
+| motorcycle | dual-sport (enduro) bike: 21/18-inch knobby tyres, long forks, high front fender, narrow seat, high exhaust; **no rider**; drawn at 1.5× the vehicle scale | 0.25 × 0.09 × 0.16 |
 | technical | Hilux-class pickup, DShK-class HMG on a pedestal, gun shield | 0.41 × 0.15 × 0.17 |
 | rocket-pickup | same pickup, 12-tube 107 mm-class launcher | 0.41 × 0.15 × 0.14 |
 | armoured-car | generic 4×4 armoured car / MRAP with roof MG (SDF, SFA) | 0.47 × 0.18 × 0.29 |
@@ -64,7 +65,8 @@ writes `shots/models/<name>.png` (LOD0, 768 px) and `<name>-lod1.png` (git-ignor
 | airbase | runway 3.0 long with edge lights, taxiway, apron, 4 hardened shelters, tower, hangar, 3 parked jets | 3.30 × 1.30 footprint |
 
 Vehicles share one scale (1 m = 0.075 units), so they read in proportion to each other; guns,
-barrels and small fittings are thickened so they survive at miniature size. The jet uses
+barrels and small fittings are thickened so they survive at miniature size. The motorcycle alone is
+drawn at 1.5× that scale (1 m = 0.1125): at true scale it is a 10-pixel sliver from the board's camera. The jet uses
 1 m = 0.04, the drone 1 m = 0.15; the set pieces are drawn in scene units.
 
 ## Editing

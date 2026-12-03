@@ -14,7 +14,7 @@ import sys
 from mathutils import Vector
 
 TINT = {  # sRGB hex of the faction the model mostly appears in
-    'technical': '568749', 'rocket-pickup': '568749', 'bmp1': '568749', 't55': '568749',
+    'motorcycle': '568749', 'technical': '568749', 'rocket-pickup': '568749', 'bmp1': '568749', 't55': '568749',
     'shaheen': '568749', 't72': 'a23313', 'artillery': 'a23313', 'jet': 'a23313',
     'base': 'a23313', 'airbase': 'a23313', 'armoured-car': 'c5960f',
 }

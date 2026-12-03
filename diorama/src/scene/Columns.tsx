@@ -21,6 +21,7 @@ export interface ColumnPlan {
 const CAPACITY = 40;
 /** Half length and half width of each vehicle (blender/README.md), for the ground tilt and the blob. */
 export const VEHICLE_SIZE: Partial<Record<ModelName, [number, number]>> = {
+    motorcycle: [0.127, 0.048],
     technical: [0.205, 0.075],
     'rocket-pickup': [0.205, 0.075],
     'armoured-car': [0.235, 0.09],
@@ -39,6 +40,7 @@ export function unitPose(c: ColumnPlan, i: number, t: number, out: Pose2 = { x: 
 
 export function Columns({ columns, ground, lod, clock }: { columns: ColumnPlan[]; ground: Ground; lod: 0 | 1; clock: RefObject<number> }) {
     const fleets: Record<string, { fleet: FleetWriter; element: React.ReactElement }> = {
+        motorcycle: useFleet('motorcycle', lod, CAPACITY),
         technical: useFleet('technical', lod, CAPACITY),
         'rocket-pickup': useFleet('rocket-pickup', lod, CAPACITY),
         'armoured-car': useFleet('armoured-car', lod, CAPACITY),

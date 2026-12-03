@@ -601,6 +601,82 @@ def build_artillery(b):
                top=(0.85, 0.35), rot=(0, 0, -math.degrees(a)), mat='ground', tint=EARTH, bev=0.08)
 
 
+def build_motorcycle(b):
+    """Dual-sport (enduro) motorcycle: 21/18-inch knobby tyres, long-travel forks, high front fender, slim tank,
+    long narrow seat, high exhaust, upswept tail. No rider (no people, ever). Tyres and tubes are thickened a little,
+    and the whole bike is drawn at 1.5 times the vehicle scale (MODELS), so it survives at miniature size."""
+    def tube(p1, p2, r, x=0.0, mat='metal', seg=10, lod=(0, 1)):
+        dy, dz = p2[0] - p1[0], p2[1] - p1[1]
+        ln = math.hypot(dy, dz)
+        ang = math.degrees(math.atan2(-dy, dz))
+        b.cyl(r, ln, (x, (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2), seg=seg, rot=(ang, 0, 0), mat=mat, lod=lod)
+
+    # wheels: knobby tyre, painted rim, hub; front 21-inch, rear 18-inch with a wider tyre
+    for y, r, w in ((0.76, 0.36, 0.13), (-0.72, 0.34, 0.16)):
+        b.cyl(r, w, (0, y, r), axis='x', seg=24, mat='metal', bev=0.02)
+        b.cyl(r * 0.72, w + 0.006, (0, y, r), axis='x', seg=20, mat='paint', bev=0.008)
+        b.cyl(0.06, w + 0.05, (0, y, r), axis='x', seg=10, mat='metal')
+        n = 30
+        for i in range(n):                                        # knobs round the tread, staggered
+            a = 2 * math.pi * i / n
+            for x in ((-w * 0.25, w * 0.25) if i % 2 else (0.0,)):
+                b.box((w * 0.45, 0.032, 0.02), (x, y + math.sin(a) * (r + 0.004), r + math.cos(a) * (r + 0.004)),
+                      rot=(-math.degrees(a), 0, 0), mat='metal', lod=(0,))
+    b.cyl(0.13, 0.012, (-0.085, 0.76, 0.36), axis='x', seg=16, mat='metal', lod=(0,))  # front brake disc
+    # long-travel forks (raked 27 degrees), triple clamps, handlebar with hand guards
+    for x in (-0.1, 0.1):
+        tube((0.76, 0.36), (0.38, 1.12), 0.036, x=x, seg=12)
+        tube((0.72, 0.44), (0.62, 0.64), 0.046, x=x, mat='paint', seg=12)   # fork guards
+    for y, z in ((0.43, 1.0), (0.39, 1.09)):
+        b.box((0.27, 0.08, 0.04), (0, y, z), rot=(27, 0, 0), mat='metal', bev=0.01)
+    b.cyl(0.02, 0.84, (0, 0.33, 1.18), axis='x', seg=10, mat='metal')
+    for x in (-0.36, 0.36):
+        b.box((0.1, 0.14, 0.07), (x, 0.36, 1.19), rot=(0, 0, -12 if x < 0 else 12), mat='paint', bev=0.015)
+    b.box((0.1, 0.05, 0.06), (0, 0.36, 1.14), mat='glass')                   # instruments
+    for x in (-0.26, 0.26):                                                   # mirrors
+        b.cyl(0.008, 0.16, (x, 0.32, 1.27), seg=6, mat='metal', lod=(0,))
+        b.box((0.08, 0.015, 0.05), (x, 0.32, 1.36), mat='glass', lod=(0,))
+    # number-plate headlight on the forks
+    b.box((0.21, 0.05, 0.25), (0, 0.55, 1.0), rot=(27, 0, 0), mat='paint', bev=0.015)
+    b.box((0.1, 0.02, 0.07), (0, 0.585, 0.99), rot=(27, 0, 0), mat='light')
+    # high front fender, well clear of the tyre
+    b.extrude([(1.1, 0.87), (0.96, 0.925), (0.76, 0.945), (0.56, 0.93), (0.42, 0.88),
+               (0.42, 0.85), (0.56, 0.9), (0.76, 0.915), (0.96, 0.895), (1.08, 0.845)],
+              0.17, axis='x', bev=0.008)
+    # frame, engine, skid plate, swingarm, rear shock
+    for x in (-0.07, 0.07):
+        tube((0.38, 1.0), (-0.12, 0.86), 0.026, x=x)
+        tube((-0.12, 0.86), (-0.14, 0.42), 0.026, x=x)
+    tube((0.38, 0.98), (0.22, 0.42), 0.03)                                    # down tube
+    b.box((0.2, 0.38, 0.3), (0, 0.04, 0.48), mat='metal', bev=0.03)           # crankcase
+    b.box((0.17, 0.16, 0.2), (0, 0.13, 0.7), rot=(20, 0, 0), mat='metal', bev=0.025)  # cylinder
+    b.box((0.2, 0.4, 0.025), (0, 0.04, 0.31), rot=(4, 0, 0), mat='metal', bev=0.008)  # skid plate
+    for x in (-0.09, 0.09):
+        b.slab((-0.14, 0.44), (-0.72, 0.34), 0.03, 0.07, x=x, mat='metal', bev=0.01)
+    tube((-0.2, 0.86), (-0.3, 0.5), 0.034, mat='paint', seg=10)               # shock spring
+    for x in (-0.16, 0.16):                                                   # footpegs
+        b.box((0.08, 0.05, 0.025), (x, -0.06, 0.4), mat='metal', lod=(0,))
+    # slim tank and radiator shrouds
+    b.extrude([(0.4, 1.0), (0.3, 1.09), (0.06, 1.06), (-0.08, 0.98), (-0.02, 0.86), (0.34, 0.86)],
+              0.25, axis='x', bev=0.02)
+    for x in (-0.15, 0.15):
+        b.extrude([(0.44, 0.99), (0.22, 1.02), (0.05, 0.74), (0.32, 0.66)], 0.03, axis='x', offset=x,
+                  bev=0.01)
+    # long narrow seat, side number boards, upswept tail with its lamp and plate
+    b.extrude([(0.1, 1.0), (-0.12, 0.985), (-0.72, 0.995), (-0.78, 0.95), (-0.58, 0.92), (0.0, 0.93)],
+              0.2, axis='x', mat='metal', bev=0.02)
+    for x in (-0.11, 0.11):
+        b.extrude([(-0.12, 0.92), (-0.56, 0.93), (-0.5, 0.72), (-0.18, 0.68)], 0.025, axis='x', offset=x,
+                  bev=0.008)
+    b.extrude([(-0.56, 0.94), (-1.1, 1.01), (-1.12, 0.975), (-0.6, 0.875)], 0.17, axis='x', bev=0.01)
+    b.box((0.07, 0.02, 0.035), (0, -1.08, 0.97), mat='light')
+    b.box((0.15, 0.012, 0.1), (0, -1.04, 0.87), rot=(-20, 0, 0), mat='paint', bev=0.004, lod=(0,))
+    # high exhaust on the right: header from the cylinder, muffler under the tail
+    tube((0.2, 0.66), (0.0, 0.55), 0.024, x=0.12, lod=(0,))
+    tube((0.0, 0.55), (-0.3, 0.8), 0.026, x=0.13)
+    b.cyl(0.05, 0.42, (0.14, -0.52, 0.86), axis='y', seg=12, rot=(-90 + 12, 0, 0), mat='metal', bev=0.01)
+
+
 def build_shaheen(b):
     """Small fixed-wing loitering drone: slim fuselage, high straight wing, V-tail, pusher prop."""
     b.loft([(0.82, 0.02, 0.02, 0.0), (0.7, 0.08, 0.09, 0.0), (0.45, 0.11, 0.12, 0.01),
@@ -773,7 +849,9 @@ def build_airbase(b):
 
 
 # name: (builder, scale, ao distance in authoring units, dust amount)
+# The motorcycle is drawn 1.5 times the vehicle scale: at 1 m = 0.075 it is a 10-pixel sliver from the board's camera.
 MODELS = {
+    'motorcycle': (build_motorcycle, 0.075 * 1.5, 0.45, 0.55),
     'technical': (build_technical, 0.075, 0.8, 0.55),
     'rocket-pickup': (build_rocket_pickup, 0.075, 0.8, 0.55),
     'armoured-car': (build_armoured_car, 0.075, 0.8, 0.5),

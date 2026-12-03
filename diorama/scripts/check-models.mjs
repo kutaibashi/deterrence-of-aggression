@@ -12,7 +12,7 @@ import { MeshoptDecoder } from 'meshoptimizer';
 
 const DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'models');
 export const MODELS = [
-  'technical', 'bmp1', 't55', 'shaheen', 'rocket-pickup', 't72',
+  'motorcycle', 'technical', 'bmp1', 't55', 'shaheen', 'rocket-pickup', 't72',
   'artillery', 'base', 'airbase', 'jet', 'armoured-car',
 ];
 const MATERIALS = ['paint', 'metal', 'glass', 'light'];

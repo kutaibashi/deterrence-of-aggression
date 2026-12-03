@@ -4,6 +4,7 @@
 import type { Actor } from '../data/types';
 
 export type ModelName =
+    | 'motorcycle'
     | 'technical'
     | 'bmp1'
     | 'rocket-pickup'
@@ -23,8 +24,19 @@ export const UNIT_SPACING = 0.8;
 /** Captured tanks join the liberating columns from Hama (day 8) on. */
 const TANKS_FROM_DAY = 8;
 
-/** The models of a column, leader first (spec 5.2, 5.3.1). Israel never gets miniatures. */
-export function columnModels(actor: Actor, units: number, day: number): ModelName[] {
+/** Dual-sport motorcycles riding at the head of each liberating column, ahead of its vehicles. */
+const BIKES_AHEAD = 2;
+/**
+ * Steps whose liberated-coloured column is the SNA's ("Dawn of Freedom", Tal Rifaat and Menagh on 1 Dec), not the
+ * operation's. The data has no SNA actor, so they are listed here; the SNA gets the vehicles but no motorcycles.
+ */
+export const SNA_STEPS: ReadonlySet<string> = new Set(['d5s5']);
+
+/**
+ * The models of a column, leader first (spec 5.2, 5.3.1): `units` vehicles, and for the liberating forces (not the SNA)
+ * BIKES_AHEAD motorcycles in front of them. Israel never gets miniatures.
+ */
+export function columnModels(actor: Actor, units: number, day: number, { sna = false }: { sna?: boolean } = {}): ModelName[] {
     let order: ModelName[];
     switch (actor) {
         case 'liberated':
@@ -43,7 +55,8 @@ export function columnModels(actor: Actor, units: number, day: number): ModelNam
         case 'idf':
             return [];
     }
-    return Array.from({ length: units }, (_, i) => order[i % order.length]);
+    const vehicles = Array.from({ length: units }, (_, i) => order[i % order.length]);
+    return actor === 'liberated' && !sna ? [...Array<ModelName>(BIKES_AHEAD).fill('motorcycle'), ...vehicles] : vehicles;
 }
 
 export interface Path2 {

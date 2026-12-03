@@ -13,7 +13,7 @@ import { choreograph, type Action } from '../story/choreograph';
 import { Aircraft, type DronePlan } from './Aircraft';
 import { Columns, type ColumnPlan } from './Columns';
 import { Dust } from './Dust';
-import { columnModels, makePath } from './fleet';
+import { columnModels, makePath, SNA_STEPS } from './fleet';
 import { groundHeight, type Ground } from './models';
 import { displayedKey, haltOutside, impactCues, jetPlans, positionSlots, STEP_END_MS, stepStartClock } from './plans';
 import { aimAt, smokeColumns, tracerLanes } from '../fx/fxPlans';
@@ -136,12 +136,12 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
         () =>
             actions.flatMap((a) => {
                 if (a.type !== 'column') return [];
-                const models = columnModels(a.actor, a.units, day);
+                const models = columnModels(a.actor, a.units, day, { sna: !!step && SNA_STEPS.has(step.id) });
                 if (!models.length) return [];
                 const pts = haltOutside(a.path.map(([lon, lat]) => toWorld(lon, lat, meta)), slots);
                 return [{ actor: a.actor, models, at: a.at, dur: a.dur, path: makePath(pts) }];
             }),
-        [actions, day, meta, slots],
+        [actions, day, meta, slots, step],
     );
     const drones = useMemo<DronePlan[]>(
         () => actions.flatMap((a) => (a.type === 'drone' ? [{ at: a.at, dur: a.dur, path: makePath(a.path.map(([lon, lat]) => toWorld(lon, lat, meta))) }] : [])),
