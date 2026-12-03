@@ -107,10 +107,13 @@ export function PlaceSlip({ data, lonlat, onClose, linkTarget, returnTo }: {
                         <dd>{data.how}</dd>
                     </div>
                 )}
-                <div>
-                    <dt>السيطرة بعدها</dt>
-                    <dd>{data.holder}</dd>
-                </div>
+                {/* Most places end with the liberating forces; the row names only another holder (قسد, جيش سوريا الحرة). */}
+                {data.holder !== 'محرّر' && (
+                    <div>
+                        <dt>السيطرة بعدها</dt>
+                        <dd>{data.holder}</dd>
+                    </div>
+                )}
             </dl>
             {data.disputed && (
                 <p className="slip__disputed">

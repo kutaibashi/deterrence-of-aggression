@@ -19,12 +19,15 @@ test('buildSnapshots gives the shipped share for every step', async () => {
     const whereIs = new Map(days.flatMap((d) => d.steps.flatMap((s) => s.places.map(({ nameAr, lat, lon, radiusKm, approx }) => [nameAr, { lat, lon, radiusKm, approx }]))));
     const where = (s, name) => { const q = s.places.find((x) => x.nameAr === name); return q && { lat: q.lat, lon: q.lon, radiusKm: q.radiusKm, approx: q.approx }; };
     const shippedStep = new Map(shipped.flatMap((d) => d.steps.map((s) => [s.id, s])));
-    const inShippedOrder = days.map((d) => ({
+    // Steps taken off the board since (d8s1, sourced only to SOHR) are put back from the shipped file, without flips.
+    const inShippedOrder = days.map((d, di) => ({
         ...d,
-        steps: d.steps
-            .filter((s) => rank.has(s.id))
+        steps: [
+            ...d.steps.filter((s) => rank.has(s.id)),
+            ...shipped[di].steps.filter((s) => !d.steps.some((c) => c.id === s.id)).map((s) => ({ id: s.id, arrows: [], places: [] })),
+        ]
             .sort((a, b) => rank.get(a.id) - rank.get(b.id))
-            .map((s) => ({ ...s, places: shippedStep.get(s.id).places.map((p) => ({ ...(where(s, p.nameAr) ?? whereIs.get(p.nameAr)), ...p })) })),
+            .map((s) => ({ ...s, places: shippedStep.get(s.id).places.map((p) => ({ ...((s.places.length && where(s, p.nameAr)) || whereIs.get(p.nameAr)), ...p })) })),
     }));
     // npm run assemble builds the first board with --overview (the Wikipedia overview module as baseline points).
     const snaps = buildSnapshots(inShippedOrder, await loadContext('raw/module-baseline.lua'));

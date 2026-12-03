@@ -191,8 +191,7 @@
           { "nameAr": "الزهراء", "lat": 36.359, "lon": 37.011, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought", "sources": ["stv-live-1130", "shaam-1130"] }
         ],
         "flips": [{ "lat": 36.46, "lon": 37.033, "radiusKm": 3, "from": "regime", "actor": "sdf" }],
-        "arrows": [], "sources": ["wp-offensives"],
-        "disputed": "يقول المرصد السوري وغيره إن قسد انتشرت في البلدتين ظهر 30 تشرين الثاني بعد انسحاب قوات النظام السابق، بينما يذكر تلفزيون سوريا أن الفصائل أخذتهما من قوات النظام السابق مباشرة." },
+        "arrows": [], "sources": ["wp-offensives"] },
       { "id": "d4s4", "time": "15:20", "labelAr": "تحرير مدينة كفرنبل",
         "places": [{ "nameAr": "كفرنبل", "lat": 35.613, "lon": 36.562, "actor": "liberated", "kind": "city", "radiusKm": 5, "how": "withdrawal", "sources": ["stv-maara-1130", "stv-live-1130"] }],
         "arrows": [], "sources": ["series-d4"] },
@@ -331,12 +330,8 @@
   {
     "day": 8, "date": "2024-12-04", "weekdayAr": "الأربعاء",
     "headlineAr": "حماة محاصرة من ثلاث جهات",
-    "narrativeAr": "أفاد المرصد السوري بهجوم معاكس لقوات النظام السابق على كفراع، ثم قطعت القوات طريقي حماة الرقة وحماة حلب، وأصبحت على بعد نحو أربعة كيلومترات من المدينة.",
+    "narrativeAr": "قطعت القوات طريقي حماة الرقة وحماة حلب، وأصبحت على بعد نحو أربعة كيلومترات من المدينة.",
     "steps": [
-      { "id": "d8s1", "time": null, "labelAr": "هجوم معاكس لقوات النظام السابق على كفراع",
-        "places": [{ "nameAr": "كفراع", "lat": 35.2184, "lon": 36.8075, "actor": "regime", "kind": "town", "capture": false, "sources": ["stv-live-1203"] }],
-        "arrows": [], "sources": ["wp-offensives"],
-        "disputed": "ذكر المرصد السوري أن قوات النظام السابق استعادت كفراع ومعرشحور في هجوم معاكس بعد منتصف ليل 3 كانون الأول، ونفت إدارة العمليات العسكرية ذلك." },
       { "id": "d8s2", "time": "15:51", "labelAr": "قطع طريقي حماة الرقة وحماة حلب",
         "places": [
           { "nameAr": "الشيخ هلال", "lat": 35.249, "lon": 37.503, "actor": "liberated", "kind": "town", "radiusKm": 5, "how": "fought", "sources": ["stv-live-1203"] },

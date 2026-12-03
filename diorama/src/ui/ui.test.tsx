@@ -150,8 +150,8 @@ afterEach(() => {
 });
 
 describe('the data', () => {
-    it('has the 54 steps: the brief names 53, and Nubl and al-Zahraa split out of d4s8', () => {
-        expect(STEPS.length).toBe(54);
+    it('has 53 steps: Nubl and al-Zahraa split out of d4s8, the SOHR-only Kafraa step taken off', () => {
+        expect(STEPS.length).toBe(53);
     });
 });
 
@@ -182,7 +182,7 @@ describe('PaperCard', () => {
         expect(card.textContent).toContain('معهد دراسة الحرب');
         expect(card.textContent).not.toContain('مختلف عليه');
         cleanup();
-        const d = STEPS.find((x) => x.id === 'd8s1')!;
+        const d = { ...s, disputed: 'ملاحظة خلاف للاختبار.' };
         render(<PaperCard step={d} sources={SOURCES} />);
         expect(screen.getByTestId('card').textContent).toContain('مختلف عليه');
         expect(screen.getByTestId('card').textContent).toContain(d.disputed!);
@@ -211,9 +211,9 @@ describe('PaperCard', () => {
 });
 
 describe('TextRecord', () => {
-    it('lists every one of the 54 steps', () => {
+    it('lists every one of the 53 steps', () => {
         render(<TextRecord days={DAYS} sources={SOURCES} visible />);
-        expect(screen.getByTestId('text-record').querySelectorAll('[data-step-id]').length).toBe(54);
+        expect(screen.getByTestId('text-record').querySelectorAll('[data-step-id]').length).toBe(53);
     });
 });
 
@@ -405,7 +405,7 @@ describe('App', () => {
     it('lists all steps as text, visually hidden while the table runs', async () => {
         await mount('?day=1&step=1');
         const record = screen.getByTestId('text-record');
-        expect(record.querySelectorAll('[data-step-id]').length).toBe(54);
+        expect(record.querySelectorAll('[data-step-id]').length).toBe(53);
         expect(record.classList.contains('sr-only')).toBe(true);
     });
 
@@ -855,16 +855,23 @@ describe('the search («ابحث عن بلدة»)', () => {
 describe('the place slip', () => {
     const pick = (name: string) => act(() => scenePort.onPick?.(normalizeAr(name)));
 
-    it('a place picked on the table opens its slip: day, hour, step, how, holder, sources and the text link', async () => {
+    it('a place picked on the table opens its slip: day, hour, step, how, sources and the text link, the holder only when not the liberating forces', async () => {
         await mount('?day=1&step=1');
         pick('السلمية');
         const slip = screen.getByRole('dialog', { name: 'السلمية' });
         expect(slip.textContent).toContain('دخول السلمية دون قتال');
         expect(slip.textContent).toContain('17:41');
         expect(slip.textContent).toContain('دون قتال');
-        expect(slip.textContent).toContain('محرّر');
-        expect(within(slip).getByRole('link', { name: 'في النص الكامل' }).getAttribute('href')).toBe('?text=1#d9s3');
-        expect(within(slip).getAllByRole('link').length).toBeGreaterThan(1);
+        // Most places end with the liberating forces: the holder row shows only when someone else took the place.
+        expect(slip.textContent).not.toContain('السيطرة بعدها');
+        fireEvent.keyDown(window, { key: 'Escape' });
+        pick('دير الزور');
+        expect(screen.getByRole('dialog', { name: 'دير الزور' }).textContent).toContain('السيطرة بعدهاقسد');
+        fireEvent.keyDown(window, { key: 'Escape' });
+        pick('السلمية');
+        const again = screen.getByRole('dialog', { name: 'السلمية' });
+        expect(within(again).getByRole('link', { name: 'في النص الكامل' }).getAttribute('href')).toBe('?text=1#d9s3');
+        expect(within(again).getAllByRole('link').length).toBeGreaterThan(1);
         // The slip is about the place: the step on show does not move.
         expect(day()).toBe('1');
     });
@@ -896,10 +903,10 @@ describe('the place slip', () => {
         expect(screen.queryByRole('dialog')).toBeNull();
     });
 
-    it("shows the step's disputed note", async () => {
+    it('shows no disputed note where the step keeps none', async () => {
         await mount('?day=1&step=1');
         pick('نبل');
-        expect(screen.getByRole('dialog', { name: 'نبل' }).textContent).toContain('مختلف عليه');
+        expect(screen.getByRole('dialog', { name: 'نبل' }).textContent).not.toContain('مختلف عليه');
     });
 });
 

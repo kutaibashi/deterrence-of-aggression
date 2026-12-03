@@ -71,9 +71,14 @@ describe('BattleText', () => {
         const li = container.querySelector(`#${s.id}`)!;
         expect(li.textContent).toContain(place.nameAr);
         expect(li.textContent).toContain('بعد قتال');
-        const disputed = STEPS.find((x) => x.disputed)!;
-        expect(container.querySelector(`#${disputed.id}`)!.textContent).toContain(disputed.disputed!);
-        expect(container.querySelectorAll('.tx-step__disputed')).toHaveLength(STEPS.filter((x) => x.disputed).length);
+        // No step keeps a disputed note today; a copy of the data with one shows it, and only there.
+        expect(container.querySelectorAll('.tx-step__disputed')).toHaveLength(0);
+        cleanup();
+        const note = 'ملاحظة خلاف للاختبار.';
+        const withNote = DAYS.map((d, i) => (i === 6 ? { ...d, steps: d.steps.map((x, j) => (j === 0 ? { ...x, disputed: note } : x)) } : d));
+        const again = render(<BattleText days={withNote} sources={SOURCES} />).container;
+        expect(again.querySelector(`#${withNote[6].steps[0].id}`)!.textContent).toContain(note);
+        expect(again.querySelectorAll('.tx-step__disputed')).toHaveLength(1);
     });
 
     it('lists each step’s sources by their Arabic publisher name, links unchanged', () => {
