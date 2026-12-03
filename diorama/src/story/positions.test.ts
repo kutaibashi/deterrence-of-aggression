@@ -65,9 +65,9 @@ describe('positionsAt', () => {
         expect(holder(...MENAGH)).toBe('sdf');
         expect(holder(...NAYRAB)).toBe('regime');
         expect(snapshotHolder(control.d1s1)(...NAYRAB)).toBe('regime');
-        expect(one(positionsAt(days, 0, holder), MENAGH)).toMatchObject({ actor: 'sdf', lit: true });
-        expect(one(positionsAt(days, 0, holder), NAYRAB)).toMatchObject({ actor: 'regime', lit: true });
-        expect(one(positionsAt(days, indexOf(5, 5, days), holder), MENAGH)).toMatchObject({ actor: 'liberated', lit: false });
+        expect(one(positionsAt(days, 0, { holderAt: holder }), MENAGH)).toMatchObject({ actor: 'sdf', lit: true });
+        expect(one(positionsAt(days, 0, { holderAt: holder }), NAYRAB)).toMatchObject({ actor: 'regime', lit: true });
+        expect(one(positionsAt(days, indexOf(5, 5, days), { holderAt: holder }), MENAGH)).toMatchObject({ actor: 'liberated', lit: false });
     });
 
     it('never includes idf, and only bases and airports', () => {
@@ -84,9 +84,29 @@ describe('positionsAt', () => {
         for (let i = 0; i < 53; i++) expect(positionsAt(days, i).every((p) => p.actor !== 'idf')).toBe(true);
     });
 
-    it('marked-only regime positions stand lit throughout until captured; unknown how is not burnt', () => {
-        const d = day([[place({ actor: 'regime', capture: false, lon: 36, lat: 34 })], [place({ actor: 'liberated', lon: 36, lat: 34 })]]);
-        expect(positionsAt(d, 0)).toMatchObject([{ actor: 'regime', lit: true, burnt: false }]);
-        expect(positionsAt(d, 1)).toMatchObject([{ actor: 'liberated', lit: false, burnt: false }]);
+    it('a marked-only position with no capture is taken at the first snapshot that shows another holder', () => {
+        // Step 1 marks a regime base; nothing captures it, but the step-2 snapshot puts it in liberated ground.
+        const ring = [[35.9, 33.9], [36.1, 33.9], [36.1, 34.1], [35.9, 34.1], [35.9, 33.9]] as [number, number][];
+        const d = day([[place({ actor: 'regime', capture: false, lon: 36, lat: 34 })], [place({ kind: 'town', lon: 37, lat: 35 })]]);
+        d[0].steps[0].control = 'a';
+        d[0].steps[1].control = 'b';
+        const snaps: Record<string, Snapshot> = { a: { regime: [[ring]] }, b: { liberated: [[ring]] } };
+        expect(positionsAt(d, 0, { control: snaps })).toMatchObject([{ actor: 'regime', lit: true, burnt: false }]);
+        expect(positionsAt(d, 1, { control: snaps })).toMatchObject([{ actor: 'liberated', lit: false, burnt: false }]);
+        // An explicit capture with unknown how is not burnt either.
+        const e = day([[place({ actor: 'regime', capture: false, lon: 36, lat: 34 })], [place({ actor: 'liberated', lon: 36, lat: 34 })]]);
+        expect(positionsAt(e, 1)).toMatchObject([{ actor: 'liberated', lit: false, burnt: false }]);
+    });
+
+    it('Jabal Zayn al-Abidin (marked at d6s1, never captured in the data) is taken no later than d9s2 (Hama)', () => {
+        const ZAYN: [number, number] = [36.767, 35.203];
+        expect(one(positionsAt(days, indexOf(6, 1, days), { control }), ZAYN)).toMatchObject({ actor: 'regime', lit: true });
+        const p = one(positionsAt(days, indexOf(9, 2, days), { control }), ZAYN);
+        expect(p).toMatchObject({ actor: 'liberated', lit: false });
+        expect(one(positionsAt(days, indexOf(12, 4, days), { control }), ZAYN)).toMatchObject({ lit: false });
+    });
+
+    it('Saydnaya prison is never drawn as a military position', () => {
+        for (let i = 0; i <= 53; i++) expect(positionsAt(days, i, { control }).some((p) => p.nameAr.includes('صيدنايا'))).toBe(false);
     });
 });

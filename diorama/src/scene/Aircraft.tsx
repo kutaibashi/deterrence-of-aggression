@@ -7,6 +7,7 @@ import { useFrame } from '@react-three/fiber';
 import { useMemo, type RefObject } from 'react';
 import { Matrix4, Quaternion, Vector3 } from 'three';
 import { along, type Path2 } from './fleet';
+import { APPROACH_MS } from './plans';
 import { factionTint, groundHeight, standMatrix, useBlobs, useFleet, type Ground } from './models';
 
 export interface DronePlan {
@@ -30,7 +31,6 @@ const DRONE_ALT = 1.5;
 const DRONE_SCALE = 1.8;
 /** Jet pass: approach length and time, then the exit. */
 const APPROACH = 18;
-export const APPROACH_MS = 1800;
 const EXIT = 11;
 export const EXIT_MS = 1100;
 const OVER_TARGET = 3.5;

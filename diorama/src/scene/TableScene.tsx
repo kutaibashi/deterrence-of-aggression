@@ -116,6 +116,8 @@ export interface Playback {
     freezeAt?: number | null;
     /** Override prefers-reduced-motion (test-only ?motion=reduce). */
     reduced?: boolean;
+    /** Control keys of jump targets (e.g. the timeline's day starts) to paint ahead; Task 11 fills it. */
+    warm?: (string | null)[];
     /** Test-only (?frame=step): hold the camera on the step's camera action, for close shots before the rig exists. */
     frameStep?: boolean;
 }
@@ -138,8 +140,12 @@ function Scene({ data, tier, playback }: { data: Loaded; tier: Tier; playback: P
         const d = data.days.find((x) => x.day === p.day);
         const here = d?.steps[p.step - 1] ?? null;
         const flat = data.days.flatMap((x) => x.steps);
-        return p.memorial ? { step: null, prev: here, day: p.day } : { step: here, prev: index > 0 ? flat[index - 1] : null, day: p.day };
+        const next = flat[index + 1]?.control ?? null;
+        const before = index > 0 ? (flat[index - 1]?.control ?? null) : null;
+        return { ...(p.memorial ? { step: null, prev: here } : { step: here, prev: index > 0 ? flat[index - 1] : null }), day: p.day, next, before };
     }, [index, data.days]);
+    // Prewarm the next and previous steps' washes and any jump targets, so a change only swaps textures.
+    const warm = useMemo(() => [where.next, where.before, ...(playback.warm ?? [])], [where, playback.warm]);
     const shot = useMemo<Shot | null>(() => {
         if (!playback.frameStep || !where.step) return null;
         const cam = choreograph(where.step, where.prev, { reduced: true, meta }).find((a) => a.type === 'camera');
@@ -167,6 +173,7 @@ function Scene({ data, tier, playback }: { data: Loaded; tier: Tier; playback: P
                     reduced={reducedMotion}
                     paused={!!playback.paused}
                     freezeAt={playback.freezeAt ?? null}
+                    warm={warm}
                 />
             </Terrain>
             <CityPins basemap={basemap} field={assets.field} meta={meta} tier={tier} />

@@ -3,7 +3,7 @@
 // says otherwise), and changes hands at the step that captures it: lights out, and burnt when it was fought for
 // (not when the fight was quiet). Israel never gets a position (spec 5.3.1). Pure; no three.js.
 
-import type { Actor, GeoDay, How, MultiPolygon, Snapshot } from '../data/types';
+import type { Actor, ControlFile, GeoDay, How, MultiPolygon, Snapshot } from '../data/types';
 
 export type PositionKind = 'base' | 'airport';
 
@@ -35,6 +35,22 @@ export interface PositionEntry {
 
 export type HolderAt = (lon: number, lat: number) => Actor | null;
 
+export interface PositionOptions {
+    /** Holder before the battle (default: regime). */
+    holderAt?: HolderAt;
+    /**
+     * The control snapshots. A position no place ever captures (only marked, like Jabal Zayn al-Abidin) is taken at
+     * the first step whose snapshot shows another holder at its location.
+     */
+    control?: ControlFile;
+}
+
+/**
+ * Not military positions, though the data marks them with kind 'base': Saydnaya is the regime's prison, freed on
+ * 8 Dec; a base model with a tank and a gun there would misrepresent it.
+ */
+const NOT_A_POSITION = ['صيدنايا'];
+
 /** Two listings closer than this are one position (Aleppo International shares Nayrab's runway). */
 const SAME_KM = 3;
 const KM_PER_DEG = 111.32;
@@ -64,13 +80,15 @@ export function snapshotHolder(snapshot: Snapshot | undefined): HolderAt {
     return (lon, lat) => order.find((a) => inMulti(lon, lat, snapshot?.[a])) ?? null;
 }
 
-const timelines = new WeakMap<GeoDay[], Map<HolderAt | undefined, PositionEntry[]>>();
+const timelines = new WeakMap<GeoDay[], Map<HolderAt | undefined, Map<ControlFile | undefined, PositionEntry[]>>>();
 
-/** Every position across all days with its first holder and its capture (memoised per days array and holderAt). */
-export function positionTimeline(days: GeoDay[], holderAt?: HolderAt): PositionEntry[] {
+/** Every position across all days with its first holder and its capture (memoised per days, holderAt and control). */
+export function positionTimeline(days: GeoDay[], { holderAt, control }: PositionOptions = {}): PositionEntry[] {
     let byHolder = timelines.get(days);
     if (!byHolder) timelines.set(days, (byHolder = new Map()));
-    const hit = byHolder.get(holderAt);
+    let byControl = byHolder.get(holderAt);
+    if (!byControl) byHolder.set(holderAt, (byControl = new Map()));
+    const hit = byControl.get(control);
     if (hit) return hit;
 
     const entries: PositionEntry[] = [];
@@ -79,6 +97,7 @@ export function positionTimeline(days: GeoDay[], holderAt?: HolderAt): PositionE
         for (const step of d.steps) {
             for (const p of step.places) {
                 if (p.kind !== 'base' && p.kind !== 'airport') continue;
+                if (NOT_A_POSITION.some((n) => p.nameAr.includes(n))) continue;
                 let e = entries.find((x) => km(x.lon, x.lat, p.lon, p.lat) < SAME_KM);
                 if (!e) {
                     e = { id: p.nameAr, nameAr: p.nameAr, lon: p.lon, lat: p.lat, kind: p.kind, holder: holderAt?.(p.lon, p.lat) ?? 'regime', taken: null };
@@ -91,7 +110,22 @@ export function positionTimeline(days: GeoDay[], holderAt?: HolderAt): PositionE
             index++;
         }
     }
-    byHolder.set(holderAt, entries);
+    if (control) {
+        // Positions no place captures change hands with the ground around them.
+        const steps = days.flatMap((d) => d.steps);
+        const holders = new Map<string, HolderAt>();
+        for (const e of entries) {
+            if (e.taken) continue;
+            for (let i = 0; i < steps.length && !e.taken; i++) {
+                const key = steps[i].control;
+                let h = holders.get(key);
+                if (!h) holders.set(key, (h = snapshotHolder(control[key])));
+                const now = h(e.lon, e.lat);
+                if (now && now !== e.holder) e.taken = { index: i, actor: now, how: 'entered', quiet: true };
+            }
+        }
+    }
+    byControl.set(control, entries);
     return entries;
 }
 
@@ -113,8 +147,8 @@ export function positionState(e: PositionEntry, index: number): Position | null 
 }
 
 /** The bases and airbases standing once the step at flat `index` has played. */
-export function positionsAt(days: GeoDay[], index: number, holderAt?: HolderAt): Position[] {
-    return positionTimeline(days, holderAt)
+export function positionsAt(days: GeoDay[], index: number, options?: PositionOptions): Position[] {
+    return positionTimeline(days, options)
         .map((e) => positionState(e, index))
         .filter((p): p is Position => p !== null);
 }
