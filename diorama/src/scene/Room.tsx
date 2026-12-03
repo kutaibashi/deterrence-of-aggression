@@ -86,13 +86,20 @@ function ShadowBaker({ tier }: { tier: Tier }) {
 /** The 1k JPGs re-encoded as WebP (colour and roughness q82, normal q90): 1.6 MB down to 0.23 MB. The low tier
  * (phones) loads 512 copies of them (Lanczos, q85: 51 KB), which hold up at its pixel ratio and table size. */
 const woodUrl = (k: string, tier: Tier) => `./textures/black_walnut_veneer_02_${k}_${tier === 'high' ? '1k' : '512'}.webp`;
+const WOOD_MAPS = ['diff', 'rough', 'nor_gl'];
+
+/** Starts the walnut maps downloading as soon as the scene code is in, instead of when the table first renders (after
+ * the heightmap is decoded and the terrain painted): they are part of the first frame. */
+export function preloadWood(tier: Tier) {
+    useTexture.preload(WOOD_MAPS.map((k) => woodUrl(k, tier)));
+}
 
 /**
  * The walnut maps with their own repeat. useTexture caches by URL, so each use gets clones: setting repeat on the
  * shared textures would let the last caller's repeat win everywhere.
  */
 function useWood(repeatX: number, repeatY: number, tier: Tier) {
-    const shared = useTexture([woodUrl('diff', tier), woodUrl('rough', tier), woodUrl('nor_gl', tier)]) as Texture[];
+    const shared = useTexture(WOOD_MAPS.map((k) => woodUrl(k, tier))) as Texture[];
     const maps = useMemo(() => {
         const [map, roughnessMap, normalMap] = shared.map((t) => {
             const c = t.clone();
@@ -310,16 +317,23 @@ export interface RoomProps {
     freezeAt?: number | null;
     /** The operations room may load (after the table's first frame). */
     showRoom?: boolean;
+    /** Called once the operations room is in the scene. */
+    onRoomReady?: () => void;
 }
 
-export function Room({ board, tier, assetTier = tier, focus, reducedMotion = false, hour, stepKey, paused = false, freezeAt = null, showRoom = false }: RoomProps) {
+export function Room({ board, tier, assetTier = tier, focus, reducedMotion = false, hour, stepKey, paused = false, freezeAt = null, showRoom = false, onRoomReady }: RoomProps) {
     const dpr = useThree((s) => s.viewport.dpr);
     const env = useRef(0.12);
     const onEnv = useCallback((v: number) => {
         env.current = v;
     }, []);
     const [roomReady, setRoomReady] = useState(false);
-    const roomLoaded = useCallback(() => setRoomReady(true), []);
+    const ready = useRef(onRoomReady);
+    ready.current = onRoomReady;
+    const roomLoaded = useCallback(() => {
+        setRoomReady(true);
+        ready.current?.();
+    }, []);
     return (
         <>
             <color attach="background" args={['#070605']} />

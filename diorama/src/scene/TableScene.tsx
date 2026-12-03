@@ -8,11 +8,14 @@ import { heightAt, toWorld, WORLD_WIDTH } from '../geo/world';
 import { positionOf } from '../playback/playback';
 import { choreograph } from '../story/choreograph';
 import { hourOf, MEMORIAL_HOUR } from './daylight';
+import { openingPlays, ROOM_WAIT_MS, STILL_FADE_MS } from './rigPlan';
 import { CameraRig, ORBIT_LIMITS, type CameraAction } from './CameraRig';
 import { Director } from './Director';
 import type { ModelName } from './fleet';
 import { preloadModels } from './models';
 import { Room, type Tier } from './Room';
+import { TabLayer, TabPlacer } from './TabLayer';
+export { preloadWood } from './Room';
 import { BLOCK_BASE, boardDepth, CityPins, Terrain, useTerrainAssets } from './Terrain';
 import { useTierDowngrade } from './tier';
 import { useWashPainter } from './Wash';
@@ -90,6 +93,8 @@ export interface Playback {
     warm?: (string | null)[];
     /** The page's handle on the wash painter: the scene fills `prewarm`, the page awaits it before a jump. */
     warmer?: Warmer;
+    /** Test-only (?opening=hold): the opening shot stays on its first pose (the loading pictures are shot so). */
+    openingHold?: boolean;
 }
 
 /** Filled by the scene once its wash painter exists; prewarm resolves when the key's wash is painted. */
@@ -97,7 +102,7 @@ export interface Warmer {
     prewarm: ((key: string) => Promise<void>) | null;
 }
 
-function Scene({ data, tier, assetTier, playback, onReady }: { data: Loaded; tier: Tier; assetTier: Tier; playback: Playback; onReady?: () => void }) {
+function Scene({ data, tier, assetTier, playback, onReady, onShown, onOpened }: SceneProps) {
     const { basemap } = data;
     const { meta } = data.terrain;
     // Texture sizes and the terrain mesh follow the probed tier only, so a frame-rate drop does not rebuild them.
@@ -144,6 +149,37 @@ function Scene({ data, tier, assetTier, playback, onReady }: { data: Loaded; tie
     useEffect(() => {
         if (drawn) preloadModels(ALL_MODELS);
     }, [drawn]);
+    // The opening shot (CameraRig), decided once: it stands at its pose until the table is drawn and the room is in
+    // (or ROOM_WAIT_MS after the first frame at most), when the page fades its loading picture out; once that fade is
+    // done it glides down. The step's clock waits for it (the Director is held), and so does the page's playback.
+    const [opens] = useState(() => openingPlays({ reduced: reducedMotion, freezeAt: playback.freezeAt ?? null }));
+    const [roomIn, setRoomIn] = useState(false);
+    const onRoomReady = useCallback(() => setRoomIn(true), []);
+    const [waited, setWaited] = useState(false);
+    useEffect(() => {
+        if (!drawn || !opens) return;
+        const id = window.setTimeout(() => setWaited(true), ROOM_WAIT_MS);
+        return () => window.clearTimeout(id);
+    }, [drawn, opens]);
+    const shown = drawn && (!opens || roomIn || waited);
+    const [go, setGo] = useState(false);
+    const shownRef = useRef(onShown);
+    shownRef.current = onShown;
+    useEffect(() => {
+        if (!shown) return;
+        shownRef.current?.();
+        if (!opens || playback.openingHold) return;
+        const id = window.setTimeout(() => setGo(true), STILL_FADE_MS);
+        return () => window.clearTimeout(id);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [shown]);
+    const [opened, setOpened] = useState(!opens);
+    const openedRef = useRef(onOpened);
+    openedRef.current = onOpened;
+    const landed = useCallback(() => {
+        setOpened(true);
+        openedRef.current?.();
+    }, []);
     useEffect(() => {
         if (!warmer) return;
         warmer.prewarm = (key) => painter.prewarm(key);
@@ -163,6 +199,8 @@ function Scene({ data, tier, assetTier, playback, onReady }: { data: Loaded; tie
                 reduced={reducedMotion}
                 focus={focus}
                 freezeAt={playback.freezeAt ?? null}
+                opening={!opens ? 'off' : go ? 'go' : 'hold'}
+                onOpened={landed}
             />
             <Room
                 board={board}
@@ -175,6 +213,7 @@ function Scene({ data, tier, assetTier, playback, onReady }: { data: Loaded; tie
                 paused={!!playback.paused}
                 freezeAt={playback.freezeAt ?? null}
                 showRoom={drawn}
+                onRoomReady={onRoomReady}
             />
             <Terrain field={assets.field} meta={meta} baseTexture={assets.baseTexture} regionTexture={assets.regionTexture} normalTexture={assets.normalTexture} tier={assetTier}>
                 <Director
@@ -190,7 +229,7 @@ function Scene({ data, tier, assetTier, playback, onReady }: { data: Loaded; tie
                     assetTier={assetTier}
                     painter={painter}
                     reduced={reducedMotion}
-                    paused={!!playback.paused}
+                    paused={!!playback.paused || !opened}
                     freezeAt={playback.freezeAt ?? null}
                     warm={warm}
                     models={drawn}
@@ -203,9 +242,20 @@ function Scene({ data, tier, assetTier, playback, onReady }: { data: Loaded; tie
                     <PostFx focus={focus} />
                 </Suspense>
             )}
+            <TabPlacer reduced={reducedMotion} />
             <ReadyFlag tier={tier} onReady={ready} />
         </>
     );
+}
+
+interface SceneProps {
+    data: Loaded;
+    tier: Tier;
+    assetTier: Tier;
+    playback: Playback;
+    onReady?: () => void;
+    onShown?: () => void;
+    onOpened?: () => void;
 }
 
 /**
@@ -213,7 +263,11 @@ function Scene({ data, tier, assetTier, playback, onReady }: { data: Loaded; tie
  * `tier` is the live tier (post, particles, model detail); `assetTier` the probed one, which fixes the terrain mesh and
  * texture sizes and the wash size (defaults to `tier`).
  * `onLowFps` (when given) is called once if the frame rate stays under 40 fps for 3 s; the caller drops to `low`.
- * `onReady` is called once the scene has drawn its first frames (presentation mode starts its clock then).
+ * `onReady` is called once the scene has drawn its first frames.
+ * `onShown` is called once the table is ready to be seen (drawn, and on a first load with the opening shot the room
+ * in too): the page fades its loading picture out then.
+ * `onOpened` is called once the opening shot has landed on the step's framing (with the first frames when there is
+ * none): playback starts its clock then.
  */
 export function TableScene({
     data,
@@ -222,6 +276,8 @@ export function TableScene({
     playback,
     onLowFps,
     onReady,
+    onShown,
+    onOpened,
 }: {
     data: Loaded;
     tier?: Tier;
@@ -229,8 +285,11 @@ export function TableScene({
     playback: Playback;
     onLowFps?: () => void;
     onReady?: () => void;
+    onShown?: () => void;
+    onOpened?: () => void;
 }) {
     return (
+        <>
         <Canvas
             shadows="percentage"
             dpr={[1, tier === 'high' ? 2 : 1.5]}
@@ -239,9 +298,12 @@ export function TableScene({
             style={{ position: 'fixed', inset: 0 }}
         >
             <Suspense fallback={null}>
-                <Scene data={data} tier={tier} assetTier={assetTier} playback={playback} onReady={onReady} />
+                <Scene data={data} tier={tier} assetTier={assetTier} playback={playback} onReady={onReady} onShown={onShown} onOpened={onOpened} />
             </Suspense>
             {tier === 'high' && onLowFps && <FpsWatch onLow={onLowFps} />}
         </Canvas>
+        {/* The name tabs' overlay, over the canvas (same box) and under the interface. */}
+        <TabLayer />
+        </>
     );
 }

@@ -5,7 +5,7 @@ import controlJson from '../../public/data/control.json';
 import { toWorld } from '../geo/world';
 import { choreograph } from '../story/choreograph';
 import { impactCues } from '../scene/plans';
-import { aimAt, smokeColumns, smokeWeight, tracerLanes } from './fxPlans';
+import { aimAt, burnFlicker, glowLevel, glowSites, smokeColumns, smokeWeight, tracerLanes } from './fxPlans';
 import { unpackControl, type PackedControl } from '../data/controlPack';
 
 const meta: TerrainMeta = { bbox: [34, 31, 43, 38], minM: -2190, maxM: 3573 };
@@ -100,5 +100,62 @@ describe('impacts', () => {
     });
     it('reduced motion: no impacts', () => {
         expect(impactCues(actionsAt(indexOf('d6s1'), true))).toEqual([]);
+    });
+});
+
+describe('the night glow of burning places', () => {
+    const fire = { x: 1, z: 2, at: 1000, end: 6000, age: 0 };
+    const embers = { x: 5, z: 6, at: 0, end: 6000, age: 1 };
+
+    it('sites: this step\'s fires, and the earlier steps\' burnt places still smoking (not this step\'s smoke twice)', () => {
+        const sites = glowSites(
+            [{ x: 1, z: 2, at: 1000, end: 6000 }],
+            [
+                { x: 1, z: 2, age: 0 },
+                { x: 5, z: 6, age: 2 },
+            ],
+        );
+        expect(sites).toEqual([
+            { x: 1, z: 2, at: 1000, end: 6000, age: 0 },
+            { x: 5, z: 6, at: 0, end: 6000, age: 2 },
+        ]);
+    });
+
+    it('nothing by day', () => {
+        expect(glowLevel(fire, 3000, 0, 1.3, false)).toBe(0);
+        expect(glowLevel(embers, 3000, 0, 1.3, false)).toBe(0);
+    });
+
+    it('after dark a fire glows from its cue, rising, and keeps an ember glow to the end of the step', () => {
+        expect(glowLevel(fire, 500, 1, 0, true)).toBe(0);
+        const rising = glowLevel(fire, 1200, 1, 0, true);
+        const full = glowLevel(fire, 3000, 1, 0, true);
+        const end = glowLevel(fire, 6000, 1, 0, true);
+        expect(rising).toBeGreaterThan(0);
+        expect(full).toBeGreaterThan(rising);
+        expect(full).toBeCloseTo(1, 6);
+        expect(end).toBeGreaterThan(0.3);
+        expect(end).toBeLessThan(full);
+        // Half dark, half the glow.
+        expect(glowLevel(fire, 3000, 0.5, 0, true)).toBeCloseTo(0.5, 6);
+    });
+
+    it('a burnt place glows on as embers in the next steps, dying with its smoke', () => {
+        const first = glowLevel({ ...embers, age: 1 }, 0, 1, 0, true);
+        // It takes over where the fire's own step left it.
+        expect(first).toBeCloseTo(glowLevel(fire, 6000, 1, 0, true), 6);
+        expect(glowLevel({ ...embers, age: 3 }, 6000, 1, 0, true)).toBe(0);
+        expect(glowLevel({ ...embers, age: 2 }, 0, 1, 0, true)).toBeLessThan(first);
+    });
+
+    it('flickers, warm and never out, but holds still with reduced motion', () => {
+        const values = Array.from({ length: 200 }, (_, i) => burnFlicker(i * 0.037, 3, false));
+        expect(Math.min(...values)).toBeGreaterThan(0.5);
+        expect(Math.max(...values)).toBeLessThanOrEqual(1);
+        expect(Math.max(...values) - Math.min(...values)).toBeGreaterThan(0.15);
+        for (let i = 0; i < 20; i++) expect(burnFlicker(i * 0.37, 3, true)).toBe(1);
+        // Two places do not flicker in step.
+        expect(burnFlicker(1.1, 0, false)).not.toBeCloseTo(burnFlicker(1.1, 1, false), 3);
+        expect(glowLevel(fire, 3000, 1, 0.9, false, 4)).toBeCloseTo(burnFlicker(0.9, 4, false), 6);
     });
 });

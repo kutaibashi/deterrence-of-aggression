@@ -66,6 +66,70 @@ describe('placeLabels', () => {
     });
 });
 
+describe('placeLabels with the last placement (stable while the camera moves)', () => {
+    const model = (left: number) => box(left, 15, 60, 20);
+    const tab = box(10, 10, 40, 16);
+
+    it('gives the same answer for the same screen', () => {
+        const first = placeLabels([{ box: tab, rank: 10, push: 1 }], [{ box: model(0) }]);
+        const again = placeLabels([{ box: tab, rank: 10, push: 1, last: first[0] }], [{ box: model(0) }]);
+        expect(again).toEqual(first);
+    });
+
+    it('keeps a push that still clears, even when a cheaper one has opened up (no hopping from frame to frame)', () => {
+        // Pushed sideways off a model; the model then slides a little so a smaller push would do.
+        const last = { visible: true, dx: -24, dy: 0 };
+        const box0 = box(0, 0, 40, 16);
+        const m = box(30, -4, 20, 24);
+        const fresh = placeLabels([{ box: box0, rank: 10, push: 1 }], [{ box: m }]);
+        expect(fresh[0]).not.toEqual(last);
+        const [p] = placeLabels([{ box: box0, rank: 10, push: 1, last }], [{ box: m }]);
+        expect(p).toEqual(last);
+    });
+
+    it('a push that no longer clears moves to the nearest clear place, not the cheapest one far away', () => {
+        // Pushed well left; the model widens a little to the left, so the old push now just touches it. The cheapest
+        // fresh move is down; the nearest is a little further left.
+        const box0 = box(0, 0, 40, 16);
+        const last = { visible: true, dx: -36, dy: 0 };
+        const m = box(-1, 4, 60, 30);
+        const fresh = placeLabels([{ box: box0, rank: 10, push: 1 }], [{ box: m }], { reach: 60 });
+        const [p] = placeLabels([{ box: box0, rank: 10, push: 1, last }], [{ box: m }], { reach: 60 });
+        expect(p.visible).toBe(true);
+        expect(overlaps(moved(box0, p.dx, p.dy), m)).toBe(false);
+        expect(Math.hypot(p.dx - last.dx, p.dy - last.dy)).toBeLessThan(Math.hypot(fresh[0].dx - last.dx, fresh[0].dy - last.dy));
+        expect(Math.hypot(p.dx - last.dx, p.dy - last.dy)).toBeLessThanOrEqual(8);
+    });
+
+    it('drops a push once the label is clearly free where it stands', () => {
+        const last = { visible: true, dx: 0, dy: 24 };
+        const [p] = placeLabels([{ box: tab, rank: 10, push: 1, last }], [{ box: box(300, 300, 20, 20) }]);
+        expect(p).toEqual({ visible: true, dx: 0, dy: 0 });
+    });
+
+    it('a push that no longer clears is replaced by a fresh one', () => {
+        const last = { visible: true, dx: 0, dy: 8 };
+        const [p] = placeLabels([{ box: tab, rank: 10, push: 1, last }], [{ box: model(0) }]);
+        expect(p.visible).toBe(true);
+        expect(overlaps(moved(tab, p.dx, p.dy), model(0))).toBe(false);
+    });
+
+    it('a hidden label comes back only when it clears by a margin, and a shown one stays while it just clears', () => {
+        // A city tab directly above, leaving a 3 px gap: enough to stay (2 px), not enough to come back.
+        const city = box(0, -10, 40, 17);
+        const labels = (last: { visible: boolean; dx: number; dy: number }) => [
+            { box: city, rank: 1, push: -1 as const },
+            { box: tab, rank: 10, push: 1 as const, last },
+        ];
+        const stay = placeLabels(labels({ visible: true, dx: 0, dy: 0 }), [], { reach: 0 });
+        expect(stay[1]).toEqual({ visible: true, dx: 0, dy: 0 });
+        const back = placeLabels(labels({ visible: false, dx: 0, dy: 0 }), [], { reach: 0 });
+        expect(back[1].visible).toBe(false);
+        const clear = placeLabels([{ box: box(0, -40, 40, 17), rank: 1, push: -1 }, { box: tab, rank: 10, push: 1, last: { visible: false, dx: 0, dy: 0 } }], [], { reach: 0 });
+        expect(clear[1].visible).toBe(true);
+    });
+});
+
 describe('screenBox and footprintCorners', () => {
     it('screenBox is the bounds of the points', () => {
         expect(

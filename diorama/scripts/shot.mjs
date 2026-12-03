@@ -132,6 +132,13 @@ try {
             } catch {
                 errors.push('the sharper heightmap never arrived (body[data-field-sharp])');
             }
+            // On a first load the opening shot glides from the room down to the step (CameraRig): shoot where it lands,
+            // once the loading picture has faded out.
+            try {
+                await page.waitForFunction(() => document.body.dataset.opening === 'done' && !document.querySelector('.loading-still'), null, { timeout: 30000 });
+            } catch {
+                errors.push('the opening shot never landed (body[data-opening]) or the loading picture never left');
+            }
         }
         // Let shadows, AO and the dust settle for a moment.
         await page.waitForTimeout(1500);
@@ -140,7 +147,7 @@ try {
             const out = { misaligned: [], overlaps: [], visible: 0, hidden: 0, pushed: 0 };
             const rects = [];
             for (const el of document.querySelectorAll('.city-tab')) {
-                // Off screen, drei's Html takes the tab out of the page (display: none): nothing to check.
+                // Off screen or behind the camera, the overlay (TabLayer.tsx) takes the tab out of the page: nothing to check.
                 if (el.offsetParent === null) continue;
                 if (getComputedStyle(el).visibility === 'hidden') {
                     out.hidden++;
