@@ -18,6 +18,8 @@ describe('embedSnippet', () => {
         expect(snippet).toContain('title="ردع العدوان: مجسّم المعركة"');
         expect(snippet).toContain('loading="lazy"');
         expect(snippet).toContain('aspect-ratio:16/9');
+        // A phone-wide frame would be too short for the card and the controls.
+        expect(snippet).toContain('min-height:380px');
         expect(snippet).toContain('allowfullscreen');
     });
 

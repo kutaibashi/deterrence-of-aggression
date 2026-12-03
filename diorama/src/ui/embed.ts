@@ -19,7 +19,7 @@ const attr = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').rep
 
 /** A copyable <iframe> for the page at `href`: titled, lazy, 16:9, full screen allowed. */
 export function embedSnippet(href: string): string {
-    return `<iframe src="${attr(embedUrl(href))}" title="${attr(BOARD_TITLE)}" loading="lazy" style="width:100%;aspect-ratio:16/9;border:0" allow="fullscreen" allowfullscreen></iframe>`;
+    return `<iframe src="${attr(embedUrl(href))}" title="${attr(BOARD_TITLE)}" loading="lazy" style="width:100%;aspect-ratio:16/9;min-height:380px;border:0" allow="fullscreen" allowfullscreen></iframe>`;
 }
 
 /** «example.org/diorama»: host and path, without scheme, www, query, hash, index.html or a trailing slash. */

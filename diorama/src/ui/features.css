@@ -412,3 +412,44 @@
     padding: 4px 10px;
     font-size: 13px;
 }
+/* A phone-wide embed (380 px or so tall): the plate on one line, the card's label and sources, small step buttons;
+   the date, the share and the link to the text are on the full page. */
+@media (max-width: 640px) {
+    .page--embed.page--live .hud {
+        padding: 6px;
+        gap: 4px;
+    }
+    .page--embed .plate__date,
+    .page--embed .plate__share,
+    .page--embed .card__text {
+        display: none;
+    }
+    .page--embed .plate {
+        grid-template-areas: 'day hour';
+        padding: 3px 10px;
+    }
+    .page--embed .plate__hour {
+        font-size: 20px;
+    }
+    .page--embed .card {
+        padding: 6px 10px;
+    }
+    .page--embed .card__label {
+        font-size: 14px;
+    }
+    .page--embed .sources {
+        font-size: 11px;
+        margin-top: 2px;
+        padding-top: 2px;
+    }
+    .page--embed .hud__bar {
+        padding: 3px 6px;
+    }
+    .page--embed .btn--icon,
+    .page--embed .btn--play {
+        height: 32px;
+    }
+    .page--embed .btn--icon {
+        width: 32px;
+    }
+}
