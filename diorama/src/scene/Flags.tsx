@@ -1,7 +1,7 @@
 // The bases' flags and name tabs (the owner's 3 Dec request). Each drawn position has a metal mast inside a corner of
 // its pad flying its holder's flag (flags.ts flagFor); at a capture the old flag comes down the mast and the new one
 // goes up, on the slot's switch cue (flagState). Under the pad's near corner, a small printed tab with the position's name, in
-// the city tabs' style but lighter; it joins the cities' declutter (extraTabs), where city tabs win. This file also
+// the city tabs' style but lighter; it joins the cities' declutter (TabLayer), where city tabs win. This file also
 // publishes every pad's, guard's and gate guard's footprint (modelFootprints), so the declutter (labels.ts) pushes a
 // city tab up or a base tab down (or sideways) off the models, or hides it; the models never move for a name.
 //
@@ -10,7 +10,6 @@
 // like the city pins, so they read from afar and stay miniature-sized up close. Nothing here casts into the baked
 // shadow map. Instances are rewritten only when a flag moves or the scale steps, never allocated per frame.
 
-import { Html } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, type RefObject } from 'react';
 import {
@@ -25,7 +24,7 @@ import {
     MeshStandardMaterial,
     PlaneGeometry,
     SRGBColorSpace,
-    type Vector3,
+    Vector3,
 } from 'three';
 import { atlasLayout, drawFlags, FLAG_IDS, flagFor, flagScale, flagState, tabLabel, type FlagId } from './flags';
 import { footprintCorners } from './labels';
@@ -33,7 +32,7 @@ import { gateStands, PAD, padRect, toFrame, UNIT } from './layout';
 import { groundHeight, type Ground } from './models';
 import { PALETTE } from './palette';
 import type { PositionSlot } from './Positions';
-import { extraTabs, modelFootprints } from './Terrain';
+import { modelFootprints, useTabs, type TabSpec } from './TabLayer';
 
 const CAPACITY = 24;
 /** Mast height, the cloth's size (2:3) and the lowest the cloth comes, at scale 1 (scene units). */
@@ -194,7 +193,24 @@ export function Flags({ slots, ground, clock, focus, reduced }: { slots: Positio
             }),
         [slots, ground],
     );
-    // The models the names must keep off (the declutter in Terrain.tsx): each pad, its guard and its gate sentries.
+    // The name tabs (TabLayer): each hangs under its pad's near corner (its top centre on the anchor, see
+    // .city-tab--base); a captured base's quiet name gives way first.
+    const tabs = useMemo<TabSpec[]>(
+        () =>
+            feet.map((f, i) => ({
+                id: `base:${slots[i].id}`,
+                text: tabLabel(slots[i].after ?? slots[i].before),
+                className: f.lone ? 'city-tab city-tab--base city-tab--quiet' : 'city-tab city-tab--base',
+                rank: f.lone ? QUIET_RANK : TAB_RANK,
+                push: 1,
+                owner: slots[i].id,
+                anchor: new Vector3(...f.tab),
+            })),
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [feet],
+    );
+    useTabs(tabs);
+    // The models the names must keep off (the declutter in TabLayer.tsx): each pad, its guard and its gate sentries.
     useEffect(() => {
         modelFootprints.current = slots.flatMap((s) => {
             if (s.retire === 'gone') return [];
@@ -270,24 +286,6 @@ export function Flags({ slots, ground, clock, focus, reduced }: { slots: Positio
         <group name="flags">
             <primitive object={meshes.masts} />
             <primitive object={meshes.cloths} />
-            {feet.map((f, i) => (
-                // The tab's top centre sits on the corner (see .city-tab--base).
-                <Html key={slots[i].id} position={f.tab} zIndexRange={[9, 0]} className="city-tab-anchor">
-                    <span
-                        ref={(el) => {
-                            if (el) extraTabs.set(el, { rank: f.lone ? QUIET_RANK : TAB_RANK, owner: slots[i].id });
-                            return () => {
-                                if (el) extraTabs.delete(el);
-                            };
-                        }}
-                        className={f.lone ? 'city-tab city-tab--base city-tab--quiet' : 'city-tab city-tab--base'}
-                        lang="ar"
-                        dir="rtl"
-                    >
-                        {tabLabel(slots[i].after ?? slots[i].before)}
-                    </span>
-                </Html>
-            ))}
         </group>
     );
 }

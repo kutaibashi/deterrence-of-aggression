@@ -20,6 +20,13 @@ export interface LabelIn {
     push: 1 | -1;
     /** The position the label names, if any. */
     owner?: string;
+    /**
+     * Where it was placed last frame, if it was. Placement runs every frame while the camera moves, so a label keeps
+     * its last push while that still clears (it does not hop to whichever push is cheapest this frame), drops the push
+     * once it is clearly free where it stands, and a hidden label comes back only when it clearly fits: decisions
+     * change only when they must, with a margin each way so a label on the edge does not flicker.
+     */
+    last?: Placement;
 }
 
 export interface Obstacle {
@@ -42,6 +49,8 @@ const LABEL_GAP = 2;
 const MODEL_GAP = 1;
 /** A sideways push costs this much more than one along the label's own direction. */
 const SIDEWAYS = 1.6;
+/** The extra clearance (px) a label needs to come back, or to drop its push, over what it needs to stay. */
+const HYSTERESIS = 4;
 
 const hit = (a: Box, b: Box, gap: number, dx: number, dy: number) =>
     a.left + dx < b.right + gap && a.right + dx > b.left - gap && a.top + dy < b.bottom + gap && a.bottom + dy > b.top - gap;
@@ -75,14 +84,33 @@ export function placeLabels(labels: LabelIn[], obstacles: Obstacle[], { reach = 
     const order = labels.map((l, i) => ({ l, i })).sort((a, b) => a.l.rank - b.l.rank || a.i - b.i);
     const moves = movesWithin(reach);
     for (const { l, i } of order) {
-        const near = obstacles.filter((o) => !(o.host && o.owner !== undefined && o.owner === l.owner) && hit(l.box, o.box, MODEL_GAP + reach, 0, 0));
-        const nearLabels = placed.filter((p) => hit(l.box, p, LABEL_GAP + reach, 0, 0));
+        const near = obstacles.filter((o) => !(o.host && o.owner !== undefined && o.owner === l.owner) && hit(l.box, o.box, MODEL_GAP + HYSTERESIS + reach, 0, 0));
+        const nearLabels = placed.filter((p) => hit(l.box, p, LABEL_GAP + HYSTERESIS + reach, 0, 0));
+        const clear = (dx: number, dy: number, extra: number) =>
+            !near.some((o) => hit(l.box, o.box, MODEL_GAP + extra, dx, dy)) && !nearLabels.some((p) => hit(l.box, p, LABEL_GAP + extra, dx, dy));
+        const take = (dx: number, dy: number) => {
+            out[i] = { visible: true, dx, dy };
+            placed.push({ left: l.box.left + dx, right: l.box.right + dx, top: l.box.top + dy, bottom: l.box.bottom + dy });
+        };
+        const last = l.last;
+        if (last?.visible) {
+            const pushed = last.dx !== 0 || last.dy !== 0;
+            if (pushed && clear(0, 0, HYSTERESIS)) {
+                take(0, 0);
+                continue;
+            }
+            if (clear(last.dx, last.dy, 0)) {
+                take(last.dx, last.dy);
+                continue;
+            }
+        }
+        // A label that was hidden needs the margin to come back; a new one or one that lost its place does not.
+        const extra = last && !last.visible ? HYSTERESIS : 0;
         for (const [mx, my] of moves) {
             const dx = mx;
             const dy = my === 0 ? 0 : my * l.push;
-            if (near.some((o) => hit(l.box, o.box, MODEL_GAP, dx, dy)) || nearLabels.some((p) => hit(l.box, p, LABEL_GAP, dx, dy))) continue;
-            out[i] = { visible: true, dx, dy };
-            placed.push({ left: l.box.left + dx, right: l.box.right + dx, top: l.box.top + dy, bottom: l.box.bottom + dy });
+            if (!clear(dx, dy, extra)) continue;
+            take(dx, dy);
             break;
         }
     }

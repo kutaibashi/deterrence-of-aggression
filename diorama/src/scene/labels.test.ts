@@ -66,6 +66,56 @@ describe('placeLabels', () => {
     });
 });
 
+describe('placeLabels with the last placement (stable while the camera moves)', () => {
+    const model = (left: number) => box(left, 15, 60, 20);
+    const tab = box(10, 10, 40, 16);
+
+    it('gives the same answer for the same screen', () => {
+        const first = placeLabels([{ box: tab, rank: 10, push: 1 }], [{ box: model(0) }]);
+        const again = placeLabels([{ box: tab, rank: 10, push: 1, last: first[0] }], [{ box: model(0) }]);
+        expect(again).toEqual(first);
+    });
+
+    it('keeps a push that still clears, even when a cheaper one has opened up (no hopping from frame to frame)', () => {
+        // Pushed sideways off a model; the model then slides a little so a smaller push would do.
+        const last = { visible: true, dx: -24, dy: 0 };
+        const box0 = box(0, 0, 40, 16);
+        const m = box(30, -4, 20, 24);
+        const fresh = placeLabels([{ box: box0, rank: 10, push: 1 }], [{ box: m }]);
+        expect(fresh[0]).not.toEqual(last);
+        const [p] = placeLabels([{ box: box0, rank: 10, push: 1, last }], [{ box: m }]);
+        expect(p).toEqual(last);
+    });
+
+    it('drops a push once the label is clearly free where it stands', () => {
+        const last = { visible: true, dx: 0, dy: 24 };
+        const [p] = placeLabels([{ box: tab, rank: 10, push: 1, last }], [{ box: box(300, 300, 20, 20) }]);
+        expect(p).toEqual({ visible: true, dx: 0, dy: 0 });
+    });
+
+    it('a push that no longer clears is replaced by a fresh one', () => {
+        const last = { visible: true, dx: 0, dy: 8 };
+        const [p] = placeLabels([{ box: tab, rank: 10, push: 1, last }], [{ box: model(0) }]);
+        expect(p.visible).toBe(true);
+        expect(overlaps(moved(tab, p.dx, p.dy), model(0))).toBe(false);
+    });
+
+    it('a hidden label comes back only when it clears by a margin, and a shown one stays while it just clears', () => {
+        // A city tab directly above, leaving a 3 px gap: enough to stay (2 px), not enough to come back.
+        const city = box(0, -10, 40, 17);
+        const labels = (last: { visible: boolean; dx: number; dy: number }) => [
+            { box: city, rank: 1, push: -1 as const },
+            { box: tab, rank: 10, push: 1 as const, last },
+        ];
+        const stay = placeLabels(labels({ visible: true, dx: 0, dy: 0 }), [], { reach: 0 });
+        expect(stay[1]).toEqual({ visible: true, dx: 0, dy: 0 });
+        const back = placeLabels(labels({ visible: false, dx: 0, dy: 0 }), [], { reach: 0 });
+        expect(back[1].visible).toBe(false);
+        const clear = placeLabels([{ box: box(0, -40, 40, 17), rank: 1, push: -1 }, { box: tab, rank: 10, push: 1, last: { visible: false, dx: 0, dy: 0 } }], [], { reach: 0 });
+        expect(clear[1].visible).toBe(true);
+    });
+});
+
 describe('screenBox and footprintCorners', () => {
     it('screenBox is the bounds of the points', () => {
         expect(

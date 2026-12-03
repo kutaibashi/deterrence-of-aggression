@@ -140,7 +140,7 @@ try {
             const out = { misaligned: [], overlaps: [], visible: 0, hidden: 0, pushed: 0 };
             const rects = [];
             for (const el of document.querySelectorAll('.city-tab')) {
-                // Off screen, drei's Html takes the tab out of the page (display: none): nothing to check.
+                // Off screen or behind the camera, the overlay (TabLayer.tsx) takes the tab out of the page: nothing to check.
                 if (el.offsetParent === null) continue;
                 if (getComputedStyle(el).visibility === 'hidden') {
                     out.hidden++;

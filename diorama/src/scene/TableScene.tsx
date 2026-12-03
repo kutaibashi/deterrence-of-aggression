@@ -13,6 +13,7 @@ import { Director } from './Director';
 import type { ModelName } from './fleet';
 import { preloadModels } from './models';
 import { Room, type Tier } from './Room';
+import { TabLayer, TabPlacer } from './TabLayer';
 import { BLOCK_BASE, boardDepth, CityPins, Terrain, useTerrainAssets } from './Terrain';
 import { useTierDowngrade } from './tier';
 import { useWashPainter } from './Wash';
@@ -203,6 +204,7 @@ function Scene({ data, tier, assetTier, playback, onReady }: { data: Loaded; tie
                     <PostFx focus={focus} />
                 </Suspense>
             )}
+            <TabPlacer />
             <ReadyFlag tier={tier} onReady={ready} />
         </>
     );
@@ -231,6 +233,7 @@ export function TableScene({
     onReady?: () => void;
 }) {
     return (
+        <>
         <Canvas
             shadows="percentage"
             dpr={[1, tier === 'high' ? 2 : 1.5]}
@@ -243,5 +246,8 @@ export function TableScene({
             </Suspense>
             {tier === 'high' && onLowFps && <FpsWatch onLow={onLowFps} />}
         </Canvas>
+        {/* The name tabs' overlay, over the canvas (same box) and under the interface. */}
+        <TabLayer />
+        </>
     );
 }
