@@ -17,8 +17,8 @@ npx vite build        # → dist/ (static; base './', so it can live in any fold
 npx vite preview --port 8112
 ```
 
-`dist/` is the whole site: `index.html`, two JS chunks (the page shell, then three and the scene, fetched after the
-text) and `public/` copied as is.
+`dist/` is the whole site: `index.html`, the JS chunks (the page shell; then three and the scene, fetched side by side
+after the text; the high tier's post effects on their own) and `public/` copied as is.
 
 Query parameters, for people and for the scripts: `?day=6&step=1` opens a step, `?present=1` hides the controls and
 plays on its own, `?tier=low|high` forces a performance tier, `?t=<ms>` freezes the step clock (shots),
@@ -52,10 +52,12 @@ The data pipeline has its own tests: `cd ../pipeline && npm test`.
 
 1. The page shell (React and the interface, about 90 KB gzipped), the fonts and `data/days.json` + `sources.json`:
    the brass plate, the paper card and the controls show from these alone.
-2. Only then the scene chunk (three, R3F, the scene) and its data: `terrain/height-1k.png`, `data/control.json`,
-   `data/basemap.json` and the table's wood. The first frame is drawn from these.
-3. After the first frame: the miniatures (`models/*.glb`), and on the high tier `terrain/height-2k.png`, which then
-   replaces the 1k field.
+2. Only then the scene chunks (three; R3F and the scene) and its data: `terrain/height-512.png`, `data/control.json`
+   (packed: shared vertices and rings, decoded by `src/data/controlPack.ts`), `data/basemap.json` and the table's wood
+   (the 512 maps on the low tier). The first frame is drawn from these.
+3. After the first frame: the tier's own heightmap, which replaces the 512 field (`height-2k.png` on the high tier,
+   `height-1k.png` on the low tier), the operations room (`room/`, 2048 or 1024 atlases by tier), the miniatures
+   (`models/*.glb`) and, on the high tier, the post-effects chunk.
 
 The tier is probed once from the GPU, memory and device. A frame-rate drop to the low tier later turns off the post
 effects, thins the particles and swaps to low-detail models, but keeps the terrain mesh, its textures and the wash
@@ -68,9 +70,9 @@ The data comes from `../pipeline` (Node ESM). From `pipeline/`:
 ```sh
 npm run fetch      # downloads the raw inputs in sources.manifest.json into raw/ (skips files already there)
 npm run basemap    # out/basemap.json: neighbours, outline, governorates, Euphrates, M4/M5, cities
-npm run terrain    # public/terrain/height-1k.png, height-2k.png, terrain.json from cached elevation tiles
+npm run terrain    # public/terrain/height-512.png, height-1k.png, height-2k.png, terrain.json from cached tiles
                    # (heights rounded to whole metres; re-packed with oxipng when it is installed)
-npm run diorama    # public/data/: days.json, control.json, basemap.json, sources.json
+npm run diorama    # public/data/: days.json, control.json (packed), basemap.json, sources.json
 npm test
 ```
 
