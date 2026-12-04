@@ -30,10 +30,11 @@ const MAX_RANK = 2;
  * the first step that has it as a city captured by the liberating forces. So Aleppo (d3s7, not its day-6 mention),
  * Hama, Daraa, Homs and Damascus, and also Suwayda, Quneitra, Latakia and Tartus; not Deir ez-Zor (the SDF took it
  * from the regime), not Idlib (free before the battle), not towns. Damascus is the capital; the four largest cities
- * (rank 1) and any with a landmark are major; the rest minor (a smaller crowd).
+ * (rank 1) and any with a landmark are major; the rest minor (a smaller crowd). Placed at the basemap's pin.
  */
-export function celebrations(days: GeoDay[], cities: { nameAr: string; rank?: number }[], landmarkPlaces: string[] = ['حلب', 'حماة', 'حمص', 'دمشق', 'درعا']): Celebration[] {
+export function celebrations(days: GeoDay[], cities: { nameAr: string; rank?: number; lon?: number; lat?: number }[], landmarkPlaces: string[] = ['حلب', 'حماة', 'حمص', 'دمشق', 'درعا']): Celebration[] {
     const rank = new Map(cities.map((c) => [c.nameAr.trim(), c.rank ?? 9]));
+    const pin = new Map(cities.map((c) => [c.nameAr.trim(), c]));
     const seen = new Set<string>();
     const out: Celebration[] = [];
     let index = 0;
@@ -45,7 +46,9 @@ export function celebrations(days: GeoDay[], cities: { nameAr: string; rank?: nu
                 if (p.kind !== 'city' || p.capture === false || p.actor !== 'liberated' || r === undefined || r > MAX_RANK || seen.has(name)) continue;
                 seen.add(name);
                 const size: CelebrationSize = name === CAPITAL ? 'capital' : r === 1 || landmarkPlaces.includes(name) ? 'major' : 'minor';
-                out.push({ index, stepId: step.id, city: name, lon: p.lon, lat: p.lat, size });
+                // Where the basemap pins the city (its landmark stands there), else where the step puts it.
+                const at = pin.get(name);
+                out.push({ index, stepId: step.id, city: name, lon: at?.lon ?? p.lon, lat: at?.lat ?? p.lat, size });
             }
             index++;
         }
@@ -206,7 +209,7 @@ export interface CrowdSpot {
     /** Where the person comes out (nearer the city's heart, off the landmark). */
     fromX: number;
     fromZ: number;
-    /** Facing (radians about y; 0 faces +z). */
+    /** Facing (radians about y; 0 faces +z, the viewer's side). */
     yaw: number;
     /** 0..1, for the person's colours, timing and step. */
     seed: number;
@@ -228,7 +231,8 @@ const BEHIND_COST = 1.2;
  * `n` places round a city's centre for its crowd: on a sunflower spiral, jittered, never on a landmark (LANDMARK_MARGIN
  * clear), never inside an `avoid` patch, at least PERSON_GAP apart; the nearest first, the viewer's side (+z) before
  * the far side, so they gather close round the landmark where the camera sees them. Each comes out from nearer the
- * centre, just off the landmark, and faces roughly toward the centre. The same for the same seed.
+ * centre, just off the landmark, and faces the viewer's side, turned a little toward the city (a crowd turned to
+ * the camera, as people face one in a square). The same for the same seed.
  */
 export function crowdSpots({ x, z, n, sites, avoid, seed }: { x: number; z: number; n: number; sites: LandmarkSite[]; avoid: Avoid[]; seed: number }): CrowdSpot[] {
     if (n <= 0) return [];
@@ -255,10 +259,9 @@ export function crowdSpots({ x, z, n, sites, avoid, seed }: { x: number; z: numb
         if (out.some((o) => Math.hypot(o.x - c.x, o.z - c.z) < PERSON_GAP)) continue;
         // Comes out from 40% nearer the centre, kept off the landmark.
         const [fx, fz] = clearOfLandmarks(c.x + (x - c.x) * 0.4, c.z + (z - c.z) * 0.4, sites, 0);
-        const toward = Math.atan2(x - c.x, z - c.z);
         const s = hash3(seed, c.k, 3);
         const from = Math.hypot(fx - x, fz - z) <= Math.hypot(c.x - x, c.z - z) ? [fx, fz] : [c.x, c.z];
-        out.push({ x: c.x, z: c.z, fromX: from[0], fromZ: from[1], yaw: toward + (s - 0.5) * 1.4, seed: s });
+        out.push({ x: c.x, z: c.z, fromX: from[0], fromZ: from[1], yaw: (s - 0.5) * 1.3 + (c.x < x ? 0.25 : -0.25), seed: s });
     }
     return out;
 }
@@ -281,6 +284,9 @@ export function flagSpot(x: number, z: number, sites: LandmarkSite[], avoid: Avo
     }
     return [px, pz];
 }
+
+/** How far toward the viewer (+z) the shells burst from the city's centre. */
+export const SHELL_FORWARD = 0.7;
 
 export interface Shell {
     /** Launch time (ms from the party's start). */
@@ -306,6 +312,7 @@ export function fireworkShells({ x, z, count, from, to, seed, spread }: { x: num
         const r = Math.sqrt(hash3(seed, i, 13)) * spread;
         const u = hash3(seed, i, 14);
         const hue = (u < 0.45 ? 0 : u < 0.72 ? 1 : u < 0.86 ? 2 : 3) as Shell['hue'];
-        return { at, x: x + Math.cos(a) * r, z: z + Math.sin(a) * r, h: 2.2 + hash3(seed, i, 15) * 1.3, r: 0.55 + hash3(seed, i, 16) * 0.4, hue };
+        // Bursting a little toward the viewer (+z), so they open over the city on screen rather than over what lies behind.
+        return { at, x: x + Math.cos(a) * r, z: z + Math.sin(a) * r * 0.6 + SHELL_FORWARD, h: 1.9 + hash3(seed, i, 15) * 1.1, r: 0.7 + hash3(seed, i, 16) * 0.5, hue };
     });
 }

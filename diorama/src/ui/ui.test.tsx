@@ -705,6 +705,9 @@ describe('App', () => {
         });
         fireEvent.click(screen.getByRole('button', { name: 'إيقاف مؤقت' }));
         for (let i = 0; i < STEPS.length; i++) fireEvent.keyDown(window, { key: 'ArrowLeft' });
+        // The finale plays on arriving; Escape skips it to the closing card.
+        expect(screen.queryByTestId('memorial')).toBeNull();
+        fireEvent.keyDown(window, { key: 'Escape' });
         expect(screen.getByTestId('memorial')).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'أعد المشاهدة من اليوم الأول' }));
         expect(day()).toBe('1');
@@ -742,8 +745,8 @@ describe('camera stops on the big moments', () => {
         expect(step()).toBe('3');
         expect(latest().closeUp?.key).toBe(`stop:${DAYS.slice(0, 8).reduce((n, d) => n + d.steps.length, 0) + 2}`);
         expect(screen.getByTestId('stop-caption').textContent).toContain('حماة');
-        // Playback waits for the hold: no step moves while the camera is close.
-        advance(4200);
+        // Playback waits for the hold (through the city's celebration): no step moves while the camera is close.
+        advance(7700);
         expect(step()).toBe('3');
         advance(200);
         expect(latest().closeUp ?? null).toBeNull();

@@ -1,13 +1,16 @@
 // The camera's stops on the big moments (owner, 4 Dec): during playback, at the steps where Aleppo, Hama, Daraa, Homs
 // and Damascus fall, the camera eases to a close framing of the city, holds while the city's name stands in a calm
-// caption, then returns and playback goes on. Pure: which steps, whether a stop plays, and its timing and pose.
+// caption and its people celebrate, then returns and playback goes on. Pure: which steps, whether a stop plays, and its timing and pose.
 import type { GeoDay } from '../data/types';
 
 /** The cities whose fall stops the camera (each a place of kind "city" in its step). */
 export const STOP_CITIES = ['حلب', 'حماة', 'درعا', 'حمص', 'دمشق'];
 
-/** Fly in, hold, fly back (ms); the close framing's distance from the city (world units). */
-export const STOP = { flyMs: 1800, holdMs: 2500, backMs: 1600, distance: 17 };
+/**
+ * Fly in, hold, fly back (ms); the close framing's distance from the city (world units). The hold lasts through the
+ * city's celebration (scene/celebrate.ts: from its switch cue at 3600 ms the flag goes up and the people come out).
+ */
+export const STOP = { flyMs: 1800, holdMs: 6000, backMs: 1600, distance: 17 };
 
 export interface CameraStop {
     stepId: string;

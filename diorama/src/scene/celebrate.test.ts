@@ -17,6 +17,7 @@ import {
     PARTY,
     partyGlow,
     partyStart,
+    SHELL_FORWARD,
     soundSize,
     finaleTour,
     WAITING,
@@ -212,7 +213,7 @@ describe('flagSpot and fireworkShells', () => {
         for (const s of shells) {
             expect(s.at).toBeGreaterThanOrEqual(600);
             expect(s.at).toBeLessThanOrEqual(6000);
-            expect(Math.hypot(s.x - 5, s.z - 6)).toBeLessThanOrEqual(1.2);
+            expect(Math.hypot(s.x - 5, s.z - 6 - SHELL_FORWARD)).toBeLessThanOrEqual(1.2);
             expect(s.h).toBeGreaterThan(1.5);
         }
         const warm = shells.filter((s) => s.hue <= 1).length;

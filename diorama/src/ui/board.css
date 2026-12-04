@@ -340,6 +340,39 @@
     }
 }
 
+/* ---------- the finale (story/finale.ts) ---------- */
+
+/* Its captions come sooner than a stop's: each landmark is on screen about two seconds. */
+.stop-caption--finale {
+    animation-duration: 600ms;
+    animation-delay: 350ms;
+}
+/* While it plays the story card and the controls step back, so the table has the screen; the skip stays. */
+.page--finale .hud {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 600ms ease,
+        visibility 0s linear 600ms;
+}
+.page--live .hud {
+    transition: opacity 900ms ease;
+}
+.finale-skip {
+    position: fixed;
+    z-index: 13;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+    .page--finale .hud,
+    .page--live .hud {
+        transition: none;
+    }
+}
+
 /* ---------- the search («ابحث عن بلدة») ---------- */
 
 .search-wrap {

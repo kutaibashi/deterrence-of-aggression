@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import daysJson from '../../public/data/days.json';
 import type { GeoDay } from '../data/types';
 import { cameraStops, closePolarDeg, STOP, stopPlays } from './stops';
+import { PARTY, partyStart } from '../scene/celebrate';
 
 const DAYS = daysJson as unknown as GeoDay[];
 const FLAT = DAYS.flatMap((d) => d.steps);
@@ -46,8 +47,10 @@ describe('stopPlays: only during playback that advanced on its own', () => {
 });
 
 describe('the close framing', () => {
-    it('holds about 2.5 s', () => {
-        expect(STOP.holdMs).toBe(2500);
+    it("holds through the city's celebration: its flag up and its people cheering before the camera leaves", () => {
+        const party = partyStart(3600);
+        expect(STOP.flyMs + STOP.holdMs).toBeGreaterThanOrEqual(party + PARTY.hoist.at + PARTY.hoist.dur + 500);
+        expect(STOP.flyMs + STOP.holdMs).toBeLessThan(party + PARTY.cheer.to);
     });
     it('leans lower than the view but stays inside the orbit limits (never up at the ceiling)', () => {
         expect(closePolarDeg(44, 65)).toBeGreaterThan(44);

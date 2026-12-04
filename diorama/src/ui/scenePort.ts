@@ -13,9 +13,18 @@ export interface ScenePort {
      * screen into the element every frame (--slip-x / --slip-y, data-below, data-off when it is out of view).
      */
     slip: { lonlat: [number, number] | null; el: HTMLElement | null };
+    /** Set by the scene: the finale's tour of the lit landmarks (scene/celebrate.ts finaleTour), for its captions. */
+    tour: { stops: TourStop[]; capital: TourStop | null } | null;
 }
 
-export const scenePort: ScenePort = { pickAt: null, keyOf: null, onPick: null, slip: { lonlat: null, el: null } };
+export interface TourStop {
+    place: string;
+    lon: number;
+    lat: number;
+    date: string | null;
+}
+
+export const scenePort: ScenePort = { pickAt: null, keyOf: null, onPick: null, slip: { lonlat: null, el: null }, tour: null };
 
 /** A name tab was tapped: the place of that name, or else the place nearest the tab's anchor. */
 export function pickTab(name: string, x: number, y: number) {

@@ -8,6 +8,7 @@ import type { Tier } from './scene/Room';
 import type { CloseUp } from './scene/CameraRig';
 import type { Playback, Warmer } from './scene/TableScene';
 import { cameraStops, STOP, stopPlays } from './story/stops';
+import { finalePlays, finaleSchedule, finaleShot, nextFinaleChange, type FinalePhase } from './story/finale';
 import { STILL_FADE_MS } from './scene/rigPlan';
 import { WARM_MAX } from './scene/washPainter';
 import { detectTier } from './scene/tier';
@@ -16,7 +17,7 @@ import { anniversarySearch, clock } from './ui/anniversary';
 import { TextPage } from './ui/BattleText';
 import { BrassPlate } from './ui/BrassPlate';
 import { Controls } from './ui/Controls';
-import { hourOf, indexSources } from './ui/format';
+import { formatDayMonthAr, hourOf, indexSources } from './ui/format';
 import { HourStrip } from './ui/HourStrip';
 import { Legend } from './ui/Legend';
 import { Memorial } from './ui/Memorial';
@@ -263,7 +264,85 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
         return null;
     }, [stop, stopAt, onFound, found]);
 
-    const playback = useMemo<Playback>(() => ({ index: state.index, paused: hidden, warm, warmer, closeUp, ...testPlayback() }), [state.index, hidden, warm, warmer, closeUp]);
+    // ---------- the finale (story/finale.ts) ----------
+    // On arriving at the memorial with the table landed, the climax plays once a visit (not with reduced motion: the
+    // calm final view at once); a frozen test clock (?t=) shows its frame at that time. Skipping jumps to the end.
+    const [finale, setFinale] = useState<{ phase: FinalePhase; startedAt: number }>({ phase: 'waiting', startedAt: 0 });
+    const finaleSeen = useRef(false);
+    const tableLive = webgl && !!scene && opened;
+    const startFinale = useCallback(
+        (again: boolean) => {
+            const plays = finalePlays({ live: tableLive, reduced: motion.reduced, seen: finaleSeen.current && !again });
+            finaleSeen.current = true;
+            soundBus.emit({ type: 'finale' });
+            setFinaleT(0);
+            setFinale(plays ? { phase: 'playing', startedAt: performance.now() } : { phase: 'done', startedAt: 0 });
+        },
+        [tableLive, motion.reduced],
+    );
+    useEffect(() => {
+        if (!p.memorial) {
+            setFinale((f) => (f.phase === 'waiting' ? f : { phase: 'waiting', startedAt: 0 }));
+            return;
+        }
+        if (!tableLive) return;
+        if (motion.frozen) setFinale({ phase: 'playing', startedAt: 0 });
+        else startFinale(false);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [p.memorial, tableLive]);
+    const skipFinale = useCallback(() => setFinale((f) => (f.phase === 'playing' ? { phase: 'done', startedAt: 0 } : f)), []);
+    const [finaleT, setFinaleT] = useState(0);
+    const tourStops = scenePort.tour?.stops.length ?? 0;
+    useEffect(() => {
+        if (finale.phase !== 'playing') return;
+        if (motion.frozen) {
+            setFinaleT(testPlayback().freezeAt ?? 0);
+            return;
+        }
+        let id = 0;
+        const tick = () => {
+            const t = performance.now() - finale.startedAt;
+            if (t >= finaleSchedule(tourStops).doneAt) {
+                setFinale({ phase: 'done', startedAt: 0 });
+                return;
+            }
+            setFinaleT(t);
+            id = window.setTimeout(tick, Math.max(nextFinaleChange(t, tourStops) - t, 0) + 5);
+        };
+        tick();
+        return () => window.clearTimeout(id);
+    }, [finale, motion.frozen, tourStops]);
+    const finalePlaying = p.memorial && finale.phase === 'playing';
+    // A click or drag on the table, or Escape, skips it (CameraRig also hands the camera to the visitor then).
+    useEffect(() => {
+        if (!finalePlaying || motion.frozen) return;
+        const onDown = (e: Event) => {
+            if (e.target instanceof HTMLCanvasElement) skipFinale();
+        };
+        window.addEventListener('pointerdown', onDown, true);
+        window.addEventListener('wheel', onDown, { capture: true, passive: true });
+        return () => {
+            window.removeEventListener('pointerdown', onDown, true);
+            window.removeEventListener('wheel', onDown, true);
+        };
+    }, [finalePlaying, motion.frozen, skipFinale]);
+    const cardShown = finale.phase !== 'playing' || finaleT >= finaleSchedule(tourStops).cardAt;
+    const finaleCaption = useMemo(() => {
+        if (!finalePlaying) return null;
+        const tour = scenePort.tour;
+        const shot = finaleShot(finaleT, tourStops);
+        const stop = shot.kind === 'stop' ? tour?.stops[shot.i] : shot.kind === 'capital' ? tour?.capital : null;
+        if (!stop) return null;
+        const when = stop.date ? formatDayMonthAr(stop.date) : null;
+        const prison = stop.place.startsWith('سجن');
+        const label = shot.kind === 'capital' ? `فجر ${when ?? '8 كانون الأول'} 2024` : !when ? 'حرّة قبل المعركة' : prison ? `فُتحت أبوابه في ${when}` : `تحرّرت في ${when}`;
+        return { key: shot.kind === 'stop' ? `s${shot.i}` : 'capital', city: stop.place, label };
+    }, [finalePlaying, finaleT, tourStops]);
+
+    const playback = useMemo<Playback>(
+        () => ({ index: state.index, paused: hidden, warm, warmer, closeUp, finale: p.memorial ? finale : null, ...testPlayback() }),
+        [state.index, hidden, warm, warmer, closeUp, finale, p.memorial],
+    );
 
     const closeAbout = useCallback(() => {
         setAboutOpen(false);
@@ -283,6 +362,7 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
                 else if (shareOpen) closeShare();
                 else if (searchOpen) closeSearch();
                 else if (slipKey) closeSlip();
+                else if (finalePlaying) skipFinale();
                 return;
             }
             // The About and share dialogs are modal: the page keys wait until they are closed.
@@ -296,14 +376,14 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-    }, [dispatch, state.playing, aboutOpen, closeAbout, shareOpen, closeShare, slipKey, closeSlip, searchOpen, closeSearch]);
+    }, [dispatch, state.playing, aboutOpen, closeAbout, shareOpen, closeShare, slipKey, closeSlip, searchOpen, closeSearch, finalePlaying, skipFinale]);
 
     const progress = p.memorial ? 1 : (p.day - 1 + (p.step - 1) / day.steps.length) / Math.max(days.length - 1, 1);
     // Deliberately silent while playing: announcing every step every 6 s would talk over the reader.
     const live = state.playing ? '' : p.memorial ? 'دمشق حرّة' : `اليوم ${day.day}، ${hourOf(step.time)}: ${step.labelAr}`;
 
     return (
-        <div className={`page ${webgl ? 'page--live' : 'page--fallback'}${present ? ' page--present' : ''}${hud ? '' : ' page--bare'}${p.memorial ? ' page--memorial' : ''}${embed ? ' page--embed' : ''}`}>
+        <div className={`page ${webgl ? 'page--live' : 'page--fallback'}${present ? ' page--present' : ''}${hud ? '' : ' page--bare'}${p.memorial ? ' page--memorial' : ''}${finalePlaying && !cardShown ? ' page--finale' : ''}${embed ? ' page--embed' : ''}`}>
             {webgl && scene && (
                 <SceneBoundary onFail={onSceneFail}>
                     <Suspense fallback={null}>
@@ -333,6 +413,17 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
                     <p className="stop-caption__label">{stopAt.label}</p>
                 </div>
             )}
+            {finaleCaption && (
+                <div key={finaleCaption.key} className="stop-caption stop-caption--finale" aria-hidden="true" data-testid="finale-caption">
+                    <p className="stop-caption__city">{finaleCaption.city}</p>
+                    <p className="stop-caption__label">{finaleCaption.label}</p>
+                </div>
+            )}
+            {finalePlaying && !cardShown && !motion.frozen && (
+                <button type="button" className="btn btn--dark finale-skip" onClick={skipFinale} data-testid="finale-skip">
+                    تخطَّ المشهد الختامي
+                </button>
+            )}
             <h1 className="sr-only">ردع العدوان: مجسّم المعركة</h1>
             {!webgl && (
                 <figure className="still">
@@ -344,7 +435,7 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
                 <div className="hud__top">
                     <div className="hud__story">
                         {p.memorial ? (
-                            <Memorial
+                            cardShown && <Memorial
                                 shareStart={days[0].shareStart}
                                 shareEnd={lastStep.share}
                                 onReplay={() => {

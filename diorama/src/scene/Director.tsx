@@ -7,7 +7,7 @@
 // CameraRig (TableScene). With reduced motion none of the effects, dust or aircraft are drawn.
 
 import { useFrame } from '@react-three/fiber';
-import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Vector3 } from 'three';
 import type { ControlFile, GeoDay, GeoStep, HeightField, TerrainMeta } from '../data/types';
 import { toWorld } from '../geo/world';
@@ -17,7 +17,7 @@ import type { DronePlan } from './Aircraft';
 import type { ColumnPlan } from './Columns';
 import { columnModels, footFormation, makePath, SNA_STEPS, UNIT_SPACING } from './fleet';
 import { groundHeight, type Ground } from './ground';
-import { displayedKey, haltOutside, impactCues, jetPlans, positionSlots, STEP_END_MS, stepStartClock, townLeftovers } from './plans';
+import { displayedKey, haltOutside, impactCues, jetPlans, positionSlots, STEP_END_MS, stepStartClock, switchAt, townLeftovers } from './plans';
 import { aimAt, glowSites, smokeColumns, tracerLanes } from '../fx/fxPlans';
 import { Fire, type FirePlan } from '../fx/Fire';
 import { FireGlow } from '../fx/FireGlow';
@@ -31,6 +31,8 @@ import type { Tier } from './Room';
 import { terrainSegments } from './Terrain';
 import { GLOW_MS, glowEnvelope, Wash, type WashPainter } from './Wash';
 import { soundBus } from '../sound/bus';
+import type { Celebration, FinaleTour } from './celebrate';
+import { Celebrations, useFinaleWash, type PartyClock } from './Celebrations';
 import { cueSounds, movingCount, stepCues } from '../sound/cues';
 
 /** The miniatures (models, flags, columns, aircraft): their own chunk, fetched once the first frame is drawn. */
@@ -80,6 +82,9 @@ export interface DirectorProps {
     landmarks?: LandmarkStand[];
     /** The basemap's city names (their tabs are CityPins'; a landmark elsewhere draws its own). */
     cities?: Set<string>;
+    /** The cities that celebrate when wholly freed (celebrate.ts), and on the memorial the finale's clock and tour. */
+    celebrations?: Celebration[];
+    finale?: { clock: PartyClock; tour: FinaleTour; playing: boolean } | null;
 }
 
 /** A column action as the scene draws it: its tail (where the rest wait) joined before its drive, in world units. */
@@ -104,8 +109,10 @@ const LOCAL_SPACING = 0.55;
 
 const NO_LANDMARKS: LandmarkStand[] = [];
 const NO_CITIES = new Set<string>();
+const NO_PARTIES: Celebration[] = [];
+const STEP_CLOCK: PartyClock = { now: () => 0 };
 
-export function Director({ days, index, step, prev, day, control, meta, field, tier, assetTier = tier, painter, reduced, paused, freezeAt = null, warm, models = true, focus, landmarks = NO_LANDMARKS, cities = NO_CITIES }: DirectorProps) {
+export function Director({ days, index, step, prev, day, control, meta, field, tier, assetTier = tier, painter, reduced, paused, freezeAt = null, warm, models = true, focus, landmarks = NO_LANDMARKS, cities = NO_CITIES, celebrations = NO_PARTIES, finale = null }: DirectorProps) {
     const actions = useMemo(
         () => (step ? choreograph(step, prev, { reduced, meta, snapshot: control[step.control], ground: startGround(days.flatMap((d) => d.steps), index, control) }) : []),
         [step, prev, reduced, meta, control, days, index],
@@ -298,9 +305,30 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
         });
     }, [step, columns, drones, jets, slots, fx, smokes, reduced]);
 
+    // ---------- celebrations, and the finale on the memorial ----------
+    const flatSteps = useMemo(() => days.flatMap((d) => d.steps), [days]);
+    const finaleWash = useFinaleWash(!step && !!finale?.playing, finale?.clock ?? STEP_CLOCK, flatSteps[0]?.control ?? null, flatSteps[flatSteps.length - 1]?.control ?? null, painter);
+    const partySwitch = useCallback((c: Celebration) => switchAt(actions, [c.lon, c.lat]), [actions]);
+    const partyClock = useMemo<PartyClock>(() => (step || !finale ? { now: () => clock.current } : finale.clock), [step, finale]);
+
     return (
         <>
-            <Wash painter={painter} from={wash.from} to={wash.to} progress={progress} glow={glow} />
+            {finaleWash ? <Wash painter={painter} from={finaleWash.from} to={finaleWash.to} progress={finaleWash.progress} /> : <Wash painter={painter} from={wash.from} to={wash.to} progress={progress} glow={glow} />}
+            <Celebrations
+                list={celebrations}
+                index={index}
+                memorial={!step}
+                switchAt={partySwitch}
+                tour={finale?.tour}
+                sites={sites}
+                slots={slots}
+                leftovers={leftovers}
+                ground={ground}
+                clock={partyClock}
+                still={reduced || (!!step && paused && freezeAt == null)}
+                low={low}
+                focus={focus}
+            />
             <FireGlow sites={glows} ground={ground} low={low} reduced={reduced} clock={clock} />
             {!reduced && (
                 <>
