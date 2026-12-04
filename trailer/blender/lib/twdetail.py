@@ -1092,12 +1092,12 @@ def head_hijab(col):
     return fn
 
 
-def enable_heads2(flag_amp=1.9, flag_drop=0.28):
+def enable_heads2(flag_amp=1.9, flag_drop=0.28, flag_spread=0.0):
     """Varied heads and livelier flags for crowd2 (call after enable_crowd2). flag_amp scales the flags' wave;
     flag_drop lowers each flag on its pole (figure units) so the pole's tip stands clear above it."""
     if HEADS2['on']:
         return
-    HEADS2.update(on=True, flag_amp=flag_amp, flag_drop=flag_drop)
+    HEADS2.update(on=True, flag_amp=flag_amp, flag_drop=flag_drop, flag_spread=flag_spread)
     base = len(tw.CLOTHES)
     for i, (c, tags) in enumerate(_MEN_EXTRA + _HIJAB_EXTRA):
         tw.CLOTHES.append(c)
@@ -1124,8 +1124,11 @@ def enable_heads2(flag_amp=1.9, flag_drop=0.28):
         for ob in out:
             for c in ob.children:
                 if c.name.startswith(name + '_flag'):
-                    c.location = (Vector(top) - d * flag_drop) * (tw.FIG * tw.S)
-                    c.rotation_euler.z += math.radians(random.Random(zlib.crc32(c.name.encode())).uniform(-25, 25))
+                    rr = random.Random(zlib.crc32(c.name.encode()))
+                    # each flag at its own height on the pole (no level rows), turned its own way
+                    c.location = (Vector(top) - d * (flag_drop + rr.uniform(0.0, HEADS2.get('flag_spread', 0.0)))) \
+                        * (tw.FIG * tw.S)
+                    c.rotation_euler.z += math.radians(rr.uniform(-25, 25))
         return out
     tw.crowd = crowd3
 

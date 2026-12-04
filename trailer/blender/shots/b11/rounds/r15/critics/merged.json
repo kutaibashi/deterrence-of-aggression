@@ -1,0 +1,302 @@
+{
+  "version": 2,
+  "round": "r15",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "2b4dcb2f998edf79e27286ba2f925c0e74670cd3aa6ea264ebc71a96f5f605f0"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t14ea2ea6e1a0",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.22,
+      "what": "the blurred back wall and the shadows are smooth and noise-free",
+      "why": "a real low-light capture would show grain in the dark areas",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tdf804201d684",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.18,
+      "what": "the background is a black void with no room geometry",
+      "why": "the room in B is not in the clay scene, so it is a backdrop",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t8b9a7fc3794b",
+      "image": "plate",
+      "x": 0.32,
+      "y": 0.08,
+      "w": 0.37,
+      "h": 0.3,
+      "what": "the same three firework bursts float above the table as crisp streaks with no smoke or glow halo, cores clipping to white",
+      "why": "flat sprites with no lens bloom or smoke, placed indoors above a model",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t4d650fdd323f",
+      "image": "plate",
+      "x": 0.32,
+      "y": 0.12,
+      "w": 0.36,
+      "h": 0.25,
+      "what": "the firework strands show up in clay as dark floating streaks partly blended with the hilltops",
+      "why": "there is no support or launch path, and the lower burst nearly disappears into the terrain; the bursts are not anchored to anything in the scene",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t0c6eb2d604c4",
+      "image": "plate",
+      "x": 0,
+      "y": 0.18,
+      "w": 0.75,
+      "h": 0.37,
+      "what": "the slopes under the fireworks are not lit by them at all",
+      "why": "bright emitters would light the terrain just below; here they light nothing",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t738dd5ea6348",
+      "image": "plate",
+      "x": 0,
+      "y": 0.18,
+      "w": 0.6,
+      "h": 0.32,
+      "what": "the mountain faces have stretched, smeared ridges and the same fuzzy fine detail everywhere",
+      "why": "this looks like noise displacement, not a sculpted and painted surface",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t91d32ca96e0d",
+      "image": "plate",
+      "x": 0.62,
+      "y": 0.42,
+      "w": 0.38,
+      "h": 0.22,
+      "what": "the right plain shows the same even rows of dark dashes, a grid-like scatter",
+      "why": "the regular spacing reads as a tiled or procedural pattern, not random debris",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t02dd7123c18e",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.44,
+      "w": 0.1,
+      "h": 0.18,
+      "what": "the dome windows and arches clip to flat white",
+      "why": "no falloff inside the lit openings",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tb2c2d1972b27",
+      "image": "plate",
+      "x": 0.21,
+      "y": 0.49,
+      "w": 0.48,
+      "h": 0.32,
+      "what": "the mosque has knife-sharp edges, straight silhouettes and uniform roof panels",
+      "why": "no softened edges, seams or paint variation",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t02acd80aea94",
+      "image": "plate",
+      "x": 0,
+      "y": 0.5,
+      "w": 0.16,
+      "h": 0.32,
+      "what": "the left crowd repeats the same figure and flag",
+      "why": "copied geometry",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t0cdeb4cbcd6b",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.58,
+      "w": 0.46,
+      "h": 0.12,
+      "what": "the courtyard is one flat, even off-white plane with no detail",
+      "why": "an untextured single colour across a large surface",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t4b05b674bb63",
+      "image": "plate",
+      "x": 0.57,
+      "y": 0.59,
+      "w": 0.43,
+      "h": 0.41,
+      "what": "the right crowd is one figure-and-flag asset repeated at the same angle and size",
+      "why": "obvious cloning with no variation in pose or paint",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t2026c869f9da",
+      "image": "plate",
+      "x": 0.8,
+      "y": 0.6,
+      "w": 0.18,
+      "h": 0.12,
+      "what": "the flags are flat, zero-thickness rectangles with knife-sharp corners",
+      "why": "in clay they show as perfect flat cards, all the same, with no cloth folds or thickness",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t8f46dea2870b",
+      "image": "plate",
+      "x": 0.21,
+      "y": 0.7,
+      "w": 0.36,
+      "h": 0.12,
+      "what": "the mosque's front wall ends in a ruler-straight lit edge against the ground",
+      "why": "the base reads as a clean bright line with only a thin dark sliver under it, not a soft contact shadow where the wall meets the terrain",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t8ecd82aed04f",
+      "image": "plate",
+      "x": 0,
+      "y": 0.78,
+      "w": 0.62,
+      "h": 0.2,
+      "what": "the same hard, straight diagonal light bands lie on the foreground ground",
+      "why": "light shapes with no plausible source",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t8ecd82aed04f-2",
+      "image": "plate",
+      "x": 0,
+      "y": 0.8,
+      "w": 0.62,
+      "h": 0.18,
+      "what": "straight diagonal light bands cross the foreground with no source",
+      "why": "ruler-straight light shapes with nothing in frame to cast them",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "tie",
+  "preferredByAspect": {
+    "plate": "tie"
+  },
+  "discarded": [],
+  "tie": true,
+  "droppedOtherImage": 24,
+  "biggest": {
+    "blind-AB-plate": "A (and identically B): the firework bursts are crisp white-clipped sprites floating indoors over a tabletop, with no smoke, no bloom and no light falling on the terrain beneath them.",
+    "blind-BA-plate": "A and B alike: three crisp firework bursts float indoors over a tabletop model and put no light on the terrain under them."
+  }
+}

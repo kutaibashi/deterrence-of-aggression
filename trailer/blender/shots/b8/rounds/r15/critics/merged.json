@@ -1,0 +1,268 @@
+{
+  "version": 2,
+  "round": "r15",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "082bd3601515f5430be7603885d036a0807dcec9478376798b24fa813f13ec22"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t66d3c56d7b84",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.47,
+      "what": "in clay the back wall and panels disappear to pure black",
+      "why": "the backdrop is not lit by the lamp that lights the scene, so it does not share the space with the diorama",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t66d3c56d7b84-2",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.47,
+      "what": "the backdrop is a smoothly darkening brown wall with blurred flat panels and no visible light source, seams or texture",
+      "why": "an even gradient with no structure reads as a graded card; nothing in the scene explains its lighting",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "te563784d9c14",
+      "image": "plate",
+      "x": 0.43,
+      "y": 0.19,
+      "w": 0.1,
+      "h": 0.08,
+      "what": "both clock faces are flat glowing white discs that clip with no texture or falloff",
+      "why": "a lit dial on a model still shows paper grain, a gradient from its light and some glass reflection; these read as emissive white planes",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tc2f826059f64",
+      "image": "plate",
+      "x": 0.44,
+      "y": 0.3,
+      "w": 0.09,
+      "h": 0.28,
+      "what": "the tower has dead-straight silhouettes and sharp unbevelled corners, and the panel insets carry odd L-shaped bumps",
+      "why": "ideal edges and geometry that follows no masonry logic",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t0a40bbad4f76",
+      "image": "plate",
+      "x": 0.66,
+      "y": 0.465,
+      "w": 0.08,
+      "h": 0.04,
+      "what": "building windows are pure-white clipped rectangles with no spill on the facade",
+      "why": "they look self-lit, with no light falling on the surrounding wall",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6a4050321b08",
+      "image": "plate",
+      "x": 0.12,
+      "y": 0.47,
+      "w": 0.62,
+      "h": 0.06,
+      "what": "window lights on the background buildings are identical pure-white rectangles with no inner detail",
+      "why": "small practical lights in a model spill unevenly and show the window frame; these are clipped uniform blocks repeated building to building",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t3c5fc44d7651",
+      "image": "plate",
+      "x": 0,
+      "y": 0.5,
+      "w": 1,
+      "h": 0.1,
+      "what": "the flags are all the same flat rectangle with the same star layout, set in straight even rows across the whole square",
+      "why": "real cloth flags held by a crowd wave, fold, tilt and vary in height; these are rigid identical cards copied across the frame",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t6c5c2779cb0d",
+      "image": "plate",
+      "x": 0.13,
+      "y": 0.555,
+      "w": 0.32,
+      "h": 0.04,
+      "what": "bright glowing strips sit on the ground between the figures behind the crowd",
+      "why": "there is no visible lamp or opening that would put light there; the glow has no source",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6f2f52fe57db",
+      "image": "plate",
+      "x": 0.13,
+      "y": 0.565,
+      "w": 0.1,
+      "h": 0.04,
+      "what": "small white light spots blow out to pure white between the figures at the back, with no lamp visible",
+      "why": "clipped glows with no source or spill on the figures around them",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t15d78225e3b9",
+      "image": "plate",
+      "x": 0,
+      "y": 0.58,
+      "w": 1,
+      "h": 0.4,
+      "what": "figures stand on a near-regular grid with matching spacing, the same capsule bodies and the same few poses",
+      "why": "hand-placed miniatures cluster and drift; this spacing looks generated and the figures are clones",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tea3f279d2cd6",
+      "image": "plate",
+      "x": 0.25,
+      "y": 0.58,
+      "w": 0.5,
+      "h": 0.17,
+      "what": "the in-focus crowd figures share one smooth satin finish with no paint strokes, chips, dust or seams",
+      "why": "hand-painted miniatures show brush marks, pooled paint and mould lines; here every figure has the same clean surface",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.62,
+      "w": 1,
+      "h": 0.38,
+      "what": "the green ground is one even tone across the whole foreground with no fibres, dust or texture change",
+      "why": "flocked or painted model ground varies in colour and pile; a perfectly even colour over a large surface is a render cue",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t6d55a805a094",
+      "image": "plate",
+      "x": 0.58,
+      "y": 0.62,
+      "w": 0.04,
+      "h": 0.03,
+      "what": "a lone green helmet with no body sits among the figures near the plinth",
+      "why": "a stray part in a regimented crowd looks like a misplaced asset",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tdc66f5bb4c11",
+      "image": "plate",
+      "x": 0.03,
+      "y": 0.78,
+      "w": 0.94,
+      "h": 0.2,
+      "what": "every foreground figure throws the same small dark blob of shadow in the same direction",
+      "why": "the shadows are copies of one shape from one light, with no variation from pose or ground unevenness",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 31,
+  "biggest": {
+    "blind-AB-plate": "B: the crowd is made of identical primitive figures (sphere heads, tube arms, box torsos) in cloned raised-arm poses, all pin-sharp from the front edge to the back wall.",
+    "blind-BA-plate": "A: the crowd and its flags are obvious clones, the same primitive figure and the same flat rectangular flag repeated in tidy rows with no variation in pose, drape or print."
+  }
+}

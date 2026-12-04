@@ -1,0 +1,268 @@
+{
+  "version": 2,
+  "round": "r13",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "20a630975cdb7df5dbcdbe769565a4e42cb9a3f0558bed136cba088d28d86d6a"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t2401021cce62",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.45,
+      "what": "the same cloudy blotches in the dark top area instead of grain",
+      "why": "smoothed noise, not camera noise",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t86e43decfc28",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.48,
+      "what": "the same black void above the horizon where B shows a lit wall with framed pictures",
+      "why": "the background takes no light from the scene, so it does not belong to the same lit space",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tdca02dfd1521",
+      "image": "plate",
+      "x": 0.25,
+      "y": 0,
+      "w": 0.5,
+      "h": 1,
+      "what": "the tower stands dead centre with the crowd fanned out evenly on both sides and the flags lined up in neat ranks",
+      "why": "the staged symmetry and regular spacing look placed by rule rather than set down by hand",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "te563784d9c14",
+      "image": "plate",
+      "x": 0.43,
+      "y": 0.19,
+      "w": 0.115,
+      "h": 0.08,
+      "what": "evenly glowing clipped-white clock dials with no falloff across the face",
+      "why": "self-lit surfaces with no visible source or gradient",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tb46f1f7000a2",
+      "image": "plate",
+      "x": 0.43,
+      "y": 0.27,
+      "w": 0.11,
+      "h": 0.33,
+      "what": "same knife-straight tower edges and uniform, unweathered texture",
+      "why": "no wear at the corners or grime under the ledges",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t9d86a9fd54e7",
+      "image": "plate",
+      "x": 0.1,
+      "y": 0.45,
+      "w": 0.65,
+      "h": 0.08,
+      "what": "identical clipped-white window rectangles on the background buildings",
+      "why": "uniform self-lit panels, no variation between windows",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t8f1cae4c7f06",
+      "image": "plate",
+      "x": 0.13,
+      "y": 0.47,
+      "w": 0.6,
+      "h": 0.03,
+      "what": "the window lights in the background houses clip to pure white squares with no spill onto the house walls or the ground in front",
+      "why": "small bulbs inside a real model cast a glow on the nearby surfaces; these windows are emissive patches that light nothing",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t21cd26048096",
+      "image": "plate",
+      "x": 0,
+      "y": 0.49,
+      "w": 1,
+      "h": 0.09,
+      "what": "the banners are zero-thickness flat cards on straight sticks, all the same size and set at the same angle",
+      "why": "real banners have thickness and droop; the geometry is a single repeated plane",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t3c5fc44d7651",
+      "image": "plate",
+      "x": 0,
+      "y": 0.51,
+      "w": 1,
+      "h": 0.09,
+      "what": "the same wall of identical, unbent, perfectly level flag rectangles across the whole width",
+      "why": "no fold, wave, droop or variation in angle from one flag to the next; it is one flag copied along a line",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tb9eec3815e61",
+      "image": "plate",
+      "x": 0,
+      "y": 0.55,
+      "w": 0.47,
+      "h": 0.07,
+      "what": "the same sourceless clipped-white glows low among the crowd under the flags",
+      "why": "no fixture explains them; they behave as invisible point lights",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t793d48361af4",
+      "image": "plate",
+      "x": 0.33,
+      "y": 0.55,
+      "w": 0.4,
+      "h": 0.14,
+      "what": "the same repeated raised-arm figure copies through the mid-ground crowd",
+      "why": "identical poses at regular spacing read as cloned instances, not individual pieces",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tbd3b07f0ae09",
+      "image": "plate",
+      "x": 0,
+      "y": 0.56,
+      "w": 1,
+      "h": 0.42,
+      "what": "the crowd figures share one body, height and proportion, repeat a few poses, and have no faces or paint differences beyond a tint",
+      "why": "hand-made or cast miniatures show paint slop, mould lines and size spread; this reads as one model instanced many times",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tdd48d17e1932",
+      "image": "plate",
+      "x": 0.47,
+      "y": 0.59,
+      "w": 0.07,
+      "h": 0.14,
+      "what": "a pale grey figure in front of the tower base is unpainted, flat grey and lit the same as the clay pass, unlike the toned figures around it",
+      "why": "one model left in a default grey material stands out from the painted crowd",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.6,
+      "w": 1,
+      "h": 0.4,
+      "what": "the same flat, even green ground with no surface detail",
+      "why": "no micro-variation, dust or paint texture across a large area",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "tie",
+  "preferredByAspect": {
+    "plate": "tie"
+  },
+  "discarded": [],
+  "tie": true,
+  "droppedOtherImage": 23,
+  "biggest": {
+    "blind-AB-plate": "A (and identically B): the wall of identical, perfectly flat and level flag rectangles across the crowd reads as one flag copied in rows, not real banners held by people.",
+    "blind-BA-plate": "A (and identically B): the rows of flags are one rigid, perfectly flat printed card copied across the whole crowd, with no fold, curl or variation anywhere."
+  }
+}

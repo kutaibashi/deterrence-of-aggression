@@ -20,7 +20,7 @@ TEXTURED = True
 def build(spec, ctx):
     td.enable(detail=True, textures=TEXTURED, terrain=TEXTURED)
     td.enable_crowd2()   # r11 geometry: crowd variety
-    td.enable_heads2()   # r12 geometry: varied heads (hair, keffiyehs, skullcaps, draped hijabs), livelier flags
+    td.enable_heads2(flag_spread=0.4)   # r14: flags at varied heights; r12 geometry: varied heads (hair, keffiyehs, skullcaps, draped hijabs), livelier flags
     # r10 materials (owner: no flat satin plastic): the painted-miniature finish (wash, edge wear, matte)
     tw.PAINT['on'] = True
     tw.DUST.update(amount=0.0, cut=None)
@@ -43,8 +43,8 @@ def build(spec, ctx):
             m2 = m.copy()
             tower.data.materials[i] = m2
             bs = next(nd for nd in m2.node_tree.nodes if nd.type == 'BSDF_PRINCIPLED')
-            bs.inputs['Emission Color'].default_value = (1.0, 0.84, 0.6, 1.0)
-            bs.inputs['Emission Strength'].default_value = 5.0
+            bs.inputs['Emission Color'].default_value = (1.0, 0.74, 0.44, 1.0)   # r15: amber (was 1, 0.84, 0.6)
+            bs.inputs['Emission Strength'].default_value = 1.8                   # r15: 5 still read as flat white
             bs.inputs['Roughness'].default_value = 0.25
             bs.inputs['Coat Weight'].default_value = 1.0
             bs.inputs['Coat Roughness'].default_value = 0.03

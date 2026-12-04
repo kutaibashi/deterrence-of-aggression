@@ -29,7 +29,7 @@ BURSTS = [((-0.30756, -0.15621, 0.02302), 0.0031, (0.35, 1.0, 0.45)),
 def build(spec, ctx):
     td.enable(detail=True, textures=TEXTURED, terrain=TEXTURED)
     td.enable_crowd2()   # r11 geometry: crowd variety
-    td.enable_heads2()   # r14 geometry: varied heads (hair, keffiyehs, skullcaps, draped hijabs), livelier flags
+    td.enable_heads2(flag_spread=0.4)   # r16: flags at varied heights; r14 geometry: varied heads (hair, keffiyehs, skullcaps, draped hijabs), livelier flags
     # r10 materials (owner: no flat satin plastic): the painted-miniature finish (wash, edge wear, matte)
     tw.PAINT['on'] = True
     # r03 materials (owner: "warm stone for the Umayyad"): the honey-ochre grade of the limestone set
@@ -57,10 +57,14 @@ def build(spec, ctx):
     def on_mosque(x, y, m=0.0006):
         return abs(x - ux) < hw + m and abs(y - uy) < hd + m
 
-    tw.crowd(ctx, 'Crowd', ux + 0.004, uy - hd - 0.0045, 0.0, 0.0055, 130, seed=11, flag_share=0.55, face=(ux, uy),
+    tw.crowd(ctx, 'Crowd', ux + 0.004, uy - hd - 0.0045, 0.0, 0.0055, 130, seed=11, flag_share=0.45, face=(ux, uy),
              exclude=on_mosque, coll=minis, poses=td.CROWD_POSES)
-    tw.crowd(ctx, 'CrowdW', ux - hw - 0.005, uy - 0.002, 0.0, 0.004, 50, seed=12, flag_share=0.45,
+    tw.crowd(ctx, 'CrowdW', ux - hw - 0.005, uy - 0.002, 0.0, 0.004, 50, seed=12, flag_share=0.4,
              face=(ux, uy), exclude=on_mosque, coll=minis, poses=td.CROWD_POSES)
+    # r16 (critics on r14: the near crowd a wall of flag cards hiding the figures): no flags on the 40 % of each
+    # crowd nearest the lens
+    for nm in ('Crowd', 'CrowdW'):
+        td.strip_near_flags(nm, (-0.315, -0.189), 0.4, list(minis.objects))
     crowd_c = [(ux + 0.004, uy - hd - 0.0045, 0.0062), (ux - hw - 0.005, uy - 0.002, 0.0047)]
     tw.scatter('Scrub', (ux - 0.04, ux + 0.04, uy - 0.03, uy + 0.04), 1400, 2600, seed=31,
                exclude=lambda x, y: on_mosque(x, y, 0.0015) or any((x - a) ** 2 + (y - b) ** 2 < r * r

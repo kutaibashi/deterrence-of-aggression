@@ -1,0 +1,234 @@
+{
+  "version": 2,
+  "round": "r16",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "eb6209a3644bd36196e83021665c6e76e8a6425321bc0db38ecb87ac09905817"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t8b9a7fc3794b",
+      "image": "plate",
+      "x": 0.32,
+      "y": 0.08,
+      "w": 0.37,
+      "h": 0.3,
+      "what": "same firework bursts, razor-sharp against a soft background and soft mountains",
+      "why": "depth of field doesn't match the depth; the sparks ignore the focus falloff the rest of the frame obeys",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t984d26cd047c",
+      "image": "plate",
+      "x": 0.32,
+      "y": 0.08,
+      "w": 0.37,
+      "h": 0.28,
+      "what": "the fireworks are thin floating strands with no rod, wire or support and no shadow on the terrain",
+      "why": "a physical diorama firework needs a mount and would shade the surface under a raking key; nothing connects or grounds them",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "te24e2ff66da5",
+      "image": "plate",
+      "x": 0.52,
+      "y": 0.08,
+      "w": 0.17,
+      "h": 0.17,
+      "what": "the white burst's strands clip to flat pure white with uniform thin streaks and no glow falloff",
+      "why": "real sparks bloom and vary in brightness and thickness; these are evenly drawn lines at maximum value",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t2fb54b81e427",
+      "image": "plate",
+      "x": 0,
+      "y": 0.18,
+      "w": 0.75,
+      "h": 0.32,
+      "what": "fireworks cast no light or colour spill on the hills or wall",
+      "why": "emitters that bright with no effect on their surroundings look composited",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "ta0da989b4fc3",
+      "image": "plate",
+      "x": 0.62,
+      "y": 0.42,
+      "w": 0.38,
+      "h": 0.25,
+      "what": "same regular field of identical dark dashes on the plain",
+      "why": "repeating marks with no variation in size, spacing or orientation",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tcd45d95f59c2",
+      "image": "plate",
+      "x": 0.21,
+      "y": 0.49,
+      "w": 0.48,
+      "h": 0.31,
+      "what": "the mosque's roof ridges, walls and plinth are knife-straight with crisp corners and no bevel highlight",
+      "why": "card, resin or wood models have softened, slightly irregular edges that catch light; these are geometric silhouettes",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tde3ab9ae460b",
+      "image": "plate",
+      "x": 0,
+      "y": 0.51,
+      "w": 0.16,
+      "h": 0.32,
+      "what": "the left crowd repeats the same few poses and flag shapes, and each flag is held at the same angle",
+      "why": "repeated poses across neighbouring figures read as duplicated copies",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t0955acb48dc7",
+      "image": "plate",
+      "x": 0.43,
+      "y": 0.52,
+      "w": 0.08,
+      "h": 0.09,
+      "what": "the facade arches and dome windows glow flat white, but the glow does not spill onto the surrounding roofs or courtyard",
+      "why": "an emitting opening this bright would light the adjacent stonework and floor; the falloff stops at the opening",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t81cc720d5e3c",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.57,
+      "w": 0.47,
+      "h": 0.13,
+      "what": "same flat, featureless grey courtyard plane",
+      "why": "uniform colour and roughness across the largest flat surface in the frame",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t4b05b674bb63",
+      "image": "plate",
+      "x": 0.56,
+      "y": 0.62,
+      "w": 0.44,
+      "h": 0.38,
+      "what": "the right-hand crowd figures are a flat, desaturated grey with almost no painted detail, against coloured flags and terrain",
+      "why": "figures that look like unpainted placeholders next to fully coloured scenery show the materials don't match",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tcf2efa18535c",
+      "image": "plate",
+      "x": 0,
+      "y": 0.73,
+      "w": 0.62,
+      "h": 0.23,
+      "what": "long, perfectly straight diagonal shadow bands cross the foreground ground with no visible object casting them",
+      "why": "shadows should trace back to a caster; these ruler-straight lines have no source in frame",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t90813b83b257",
+      "image": "plate",
+      "x": 0,
+      "y": 0.8,
+      "w": 1,
+      "h": 0.2,
+      "what": "the foreground is blurred in a smooth, noise-free band while the dark shadows hold no grain at all",
+      "why": "a real camera in a dim room records sensor noise in the shadows; these blurred darks are perfectly clean",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 26,
+  "biggest": {
+    "blind-AB-plate": "A and B: the fireworks are razor-sharp and light nothing around them while the wall and hills at the same depth are blurred, so they read as a layer pasted over the scene.",
+    "blind-BA-plate": "B: the right-foreground crowd is a solid block of identical flags cloned at the same angle, and in the clay view they pass through one another."
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "version": 2,
+  "round": "r21",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "36b7a206f268c043c81f769e4ac375f7573ffbc67dd7511f841db0b5c55f79a1"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t7185426d6d66",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "what": "the focus falls off as an even, smooth blur above and below one sharp band, the same at the frame edges as in the centre",
+      "why": "this clean, uniform gaussian softening with no lens aberration, no bokeh shape change and no noise is the signature of synthetic depth of field",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t5f2c95375d73",
+      "image": "plate",
+      "x": 0.1,
+      "y": 0.18,
+      "w": 0.8,
+      "h": 0.35,
+      "what": "dozens of round white dots hang in the air over the green zone and in front of the back wall",
+      "why": "they are near-identical discs of the same brightness with nothing lighting them, spread evenly like scattered particles; real dust in a room only shows in a light beam and varies in size and shape",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "te34fa8de39b9",
+      "image": "plate",
+      "x": 0,
+      "y": 0.4,
+      "w": 1,
+      "h": 0.12,
+      "what": "the cream band between the red and green zones keeps the same width and flat colour all the way across",
+      "why": "a hand-made boundary would wander, chip and pick up dirt; this one looks like a uniform offset strip",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t3ab4d6027c7d",
+      "image": "plate",
+      "x": 0.78,
+      "y": 0.44,
+      "w": 0.22,
+      "h": 0.03,
+      "what": "the helicopter rotor blade is a perfectly straight, uniform-width line from end to end",
+      "why": "real blades droop and taper and catch light unevenly along their length; this is a ruler-straight primitive",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "ta082b45f187d",
+      "image": "plate",
+      "x": 0,
+      "y": 0.45,
+      "w": 1,
+      "h": 0.55,
+      "what": "grey pebbles sprinkled at an even density over the whole red zone",
+      "why": "same sizes and spacing everywhere, no clumping along the tracks or edges; it looks like a random scatter, not material that has settled",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tb1e57c5ffdf3",
+      "image": "plate",
+      "x": 0.84,
+      "y": 0.49,
+      "w": 0.16,
+      "h": 0.1,
+      "what": "the helicopter fuselage has one smooth, even plastic sheen",
+      "why": "the paint shows no panel lines, wear or roughness changes; the highlight slides across it like a single shader",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t03643f11ebb8",
+      "image": "plate",
+      "x": 0.25,
+      "y": 0.56,
+      "w": 0.28,
+      "h": 0.19,
+      "what": "in clay the tank hulls and tracks have knife-sharp box edges with no bevel highlight",
+      "why": "every corner is a perfect right angle that catches no light along the edge; real moulded or machined parts show a thin rounded highlight",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t03643f11ebb8-2",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.56,
+      "w": 0.28,
+      "h": 0.18,
+      "what": "the two central tanks are built from stacked rectangular blocks, with track runs that are rows of identical boxes",
+      "why": "no road wheels, no rounded castings or weld seams; the hulls read as primitive boxes with even dull sheen and no chipping, dust or handling marks",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t069b41d699bd",
+      "image": "plate",
+      "x": 0.5,
+      "y": 0.61,
+      "w": 0.24,
+      "h": 0.09,
+      "what": "the curved row of pale blocks around the field gun is clean, evenly grey and evenly spaced",
+      "why": "each block has the same size and tone with no dirt and almost no shading where it meets the red ground",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t58a65c3b0aaa",
+      "image": "plate",
+      "x": 0.87,
+      "y": 0.66,
+      "w": 0.13,
+      "h": 0.08,
+      "what": "a dark blurred diagonal stroke floats on the ground at the lower right, linked to nothing",
+      "why": "it reads as a rotor blade or its shadow cut off from its source; it shows up the same in the clay view and nothing in the frame accounts for it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t61eadb6336ac",
+      "image": "plate",
+      "x": 0,
+      "y": 0.8,
+      "w": 1,
+      "h": 0.2,
+      "what": "foreground pebbles melt into soft, evenly shaped grey discs while a thin band at the tanks stays sharp",
+      "why": "the blur is perfectly smooth, with every out-of-focus pebble turned into the same clean disc and no noise in the defocus; the falloff looks synthetic rather than like a lens",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tac117149575e",
+      "image": "plate",
+      "x": 0.7,
+      "y": 0.84,
+      "w": 0.3,
+      "h": 0.14,
+      "what": "the red ground is covered in regularly spaced round dimples",
+      "why": "the circular pattern repeats at a steady pitch and size, like a tiled bump texture rather than real sculpted or worn ground",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 29,
+  "biggest": {
+    "blind-AB-plate": "B: the background mountains are a spiky noise-displaced heightfield with smeared texture, ending at a ruler-straight strip, which shows a generated terrain rather than a real landscape or model.",
+    "blind-BA-plate": "A: crisp, uniform white spheres hang in mid-air over the whole board and back wall, all in perfect focus, so the scene reads as rendered particles rather than real dust."
+  }
+}

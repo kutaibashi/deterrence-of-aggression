@@ -1,0 +1,319 @@
+{
+  "version": 2,
+  "round": "r14",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "a1060a1805f75e73c2220f3bd7f7833168012dee4f6448bb7142167aa7386f86"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t59b7b99e1c19",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.48,
+      "what": "the wall and framed pictures behind the scene are missing in the clay view, which shows a black void above the buildings",
+      "why": "in A the backdrop is a lit wall with frames, but it has no geometry that takes light in clay, so it behaves like a flat image placed behind the set",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t86e43decfc28",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.48,
+      "what": "the area behind the model is an empty black void with no wall or pictures",
+      "why": "the room backdrop in B is not real geometry in the scene",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "te563784d9c14",
+      "image": "plate",
+      "x": 0.43,
+      "y": 0.19,
+      "w": 0.115,
+      "h": 0.08,
+      "what": "the clock faces are uniform clipped white discs with no glass, reflection or tonal falloff",
+      "why": "a real lit dial shows a gradient and reflections; this is a flat emissive surface",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t0d21bdb5dca9",
+      "image": "plate",
+      "x": 0.43,
+      "y": 0.27,
+      "w": 0.13,
+      "h": 0.33,
+      "what": "the tower's brick pattern is perfectly regular with the same grout everywhere, and its edges are ruler-straight and sharp",
+      "why": "no chipping, weathering or uneven courses; the pattern tiles between panels",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t8414a662a624",
+      "image": "plate",
+      "x": 0.1,
+      "y": 0.46,
+      "w": 0.65,
+      "h": 0.045,
+      "what": "the background buildings repeat the same pair of evenly lit white windows",
+      "why": "identical window glows on separate buildings point to duplicated assets",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t3a9eb23457e9",
+      "image": "plate",
+      "x": 0,
+      "y": 0.5,
+      "w": 1,
+      "h": 0.1,
+      "what": "the flags are identical flat boards on sticks in an even row",
+      "why": "no cloth geometry; rigid planar cards duplicated",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t3c5fc44d7651",
+      "image": "plate",
+      "x": 0,
+      "y": 0.5,
+      "w": 1,
+      "h": 0.09,
+      "what": "the back rows of flags are one flag duplicated: same stripes, same star, same size, the same height in an even line",
+      "why": "real flags held by a crowd differ in size, tilt and print; this row is one repeated asset",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t72dbbfaaf684",
+      "image": "plate",
+      "x": 0,
+      "y": 0.51,
+      "w": 1,
+      "h": 0.07,
+      "what": "the flags are flat rigid rectangles with no ripple, sag or curl",
+      "why": "cloth or paper on a stick never hangs this flat and square",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t586cac2aaf61",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.55,
+      "w": 0.12,
+      "h": 0.05,
+      "what": "the base of the tower is lit by a warm glow from nowhere",
+      "why": "the light pools at the plinth but there is no source in frame and nothing in the clay view explains it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tada2bafc26aa",
+      "image": "plate",
+      "x": 0,
+      "y": 0.56,
+      "w": 1,
+      "h": 0.44,
+      "what": "the crowd geometry is a few figures and poses duplicated across the square",
+      "why": "clones are obvious once materials are stripped",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tb9eec3815e61",
+      "image": "plate",
+      "x": 0,
+      "y": 0.56,
+      "w": 0.46,
+      "h": 0.05,
+      "what": "clipped white glows sit under the flag rows and by the tower base with no visible source",
+      "why": "light appears from nowhere and spills only a tiny area",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tbb589ae1b974",
+      "image": "plate",
+      "x": 0,
+      "y": 0.56,
+      "w": 1,
+      "h": 0.44,
+      "what": "the crowd repeats a few identical figures with the same silhouette, head and pose throughout",
+      "why": "cloned figures with no individual variation give away the scene as duplicated geometry",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tc414ae6f8287",
+      "image": "plate",
+      "x": 0.52,
+      "y": 0.56,
+      "w": 0.3,
+      "h": 0.1,
+      "what": "in clay, the raised-arm figures repeat the same pose at regular intervals across the middle rank",
+      "why": "identical gesture and silhouette repeated many times is a copy pattern, not a set of individually placed figures",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "te8278d1fa943",
+      "image": "plate",
+      "x": 0.48,
+      "y": 0.6,
+      "w": 0.05,
+      "h": 0.13,
+      "what": "a pale grey untextured figure stands in front of the tower base among painted ones",
+      "why": "it reads as a figure without a material, flatly lit",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.62,
+      "w": 1,
+      "h": 0.38,
+      "what": "the green ground is one even colour and texture right across the square with no wear, dust or seams",
+      "why": "a real model base shows variation and handling marks",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "td5c6524fd36d",
+      "image": "plate",
+      "x": 0,
+      "y": 0.66,
+      "w": 1,
+      "h": 0.34,
+      "what": "the foreground defocus is heavy but completely clean and grain-free, falling off as a band rather than with distance",
+      "why": "real macro defocus at this light level would carry noise, and the focus plane looks applied rather than optical",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t0adafc130f17",
+      "image": "plate",
+      "x": 0,
+      "y": 0.8,
+      "w": 0.45,
+      "h": 0.12,
+      "what": "the green ground is a flat even colour with smooth darker patches and no fibre, dust or texture",
+      "why": "felt, flock or painted board shows grain and specks at this distance; here it is a clean gradient",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "tie",
+  "preferredByAspect": {
+    "plate": "tie"
+  },
+  "discarded": [],
+  "tie": true,
+  "droppedOtherImage": 26,
+  "biggest": {
+    "blind-AB-plate": "A (and B equally): the back rows of flags are one flat, rigid flag duplicated dozens of times in a perfect line, which reads as copied assets at a glance.",
+    "blind-BA-plate": "A (and the same in B): the flag rank is a row of identical, perfectly flat cards with no folds or drape, which reads as copied geometry at a glance."
+  }
+}
