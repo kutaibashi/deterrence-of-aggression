@@ -46,9 +46,10 @@ Anniversary: from 27 November to 8 December an address without `?day=` opens on 
   Damascus as each falls, holds 2.5 s under the city's name, then returns; playback waits for it. Not when stepping
   by hand, with reduced motion or on a frozen `?t=` clock.
 - **Landmarks** (`src/scene/Landmarks.tsx`, `landmarks.ts`; models from `blender/build_landmarks.py`): the Citadel of
-  Aleppo, the norias of Hama, the new clock tower of Homs, the Umayyad Mosque, the Omari Mosque of Daraa and Saydnaya
-  prison stand in place of their pins, draped on the relief. Muted until the step their place is liberated (found in
-  `days.json`), they warm up over a second from that step's switch cue (at once with reduced motion) and stay lit;
+  Aleppo, the norias of Hama, the new clock tower of Homs, the Umayyad Mosque, the Omari Mosque of Daraa, Saydnaya
+  prison and the clock tower of Idlib stand in place of their pins, draped on the relief (the norias a little south of
+  Hama's pin, on the plain below Jabal Zayn al-Abidin). Muted until the step their place is liberated (found in
+  `days.json`; Idlib, held from the start, is lit from the first step), they warm up over a second from that step's switch cue (at once with reduced motion) and stay lit;
   Saydnaya's gate swings open and its windows light softly. Pads, fire, smoke, impacts, tracers, left equipment and
   columns keep off their footprints. No realtime lights.
 - **Find a town** (`src/ui/PlaceSearch.tsx`): «ابحث عن بلدة» lists up to 8 places by name (Arabic-normalised), each
