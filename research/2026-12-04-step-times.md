@@ -39,8 +39,8 @@ al-Imam and Halfaya were first reported at 03:20 and officially announced at 09:
 | step | why |
 |---|---|
 | d4s8 | No source times the SDF entry into Nubl, al-Zahraa or Deir Hafer. Syria TV's 30 Nov live blog says MOC took al-Zahraa at 14:48 «بعد معارك مع قوات النظام السوري وإخراجها منها» (https://www.syria.tv/ردع-العدوان-تسيطر-على-كامل-إدلب-وتدخل-مشارف-حماة#live-update-13243), and a 16:06 entry says Syria TV cameras entered Nubl and al-Zahraa. That conflicts with the step's SDF framing and should be reviewed. |
-| d8s1 | Disputed (SOHR claim, MOC denial posted 12:22 on 4 Dec, stv-live-1203 #live-update-13705). The counter-attack itself has only "after midnight", no clock time. |
-| d10s4 | The only clock time for the SDF taking Deir ez-Zor city (Syria TV 18:20) is attributed to Reuters, which this project does not cite. Syria TV's 15:43 entry says the SDF was preparing to enter, not that it entered. The day-10 recap says only «في ساعات المساء». Enab Baladi blocked fetching. |
+| d8s1 | Disputed (the claim comes from an outlet this project does not cite; MOC denial posted 12:22 on 4 Dec, stv-live-1203 #live-update-13705). The counter-attack itself has only "after midnight", no clock time. |
+| d10s4 | The only clock time for the SDF taking Deir ez-Zor city (Syria TV 18:20) is attributed to an outlet this project does not cite. Syria TV's 15:43 entry says the SDF was preparing to enter, not that it entered. The day-10 recap says only «في ساعات المساء». Enab Baladi blocked fetching. |
 | d11s3 | No source gives a time for forces entering Homs from the north and east. Syria TV times only "behind the lines" operations inside the city (15:40, 16:38) and the regime pull-out (23:30 → 00:07). |
 
 ## Reorders (same ids, same days)

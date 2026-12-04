@@ -122,7 +122,7 @@ between those two**. Other forces appear where the data has them, quietly:
 | Steps | What happened (sources) | On the table |
 |---|---|---|
 | d4s8 Nubl, Zahraa, Deir Hafer; d10s4 Deir ez-Zor, Mayadin, Albukamal | The regime pulled out and the SDF took the positions over without a fight (sources already cited; Al Jazeera, 11 Dec 2024, on the regime's withdrawal from Deir ez-Zor) | `withdrawal`: an ochre column drives in, the regime position's lights go out, the ochre hatched wash spreads |
-| d5s5 Tal Rifaat, Menagh airbase | The SNA's "Dawn of Freedom" took them on 1 Dec after clashes, then the SDF evacuated (Anadolu; Shafaq News citing SOHR; Enab Baladi) | an olive column drives in with no tracers: fighting between Syrian factions is not staged as spectacle on a memorial. The card keeps the text; the first board's label «بعد انسحاب قسد منهما» is flagged for the owner (sources say clashes came first) |
+| d5s5 Tal Rifaat, Menagh airbase | The SNA's "Dawn of Freedom" took them on 1 Dec after clashes, then the SDF evacuated (Anadolu; Enab Baladi) | an olive column drives in with no tracers: fighting between Syrian factions is not staged as spectacle on a memorial. The card keeps the text; the first board's label «بعد انسحاب قسد منهما» is flagged for the owner (sources say clashes came first) |
 | Palmyra, Sukhnah, Qaryatayn (SFA) | Taken as the regime collapsed in the desert (sources already cited) | `entered`: a slate-blue column drives in |
 | d12s4 Jabal al-Sheikh and the buffer zone | On 8 Dec Israeli troops entered the buffer zone and took the Syrian side of Mount Hermon (FDD Long War Journal, 8 Dec 2024; L'Orient–Le Jour). Air strikes were reported that afternoon and ran in the hundreds over the next days (Al Jazeera, 10 Dec) | no miniatures and no strikes: a dark-grey hatched patch appears on the buffer zone with its card, before the memorial. The strike campaign belongs to the days after the battle and is out of scope |
 
@@ -175,8 +175,8 @@ type: a strong Arabic display face for headings and a readable text face (open l
 
 ### 5.8 Data, credits, licences
 
-Reused: the first board's sources (army series, Wikipedia, ISW/CTP, Al Jazeera, Anadolu, Enab Baladi…; Reuters,
-France 24, AP, New Arab and VOA removed by the owner). Map data: Wikipedia module (CC BY-SA 4.0), geoBoundaries
+Reused: the first board's sources (army series, Wikipedia, ISW/CTP, Al Jazeera, Anadolu, Enab Baladi…; outlets
+this project does not cite removed by the owner). Map data: Wikipedia module (CC BY-SA 4.0), geoBoundaries
 (ODbL / CC BY 3.0 IGO), Natural Earth (public domain), elevation (Copernicus / terrain tiles attribution). Credits are
 printed on the page.
 

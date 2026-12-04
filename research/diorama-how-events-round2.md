@@ -58,7 +58,7 @@ Set and still unset, by day:
 | d4s4 | كفرنبل | withdrawal | stv-maara-1130, stv-live-1130 | «أكد مراسل تلفزيون سوريا رصد انسحاب قوات النظام من مدينة كفرنبل» |
 | d4s7 | تادف | fought | stv-live-1130, wp-dawn | «سيطر على كامل مدينة تادف … بعد اشتباكات عنيفة مع قوات جيش النظام السوري» (round 1 disputed: wp-offensives says the regime "began withdrawing from the region", which is region-level) |
 | d4s7 | مطار كويرس | fought | stv-live-1130 | «سيطر الجيش الوطني السوري، على مطار كويرس … بعد مواجهات مع قوات النظام و"قوات سوريا الديمقراطية- قسد"» |
-| d5s1 | خناصر | withdrawal | aawsat-1205-east-aleppo | «مسكنة ودير حافر وخناصر التي خسرها مؤخراً، بعد انسحاب قواته للتمركز في ريف حماة الجنوبي» (a three-town sentence; the fighting was on the Khanasser road) |
+| d5s1 | خناصر | withdrawal | — | unsourced (banned source removed): no allowed source in this note gives a withdrawal at Khanasser |
 | d5s2 | السفيرة، معامل الدفاع | fought | stv-day5-recap, stv-live-1201 | «أسر أكثر من 65 عنصراً من قوات النظام … خلال المعارك في منطقة السفيرة ومعامل الدفاع» |
 | d6s3 | الكركات | fought | stv-live-1201 | «سيطرتها على قرية الكركات شمالي حماة بعد مواجهات مع قوات النظام» |
 | d6s3 | قصر أبو سمرة | fought | stv-live-1201 | «السيطرة على قرية قصر أبو سمرة شرقي حماة … بعد مواجهات مع قوات النظام» |
@@ -68,9 +68,9 @@ Set and still unset, by day:
 | d10s2 | معبر نصيب | entered | stv-day10-recap | «السيطرة على الجانب السوري من معبر "نصيب" الحدودي، بعد استسلام قوات النظام هناك» |
 | d10s2 | إزرع | withdrawal | stv-day10-recap | «دخول الفصائل إلى مدينة إزرع … بعد انسحاب قوات النظام والفروع الأمنية على دفعات باتجاه دمشق» |
 | d10s2 | إنخل | withdrawal | stv-day9-recap | «مفارز الأمن العسكري وأمن الدولة في مدينة إنخل، قبل انسحاب قوات النظام منها باتجاه الصنمين» |
-| d11s1 | الصنمين | withdrawal | shafaq-sanamayn | «"مقاتلين محليين سيطروا على مدينة الصنمين … بعد انسحاب قوات النظام منها"» (SOHR director) |
+| d11s1 | الصنمين | withdrawal | — | unsourced (banned source removed) |
 | d12s2 | سجن صيدنايا | withdrawal | aj-ar-saydnaya | «فتحت أولى القوات وصولا إلى السجن أبوابه بعد أن فرّ الضباط والسجانون منه» |
-| d12s2 | السيدة زينب | withdrawal | aawsat-zainab | «بعد أن كانت إيران وميليشياتها أخلوا مقارهم قبل يوم أو يومين» |
+| d12s2 | السيدة زينب | withdrawal | — | unsourced (banned source removed) |
 | d12s3 | جبلة | withdrawal | stv-jableh | «رأينا فرع الأمن العسكري يحترق، ويبدو أن عناصره هم من أشعلوه قبل أن ينسحبوا» |
 | d12s4 | جبل الشيخ | entered | aj-ar-hermon | «قرر احتلال منطقة جبل الشيخ … عقب انسحاب جنود الجيش السوري» (Israeli Army Radio, relayed by Al Jazeera; the same page: «دون مقاومة») |
 
@@ -85,7 +85,7 @@ Rules (`pipeline/lib/validate.mjs`, tests in `pipeline/test/validate.test.mjs`):
 
 | Step | Place | retreatTo | Source | Sentence / note |
 |---|---|---|---|---|
-| d3s7 | حلب | السفيرة [37.372, 36.076] | wp-nw | "pro-government forces withdrew to Aleppo airport, Maskanah, As Safirah and Khanaser road" (SOHR). Al Jazeera (aj-ar-howwon-1203) says the flight was «باتجاه محافظة حماة»: owner may prefer Hama |
+| d3s7 | حلب | السفيرة [37.372, 36.076] | wp-nw | "pro-government forces withdrew to Aleppo airport, Maskanah, As Safirah and Khanaser road". Al Jazeera (aj-ar-howwon-1203) says the flight was «باتجاه محافظة حماة»: owner may prefer Hama |
 | d9s2 | حماة | حمص | stv-day9-recap | «بعد انسحاب النظام ليلاً نحو ريف حمص» (on 3 Dec part of the force went toward Salamiyah) |
 | d10s1 | تلبيسة | حمص | wp-ar-offensive | «انسحبت القوات المسلحة السورية من مدينتي السلمية وتلبيسة باتجاه مدينة حمص» |
 | d10s2 | درعا | إزرع | aj-ar-1207 | «بعد أن انسحبت عناصر النظام السوري باتجاه إزرع شمالي درعا» |
@@ -97,7 +97,7 @@ Rules (`pipeline/lib/validate.mjs`, tests in `pipeline/test/validate.test.mjs`):
 | d10s4 | البوكمال | القائم، العراق [41.06, 34.37] | stv-day11-recap | «بانسحاب "قوات الأسد" والفروع الأمنية باتجاه الحدود، وسلّمت نفسها للجيش العراقي» (Al Jazeera: Damascus; it also says they took their equipment) |
 | d11s1 | القنيطرة | سعسع [36.039, 33.302] | stv-day11-recap | «انسحبت "قوات الأسد" من المحافظة باتجاه سعسع في ريف دمشق» (Al Jazeera: Damascus; Saasaa is on that road) |
 | d11s2 | الكسوة، قطنا | دمشق | stv-day11-recap | «بالتزامن مع انسحاب "قوات الأسد" من الكسوة وقطنا في ريف دمشق» toward the capital |
-| d12s1 | حمص | طرطوس [35.887, 34.889] | stv-day12-recap | «فرار جماعي لعناصرها باتجاه الساحل السوري (طرطوس واللاذقية)» (SOHR via Wikipedia: Latakia) |
+| d12s1 | حمص | طرطوس [35.887, 34.889] | stv-day12-recap | «فرار جماعي لعناصرها باتجاه الساحل السوري (طرطوس واللاذقية)» (Wikipedia: Latakia) |
 | d12s1 | القصير | الهرمل، لبنان [36.385, 34.394] | stv-day12-recap | «انسحاب مئات العناصر من ميليشيا "حزب الله"، إلى داخل الأراضي اللبنانية» (Hermel stands in for "Lebanon") |
 
 `abandoned: true`: d3s7 حلب (aj-ar-howwon-1203: «فرار قوات النظام عشوائيا … مما أتاح للمعارضة السيطرة على مخازن أسلحة ضخمة … وما يزيد على 100 دبابة») and d4s1 مطار النيرب (aj-ar-story-1208: «الأسلحة التي تركها النظام خلفه … مروحيات وطائرات مقاتلة كانت رابضة في قواعد حلب ومنغ الجوية»).
@@ -106,14 +106,14 @@ Rules (`pipeline/lib/validate.mjs`, tests in `pipeline/test/validate.test.mjs`):
 
 - File: `pipeline/content/control-diorama.json`, one overlay `{ id: "shahba-pocket", actor: "sdf", until: "d5s5", area: MultiPolygon [lon, lat], sources, note }`. Code: `pipeline/lib/overlay.mjs` (`validateOverlays`, `applyOverlays`), applied in `pipeline/export-diorama.mjs` before the front line is drawn; `assemble.mjs` never reads it. Tests: `pipeline/test/overlay.test.mjs` (validation, the clip rule, and on the real data: Menagh and Tal Rifaat SDF before d5s5 and liberated from it, share unchanged at every step), and `diorama/src/story/positions.test.ts` (the real opening snapshot gives Menagh to the SDF until d5s5).
 - Rule: in every snapshot before `until`, ground inside the area held by another non-liberated actor goes to the SDF. Liberated ground is never touched, so the share and the gain on every step are the first board's.
-- Source of the outline: the Wikipedia detailed map, Module:Syrian Civil War detailed map rev 1177925227 (30 Sep 2023). The API shows no later revision before 27 Nov 2024, so it was the map in force when the battle began. Its 54 SDF-marked villages and towns in the pocket (Tal Rifaat, Menagh, Deir Jamal, Shaykh Issa, Kafr Naseh, Herbel, Umm Hawsh, Sherawa villages …) take their Voronoi cells among all the module's points and those of the overview module it includes, merged, simplified (0.002°) and rounded: `pipeline/build-overlay-shahba.mjs`. Also cited: aa-minnigh, shafaq-tellrifaat.
-- One point is left out: the overview module marks "Menagh Airbase" regime, while the detailed module marks Menagh and every village around the base SDF, and the SNA took the base from the SDF (Anadolu; Shafaq/SOHR). Nubl, Zahraa, Kafr Naya, Ahras and the other regime villages stay regime.
+- Source of the outline: the Wikipedia detailed map, Module:Syrian Civil War detailed map rev 1177925227 (30 Sep 2023). The API shows no later revision before 27 Nov 2024, so it was the map in force when the battle began. Its 54 SDF-marked villages and towns in the pocket (Tal Rifaat, Menagh, Deir Jamal, Shaykh Issa, Kafr Naseh, Herbel, Umm Hawsh, Sherawa villages …) take their Voronoi cells among all the module's points and those of the overview module it includes, merged, simplified (0.002°) and rounded: `pipeline/build-overlay-shahba.mjs`. Also cited: aa-minnigh.
+- One point is left out: the overview module marks "Menagh Airbase" regime, while the detailed module marks Menagh and every village around the base SDF, and the SNA took the base from the SDF (Anadolu). Nubl, Zahraa, Kafr Naya, Ahras and the other regime villages stay regime.
 - The d5s5 label «الجيش الوطني يسيطر على تل رفعت ومطار منغ بعد انسحاب قسد منهما» still fits the map: the SDF flag stands at Menagh until d5s5 and the SNA's after it. Its wording «بعد انسحاب قسد» remains the round-1 flag: the sources report clashes first.
 
 ## Candidates and disputes for the owner
 
 - **Short of the rule, left unset:** أرناز، كفر بسين (Al Jazeera: «مؤكدة استمرار المعارك» in the same sentence, not at the towns; Syria TV ties «بعد معارك عنيفة» to an eight-name list); كفر حلب (fighting on the «محور كفر حلب – ميزناز», an axis); جرجناز (clashes in a ten- to twenty-name list); أورم الكبرى، عويجل، بسرطون (Anadolu's 32-village list «إثر اشتباكات»); كفر بطيخ، الترنبة (Anadolu's five-village item, clashes general); الحاضر (region); كفرزيتا، مورك، اللطامنة («وسط انسحابات لقوات النظام» for the northern Hama axes); كفراع (the clashes were on Jabal Kafraa, the hill); بريديج (only Karnaz is named for clashes); اللواء 66 (in a list of 20+ sites). Not found at all: جب كاس، السابقية، حوير العيس.
-- **Arguable values:** إنخل is `withdrawal`, but local attacks on the security detachments came first (fought is arguable). جبلة is `withdrawal` (the security branch burned its office and left); the same article describes hours with no authority, so `entered` is arguable. جبل الشيخ rests on Israeli statements relayed by Al Jazeera. السيدة زينب counts Iranian militias leaving as a regime-side withdrawal. الشيخ هلال sits exactly at the six-name limit. خناصر: Asharq Al-Awsat and Wikipedia credit the SNA, Syria TV the Military Operations Command.
+- **Arguable values:** إنخل is `withdrawal`, but local attacks on the security detachments came first (fought is arguable). جبلة is `withdrawal` (the security branch burned its office and left); the same article describes hours with no authority, so `entered` is arguable. جبل الشيخ rests on Israeli statements relayed by Al Jazeera. السيدة زينب: its `withdrawal` value is now unsourced (banned source removed). الشيخ هلال sits exactly at the six-name limit. خناصر: Wikipedia credits the SNA, Syria TV the Military Operations Command; its `withdrawal` value is now unsourced (banned source removed).
 - **Destinations in dispute:** Aleppo (Safira vs Hama), Quneitra (Saasaa vs Damascus), Mayadin and Albukamal (the airbase and the Iraqi border vs Damascus), Homs (Tartus vs Latakia). No destination found for Nayrab, Kafranbel, Khan Shaykhun, Hama airbase, Rastan (Syria TV: "points north of Homs" toward the coast, not Rastan by name), Darayya (heavy vehicles toward the Arbaeen highway, under 5 km away), Jaramana, Yabroud, Damascus, Latakia, Tartus, Muadamiya, Dumayr.
 - **Abandoned, not set (seized, not "left"):** Kuweires airbase (radars, drones, depots), Safira (six tanks), Regiment 46 (five tanks after clashes), Saadiya (a T-72 found while combing; not a capture in the data), Tal Rifaat (tanks and guns, taken from the SDF). Al Jazeera also names Menagh among the air bases where the regime left aircraft, though the SDF held the base; not set.
 - **Dates that differ from the data:** Syria TV reports the d3s1 villages (ميزناز، كفر داعل، بابيص، بشقاتين، بشنطرة، الأربيخ) on its 28 Nov page, the data has 29 Nov; بسرطون is reported on 27 Nov; الترنبة on 28 Nov (Anadolu); Syria TV's day-5 recap puts طيبة الإمام and حلفايا on the night of 30 Nov–1 Dec, its live page on 3 Dec after clashes (the data keeps 3 Dec); إنخل is 5 Dec in Syria TV, 6 Dec in the data. Syria TV places الأربيخ "east of Idlib": check it is the village at 36.004, 36.849.
