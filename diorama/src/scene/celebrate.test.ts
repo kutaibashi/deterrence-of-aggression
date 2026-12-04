@@ -36,13 +36,24 @@ describe('celebrations: the steps where a whole city is freed', () => {
     it('the five big cities at the step each falls wholly, Damascus the capital', () => {
         const big = list.filter((c) => c.size !== 'minor').map((c) => [c.city, c.stepId, c.size]);
         expect(big).toEqual([
-            ['حلب', 'd4s1', 'major'],
+            ['حلب', 'd3s7', 'major'],
             ['حماة', 'd9s2', 'major'],
             ['درعا', 'd10s2', 'major'],
             ['حمص', 'd12s1', 'major'],
             ['دمشق', 'd12s2', 'capital'],
         ]);
         for (const c of list) expect(c.index).toBe(at(c.stepId));
+    });
+    // Owner, 2026-12-05: Aleppo partied on the Nayrab airbase card (d4s1), where the map gives its ground; the party
+    // belongs to the announcement, d3s7 «إعلان تحرير مدينة حلب», which says so with `celebrate`.
+    it('a step that celebrates a city parties there, whatever step its ground flips on; d4s1 (Nayrab) celebrates nothing', () => {
+        expect(FLAT[at('d3s7')].celebrate).toBe('حلب');
+        expect(list.filter((c) => c.stepId === 'd4s1')).toEqual([]);
+        const cities = [{ nameAr: 'مدينة', rank: 1, lon: 37, lat: 36 }];
+        const step = (id: string, places: GeoDay['steps'][number]['places'], celebrate?: string) => ({ id, time: null, labelAr: 'خطوة', places, arrows: [], control: id, share: 0, sources: [], ...(celebrate ? { celebrate } : {}) });
+        const city = { nameAr: 'مدينة', lon: 37, lat: 36, actor: 'liberated' as const, kind: 'city' as const };
+        const toy = [{ day: 1, date: '2024-11-27', weekdayAr: 'الأربعاء', headlineAr: 'ي', narrativeAr: 'ي', steps: [step('d1s1', [], 'مدينة'), step('d1s2', [city])] }] as unknown as GeoDay[];
+        expect(celebrations(toy, cities).map((c) => [c.city, c.stepId])).toEqual([['مدينة', 'd1s1']]);
     });
     it('the other governorate centres the liberating forces freed: Suwayda, Quneitra, Latakia and Tartus', () => {
         expect(list.filter((c) => c.size === 'minor').map((c) => [c.city, c.stepId])).toEqual([
@@ -99,18 +110,18 @@ describe('cityParties: which cities celebrate on a step and in the finale', () =
     const sw = () => 3600;
     it('on its step a city parties at the switch; before, nothing; after, only its flag stays', () => {
         const aleppo = list.findIndex((c) => c.city === 'حلب');
-        const on = cityParties({ list, index: at('d4s1'), memorial: false, switchAt: sw });
+        const on = cityParties({ list, index: at('d3s7'), memorial: false, switchAt: sw });
         expect(on[aleppo]).toMatchObject({ flagAt: partyStart(3600), partyAt: partyStart(3600) });
         expect(on[aleppo].shells).toBeGreaterThan(0);
-        const before = cityParties({ list, index: at('d3s7'), memorial: false, switchAt: sw });
+        const before = cityParties({ list, index: at('d3s6'), memorial: false, switchAt: sw });
         expect(before[aleppo]).toMatchObject({ flagAt: null, partyAt: null, shells: 0 });
-        const after = cityParties({ list, index: at('d4s2'), memorial: false, switchAt: sw });
+        const after = cityParties({ list, index: at('d4s1'), memorial: false, switchAt: sw });
         expect(after[aleppo]).toMatchObject({ flagAt: LONG_AGO, partyAt: null, shells: 0 });
     });
     it('Damascus fires the most fireworks', () => {
         const parties = cityParties({ list, index: at('d12s2'), memorial: false, switchAt: sw });
         const dam = parties[list.findIndex((c) => c.city === 'دمشق')];
-        const aleppo = cityParties({ list, index: at('d4s1'), memorial: false, switchAt: sw })[list.findIndex((c) => c.city === 'حلب')];
+        const aleppo = cityParties({ list, index: at('d3s7'), memorial: false, switchAt: sw })[list.findIndex((c) => c.city === 'حلب')];
         expect(dam.shells).toBeGreaterThan(aleppo.shells);
     });
     it('in the finale every city flies its flag in the order it was freed, and the landmark cities party as the camera arrives', () => {
@@ -141,7 +152,7 @@ describe('finaleTour: the landmarks in the order of liberation, Damascus last', 
         expect(tour.capital?.place).toBe('دمشق');
         // Each stop says when its place was freed (the step's date).
         expect(tour.stops[0].date).toBeNull();
-        expect(tour.stops[1].date).toBe('2024-11-30');
+        expect(tour.stops[1].date).toBe('2024-11-29');
         expect(tour.capital?.date).toBe('2024-12-08');
     });
     it('a landmark the data never shows taken (already free before the battle) comes first', () => {

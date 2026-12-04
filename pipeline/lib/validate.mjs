@@ -71,6 +71,7 @@ export function validate(days, sources, dioramaSources) {
                 else lastTime = step.time;
             }
             arabicOnly(step.labelAr, `step ${step.id} label`, errs);
+            if (step.celebrate !== undefined) arabicOnly(step.celebrate, `step ${step.id} celebrate`, errs);
             if (step.disputed) arabicOnly(step.disputed, `step ${step.id} disputed`, errs);
             if (!step.sources?.length) errs.push(`step ${step.id}: no sources`);
             for (const s of step.sources ?? []) if (!sourceIds.has(s)) errs.push(`step ${step.id}: unknown source "${s}"`);

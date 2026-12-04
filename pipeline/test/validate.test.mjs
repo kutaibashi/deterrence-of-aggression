@@ -117,6 +117,14 @@ test('rejects quiet other than true', () => {
     for (const quiet of [false, 'true', 1]) assert.match(validate(withPlace({ quiet }), sources).join('\n'), /d1s1.*quiet/);
 });
 
+test('accepts a step that celebrates a city by its Arabic name, rejects one that is not', () => {
+    const d = days();
+    d[0].steps[0].celebrate = 'حلب';
+    assert.deepEqual(validate(d, sources), []);
+    d[0].steps[0].celebrate = 'Aleppo';
+    assert.match(validate(d, sources).join('\n'), /step d1s1 celebrate/);
+});
+
 test('accepts a raid, an operation behind the lines', () => {
     assert.deepEqual(validate(withEvents([event({ kind: 'raid', by: 'liberated' })]), sources), []);
 });

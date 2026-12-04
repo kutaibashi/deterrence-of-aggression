@@ -56,7 +56,7 @@ export function litIndex(days: GeoDay[], place: string): number | null {
     let index = 0;
     for (const d of days)
         for (const step of d.steps) {
-            if (step.places.some((p) => p.nameAr.trim() === place && p.capture !== false && p.actor === 'liberated')) return index;
+            if (step.celebrate?.trim() === place || step.places.some((p) => p.nameAr.trim() === place && p.capture !== false && p.actor === 'liberated')) return index;
             index++;
         }
     return null;

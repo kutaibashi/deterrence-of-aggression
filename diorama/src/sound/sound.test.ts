@@ -70,6 +70,15 @@ describe('a city liberated', () => {
         const chimes = stepCues({ actions: [cue], step: s }).filter((c) => c.kind === 'chime');
         expect(chimes).toEqual([{ kind: 'chime', at: 4200 }]);
     });
+    // Owner, 2026-12-05: Aleppo's freeing is heard with its announcement (d3s7 celebrates it), not on the Nayrab card
+    // (d4s1), where the map flips the city's ground.
+    it('a step that celebrates a city chimes; a step whose city another step announces does not', () => {
+        const announce = { ...step([{ nameAr: 'حلب', lon: 37.13, lat: 36.2, actor: 'regime', kind: 'city', capture: false }]), celebrate: 'حلب' } as GeoStep;
+        expect(stepCues({ actions: [], step: announce }).filter((c) => c.kind === 'chime')).toEqual([{ kind: 'chime', at: 3600 }]);
+        const ground = step([{ nameAr: 'حلب', lon: 37.13, lat: 36.2, actor: 'liberated', kind: 'city' }]);
+        expect(stepCues({ actions: [], step: ground, announced: new Set(['حلب']) }).some((c) => c.kind === 'chime')).toBe(false);
+        expect(stepCues({ actions: [], step: ground }).some((c) => c.kind === 'chime')).toBe(true);
+    });
     it('one chime per step, however many cities, and none for towns, regime gains or places only named', () => {
         const two = step([
             { nameAr: 'أ', kind: 'city', actor: 'liberated', lon: 36, lat: 35 },

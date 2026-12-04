@@ -11,7 +11,7 @@ describe('cameraStops: the steps where the big cities fall', () => {
     const stops = cameraStops(DAYS);
     it('stops at the fall of Aleppo, Hama, Daraa, Homs and Damascus, in story order', () => {
         expect([...stops.values()].map((s) => [s.stepId, s.nameAr])).toEqual([
-            ['d4s1', 'حلب'],
+            ['d3s7', 'حلب'],
             ['d9s2', 'حماة'],
             ['d10s2', 'درعا'],
             ['d12s1', 'حمص'],

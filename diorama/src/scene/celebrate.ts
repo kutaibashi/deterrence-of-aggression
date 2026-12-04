@@ -35,20 +35,31 @@ const MAX_RANK = 2;
 export function celebrations(days: GeoDay[], cities: { nameAr: string; rank?: number; lon?: number; lat?: number }[], landmarkPlaces: string[] = ['حلب', 'حماة', 'حمص', 'دمشق', 'درعا']): Celebration[] {
     const rank = new Map(cities.map((c) => [c.nameAr.trim(), c.rank ?? 9]));
     const pin = new Map(cities.map((c) => [c.nameAr.trim(), c]));
+    // A step's `celebrate` (the announcement) decides its city's party, wherever the city's ground flips.
+    const announced = new Set(days.flatMap((d) => d.steps.flatMap((s) => (s.celebrate ? [s.celebrate.trim()] : []))));
     const seen = new Set<string>();
     const out: Celebration[] = [];
+    const party = (index: number, stepId: string, name: string, lon: number, lat: number) => {
+        const r = rank.get(name);
+        if (r === undefined || r > MAX_RANK || seen.has(name)) return;
+        seen.add(name);
+        const size: CelebrationSize = name === CAPITAL ? 'capital' : r === 1 || landmarkPlaces.includes(name) ? 'major' : 'minor';
+        // Where the basemap pins the city (its landmark stands there), else where the step puts it.
+        const at = pin.get(name);
+        out.push({ index, stepId, city: name, lon: at?.lon ?? lon, lat: at?.lat ?? lat, size });
+    };
     let index = 0;
     for (const d of days)
         for (const step of d.steps) {
+            if (step.celebrate) {
+                const name = step.celebrate.trim();
+                const p = step.places.find((q) => q.nameAr.trim() === name);
+                party(index, step.id, name, p?.lon ?? NaN, p?.lat ?? NaN);
+            }
             for (const p of step.places) {
                 const name = p.nameAr.trim();
-                const r = rank.get(name);
-                if (p.kind !== 'city' || p.capture === false || p.actor !== 'liberated' || r === undefined || r > MAX_RANK || seen.has(name)) continue;
-                seen.add(name);
-                const size: CelebrationSize = name === CAPITAL ? 'capital' : r === 1 || landmarkPlaces.includes(name) ? 'major' : 'minor';
-                // Where the basemap pins the city (its landmark stands there), else where the step puts it.
-                const at = pin.get(name);
-                out.push({ index, stepId: step.id, city: name, lon: at?.lon ?? p.lon, lat: at?.lat ?? p.lat, size });
+                if (p.kind !== 'city' || p.capture === false || p.actor !== 'liberated' || announced.has(name)) continue;
+                party(index, step.id, name, p.lon, p.lat);
             }
             index++;
         }

@@ -55,6 +55,8 @@ export interface GeoStep {
     places: GeoPlace[];
     arrows: GeoArrow[];
     events?: GeoEvent[];
+    /** The city this step celebrates (its announcement), when that is not the step its ground flips on. */
+    celebrate?: string;
     /** Key into the control snapshots. */
     control: string;
     share: number;

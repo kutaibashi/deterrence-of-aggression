@@ -65,10 +65,12 @@ describe('LANDMARKS: which place gets which model', () => {
 describe('litIndex: the step each place is liberated, found in the data', () => {
     it('the first step with the place captured by the liberating forces', () => {
         const ids = Object.fromEntries(LANDMARKS.map((l) => [l.model, FLAT[litIndex(days, l.place)!]?.id]));
-        expect(ids).toEqual({ citadel: 'd4s1', norias: 'd9s2', omari: 'd10s2', clock: 'd12s1', umayyad: 'd12s2', saydnaya: 'd12s2' });
+        expect(ids).toEqual({ citadel: 'd3s7', norias: 'd9s2', omari: 'd10s2', clock: 'd12s1', umayyad: 'd12s2', saydnaya: 'd12s2' });
     });
     it('not a step where the place is only named again (Aleppo, 30 November), and null for an unknown place', () => {
         expect(FLAT[litIndex(days, 'حلب')!].id).not.toBe('d6s2');
+        // The citadel lights with the announcement (d3s7 celebrates Aleppo), not with the ground at d4s1.
+        expect(FLAT[litIndex(days, 'حلب')!].id).toBe('d3s7');
         expect(litIndex(days, 'لا مكان')).toBeNull();
     });
 });

@@ -273,13 +273,14 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
     // Strikes, a freed city, the columns on the move, the drones in the air (their dives, and where the nearest is from
     // the camera) and the tracer lanes firing, said to the sound bus on the step clock. Sound is separate from motion:
     // with reduced motion the strikes, drones and small arms are still heard (from the step's full plan), not drawn.
+    const announced = useMemo(() => new Set(days.flatMap((d) => d.steps.flatMap((s) => (s.celebrate ? [s.celebrate.trim()] : [])))), [days]);
     const sound = useMemo(() => {
         const full = reduced && step ? choreograph(step, prev, { reduced: false, meta, snapshot: control[step.control], ground: startGround(days.flatMap((d) => d.steps), index, control) }) : actions;
         const flights = full.flatMap((a) => (a.type === 'drone' ? [{ at: a.at, dur: a.dur, path: makePath(a.path.map(([lon, lat]) => toWorld(lon, lat, meta))) }] : []));
         // Drawn tracers count their lanes; undrawn (reduced motion) a front counts as a typical one.
         const fights = reduced ? full.flatMap((a) => (a.type === 'tracers' ? [{ at: a.at, dur: a.dur, lanes: SOUND_LANES }] : [])) : fx.tracers.map((t) => ({ at: t.at, dur: t.dur, lanes: t.lanes.length }));
-        return { cues: stepCues({ actions: full, step }), flights, fights };
-    }, [actions, reduced, step, prev, meta, control, days, index, fx]);
+        return { cues: stepCues({ actions: full, step, announced }), flights, fights };
+    }, [actions, reduced, step, prev, meta, control, days, index, fx, announced]);
     const heard = useRef({ index, fired: new Set<number>(), last: clock.current, moving: -1, drones: -1, lanes: -1, ear: { near: -1, pan: 0 }, earAt: 0 });
     useFrame(({ camera }) => {
         const h = heard.current;
