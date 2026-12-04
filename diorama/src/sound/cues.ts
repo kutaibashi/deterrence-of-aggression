@@ -26,10 +26,10 @@ export const GAIN = {
     jet: 0.16,
     /** The drones' buzz at its ceiling, and a dive's whine at impact. */
     drone: 0.06,
-    dive: 0.1,
+    dive: 0.16,
     /** The celebrations: the crowd at its swell, ululation, horns, shots in the air, bells. */
     crowd: 0.6,
-    ulul: 0.21,
+    ulul: 0.16,
     horn: 0.15,
     festive: 0.14,
     bell: 0.36,
