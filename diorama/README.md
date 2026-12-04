@@ -55,10 +55,22 @@ Anniversary: from 27 November to 8 December an address without `?day=` opens on 
   with its day; choosing one goes to its step, flies the camera to it and opens its slip.
 - **Sound** (`src/ui/SoundToggle.tsx`, `src/sound/`): «الصوت» among the page buttons, off unless the visitor turns it on
   (remembered in localStorage; a remembered choice waits for the first tap or key). All of it is synthesised with the
-  Web Audio API (`engine.ts`, its own 1.4 KB chunk fetched only once sound is on; no audio files): a very low room
-  tone, a soft tick on each step, distant thuds for the sourced strikes, one engine rumble under the columns on the
-  move, a short warm chime when a city is freed. The scene says what happens on `sound/bus.ts`; the timing and gains
-  are in `cues.ts`. The audio pauses while the tab is hidden.
+  Web Audio API: no audio files, so nothing to license and nothing fetched but the engine chunk (`engine.ts` with the
+  desk `core.ts` and the voices `synth.ts`, about 6 KB gzip, fetched only once sound is on). Sober, for a memorial: a
+  very low room tone, a soft tick on each step, the columns' rumble, and the fighting kept far off, mostly in one
+  shared valley reverb: bursts of small arms while tracers fly (the rate grows with the square root of the lanes
+  firing, under a ceiling of 4 bursts a second, so a front full of tracers never stacks into noise), far guns or a
+  rocket launcher's ripple 1.5 s before shelling lands, a jet's pass before an air strike, impacts by kind (a bomb's
+  deep long roll, a drone warhead's short crack, a shell), the drones' thin propeller buzz (level by how many fly,
+  nearness and pan by the nearest drone from the camera) and each dive's rising whine into its strike. A freed city
+  chimes; a `celebrate` event plays its people coming out, heard from across the city: a crowd swelling with wordless
+  shouts and whistles, ululation (زغاريد), car horns, a few bursts in the air far off; the capital is larger and its
+  church bells peal. `finale` plays the morning in Damascus (about 45 s: a far bell, two churches' peals, the crowd at
+  its height with clapping, then a quiet crowd that stays until the page changes). No music, no words, no voice of
+  prayer (takbir or adhan are never synthesised). Gains are in `cues.ts` (`GAIN`), the timing and thinning in
+  `plan.ts`; the scene says what happens on `sound/bus.ts`. The audio pauses while the tab is hidden; with reduced
+  motion everything is still heard (from the step's full plan). Offline renders of every sound for listening are made
+  with an OfflineAudioContext through the same `core.ts`.
 - **Lean while zooming** (`src/scene/tilt.ts`): zooming in flattens the pitch a few degrees, zooming out restores it;
   off with reduced motion.
 

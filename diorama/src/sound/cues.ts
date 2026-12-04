@@ -4,7 +4,7 @@
 
 import type { EventKind, GeoStep } from '../data/types';
 import type { Action } from '../story/choreograph';
-import { impactCues } from '../scene/plans';
+import { APPROACH_MS, impactCues } from '../scene/plans';
 import type { SoundEvent } from './bus';
 
 /**
@@ -18,9 +18,31 @@ export const GAIN = {
     thud: 0.6,
     rumble: 0.14,
     chime: 0.2,
+    /** A distant burst of small arms (each round's peak). */
+    shot: 0.32,
+    /** A far gun or rocket launch. */
+    launch: 0.3,
+    /** A jet's roar at its closest. */
+    jet: 0.16,
+    /** The drones' buzz at its ceiling, and a dive's whine at impact. */
+    drone: 0.06,
+    dive: 0.16,
+    /** The celebrations: the crowd at its swell, ululation, horns, shots in the air, bells. */
+    crowd: 0.9,
+    ulul: 0.2,
+    horn: 0.05,
+    festive: 0.14,
+    bell: 0.36,
 } as const;
 
-export type SoundCue = { kind: 'thud'; at: number; weight: number } | { kind: 'chime'; at: number };
+export type SoundCue =
+    | { kind: 'thud'; at: number; weight: number; strike?: EventKind }
+    | { kind: 'chime'; at: number }
+    | { kind: 'launch'; at: number; rocket: boolean }
+    | { kind: 'jet'; at: number };
+
+/** A shell's flight from its far-off gun to the target, and the jet's approach (as drawn: plans.ts). */
+export const SHELL_FLIGHT_MS = 1500;
 
 /** Thuds per strike, as the impact effect draws its hits: a drone one, an air strike two bombs, shelling a salvo. */
 const THUDS: Record<EventKind, { n: number; gap: number; weight: number }> = {
@@ -46,7 +68,12 @@ const km = (a: [number, number], b: [number, number]) => {
 /** A step's sound cues, in time order. */
 export function stepCues({ actions, step }: { actions: Action[]; step: GeoStep | null }): SoundCue[] {
     const out: SoundCue[] = [];
-    for (const c of impactCues(actions)) for (const t of thudsOf(c.kind, c.at)) out.push({ kind: 'thud', ...t });
+    for (const c of impactCues(actions)) {
+        for (const t of thudsOf(c.kind, c.at)) out.push({ kind: 'thud', ...t, strike: c.kind });
+        if (c.kind === 'shelling' && c.at - SHELL_FLIGHT_MS >= 0) out.push({ kind: 'launch', at: c.at - SHELL_FLIGHT_MS, rocket: Math.floor(c.at / 20) % 3 === 1 });
+        // The jet is over its target at the strike, or at the end of its approach if the strike comes sooner.
+        if (c.kind === 'airstrike') out.push({ kind: 'jet', at: Math.max(c.at, APPROACH_MS) - APPROACH_MS });
+    }
     const city = step?.places.find((p) => p.kind === 'city' && p.actor === 'liberated' && p.capture !== false);
     if (city) {
         const cue = actions.find(
@@ -74,9 +101,22 @@ export function cueSounds(cues: SoundCue[], from: number, to: number, fired: Set
         }
         fired.add(i);
         if (to - c.at > LATE_MS) return;
-        out.push(c.kind === 'thud' ? { type: 'thud', weight: c.weight } : { type: 'chime' });
+        out.push(cueEvent(c));
     });
     return out;
+}
+
+function cueEvent(c: SoundCue): SoundEvent {
+    switch (c.kind) {
+        case 'thud':
+            return c.strike ? { type: 'impact', kind: c.strike, weight: c.weight } : { type: 'thud', weight: c.weight };
+        case 'chime':
+            return { type: 'chime' };
+        case 'launch':
+            return { type: 'launch', rocket: c.rocket };
+        case 'jet':
+            return { type: 'jet' };
+    }
 }
 
 /** Columns on the move at clock t: between their start and arrival; a local rising (appearAt) never drives. */

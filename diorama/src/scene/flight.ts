@@ -6,7 +6,7 @@
 export const DRONE_ALT = 1.5;
 /** Share of the flight spent climbing, and spent diving. */
 const CLIMB = 0.15;
-const DIVE = 0.15;
+export const DIVE = 0.15;
 
 /** Height above the ground at flight progress k (0 = take-off, 1 = impact). */
 export function droneLift(k: number): number {

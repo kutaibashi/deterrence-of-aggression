@@ -15,7 +15,7 @@ import { choreograph, type Action } from '../story/choreograph';
 import { startGround } from '../story/routes';
 import type { DronePlan } from './Aircraft';
 import type { ColumnPlan } from './Columns';
-import { columnModels, footFormation, makePath, SNA_STEPS, UNIT_SPACING } from './fleet';
+import { along, columnModels, footFormation, makePath, SNA_STEPS, UNIT_SPACING } from './fleet';
 import { groundHeight, type Ground } from './ground';
 import { displayedKey, haltOutside, impactCues, jetPlans, positionSlots, STEP_END_MS, stepStartClock, townLeftovers } from './plans';
 import { aimAt, glowSites, smokeColumns, tracerLanes } from '../fx/fxPlans';
@@ -32,6 +32,8 @@ import { terrainSegments } from './Terrain';
 import { GLOW_MS, glowEnvelope, Wash, type WashPainter } from './Wash';
 import { soundBus } from '../sound/bus';
 import { cueSounds, movingCount, stepCues } from '../sound/cues';
+import { airborne, divesBetween, droneEar, firingLanes } from '../sound/plan';
+import { droneLift } from './flight';
 
 /** The miniatures (models, flags, columns, aircraft): their own chunk, fetched once the first frame is drawn. */
 const Miniatures = lazy(() => import('./Miniatures'));
@@ -99,6 +101,10 @@ const LEFT_REACH = 0.85;
 const BURN_REACH = 0.7;
 const BURN_FRONT = 1.8;
 const IMPACT_REACH = 0.35;
+/** Tracer lanes a front counts for the sound when its tracers are not drawn (reduced motion): a typical front. */
+const SOUND_LANES = 24;
+/** How often (step-clock ms) the nearest drone's place is told to the sound. */
+const EAR_MS = 120;
 /** A local rising stands parked closer together than a column on the move. */
 const LOCAL_SPACING = 0.55;
 
@@ -257,29 +263,67 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
     }, [reduced, days, index, meta, control, aim, smokes, fx]);
 
     // ---------- the optional sound ----------
-    // Strikes, a freed city and the columns on the move, said to the sound bus on the step clock. Sound is separate from
-    // motion: with reduced motion the strikes are still heard (from the step's full plan), though not drawn.
-    const soundCues = useMemo(() => {
+    // Strikes, a freed city, the columns on the move, the drones in the air (their dives, and where the nearest is from
+    // the camera) and the tracer lanes firing, said to the sound bus on the step clock. Sound is separate from motion:
+    // with reduced motion the strikes, drones and small arms are still heard (from the step's full plan), not drawn.
+    const sound = useMemo(() => {
         const full = reduced && step ? choreograph(step, prev, { reduced: false, meta, snapshot: control[step.control], ground: startGround(days.flatMap((d) => d.steps), index, control) }) : actions;
-        return stepCues({ actions: full, step });
-    }, [actions, reduced, step, prev, meta, control, days, index]);
-    const heard = useRef({ index, fired: new Set<number>(), last: clock.current, moving: -1 });
-    useFrame(() => {
+        const flights = full.flatMap((a) => (a.type === 'drone' ? [{ at: a.at, dur: a.dur, path: makePath(a.path.map(([lon, lat]) => toWorld(lon, lat, meta))) }] : []));
+        // Drawn tracers count their lanes; undrawn (reduced motion) a front counts as a typical one.
+        const fights = reduced ? full.flatMap((a) => (a.type === 'tracers' ? [{ at: a.at, dur: a.dur, lanes: SOUND_LANES }] : [])) : fx.tracers.map((t) => ({ at: t.at, dur: t.dur, lanes: t.lanes.length }));
+        return { cues: stepCues({ actions: full, step }), flights, fights };
+    }, [actions, reduced, step, prev, meta, control, days, index, fx]);
+    const heard = useRef({ index, fired: new Set<number>(), last: clock.current, moving: -1, drones: -1, lanes: -1, ear: { near: -1, pan: 0 }, earAt: 0 });
+    useFrame(({ camera }) => {
         const h = heard.current;
         if (h.index !== index) {
             h.index = index;
             h.fired = new Set();
             h.last = clock.current;
+            h.earAt = -Infinity;
         }
         const now = clock.current;
         if (soundBus.on) {
-            for (const e of cueSounds(soundCues, h.last, now, h.fired)) soundBus.emit(e);
+            for (const e of cueSounds(sound.cues, h.last, now, h.fired)) soundBus.emit(e);
             const moving = reduced ? 0 : movingCount(columns, now);
             if (moving !== h.moving) {
                 h.moving = moving;
                 soundBus.emit({ type: 'moving', count: moving });
             }
-        } else h.moving = -1;
+            const flying = airborne(sound.flights, now);
+            if (flying !== h.drones) {
+                h.drones = flying;
+                soundBus.emit({ type: 'drones', count: flying });
+            }
+            for (let n = divesBetween(sound.flights, h.last, now); n > 0; n--) soundBus.emit({ type: 'dive' });
+            const lanes = firingLanes(sound.fights, now);
+            if (lanes !== h.lanes) {
+                h.lanes = lanes;
+                soundBus.emit({ type: 'firefight', count: lanes });
+            }
+            // Where the nearest drone is heard, a few times a second while any fly.
+            if (flying > 0 && now - h.earAt > EAR_MS) {
+                h.earAt = now;
+                const pts: [number, number, number][] = [];
+                for (const d of sound.flights) {
+                    const k = (now - d.at) / Math.max(d.dur, 1);
+                    if (k <= 0 || k >= 1) continue;
+                    const a = along(d.path, k * d.path.length);
+                    pts.push([a.x, groundHeight(ground, a.x, a.z) + droneLift(k), a.z]);
+                }
+                const e = camera.matrixWorld.elements;
+                const ear = droneEar(pts, [camera.position.x, camera.position.y, camera.position.z], [e[0], e[1], e[2]]);
+                if (Math.abs(ear.near - h.ear.near) > 0.02 || Math.abs(ear.pan - h.ear.pan) > 0.05) {
+                    h.ear = ear;
+                    soundBus.emit({ type: 'droneEar', ...ear });
+                }
+            }
+        } else {
+            h.moving = -1;
+            h.drones = -1;
+            h.lanes = -1;
+            h.ear = { near: -1, pan: 0 };
+        }
         h.last = now;
     });
 
