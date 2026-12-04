@@ -20,6 +20,8 @@ TEXTURED = True
 
 def build(spec, ctx):
     td.enable(detail=True, textures=TEXTURED, terrain=TEXTURED)
+    # r08 materials (owner: no flat satin plastic): the painted-miniature finish (wash, edge wear, matte)
+    tw.PAINT['on'] = True
     tw.DUST.update(amount=0.0, cut=None)
     hx, hy = tw.ll(36.758, 35.132)
     hy += 0.25 * tw.S                     # the board's own nudge for the norias
@@ -27,7 +29,7 @@ def build(spec, ctx):
     frame = ctx.material('Walnut')
     tw.build_board(ctx, 'local:wash_d9s2', stride=1, frame_mat=frame, table_mat=frame)
     # r07 geometry (owner: a room behind the board, no black void): the operations room, dim, and a brass bead
-    tw.room(ctx)
+    tw.room(ctx, glow=0.03)   # r09: darker room
     tw.brass_trim()
     minis = tw.collection('Minis')
     td.place_norias(hx, hy, 180, minis)

@@ -1,0 +1,370 @@
+{
+  "version": 2,
+  "round": "r13",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "d7dafcad92d888e017ff7808cc0cf98863844e4fea34cd75e56cd0167f7b239c"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t35c5ea0f35c6",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.35,
+      "what": "ridge silhouette and pale backdrop wall instead of a dark operations room around a table",
+      "why": "contract: the board on a wooden war table in a dark operations room lit by a lamp",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "informed"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t3db87df89ff5",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 0.26,
+      "h": 0.3,
+      "what": "the same straight vertical tone seam in the sky backdrop as in A",
+      "why": "a sky does not change brightness along a vertical ruled line; this is a panel or texture edge",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tc9af3034b080",
+      "image": "plate",
+      "x": 0.23,
+      "y": 0,
+      "w": 0.74,
+      "h": 0.17,
+      "what": "the sky is a flat card with a hard vertical edge at the left (x about 0.24) and right, with soft grey blotches and a dim blurred disc for a moon",
+      "why": "a backdrop board with visible edges and a moon that casts no light shows a staged plane behind the scene",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tb193a76072d7",
+      "image": "plate",
+      "x": 0,
+      "y": 0.15,
+      "w": 1,
+      "h": 0.25,
+      "what": "the dark night regions are smooth and clean with no sensor noise at all",
+      "why": "a real night exposure this dark carries grain or noise-reduction smearing in the shadows",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t199f91a60bab",
+      "image": "plate",
+      "x": 0.05,
+      "y": 0.21,
+      "w": 0.94,
+      "h": 0.12,
+      "what": "isolated single bright dots float in the dark band behind the compound (around x 0.06, 0.65, 0.70, 0.79, 0.98)",
+      "why": "pin-sharp lone specks in an otherwise blurred background behave like fireflies or point emitters, not out-of-focus distant lights, which would bloom into discs",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tbd6ea0c9dbce",
+      "image": "plate",
+      "x": 0.33,
+      "y": 0.21,
+      "w": 0.5,
+      "h": 0.15,
+      "what": "a broad dome of orange glow on the backdrop terrain behind the compound, with no visible lamp, city or fire producing it",
+      "why": "light that falls in a neat round patch on the background with no plausible source is placed fill",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tbd6ea0c9dbce-2",
+      "image": "plate",
+      "x": 0.36,
+      "y": 0.22,
+      "w": 0.48,
+      "h": 0.14,
+      "what": "in clay the background lighting is a sharp-edged round pool painted on the dark terrain",
+      "why": "confirms the backdrop glow is a shaped light pool on geometry, not a real ambient source",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t88530ea78528",
+      "image": "plate",
+      "x": 0,
+      "y": 0.28,
+      "w": 1,
+      "h": 0.5,
+      "what": "the compound sits dead centre with the ramp running straight into the gate and the blocks laid out square to the camera",
+      "why": "the staging is too neat and frontal, like a layout set up for the camera",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tb9577a3c4c62",
+      "image": "plate",
+      "x": 0.15,
+      "y": 0.33,
+      "w": 0.06,
+      "h": 0.25,
+      "what": "the left lamp post stands against the wall and ground with no shadow from its own head or from the courtyard light",
+      "why": "a pole between a light and a wall should leave a shadow or occlusion line; none appears",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tb184f35b3813",
+      "image": "plate",
+      "x": 0.33,
+      "y": 0.33,
+      "w": 0.58,
+      "h": 0.14,
+      "what": "window grid on the long right block is perfectly regular: same size, same spacing, same white frame, lit ones clipped to pure white",
+      "why": "a copied grid of one window module with no variation in placement, wear or brightness; the lit panes put no glow on the frames or wall",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t7a877cfb443b",
+      "image": "plate",
+      "x": 0.45,
+      "y": 0.33,
+      "w": 0.45,
+      "h": 0.16,
+      "what": "block rooflines and corners are knife-straight with no bevel highlight, sag or chipped edge",
+      "why": "real edges, even on a model, catch a thin highlight and show small imperfections",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tfac723bf1dae",
+      "image": "plate",
+      "x": 0,
+      "y": 0.39,
+      "w": 1,
+      "h": 0.12,
+      "what": "same featureless, perfectly even beige courtyard surface as in A",
+      "why": "no micro-variation, marks or texture across the whole ground area",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t386431e351f9",
+      "image": "plate",
+      "x": 0,
+      "y": 0.4,
+      "w": 1,
+      "h": 0.6,
+      "what": "naturalistic grass foreground and plain cream plaster yard; no relief map, wooden table, control coats or front line",
+      "why": "contract: the board, a carved relief map of Syria on a wooden war table carrying the live board's control coats",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "informed"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tfef507202ae1",
+      "image": "plate",
+      "x": 0.6,
+      "y": 0.42,
+      "w": 0.22,
+      "h": 0.07,
+      "what": "an elliptical light pool on the courtyard with a clean, crisp falloff edge while the ground just outside it stays bright",
+      "why": "the pool's even shape and the bright ground beyond it point to a cone light plus flat ambient fill, not a real lamp spilling onto a real surface",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tf901538b3878",
+      "image": "plate",
+      "x": 0.49,
+      "y": 0.44,
+      "w": 0.05,
+      "h": 0.06,
+      "what": "a pure black irregular blob sits at the foot of the central block beside the gate",
+      "why": "in a matte grey clay pass nothing should go fully black; it is a hole or unlit gap in the geometry",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tc0a481a5becf",
+      "image": "plate",
+      "x": 0,
+      "y": 0.45,
+      "w": 0.96,
+      "h": 0.15,
+      "what": "in clay the fence is a solid wall with a comb of identical spikes along the top; the open railing look in A is not in the geometry",
+      "why": "detail that exists only in the colour layer and not in the shape is painted-on detail",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t2ce6ffe19baf",
+      "image": "plate",
+      "x": 0,
+      "y": 0.47,
+      "w": 1,
+      "h": 0.16,
+      "what": "perimeter fence is a row of identical framed panels with evenly spaced posts and an identical spike row on top",
+      "why": "one module repeated with no sag, damage, dirt or change in spacing; the same stain pattern recurs from panel to panel",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t1b4a89f0c131",
+      "image": "plate",
+      "x": 0,
+      "y": 0.56,
+      "w": 1,
+      "h": 0.1,
+      "what": "same uniformly lit strip along the base of the perimeter wall",
+      "why": "even illumination along the full width with no visible source or falloff",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t4d8ca3e4d2ed",
+      "image": "plate",
+      "x": 0.08,
+      "y": 0.56,
+      "w": 0.36,
+      "h": 0.22,
+      "what": "the approach ramp is a uniformly thick slab with dead-straight edges and flat brown colour, laid over the grass with a dark strip under its near end",
+      "why": "the grass neither bends nor rises around it, so the slab sits on top of or hovers over the field instead of resting in it; the surface has no grain or wear",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t15d78225e3b9",
+      "image": "plate",
+      "x": 0,
+      "y": 0.6,
+      "w": 1,
+      "h": 0.4,
+      "what": "the foreground grass is an even carpet of similar tufts with small round white dots scattered at even spacing",
+      "why": "real grass shows clumps, bare patches and varied blade colour; the even density and identical speckles read as scattered instances",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "tie",
+  "preferredByAspect": {
+    "plate": "tie"
+  },
+  "discarded": [],
+  "tie": true,
+  "droppedOtherImage": 29,
+  "biggest": {
+    "blind-AB-plate": "A: the lit windows are identical clipped-white squares stuck on the facade that cast no light onto the wall around them (B shares this).",
+    "blind-BA-plate": "A (and B identically): the courtyard is one flat, untextured cream plane lit by a crisp elliptical light pool, which reads at once as a bare render surface rather than real ground."
+  }
+}

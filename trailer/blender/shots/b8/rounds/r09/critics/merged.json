@@ -1,0 +1,234 @@
+{
+  "version": 2,
+  "round": "r09",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "e79ac26047636e9264298e21cbc89140f6d0ed30a7159675f76e3743f4c3ff28"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t86e43decfc28",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.48,
+      "what": "the wall above the frames falls off into a smooth, featureless dark gradient with no ceiling or room structure",
+      "why": "the room around the model holds no detail beyond flat planes and frames",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tb8914add9b94",
+      "image": "plate",
+      "x": 0,
+      "y": 0.17,
+      "w": 0.6,
+      "h": 0.33,
+      "what": "the framed picture on the back wall is a perfectly straight-edged rectangle on a wall lit with an unbroken even brown",
+      "why": "the wall has no texture, outlets, scuffs or shadow under the frame; the frame casts nothing on the wall",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "te563784d9c14",
+      "image": "plate",
+      "x": 0.44,
+      "y": 0.19,
+      "w": 0.11,
+      "h": 0.09,
+      "what": "the same clipped, featureless white clock faces",
+      "why": "flat emissive discs with no glass, glare or tonal variation",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t0d21bdb5dca9",
+      "image": "plate",
+      "x": 0.435,
+      "y": 0.27,
+      "w": 0.125,
+      "h": 0.36,
+      "what": "same perfectly straight tower with evenly tiled brick panels and no wear",
+      "why": "uniform repeated texture and razor edges with no surface micro-variation",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tfb7b53febe22",
+      "image": "plate",
+      "x": 0.36,
+      "y": 0.32,
+      "w": 0.24,
+      "h": 0.17,
+      "what": "the second frame behind the tower is another clean rectangle with flat grey content and no shadow or reflection",
+      "why": "glass or a print on a wall would catch the warm light; this shows nothing",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t0f3d34259392",
+      "image": "plate",
+      "x": 0.63,
+      "y": 0.42,
+      "w": 0.3,
+      "h": 0.08,
+      "what": "a dark slab behind the right-hand buildings hangs with no visible support or contact with anything",
+      "why": "it reads as an unexplained block floating between set and wall",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t3a9eb23457e9",
+      "image": "plate",
+      "x": 0,
+      "y": 0.5,
+      "w": 1,
+      "h": 0.1,
+      "what": "the same band of identical, perfectly flat, evenly held flags",
+      "why": "no fabric deformation and no change in size or angle; the clay view shows them as plain flat boards",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tc58ffff7f56f",
+      "image": "plate",
+      "x": 0,
+      "y": 0.5,
+      "w": 1,
+      "h": 0.14,
+      "what": "in clay the flags are bare zero-thickness planes with straight edges, raised to the same height on every pole",
+      "why": "this confirms the flags are flat cards with no cloth shape, laid out in a regular line",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tada2bafc26aa",
+      "image": "plate",
+      "x": 0,
+      "y": 0.55,
+      "w": 1,
+      "h": 0.45,
+      "what": "the same cloned mannequin crowd: blank heads, identical proportions and stance",
+      "why": "no variation in casting, paint or posture from figure to figure, as you get with duplicated geometry",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t7ae0fae9c3f8",
+      "image": "plate",
+      "x": 0.05,
+      "y": 0.58,
+      "w": 0.9,
+      "h": 0.42,
+      "what": "figures have no faces, no clothing folds and uniform smooth surfaces, all with the same matte sheen",
+      "why": "no paint strokes, seams or wear that real miniatures carry; surface response is identical figure to figure",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.62,
+      "w": 1,
+      "h": 0.38,
+      "what": "the same perfectly even green ground with no dust, texture or wear",
+      "why": "an even colour over a large surface with no micro-variation",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t33f9807ae31e",
+      "image": "plate",
+      "x": 0,
+      "y": 0.8,
+      "w": 0.95,
+      "h": 0.2,
+      "what": "figures cast long soft shadows down and to the left from a strong key light that has no visible source in the scene",
+      "why": "the colour image is a night scene lit only by clock faces and windows, yet the clay shows a bright off-frame key lighting the whole square",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 16,
+  "biggest": {
+    "blind-AB-plate": "A: the set floats in an even pure-black void, with the back buildings and tower standing against nothing, and both images share a crowd of cloned mannequins holding flat card flags.",
+    "blind-BA-plate": "B: the tower and crowd sit in a flat, featureless black void, and in both images the identical rigid flag cards repeated across the crowd give the scene away."
+  }
+}

@@ -1113,17 +1113,17 @@ def _trail_material(name, colour, strength):
             nt.nodes.remove(nd)
     out = next(nd for nd in nt.nodes if nd.type == 'OUTPUT_MATERIAL')
     attr = nt.nodes.new('ShaderNodeAttribute')
-    attr.attribute_name = 'heat'                 # 1 at the star's head, 0 at the end of its tail
+    attr.attribute_name = 'heatc'                # 1 at the star's head, 0 at the end of its tail
     ramp = nt.nodes.new('ShaderNodeValToRGB')
     el = ramp.color_ramp.elements
-    el[0].position, el[0].color = 0.0, (0.35, 0.06, 0.01, 1)
+    el[0].position, el[0].color = 0.0, (0.5, 0.12, 0.02, 1)
     el[1].position, el[1].color = 0.92, (1.0, 0.97, 0.9, 1)
     mid = el.new(0.55)
     mid.color = (*colour, 1)
     nt.links.new(attr.outputs['Fac'], ramp.inputs['Fac'])
     pw = nt.nodes.new('ShaderNodeMath')
     pw.operation = 'POWER'
-    pw.inputs[1].default_value = 2.2
+    pw.inputs[1].default_value = 1.8   # tails fade toward the ember end
     nt.links.new(attr.outputs['Fac'], pw.inputs[0])
     mul = nt.nodes.new('ShaderNodeMath')
     mul.operation = 'MULTIPLY'
@@ -1217,6 +1217,11 @@ def firework2(name, center, radius, n, colour, strength=24.0, seed=0, coll=None,
     me = bpy.data.meshes.new(name)
     bm_.to_mesh(me)
     bm_.free()
+    # Cycles (Blender 5.2) reads the bmesh float layer as zero; a colour attribute carries the heat to the shader
+    hv = [d.value for d in me.attributes['heat'].data]
+    ca = me.color_attributes.new('heatc', 'FLOAT_COLOR', 'POINT')
+    for i, v in enumerate(hv):
+        ca.data[i].color = (v, v, v, 1.0)
     me.materials.append(_trail_material('Trail_%s' % name, colour, strength))
     ob = tw.link(bpy.data.objects.new(name, me), coll)
     ob.visible_shadow = False

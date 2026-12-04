@@ -105,7 +105,8 @@
       "set": "board paint d12s1, walnut frame",
       "r02": "Gemini AI texture sets (seamless, roughness + height derived) box-projected on stone, mosaic, lead, armour, wood, concrete, asphalt, canvas, basalt; farmland/mountain micro-detail and bump on the relief; scale ~1:80 miniature",
       "r03": "lit windows: the Clock Square blocks' lit windows and shopfronts at emission 220, warm 2700 K-ish",
-      "r07": "critics: clipped flat-white windows and clock faces; square windows 220 -> 60, clock light 1.0 -> 0.45"
+      "r07": "critics: clipped flat-white windows and clock faces; square windows 220 -> 60, clock light 1.0 -> 0.45",
+      "r10": "owner: painted-miniature finish on every model and building: dark wash in recesses (local AO 0.35 mm), dry-brushed convex edges (Bevel 0.06 mm), matte value/roughness variation, clear coat cut to 15 %"
     },
     "camera": {
       "lens": 30,
@@ -119,7 +120,8 @@
       "r01": "twdetail models (vehicles, landmarks, FPV drones, crowd poses, flags), terrain seated under landmarks, miniature rock/scrub scatter, roads as ribbons",
       "r04": "Clock Square blocks turned to face the square: r01 built them back to front (windows on the outside), which hid r03's lit windows",
       "r06": "HomsSquare not seen by glossy rays: removes the out-of-focus reflection of a lit shopfront bottom-left",
-      "r09": "owner: a room behind the board; the operations room (diorama build_room.py bake, emission-only, dim warm) and a brass bead on the frame"
+      "r09": "owner: a room behind the board; the operations room (diorama build_room.py bake, emission-only, dim warm) and a brass bead on the frame",
+      "r11": "owner: crowd variety: 9 more wardrobe entries (muted palette, thobes, abayas with hijab), no two neighbours share pose+wardrobe, build jitter +-6 %, turn jitter +-15 deg"
     },
     "look": {
       "view": "AgX",

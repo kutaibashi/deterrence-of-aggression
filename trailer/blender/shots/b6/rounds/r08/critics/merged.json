@@ -1,0 +1,321 @@
+{
+  "version": 2,
+  "round": "r08",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "deac3e285e4465d4759b6a84e71e5825c26bad26916a967069ace417d9aea107"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [
+    {
+      "id": "tbf78417af79e",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.42,
+      "what": "the back wall over the top third of the frame is lit beige-brown, and no brass accent appears anywhere",
+      "why": "contract: dark warm room, one lamp; grey dust for the frozen years; brass is the one accent",
+      "severity": "blocking",
+      "confirmed": true,
+      "roles": [
+        "blind",
+        "informed"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "unconfirmed": [
+    {
+      "id": "t2322a90fe937",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.33,
+      "what": "the backdrop is a flat, featureless orange void behind the model",
+      "why": "there is no room geometry behind the model, only an even colour field",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t1d2553bb6248",
+      "image": "plate",
+      "x": 0.22,
+      "y": 0.295,
+      "w": 0.48,
+      "h": 0.035,
+      "what": "same row of small white pegs on the wall top, evenly spaced, unshaded",
+      "why": "they have no contact shadow and identical brightness",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tf7dc03368483",
+      "image": "plate",
+      "x": 0.22,
+      "y": 0.3,
+      "w": 0.52,
+      "h": 0.08,
+      "what": "repeating, evenly toned brick pattern across the wall top",
+      "why": "no variation in colour, chipping or dirt along the courses",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tefb97b5a4f1b",
+      "image": "plate",
+      "x": 0.19,
+      "y": 0.31,
+      "w": 0.61,
+      "h": 0.27,
+      "what": "wheel rims, spokes and the wall top have knife-sharp edges with no bevel highlight; the brick courses are a perfect grid",
+      "why": "the clay shows ideal geometry: crisp corners, exact radial symmetry, bricks of identical size in straight rows",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tfd689c67efdd",
+      "image": "plate",
+      "x": 0.19,
+      "y": 0.32,
+      "w": 0.61,
+      "h": 0.26,
+      "what": "wheel rims and spokes are geometrically perfect and evenly toned, no wear or variation",
+      "why": "same procedural regularity; the spokes carry no bevel highlight from the low warm key",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t5b1b3b9253c9",
+      "image": "plate",
+      "x": 0.37,
+      "y": 0.36,
+      "w": 0.17,
+      "h": 0.06,
+      "what": "the arch openings show a flat, evenly lit yellow-green behind them with no detail",
+      "why": "through real openings you would see the back of the structure or the scene with varied light; these openings are filled with one even colour",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t3086182d92ad",
+      "image": "plate",
+      "x": 0.39,
+      "y": 0.39,
+      "w": 0.06,
+      "h": 0.17,
+      "what": "left and middle wheel rims interpenetrate with no occlusion darkening where they cross",
+      "why": "no contact or ambient occlusion where two solid rims share space",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tddff8f49a776",
+      "image": "plate",
+      "x": 0.77,
+      "y": 0.42,
+      "w": 0.23,
+      "h": 0.2,
+      "what": "same regular parallel shadow stripes across the terrain at right",
+      "why": "the shadows repeat at a fixed interval",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tf67b30c4c6d1",
+      "image": "plate",
+      "x": 0,
+      "y": 0.43,
+      "w": 1,
+      "h": 0.57,
+      "what": "uniform green ground with evenly scattered specks, no clumping or variation",
+      "why": "same evenly distributed scatter over a single colour",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "td894aa2d8f9d",
+      "image": "plate",
+      "x": 0.33,
+      "y": 0.45,
+      "w": 0.62,
+      "h": 0.25,
+      "what": "same capsule-like foreground figures with uniform white spheres for heads",
+      "why": "identical shapes and brightness across several figures",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t8f57a317dd5e",
+      "image": "plate",
+      "x": 0,
+      "y": 0.5,
+      "w": 0.24,
+      "h": 0.12,
+      "what": "pebbles on the green ground are scattered at an even density with similar sizes",
+      "why": "real gravel clumps, settles into hollows and varies in size; this is a uniform random scatter",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tc55fb0273631",
+      "image": "plate",
+      "x": 0.37,
+      "y": 0.5,
+      "w": 0.45,
+      "h": 0.07,
+      "what": "a row of identical small green cones in front of the plank, evenly spaced and all the same height",
+      "why": "copies of one object placed in a neat row; real model trees or posts differ from one to the next",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tf6f68289c0d9",
+      "image": "plate",
+      "x": 0.2,
+      "y": 0.53,
+      "w": 0.6,
+      "h": 0.07,
+      "what": "the plank and the wheel posts meet with only a faint occlusion line; the posts read as set into the plank rather than resting on it",
+      "why": "contact shading at the post feet is weak compared with the strong key light, so the parts look pasted together",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t051501403877",
+      "image": "plate",
+      "x": 0.21,
+      "y": 0.535,
+      "w": 0.07,
+      "h": 0.045,
+      "what": "the same flat-faced pale block at the plinth's left end",
+      "why": "even tone and sharp corners, no material detail",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t13ef0c180c50",
+      "image": "plate",
+      "x": 0.2,
+      "y": 0.54,
+      "w": 0.63,
+      "h": 0.08,
+      "what": "same plinth: uniform flat colour across the whole front face, knife-straight silhouette, no grain or wear",
+      "why": "no real material is this even over that much surface under raking warm light",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.62,
+      "w": 1,
+      "h": 0.38,
+      "what": "noise-free, perfectly smooth blur across the whole foreground",
+      "why": "no sensor grain anywhere in the soft darks",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "tie",
+  "preferredByAspect": {
+    "plate": "tie"
+  },
+  "discarded": [],
+  "tie": true,
+  "droppedOtherImage": 26,
+  "biggest": {
+    "blind-AB-plate": "A (and identically B): the plinth's front face is one perfectly even, sharp-edged tan slab with no grain, wear or bevel highlight, sitting on a flat single-hue green carpet with uniform scatter.",
+    "blind-BA-plate": "A: the three waterwheels have perfectly identical, evenly spaced spokes with knife-sharp edges and no warp, break or wear, which reads as a radial array, not a built object."
+  }
+}

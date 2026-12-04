@@ -26,6 +26,8 @@ COLUMN = ['motorcycle', 'technical', 'motorcycle', 'technical', 'rocket-pickup',
 
 def build(spec, ctx):
     td.enable(detail=True, textures=TEXTURED, terrain=TEXTURED)
+    # r06 materials (owner: no flat satin plastic): the painted-miniature finish (wash, edge wear, matte)
+    tw.PAINT['on'] = True
     tw.DUST.update(amount=0.0, cut=None)
     ax, ay = tw.ll(*ALEPPO)
     tw.seat('citadel', ax, ay, 200, margin=0.006)

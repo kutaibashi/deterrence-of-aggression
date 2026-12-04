@@ -1,0 +1,406 @@
+{
+  "version": 2,
+  "round": "r12",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "932c67d7dbfebbbc804cce104bc8f1dbfc156a3d24d1e383d37deb66629d06f0"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [
+    {
+      "id": "t6ed5869d9bfa",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "what": "the hills are a uniformly bumpy noise surface",
+      "why": "no erosion structure, just same-sized bumps",
+      "severity": "blocking",
+      "confirmed": true,
+      "roles": [
+        "blind",
+        "informed"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "unconfirmed": [
+    {
+      "id": "t1a5ff7eb42c5",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 0.25,
+      "h": 0.1,
+      "what": "a hard vertical edge at the top left where the beige sky stops and a dark panel begins",
+      "why": "a sky cannot end in a straight vertical line; this is the edge of a backdrop plane",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "te526d56c961a",
+      "image": "plate",
+      "x": 0.23,
+      "y": 0,
+      "w": 0.77,
+      "h": 0.17,
+      "what": "the sky is a flat, lit beige rectangle with a hard vertical left edge near x=0.24 and another edge at the top right, sitting behind the mountain silhouette",
+      "why": "a night sky has no straight vertical borders; this reads as a backdrop card or wall standing behind the hills, and it is lit brighter than the dark scene in front of it",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tf1cc9bbf0e18",
+      "image": "plate",
+      "x": 0.24,
+      "y": 0,
+      "w": 0.76,
+      "h": 0.17,
+      "what": "a flat, lit pale beige backdrop with blotches fills the top of the frame",
+      "why": "contract: dark warm room, one lamp",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "informed"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tb5cdcbc0e3ba",
+      "image": "plate",
+      "x": 0.6,
+      "y": 0,
+      "w": 0.36,
+      "h": 0.12,
+      "what": "round dark blotches spread across the sky panel",
+      "why": "these look like a stained surface texture on a flat plane, not cloud or atmosphere; no real sky shows evenly spaced round smudges",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t79cad328b4cf",
+      "image": "plate",
+      "x": 0.975,
+      "y": 0,
+      "w": 0.025,
+      "h": 0.15,
+      "what": "a dark vertical strip runs down the right edge of the sky",
+      "why": "the sky plane ends before the frame edge, showing the void behind it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t17f8c77f8683",
+      "image": "plate",
+      "x": 0,
+      "y": 0.08,
+      "w": 1,
+      "h": 0.12,
+      "what": "the mountain ridge is a crisp dark cutout laid against the bright panel, with no atmospheric haze between them",
+      "why": "layered flat silhouettes with a clean edge against a lit card look like stacked stage flats, not distant terrain",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t79bc8076d410",
+      "image": "plate",
+      "x": 0.5,
+      "y": 0.13,
+      "w": 0.08,
+      "h": 0.08,
+      "what": "the moon is a blurry disc with an inner pattern, sitting in front of the flat sky panel",
+      "why": "a patterned disc against a lit card does not read as a celestial body at distance",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t1114acd140c8",
+      "image": "plate",
+      "x": 0.04,
+      "y": 0.2,
+      "w": 0.96,
+      "h": 0.13,
+      "what": "isolated bright dots on the dark hillside with nothing around them",
+      "why": "unattached point lights read as scattered emitters",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t31c4ee9db682",
+      "image": "plate",
+      "x": 0.35,
+      "y": 0.2,
+      "w": 0.52,
+      "h": 0.17,
+      "what": "a sourceless smooth orange glow on the hillside",
+      "why": "no fixture or settlement accounts for it",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t98ce74018369",
+      "image": "plate",
+      "x": 0.37,
+      "y": 0.22,
+      "w": 0.5,
+      "h": 0.12,
+      "what": "in clay the hillside light is a cleanly bounded ellipse with a soft rim",
+      "why": "the shape shows a single cone light aimed at the hill, not light from the compound",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "td63490091f6c",
+      "image": "plate",
+      "x": 0.555,
+      "y": 0.285,
+      "w": 0.06,
+      "h": 0.05,
+      "what": "the rooftop box has knife-sharp corners and no bevel highlight",
+      "why": "real concrete or sheet edges catch a thin highlight and show chips; these edges are perfect lines",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t3373bb12d1f4",
+      "image": "plate",
+      "x": 0.15,
+      "y": 0.29,
+      "w": 0.4,
+      "h": 0.07,
+      "what": "lamp heads glow bright but leave no light pool on the ground or walls beneath them",
+      "why": "a lamp this bright would light the poles and the ground under it; the bulbs are emitters with no effect",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tb184f35b3813",
+      "image": "plate",
+      "x": 0.35,
+      "y": 0.33,
+      "w": 0.58,
+      "h": 0.17,
+      "what": "the cell blocks are sharp-cornered boxes with a brown plank-like pattern",
+      "why": "the wood-grain look is the wrong material and scale for a prison building, and the edges show no bevel highlight",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tb4e189e68d84",
+      "image": "plate",
+      "x": 0.33,
+      "y": 0.35,
+      "w": 0.57,
+      "h": 0.12,
+      "what": "every lit window is the same clipped white rectangle, evenly spaced, with no variation",
+      "why": "identical emissive squares with no warmth or interior read as a repeated pattern, not occupied rooms",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t55e595a45df2",
+      "image": "plate",
+      "x": 0.03,
+      "y": 0.4,
+      "w": 0.97,
+      "h": 0.12,
+      "what": "the yard is a featureless pale plane with a smooth elliptical light pool",
+      "why": "no surface variation anywhere and a pool with no clear fixture above it",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t0676d3d9aa09",
+      "image": "plate",
+      "x": 0.48,
+      "y": 0.43,
+      "w": 0.07,
+      "h": 0.06,
+      "what": "the same black blob sits on the gate pier in the clay view",
+      "why": "an unlit black shape in a uniform-grey pass",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tb750aaf9b431",
+      "image": "plate",
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.5,
+      "h": 0.05,
+      "what": "the wall-top spikes repeat at an exact, regular pitch",
+      "why": "identical copies with no damage or variation",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t75a7c46dde7e",
+      "image": "plate",
+      "x": 0.48,
+      "y": 0.48,
+      "w": 0.52,
+      "h": 0.15,
+      "what": "the wall grime is a uniform mottle with no drip direction",
+      "why": "dirt that ignores gravity and the base of the wall reads as an overlaid pattern",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t43ae1e9dff13",
+      "image": "plate",
+      "x": 0,
+      "y": 0.54,
+      "w": 1,
+      "h": 0.11,
+      "what": "the strip in front of the wall is an evenly lit, untextured beige band",
+      "why": "a uniform colour along a long ground surface",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "ta9e56556b976",
+      "image": "plate",
+      "x": 0.09,
+      "y": 0.56,
+      "w": 0.35,
+      "h": 0.22,
+      "what": "the ramp is a flat slab with a perfectly straight edge and no grass over it",
+      "why": "no meeting between path and vegetation, and no wear",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.58,
+      "w": 1,
+      "h": 0.42,
+      "what": "the foreground grass is heavily blurred while the background is also soft, so only a thin band at the wall is sharp",
+      "why": "this tilt-shift depth of field shrinks the compound to a miniature; it is the wrong focus falloff for the size of the scene",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "before",
+  "preferredByAspect": {
+    "plate": "before"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 27,
+  "biggest": {
+    "blind-AB-plate": "B: the sky is a flat lit rectangle with hard vertical edges standing behind the mountains, like a backdrop card.",
+    "blind-BA-plate": "A: the sky is a flat beige backdrop with stain blotches and a hard vertical edge at the top left, so the set clearly ends there."
+  }
+}

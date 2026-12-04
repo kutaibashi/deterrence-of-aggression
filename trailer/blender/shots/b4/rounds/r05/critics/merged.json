@@ -1,0 +1,302 @@
+{
+  "version": 2,
+  "round": "r05",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "a77a8b0a1865cbb2188b62ea946d84134b69425f76eb0e843d0972c648c55be2"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t835cfae05ba6",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.35,
+      "what": "the background is pure black even though the colour view shows boards and a box on the walls",
+      "why": "the back-wall elements seen in B leave no trace in the clay view, and nothing returns light, so the colour backdrop doesn't match the geometry",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t1c3cb96c58d2",
+      "image": "plate",
+      "x": 0,
+      "y": 0.13,
+      "w": 0.32,
+      "h": 0.25,
+      "what": "a large rectangular board on the back wall is evenly lit, with dead-straight edges that stay crisp through the blur",
+      "why": "its surface is the same tone from edge to edge, with no reflections, no falloff from any light and nothing printed or pinned on it; it reads as a flat placed plane",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t0a295d3dfd53",
+      "image": "plate",
+      "x": 0.93,
+      "y": 0.16,
+      "w": 0.07,
+      "h": 0.22,
+      "what": "a second bright panel at the right edge mirrors the board on the left",
+      "why": "the backdrop is framed symmetrically by two evenly lit rectangles with straight edges, which suggests placed set pieces",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t1293bec592e6",
+      "image": "plate",
+      "x": 0.35,
+      "y": 0.27,
+      "w": 0.34,
+      "h": 0.1,
+      "what": "behind the castle sits a featureless dark box with a soft glow along its top edge",
+      "why": "the block has no surface detail or edges you can read, and the glow on top has no source; it looks like a placeholder volume",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t663798d44b86",
+      "image": "plate",
+      "x": 0,
+      "y": 0.33,
+      "w": 1,
+      "h": 0.08,
+      "what": "the same unexplained rim light on the distant ridge only, with the foreground left dark",
+      "why": "the grazing light on the far crest has no plausible source and doesn't light the rest of the scene",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tda36db0d6a38",
+      "image": "plate",
+      "x": 0.27,
+      "y": 0.33,
+      "w": 0.43,
+      "h": 0.22,
+      "what": "the castle and mound are one flat orange-tan with no wear, dust or brush marks",
+      "why": "the colour and sheen are even across a large sculpted surface, and the mound is a clean geometric cone",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "td35ee0064145",
+      "image": "plate",
+      "x": 0.5,
+      "y": 0.37,
+      "w": 0.08,
+      "h": 0.04,
+      "what": "the castle's lit windows are perfectly even pure-white rectangles",
+      "why": "they clip with no interior detail or gradient, and they throw no spill onto the wall around them or the battlements",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "te3ebb7bcd0e3",
+      "image": "plate",
+      "x": 0.85,
+      "y": 0.47,
+      "w": 0.11,
+      "h": 0.06,
+      "what": "the right fire is the same size and shape as the left fire",
+      "why": "two matching fires, placed symmetrically about the castle, look like copies of one element",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t178c877a7c72",
+      "image": "plate",
+      "x": 0.09,
+      "y": 0.48,
+      "w": 0.1,
+      "h": 0.07,
+      "what": "the left fire is a clipped white puff with no flame structure",
+      "why": "it is flat white with no colour change from core to edge, and it barely lights the ground around it",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tca081e727320",
+      "image": "plate",
+      "x": 0,
+      "y": 0.52,
+      "w": 0.55,
+      "h": 0.3,
+      "what": "evenly spread near-black scrub blobs of similar size cover the left terrain",
+      "why": "they look like one element repeated, with no variation in colour and no lit side",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t1f55deaa2007",
+      "image": "plate",
+      "x": 0.48,
+      "y": 0.53,
+      "w": 0.3,
+      "h": 0.42,
+      "what": "the road strip glows pale all the way to the castle, at an even brightness and with no light source",
+      "why": "the vehicles face the camera, so nothing lights the road from behind; the strip is bright in the colour view but not in the clay view",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t1c26f9231b58",
+      "image": "plate",
+      "x": 0.5,
+      "y": 0.55,
+      "w": 0.46,
+      "h": 0.45,
+      "what": "the road is a bright white stripe running from the castle gate to the bottom-right corner, with sharp edges, as if stencilled onto the terrain",
+      "why": "no light in the frame could make it: the vehicle headlights face the camera, yet the road in front of them toward the castle is just as bright. In A-clay the same strip is as dark as the terrain around it, so the brightness is painted or self-lit, not lit by anything",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t865f6ce226dd",
+      "image": "plate",
+      "x": 0.3,
+      "y": 0.62,
+      "w": 0.3,
+      "h": 0.16,
+      "what": "thin swirling contour lines etched into the sand, uniform in width and depth",
+      "why": "the lines look like a noise pattern laid over the surface rather than shaped sand, and the surface roughness is identical everywhere",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t42ec1e201c86",
+      "image": "plate",
+      "x": 0.62,
+      "y": 0.65,
+      "w": 0.22,
+      "h": 0.3,
+      "what": "the foreground vehicle and figures are an indistinct blur with no dark contact where they meet the ground",
+      "why": "no occlusion darkens the terrain under the wheels or feet, so it is hard to tell whether they are standing on the surface",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tcf2efa18535c",
+      "image": "plate",
+      "x": 0,
+      "y": 0.75,
+      "w": 0.6,
+      "h": 0.25,
+      "what": "the dark, out-of-focus foreground is perfectly smooth, with no grain",
+      "why": "an available-light night shot this dark would show sensor noise in the shadows. These are clean, even gradients",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tac117149575e",
+      "image": "plate",
+      "x": 0.7,
+      "y": 0.86,
+      "w": 0.3,
+      "h": 0.14,
+      "what": "the headlights clip to flat white discs, and a second pair floats below the front truck",
+      "why": "they are uniform white blobs with no lens flare or hot-core gradient, and the lower pair has no body attached",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "tie",
+  "preferredByAspect": {
+    "plate": "tie"
+  },
+  "discarded": [],
+  "tie": true,
+  "droppedOtherImage": 21,
+  "biggest": {
+    "blind-AB-plate": "A and B: the road strip from the castle to the trucks glows evenly along its whole length with no light behind it (the headlights face the camera, and the strip is not bright in the clay view), so it reads as self-lit.",
+    "blind-BA-plate": "A (and B identically): the bright white road stripe has no light source, and it vanishes in the clay view, so it is painted or self-lit rather than lit."
+  }
+}

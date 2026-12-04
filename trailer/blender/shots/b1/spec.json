@@ -117,7 +117,9 @@
       "r06": "owner: B1 sepia and soft; dust coat 0.85 -> 0.35 so paint and stone keep their colour",
       "r11": "owner: muddy pink sand; board-only dust 0.35 -> 0.8 (neutral grey), miniatures stay 0.35",
       "r13": "critics (confirmed blocking: control coats hidden under the dust): board dust 0.8 -> 0.55, between r10's coats and r11's neutral sand",
-      "r14": "owner (keep the colour, make it a deliberate painted coat): board dust 0.55 -> 0.3, coat edges crisped (wash alpha band 0.3), coat saturation x1.2"
+      "r14": "owner (keep the colour, make it a deliberate painted coat): board dust 0.55 -> 0.3, coat edges crisped (wash alpha band 0.3), coat saturation x1.2",
+      "r16": "owner: painted-miniature finish on every model and building: dark wash in recesses (local AO 0.35 mm), dry-brushed convex edges (Bevel 0.06 mm), matte value/roughness variation, clear coat cut to 15 %",
+      "r18": "coordinator: regime ground drifted to salmon (hue 18, sat 0.39 vs B2's 23/0.79); board dust 0.3 -> 0.12, paint saturation 1.2 -> 1.55, value 0.9"
     },
     "camera": {
       "lens": 28,
@@ -132,7 +134,8 @@
       "r07": "room haze 0.12 -> 0.03 (no veil over the board)",
       "r10": "critics: the motes read as stars against the black room; 400 -> 60, held within 8 mm of the board",
       "r12": "owner: tanks simple and blocky; T-72 second detail pass (tyres and hub bolts, sprocket teeth, skirt panel joints, applique hull plates, tow hooks, lamp guards, drum straps, hatches, jerrycans, tarp, second whip)",
-      "r15": "owner: a room behind the board; the operations room (diorama build_room.py bake, emission-only, dim warm) and a brass bead on the frame"
+      "r15": "owner: a room behind the board; the operations room (diorama build_room.py bake, emission-only, dim warm) and a brass bead on the frame",
+      "r17": "owner: T-55 rebuilt with real detail (starfish road wheels, sprocket teeth, idler, weld seams, turret ring, DShK, snorkel, vision blocks, driver's hatch, tank straps, exhaust, tow hooks)"
     },
     "look": {
       "view": "AgX",

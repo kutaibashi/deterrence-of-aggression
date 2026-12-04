@@ -1,0 +1,203 @@
+{
+  "version": 2,
+  "round": "r09",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "9f37ad64cd8e09008fbc73f234ef067c625a535d528c30315cc3ef5b4f522cba"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [
+    {
+      "id": "t4e996aa8b288",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.49,
+      "w": 0.1,
+      "h": 0.07,
+      "what": "the lit windows are flat clipped white rectangles with no gradient or spill onto the stone around them",
+      "why": "light coming through a window falls off and lights the frame and wall nearby; these are pure white patches",
+      "severity": "minor",
+      "confirmed": true,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [
+        "plate.fireflies"
+      ],
+      "bothOrders": true
+    }
+  ],
+  "unconfirmed": [
+    {
+      "id": "t33c0e3caa4ee",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "what": "the bright bursts throw no light at all onto the terrain, mosque or wall around them",
+      "why": "an emitter this bright would tint the hills and roofs below with its colours; the scene is lit only by the warm low key light as if the fireworks were not there",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "td9dc405ed0f5",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.3,
+      "what": "A shows a wooden wall with a framed panel behind the model, but A-clay shows only a black void there",
+      "why": "the backdrop has no geometry in the clay pass, so the room behind the model reads as a flat plate rather than a physical wall",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t62219e8825d9",
+      "image": "plate",
+      "x": 0.45,
+      "y": 0,
+      "w": 0.27,
+      "h": 0.25,
+      "what": "the board on the back wall is a flat even rectangle with a uniform frame",
+      "why": "background props are untextured flat panels, with no reflections, glare or detail despite the blur",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t2193c5e28fc7",
+      "image": "plate",
+      "x": 0.31,
+      "y": 0.08,
+      "w": 0.39,
+      "h": 0.28,
+      "what": "the fireworks are crisp while the wall behind them and the hills at the same depth are softly blurred",
+      "why": "focus falls off with distance; elements at the same depth as blurred terrain cannot be tack sharp, so the bursts sit outside the camera's depth of field",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "taa2189513edb",
+      "image": "plate",
+      "x": 0.31,
+      "y": 0.09,
+      "w": 0.38,
+      "h": 0.27,
+      "what": "the three firework bursts are flat starbursts of straight, equal-width rays with no glow, bloom, smoke trail or drooping sparks",
+      "why": "real pyrotechnics bloom on the sensor, streak with exposure and arc under gravity; these read as uniform line sprites pasted over the scene",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t48567979c5c0",
+      "image": "plate",
+      "x": 0.6,
+      "y": 0.38,
+      "w": 0.4,
+      "h": 0.32,
+      "what": "small pebbles are spread at an even density across the whole plain, and the ground has a uniform combed streak texture",
+      "why": "real scatter clumps and thins out; an even spread with one repeating surface grain reads as a procedural fill",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t119aef8fa046",
+      "image": "plate",
+      "x": 0.27,
+      "y": 0.6,
+      "w": 0.24,
+      "h": 0.1,
+      "what": "the courtyard floor is one perfectly even pale tone with no dust, glue marks or variation",
+      "why": "a physical model surface shows brush marks, dust and uneven paint at this distance",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t4b05b674bb63",
+      "image": "plate",
+      "x": 0.55,
+      "y": 0.6,
+      "w": 0.45,
+      "h": 0.4,
+      "what": "the crowd on the right is made of the same figure repeated, with identical flags held at the same angle",
+      "why": "hand-made or cast miniatures still differ in pose, paint and placement; this looks like copies of one model",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.62,
+      "w": 1,
+      "h": 0.38,
+      "what": "a band-shaped blur rises evenly from the bottom edge across the foreground crowd, and a matching band covers the top",
+      "why": "the blur follows the frame edges rather than the depth of each figure, which looks like a tilt-shift band added afterwards rather than optical focus falloff",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 23,
+  "biggest": {
+    "blind-AB-plate": "B: the fireworks are opaque, glowless line bursts lying against the sunlit hillside without lighting it, and the clay pass shows them as solid sticks on the slope.",
+    "blind-BA-plate": "A: the firework bursts are thin flat streaks that give off no light, laid over brightly sunlit hills, and the clay view shows them as rods lying on the terrain."
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "version": 2,
+  "round": "r07",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "38af9167e1c5de14f88f447bb15339aea7a2ff849bca664c8f1cde5d6233c23c"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t384cf9fe958f",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 0.6,
+      "h": 0.42,
+      "what": "diagonal light bands cross the blurred background, but the clay view of the same wall has none",
+      "why": "if the light bands were cast by light they would also show on the grey clay; they belong to the backdrop surface, not to the light",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t835cfae05ba6",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.33,
+      "what": "the background is a flat, evenly lit orange field with only a blurred post in it",
+      "why": "no room geometry, no falloff, no window: the scene sits in front of an empty, uniformly lit void",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t1d2553bb6248",
+      "image": "plate",
+      "x": 0.22,
+      "y": 0.3,
+      "w": 0.52,
+      "h": 0.07,
+      "what": "the top of the wall is a dead-straight line with small white pins at exactly even spacing",
+      "why": "hand-built or weathered masonry is never this regular; the pins look placed by a fixed interval",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tfd689c67efdd",
+      "image": "plate",
+      "x": 0.19,
+      "y": 0.31,
+      "w": 0.61,
+      "h": 0.25,
+      "what": "all three wheels share the same dark wood with even roughness and no wet patches, mineral streaks or worn spokes",
+      "why": "one material copied across every wheel, with no variation from piece to piece",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t10554742b635",
+      "image": "plate",
+      "x": 0.4,
+      "y": 0.4,
+      "w": 0.18,
+      "h": 0.16,
+      "what": "the rims of neighbouring wheels cross each other with no gap and no darkening where they overlap",
+      "why": "separate wheels on separate axles would show a gap or occlusion shadow between them; these look like they share one plane",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "ta43d8c8c4bee",
+      "image": "plate",
+      "x": 0.78,
+      "y": 0.42,
+      "w": 0.18,
+      "h": 0.08,
+      "what": "the shadow behind the structure is a dark, sharply bounded band on an otherwise smooth, misty floor",
+      "why": "hard-edged shadow from one light while the rest of the floor is lit by flat, featureless fill",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t5eeafb1ac42f",
+      "image": "plate",
+      "x": 0.33,
+      "y": 0.44,
+      "w": 0.63,
+      "h": 0.26,
+      "what": "the foreground figures dissolve into soft, see-through smears with no hard occluding edge against the sharp plank and wheels behind them",
+      "why": "real out-of-focus foreground objects still occlude what is behind them; these blobs look like a blur laid over the frame",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t4b8e6edbeb6e",
+      "image": "plate",
+      "x": 0.36,
+      "y": 0.5,
+      "w": 0.44,
+      "h": 0.07,
+      "what": "small identical green cones stand along the base at regular intervals",
+      "why": "copies at a fixed spacing with no difference in size or tilt",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t13ef0c180c50",
+      "image": "plate",
+      "x": 0.2,
+      "y": 0.54,
+      "w": 0.63,
+      "h": 0.1,
+      "what": "the base plank under the wheels is one perfectly even cream colour with a knife-straight front edge and no grain, chips or dust",
+      "why": "a real wooden or card base shows grain, sanded edges, glue marks and dirt; this reads as a flat untextured primitive",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t051501403877",
+      "image": "plate",
+      "x": 0.22,
+      "y": 0.54,
+      "w": 0.07,
+      "h": 0.05,
+      "what": "the small block at the left end of the base is a plain cream box with no surface detail or edge wear",
+      "why": "an untextured box with uniform shading has no material at all, unlike the brick wall beside it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.58,
+      "w": 1,
+      "h": 0.42,
+      "what": "the defocused foreground ground is a smooth, noise-free wash of evenly sized round bokeh dots",
+      "why": "a real lens at this blur shows sensor noise in the shadows and irregular, onion-ring or cat-eye bokeh near the frame edges",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 42,
+  "biggest": {
+    "blind-AB-plate": "B: the faceless, ball-headed mannequin figures with cylinder limbs are obviously primitive models and give the image away at a glance.",
+    "blind-BA-plate": "A: the green ground is strewn with copies of the same white pebble, each casting an identical hard shadow in the same direction across an evenly textured field."
+  }
+}

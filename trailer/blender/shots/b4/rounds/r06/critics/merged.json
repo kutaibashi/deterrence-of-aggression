@@ -1,0 +1,234 @@
+{
+  "version": 2,
+  "round": "r06",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "504a738ea421ed84cd38394b878be23819eb85adc47a797bba4a444cc6d8f226"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "tceeeadd48e00",
+      "image": "plate",
+      "x": 0,
+      "y": 0.13,
+      "w": 0.32,
+      "h": 0.25,
+      "what": "the board on the back wall is an evenly grey rectangle with no texture or gradient across it",
+      "why": "a real panel in a dim room picks up uneven light and shows surface; this is one flat tone even through the blur",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tf4041d99fa3c",
+      "image": "plate",
+      "x": 0.36,
+      "y": 0.28,
+      "w": 0.33,
+      "h": 0.1,
+      "what": "behind the castle sits a plain dark rectangular block with straight edges",
+      "why": "even out of focus it reads as an untextured box with no surface detail",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "ta123019acfba",
+      "image": "plate",
+      "x": 0,
+      "y": 0.33,
+      "w": 1,
+      "h": 0.08,
+      "what": "the distant ridge line glows bright against a pure black void, lit by a rim light with no visible source",
+      "why": "in clay the background wall vanishes entirely and only the horizon dunes catch light, showing a separate backlight placed just for the silhouette",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tc69ba37013a1",
+      "image": "plate",
+      "x": 0.5,
+      "y": 0.38,
+      "w": 0.06,
+      "h": 0.03,
+      "what": "lit castle windows clip to pure white and throw no glow onto the surrounding stone",
+      "why": "a light inside a window spills onto the reveal and wall; these are flat emissive rectangles",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t8086c5aa286b",
+      "image": "plate",
+      "x": 0,
+      "y": 0.4,
+      "w": 1,
+      "h": 0.6,
+      "what": "the blur grows smoothly and evenly toward the bottom and the top, leaving only a thin band around the castle and road in focus",
+      "why": "the falloff is very even and creamy with no lens character in the bright points, which looks more like a computed blur than optics",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6a71e99b91aa",
+      "image": "plate",
+      "x": 0.27,
+      "y": 0.4,
+      "w": 0.43,
+      "h": 0.15,
+      "what": "the castle mound is a smooth geometric cone with one flat colour and no surface detail at the focal plane",
+      "why": "sculpted terrain or a real model shows tool marks, paint variation, dust; this reads as a primitive with a single material",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t820573074ad1",
+      "image": "plate",
+      "x": 0,
+      "y": 0.42,
+      "w": 1,
+      "h": 0.5,
+      "what": "the whole board is a uniform grey-olive dust coat with no regime, freed, SDF or SFA control colours and no cream front line",
+      "why": "contract: the ground carries the live board's paint and control coats for the shot's day",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "informed"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "te3ebb7bcd0e3",
+      "image": "plate",
+      "x": 0.85,
+      "y": 0.47,
+      "w": 0.08,
+      "h": 0.06,
+      "what": "the fire on the right is the same clipped white blob shape as the left one",
+      "why": "two separate fires reading as the same pasted glow points to an emitter shape, not flame",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t178c877a7c72",
+      "image": "plate",
+      "x": 0.09,
+      "y": 0.48,
+      "w": 0.09,
+      "h": 0.06,
+      "what": "the fire on the left is a clipped white blob with no flame structure, smoke or flicker detail",
+      "why": "real fire or a practical bulb shows a hot core grading into orange tongues and lights the ground around it unevenly; here a flat white shape clips and leaves only a smooth round falloff",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t59575dd821a2",
+      "image": "plate",
+      "x": 0,
+      "y": 0.52,
+      "w": 0.62,
+      "h": 0.3,
+      "what": "the dark scrub dots are scattered at one even density and one size range across the whole left field",
+      "why": "real model scenery is clumped and varied by hand; an even random sprinkle with no clustering or gaps reads as a scatter distribution",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t8b91c4d78054",
+      "image": "plate",
+      "x": 0.48,
+      "y": 0.53,
+      "w": 0.22,
+      "h": 0.26,
+      "what": "the lit road is a clean ribbon of even brightness with crisp sides cut into the terrain",
+      "why": "a headlight beam on rough ground falls off with distance and breaks up over bumps; this strip is near uniform from the castle gate down to the trucks",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t38396d34faab",
+      "image": "plate",
+      "x": 0.7,
+      "y": 0.86,
+      "w": 0.28,
+      "h": 0.11,
+      "what": "headlights on the foreground vehicle are perfect clipped white discs, out of focus but with no bokeh edge, cat-eye shape or aberration",
+      "why": "defocused point lights through a real lens form shaped bokeh discs with rim brightness or colour fringing; these are smooth uniform white circles",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 32,
+  "biggest": {
+    "blind-AB-plate": "B: the left foreground is a shiny grey surface striped with long black vertical streaks that read as smeared geometry or stretched shadows, not any real ground.",
+    "blind-BA-plate": "A: the glossy ground at bottom left is full of jagged black vertical streaks that reflect nothing in the scene."
+  }
+}

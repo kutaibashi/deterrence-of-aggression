@@ -28,6 +28,9 @@ BURSTS = [((-0.30756, -0.15621, 0.02302), 0.0031, (0.35, 1.0, 0.45)),
 
 def build(spec, ctx):
     td.enable(detail=True, textures=TEXTURED, terrain=TEXTURED)
+    td.enable_crowd2()   # r11 geometry: crowd variety
+    # r10 materials (owner: no flat satin plastic): the painted-miniature finish (wash, edge wear, matte)
+    tw.PAINT['on'] = True
     # r03 materials (owner: "warm stone for the Umayyad"): the honey-ochre grade of the limestone set
     tw.TX_SET_OVERRIDE['tx_ablaq'] = 'ablaq_warm'
     tw.DUST.update(amount=0.0, cut=None)
@@ -40,6 +43,14 @@ def build(spec, ctx):
     tw.brass_trim()
     minis = tw.collection('Minis')
     tw.place(tw.glow_windows(tw.landmark_mesh('umayyad', light=0.4), 3.0), 'Umayyad', ux, uy, 180, coll=minis)
+    # r11 geometry: warm light from the windows onto the masonry (emitters the camera never sees)
+    gz = tw.ground_z(ux, uy)
+    cyd = (-0.46 - 0.1) / 2 + 0.03
+    wpts = [(0.105 * math.cos(2 * math.pi * (i + 0.5) / 8), cyd + 0.105 * math.sin(2 * math.pi * (i + 0.5) / 8), 0.30)
+            for i in range(8)] + [(x, -0.05, 0.205) for x in (-0.045, 0.0, 0.045)]
+    for k, (lx, ly, lz) in enumerate(wpts):
+        td.light_proxy('WinLight_%d' % k, (ux - lx * tw.S, uy - ly * tw.S, gz + lz * tw.S), 0.012 * tw.S,
+                       (1.0, 0.66, 0.36), 450.0, coll=minis)
     hw, hd = 0.80 * tw.S, 0.52 * tw.S
 
     def on_mosque(x, y, m=0.0006):
@@ -56,6 +67,5 @@ def build(spec, ctx):
                coll=minis, dust=False)
     fw = tw.collection('Fireworks')
     for k, (c, r, col) in enumerate(BURSTS):
-        tw.firework('Burst_%d' % k, c, r, 130, col, strength=16.0, seed=20 + k, coll=fw, trail=0.4, thick=1.0,
-                    lights=False)
+        td.firework2('Burst_%d' % k, c, r, 110, col, strength=30.0, seed=20 + k, coll=fw, light=220.0)  # r11, r12/r13 tuned
     tw.atmosphere('Haze', (0.12, 0.12, 0.07), (ux, uy + 0.02, 0.03), density=0.25, colour=(0.95, 0.85, 0.8))

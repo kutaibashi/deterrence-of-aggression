@@ -1,0 +1,237 @@
+{
+  "version": 2,
+  "round": "r10",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "86014e27f89765e32954d38c9e3eaab66243bc7bfc149c7d99ca0942695eebe6"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [
+    {
+      "id": "te563784d9c14",
+      "image": "plate",
+      "x": 0.43,
+      "y": 0.2,
+      "w": 0.1,
+      "h": 0.075,
+      "what": "both clock faces glow a flat, even white that clips, with no glass reflection",
+      "why": "they read as self-lit discs with no cover glass, hotspot or falloff",
+      "severity": "minor",
+      "confirmed": true,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [
+        "plate.fireflies"
+      ],
+      "bothOrders": true
+    }
+  ],
+  "unconfirmed": [
+    {
+      "id": "t59b7b99e1c19",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.5,
+      "what": "in clay the wall and framed pictures are gone and the set floats in a black void; the room behind is only an image behind the scene",
+      "why": "there is no geometry there to bounce light, so the backdrop in A is not a lit physical space",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t7185426d6d66",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "what": "the whole scene is lit by one warm key from the front and above with almost no fill; the sky side gets no light and the shadows fall off to black",
+      "why": "a real room around a tabletop model gives some bounce fill; here the light source has no visible origin and nothing bounces back",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tc69327514269",
+      "image": "plate",
+      "x": 0.6,
+      "y": 0,
+      "w": 0.4,
+      "h": 0.42,
+      "what": "clumpy coloured speckle in the dark backdrop wall",
+      "why": "blotchy low-frequency noise of an undersampled render rather than fine even sensor grain",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tb46f1f7000a2",
+      "image": "plate",
+      "x": 0.43,
+      "y": 0.27,
+      "w": 0.11,
+      "h": 0.34,
+      "what": "uniform brick texture on the tower with the same panel pattern repeated each storey and no weathering",
+      "why": "evenly scaled, tiled-looking grain with clean edges; no staining or chips",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t8414a662a624",
+      "image": "plate",
+      "x": 0.09,
+      "y": 0.45,
+      "w": 0.66,
+      "h": 0.055,
+      "what": "background buildings are plain boxes each with the same two evenly glowing windows",
+      "why": "repeated window pair and identical light level; no interior or variation",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tc58ffff7f56f",
+      "image": "plate",
+      "x": 0,
+      "y": 0.49,
+      "w": 1,
+      "h": 0.15,
+      "what": "every flag is a flat, rigid rectangular card of the same size, held at the same height in an even row",
+      "why": "real cloth flags sag, fold and ripple; these have no drape, creases or variation",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t7534bc06419a",
+      "image": "plate",
+      "x": 0.08,
+      "y": 0.49,
+      "w": 0.9,
+      "h": 0.15,
+      "what": "in clay the flags are blank planar slabs with knife-straight edges and square corners",
+      "why": "box primitives standing in for cloth, with no thickness, sag or curl",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tada2bafc26aa",
+      "image": "plate",
+      "x": 0,
+      "y": 0.56,
+      "w": 1,
+      "h": 0.44,
+      "what": "clay shows identical mannequin geometry for every figure, with only the arm pose changing",
+      "why": "repeated mesh instances; no clothing folds or faces",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tada2bafc26aa-2",
+      "image": "plate",
+      "x": 0,
+      "y": 0.56,
+      "w": 1,
+      "h": 0.44,
+      "what": "the crowd is the same simple figure cloned many times: sphere heads, block torsos, same height and build",
+      "why": "body shape repeats exactly across dozens of figures; no individual variation",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.62,
+      "w": 1,
+      "h": 0.38,
+      "what": "every figure casts the same crisp shadow in one direction with little bounce fill between bodies",
+      "why": "a single hard key without the scattered fill a real room and a dense crowd would give",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tec912e8c1043",
+      "image": "plate",
+      "x": 0,
+      "y": 0.78,
+      "w": 0.4,
+      "h": 0.2,
+      "what": "the green ground is one even colour with a faint printed stripe, no dust or surface texture",
+      "why": "a clean flat shader rather than a painted, worn base board",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "tie",
+  "preferredByAspect": {
+    "plate": "tie"
+  },
+  "discarded": [],
+  "tie": true,
+  "droppedOtherImage": 21,
+  "biggest": {
+    "blind-AB-plate": "A (and identically B): the flags are rigid, identical flat rectangular cards in a perfectly even row, which clay confirms are bare slabs with no cloth drape at all.",
+    "blind-BA-plate": "A (and B alike): the wall of identical, perfectly flat flag cards repeating one print over cloned faceless mannequins gives the scene away as instanced CG at first glance."
+  }
+}

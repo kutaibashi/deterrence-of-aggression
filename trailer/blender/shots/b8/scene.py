@@ -19,6 +19,9 @@ TEXTURED = True
 
 def build(spec, ctx):
     td.enable(detail=True, textures=TEXTURED, terrain=TEXTURED)
+    td.enable_crowd2()   # r11 geometry: crowd variety
+    # r10 materials (owner: no flat satin plastic): the painted-miniature finish (wash, edge wear, matte)
+    tw.PAINT['on'] = True
     tw.DUST.update(amount=0.0, cut=None)
     cx, cy = tw.ll(36.709, 34.731)
     cam = (-0.2588, 0.0199)

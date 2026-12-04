@@ -102,14 +102,17 @@
       "key": "low dawn sun from the east 3100K",
       "fill": "cool room area 7000K",
       "practicals": "fireworks, mosque lights",
-      "r06": "critics: cool blue sky over warm-lit hills, not the dark warm room; world [0.012, 0.014, 0.024] -> [0.004, 0.0035, 0.003] (the night key #0B0A08, as B6)"
+      "r06": "critics: cool blue sky over warm-lit hills, not the dark warm room; world [0.012, 0.014, 0.024] -> [0.004, 0.0035, 0.003] (the night key #0B0A08, as B6)",
+      "r12": "r11 overshot (scene flooded green, dome clipped, tails dark): window emitters 2400 -> 450, burst emitters 1700 -> 220, trail emission 24 -> 70 with heat^1.3 and a brighter ember",
+      "r13": "r12 tails still dark: Cycles read the trail 'heat' float layer as zero, so the trail shader carried no emission; heat now goes through a colour attribute; trail emission 30 x heat^1.8 (ember -> colour -> white-hot head)"
     },
     "materials": {
       "set": "board paint d12s3, walnut frame",
       "r02": "Gemini AI texture sets (seamless, roughness + height derived) box-projected on stone, mosaic, lead, armour, wood, concrete, asphalt, canvas, basalt; farmland/mountain micro-detail and bump on the relief; scale ~1:80 miniature",
       "r03": "warm stone: tx_ablaq uses gemini_ai_ablaq_warm (ablaq graded honey-ochre), normalised by its own mean so the walls keep r01's warm value with the texture's courses and pitting; lead and mosaic unchanged",
       "r07": "critics (confirmed with G3 fireflies: Umayyad window lights clip to white and spill nothing): landmark window light 0.4 -> 0.2; G3 round_diff no-op (emission 24 -> 12 still clips)",
-      "r08": "window emission via glow_windows 3.0 (was 24 through light=0.4); critics r06/r07: windows clip to white, no spill"
+      "r08": "window emission via glow_windows 3.0 (was 24 through light=0.4); critics r06/r07: windows clip to white, no spill",
+      "r10": "owner: painted-miniature finish on every model and building: dark wash in recesses (local AO 0.35 mm), dry-brushed convex edges (Bevel 0.06 mm), matte value/roughness variation, clear coat cut to 15 %"
     },
     "camera": {
       "lens": 26,
@@ -121,7 +124,8 @@
     "geometry": {
       "rev": 2,
       "r01": "twdetail models (vehicles, landmarks, FPV drones, crowd poses, flags), terrain seated under landmarks, miniature rock/scrub scatter, roads as ribbons",
-      "r09": "owner: a room behind the board; the operations room (diorama build_room.py bake, emission-only, dim warm) and a brass bead on the frame"
+      "r09": "owner: a room behind the board; the operations room (diorama build_room.py bake, emission-only, dim warm) and a brass bead on the frame",
+      "r11": "owner: crowd variety (as B8); real fireworks (ballistic star trails with drag and gravity, white-hot heads cooling to embers, glitter, a hidden coloured emitter per burst keyed to its frame); warm hidden emitters at the 11 Umayyad windows so their light falls on the masonry"
     },
     "look": {
       "view": "AgX",

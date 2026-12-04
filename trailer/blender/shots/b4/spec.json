@@ -111,7 +111,8 @@
     "materials": {
       "set": "board paint d3s7, walnut frame",
       "r02": "Gemini AI texture sets (seamless, roughness + height derived) box-projected on stone, mosaic, lead, armour, wood, concrete, asphalt, canvas, basalt; farmland/mountain micro-detail and bump on the relief; scale ~1:80 miniature",
-      "r04": "critics: the fires were clipped white blobs; flame emission 30/25 -> 14/12 (smoke-column fire unchanged)"
+      "r04": "critics: the fires were clipped white blobs; flame emission 30/25 -> 14/12 (smoke-column fire unchanged)",
+      "r06": "owner: painted-miniature finish on every model and building: dark wash in recesses (local AO 0.35 mm), dry-brushed convex edges (Bevel 0.06 mm), matte value/roughness variation, clear coat cut to 15 %"
     },
     "camera": {
       "lens": 30,

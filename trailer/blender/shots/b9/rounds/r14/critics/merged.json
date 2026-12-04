@@ -1,0 +1,407 @@
+{
+  "version": 2,
+  "round": "r14",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "4b752edf6cdab05608204bd89ac98bf50bc7dce15613cd82a6cc80f862330fba"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [
+    {
+      "id": "t6ed5869d9bfa",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "what": "foreground grass is a speckled green and brown noise smear with no blade structure",
+      "why": "reads as a blurred texture, not defocused vegetation with highlights",
+      "severity": "blocking",
+      "confirmed": true,
+      "roles": [
+        "blind",
+        "informed"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tc332f2b728ce",
+      "image": "plate",
+      "x": 0,
+      "y": 0.55,
+      "w": 1,
+      "h": 0.45,
+      "what": "naturalistic grass ground with no paint or control coats and no cream front line; no table or relief map visible",
+      "why": "contract: the board is a carved relief map on a wooden war table carrying the live board's control coats",
+      "severity": "blocking",
+      "confirmed": true,
+      "roles": [
+        "blind",
+        "informed"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "unconfirmed": [
+    {
+      "id": "tbf53fd86fa53",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 0.4,
+      "h": 0.4,
+      "what": "dark night areas are noise-free and smooth",
+      "why": "a real low-light exposure shows grain in the shadows",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t4ba6e10144e7",
+      "image": "plate",
+      "x": 0.23,
+      "y": 0,
+      "w": 0.77,
+      "h": 0.17,
+      "what": "the sky is a flat card with a hard vertical edge at its left side and a perfectly even dull tone",
+      "why": "the straight boundary shows a flat backdrop panel, not open sky",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "td2580b27436b",
+      "image": "plate",
+      "x": 0.23,
+      "y": 0,
+      "w": 0.04,
+      "h": 0.42,
+      "what": "a hard vertical edge runs down the sky where a flat backdrop card begins; left of it is black, right of it is lit brown",
+      "why": "a real night sky has no straight vertical boundary; this is the edge of a painted plane hung behind the scene",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t4ec19aabc1df",
+      "image": "plate",
+      "x": 0.97,
+      "y": 0,
+      "w": 0.03,
+      "h": 0.4,
+      "what": "a second vertical seam at the right edge where the sky card ends",
+      "why": "the sky is bounded on both sides like a stage flat, not an open sky",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t83835fd1026e",
+      "image": "plate",
+      "x": 0,
+      "y": 0.09,
+      "w": 1,
+      "h": 0.17,
+      "what": "the mountain ridge is a flat dark cutout silhouette with no shading, depth or atmospheric layering",
+      "why": "real hills at night show tonal separation between ridges; this reads as a single flat shape",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "td458b82dc024",
+      "image": "plate",
+      "x": 0.5,
+      "y": 0.14,
+      "w": 0.06,
+      "h": 0.07,
+      "what": "a ghostly blurred disc with a faint pattern sits in the sky above the central tower",
+      "why": "it has no plausible identity as moon or lamp; it is a smeared out-of-focus object with no source",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tc8d4baffb6a4",
+      "image": "plate",
+      "x": 0.05,
+      "y": 0.2,
+      "w": 0.94,
+      "h": 0.12,
+      "what": "isolated sharp bright dots float in front of the blurred hills",
+      "why": "single-pixel points with no bokeh at a depth where everything else is blurred",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "td881d2632d63",
+      "image": "plate",
+      "x": 0.38,
+      "y": 0.2,
+      "w": 0.5,
+      "h": 0.14,
+      "what": "a dome-shaped orange glow sits on the hills behind the buildings with no source",
+      "why": "clean spotlight shape on a backdrop; nothing in the scene emits or reflects it",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t9e39984b9b19",
+      "image": "plate",
+      "x": 0.35,
+      "y": 0.22,
+      "w": 0.55,
+      "h": 0.14,
+      "what": "the hillside glow is a round spotlight hotspot on a smooth backdrop",
+      "why": "shows a staged light cone on a flat card rather than ambient night light",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t54ea9677bdb2",
+      "image": "plate",
+      "x": 0.1,
+      "y": 0.29,
+      "w": 0.45,
+      "h": 0.06,
+      "what": "lamp heads glow as bright blobs but throw no light onto the poles, walls or ground under them",
+      "why": "a lit fixture at that brightness would make a visible pool or falloff on nearby surfaces",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6614bde4f56a",
+      "image": "plate",
+      "x": 0.1,
+      "y": 0.29,
+      "w": 0.12,
+      "h": 0.1,
+      "what": "lamp heads glow but cast no light on walls or ground below",
+      "why": "emissive dots with no illumination falloff around them",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t649427982da7",
+      "image": "plate",
+      "x": 0.35,
+      "y": 0.29,
+      "w": 0.59,
+      "h": 0.16,
+      "what": "the cell blocks are plain boxes with shallow inset window recesses and uniform smooth faces",
+      "why": "geometry lacks ledges, gutters, pipes or any irregularity",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tb4e189e68d84",
+      "image": "plate",
+      "x": 0.35,
+      "y": 0.35,
+      "w": 0.55,
+      "h": 0.1,
+      "what": "lit windows are identical clipped white squares in a perfect grid with no spill on the facade",
+      "why": "real windows vary in tone and brightness and light the wall around them",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t1cd2ee5745ab",
+      "image": "plate",
+      "x": 0.02,
+      "y": 0.4,
+      "w": 0.96,
+      "h": 0.1,
+      "what": "the inner yard floor is a perfectly even beige surface with no texture, stains, markings or wear",
+      "why": "a large paved or dirt yard shows variation; this colour is uniform across the whole area",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t1362f62a9728",
+      "image": "plate",
+      "x": 0.6,
+      "y": 0.4,
+      "w": 0.38,
+      "h": 0.11,
+      "what": "the yard is a flat untextured beige plane with a smooth elliptical light pool",
+      "why": "no surface detail, wear or dirt; perfectly even colour outside the hotspot",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "te9c4d0d77c3b",
+      "image": "plate",
+      "x": 0,
+      "y": 0.44,
+      "w": 1,
+      "h": 0.2,
+      "what": "wall panels and piers have knife-sharp corners and perfectly straight top lines with no bevel highlight",
+      "why": "real masonry and cast walls have rounded arrises and sag; these are ideal boxes",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tf901538b3878",
+      "image": "plate",
+      "x": 0.49,
+      "y": 0.44,
+      "w": 0.05,
+      "h": 0.05,
+      "what": "a small black blob floats on the top of the wall next to the gate pier",
+      "why": "it is darker than any shadow nearby and shows no contact with or form on the wall",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t5c885c590c99",
+      "image": "plate",
+      "x": 0.31,
+      "y": 0.45,
+      "w": 0.14,
+      "h": 0.11,
+      "what": "the same irregular dark blob inside the gate opening with no matching object",
+      "why": "an occluder or shading artifact that does not follow the gate's square geometry",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t2ce6ffe19baf",
+      "image": "plate",
+      "x": 0,
+      "y": 0.47,
+      "w": 1,
+      "h": 0.17,
+      "what": "the perimeter wall repeats identical panels, grime stains and spike rows",
+      "why": "a tiled module; real wall sections differ in staining and wear",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t01aa18e932f2",
+      "image": "plate",
+      "x": 0.08,
+      "y": 0.58,
+      "w": 0.36,
+      "h": 0.2,
+      "what": "the access ramp is a flat slab with straight edges laid over the grass",
+      "why": "no grass overlaps its edges and it has no wear, giving a pasted-on board look",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "tie",
+  "preferredByAspect": {
+    "plate": "tie"
+  },
+  "discarded": [],
+  "tie": true,
+  "droppedOtherImage": 35,
+  "biggest": {
+    "blind-AB-plate": "A: the sky is a flat card with a hard vertical left edge and mottled circular stains, so the scene plainly sits in front of a painted backdrop.",
+    "blind-BA-plate": "A and B alike: the sky is a flat backdrop card whose hard vertical left edge cuts straight down through the night sky."
+  }
+}

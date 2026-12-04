@@ -23,13 +23,15 @@ FRONT = 0.62
 
 def build(spec, ctx):
     td.enable(detail=True, textures=TEXTURED, terrain=TEXTURED)
+    # r13 materials (owner: no flat satin plastic): the painted-miniature finish (wash, edge wear, matte)
+    tw.PAINT['on'] = True
     tw.DUST.update(amount=0.0, cut=None)
     sx_, sy_ = tw.ll(36.33, 33.666)
     tw.seat('saydnaya', sx_, sy_, 180, margin=0.006)           # the compound stands on a levelled terrace
     frame = ctx.material('Walnut')
     tw.build_board(ctx, 'local:wash_d12s2', stride=1, frame_mat=frame, table_mat=frame)
     # r12 geometry (owner: a room behind the board, no black void): the operations room, dim, and a brass bead
-    tw.room(ctx)
+    tw.room(ctx, glow=0.03)   # r14: darker room
     tw.brass_trim()
     minis = tw.collection('Minis')
     sx_, sy_ = tw.ll(36.33, 33.666)

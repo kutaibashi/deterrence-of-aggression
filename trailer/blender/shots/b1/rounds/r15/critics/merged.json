@@ -1,0 +1,268 @@
+{
+  "version": 2,
+  "round": "r15",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "1d5dc2cc6ece6337aef317594838977c94243c1c37c073dc6e8db76fa7367e39"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t5f2c95375d73",
+      "image": "plate",
+      "x": 0.1,
+      "y": 0.18,
+      "w": 0.78,
+      "h": 0.36,
+      "what": "small white dots hang in the air above the board, all nearly the same size and brightness, spread evenly from the wall down to the green band",
+      "why": "real dust in a light beam clumps, varies in size and goes soft when it is out of focus; these read as one even scatter of identical points, and the clay view shows the same dots floating in a black void",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tcbeb82ae1889",
+      "image": "plate",
+      "x": 0.55,
+      "y": 0.28,
+      "w": 0.45,
+      "h": 0.12,
+      "what": "behind the green band at right the terrain fades into a shapeless dark smudge",
+      "why": "the back relief has no form or edge, as if it fades into a void instead of meeting a wall or table edge",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t8f44b7c05840",
+      "image": "plate",
+      "x": 0,
+      "y": 0.36,
+      "w": 1,
+      "h": 0.17,
+      "what": "the green terrain band has the same fuzzy speckle everywhere and a white rim of perfectly constant width along its whole edge",
+      "why": "real flocking or painted terrain shows patches, brush marks and an uneven border; this is one even texture with a ruled outline",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t62b034b59812",
+      "image": "plate",
+      "x": 0,
+      "y": 0.4,
+      "w": 1,
+      "h": 0.6,
+      "what": "the board is lit with even brightness from front to back, with soft shadows under the vehicles and no fall-off from any visible source",
+      "why": "this looks like flat ambient fill with no real light falling off across the table",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t9f0b2ae8ba66",
+      "image": "plate",
+      "x": 0,
+      "y": 0.42,
+      "w": 1,
+      "h": 0.58,
+      "what": "the tanks, gun and helicopter all carry the same pink-brown tint and the same soft sheen as the ground under them",
+      "why": "painted metal or plastic models would differ in hue and gloss from a sand base; here everything looks like one material in one colour",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t58c4480a546f",
+      "image": "plate",
+      "x": 0.78,
+      "y": 0.44,
+      "w": 0.22,
+      "h": 0.04,
+      "what": "the helicopter rotor blade is a single dead-straight hairline with no thickness, sag or highlight",
+      "why": "a real blade has width, droops under its own weight and catches light along one edge",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "ta082b45f187d",
+      "image": "plate",
+      "x": 0,
+      "y": 0.47,
+      "w": 1,
+      "h": 0.53,
+      "what": "green and white pebbles spread across the whole red ground at even density, each one a near-identical small cube",
+      "why": "real scatter material piles up, drifts along edges and comes in different sizes and shapes; this is a uniform random spread with no clustering",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t25ad0cd57412",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.52,
+      "w": 0.64,
+      "h": 0.22,
+      "what": "the vehicles sit in a tidy left-to-right row with even gaps, all facing the same way",
+      "why": "the layout is too orderly to be a real arrangement, and nothing is out of place",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t03643f11ebb8",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.56,
+      "w": 0.28,
+      "h": 0.18,
+      "what": "the two tanks sit exactly side by side, same heading, same depth, hulls built from plain boxes with knife-sharp corners and no bevel highlights",
+      "why": "real models show moulded detail, softened edges and slight misalignment when set down by hand; this is a clean box-built pair placed on a grid",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t069b41d699bd",
+      "image": "plate",
+      "x": 0.5,
+      "y": 0.61,
+      "w": 0.24,
+      "h": 0.09,
+      "what": "white curb blocks form two even, mirror-image arcs around the towed gun",
+      "why": "hand-placed blocks drift and gap; this spacing and symmetry is too regular",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t833d6d162810",
+      "image": "plate",
+      "x": 0,
+      "y": 0.66,
+      "w": 0.07,
+      "h": 0.13,
+      "what": "a cropped object at the left edge is a tilted flat slab with crisp straight edges",
+      "why": "it is a bare box with no detail and no visible support or contact under its raised end",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tcb00e831acdf",
+      "image": "plate",
+      "x": 0.87,
+      "y": 0.67,
+      "w": 0.11,
+      "h": 0.07,
+      "what": "a dark blurred diagonal streak sits on the ground with nothing directly above it that clearly casts it",
+      "why": "the shadow has come loose from the object that should be casting it, so it reads as a floating dark smear",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t66e2f4898246",
+      "image": "plate",
+      "x": 0,
+      "y": 0.75,
+      "w": 1,
+      "h": 0.25,
+      "what": "the foreground blurs smoothly and evenly into a narrow in-focus band, and the blurred area shows no noise or grain at all",
+      "why": "an optical blur this smooth, with not a trace of grain in the dark areas, is not what a real camera sensor records",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tfea1964e53fd",
+      "image": "plate",
+      "x": 0.7,
+      "y": 0.8,
+      "w": 0.3,
+      "h": 0.2,
+      "what": "the ground carries a repeated pattern of same-size round dimples",
+      "why": "it repeats like a stamp or tiled texture, not like real sculpted ground",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 29,
+  "biggest": {
+    "blind-AB-plate": "B: clear glassy spheres with crisp specular dots float unsupported across the air of the whole scene, sharp at every depth.",
+    "blind-BA-plate": "A: perfectly round white spheres hang in mid-air all over the scene, sharp and lit identically, with nothing to explain them."
+  }
+}

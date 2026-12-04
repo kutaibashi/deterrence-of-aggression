@@ -28,13 +28,16 @@ def front_line():
 
 def build(spec, ctx):
     td.enable(detail=True, textures=TEXTURED, terrain=TEXTURED)
+    td.T55_PLUS2['on'] = True   # r17 geometry: the T-55's second detail pass
+    # r16 materials (owner: no flat satin plastic): the painted-miniature finish (wash, edge wear, matte)
+    tw.PAINT['on'] = True
     td.T72_PLUS2['on'] = True   # r12 geometry: the T-72's second detail pass (owner: simple and blocky)
     # r06 materials: dust 0.85 -> 0.35 (the coat greyed every surface to one beige)
     tw.DUST.update(amount=0.35, cut=None)
     # r11 materials: the board alone takes a heavier neutral grey coat (the frozen years; the pink coat read
     # muddy), so the regime paint on the armour stands off the ground
-    tw.DUST['board'] = 0.3
-    tw.BOARD_PAINT.update(crisp=0.3, sat=1.2)
+    tw.DUST['board'] = 0.12   # r18: less dust veil (0.3 lifted the red-brown to salmon)
+    tw.BOARD_PAINT.update(crisp=0.3, sat=1.55, val=0.9)   # r18: richer, cleaner red-brown (B2's hue)
     ix, iy = tw.ll(36.633, 35.931)
     tw.seat('idlib', ix, iy, 120, margin=0.004)
     frame = ctx.material('Walnut')

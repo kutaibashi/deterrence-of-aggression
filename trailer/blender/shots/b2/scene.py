@@ -31,6 +31,9 @@ def build(spec, ctx):
     cut.location = (o.x, o.y, 0.0)
     cut.rotation_euler = (0, 0, math.atan2(-D.x, D.y))
     td.enable(detail=True, textures=TEXTURED, terrain=TEXTURED)
+    td.T55_PLUS2['on'] = True   # r06 geometry: the T-55's second detail pass
+    # r05 materials (owner: no flat satin plastic): the painted-miniature finish (wash, edge wear, matte)
+    tw.PAINT['on'] = True
     # the lens is 4 mm over the relief here: the farmland set's orchard rows read as a regular grid at full strength
     tw.TERRAIN_DETAIL.update(k=0.22, bump=0.12)
     tw.DUST.update(amount=0.85, cut=cut, soft=0.0012)

@@ -1,0 +1,268 @@
+{
+  "version": 2,
+  "round": "r04",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "a7dd75104c4a395632469dd2e1dce7056c8e7057cb7940c4be57898359ef8d61"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t2322a90fe937",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.36,
+      "what": "the dim room behind the table is a smooth, grain-free gradient with a vague dark rectangle in it",
+      "why": "a real exposure this dark would show sensor noise in the shadows; here the dark tones are perfectly clean",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t71a063f7b5fa",
+      "image": "plate",
+      "x": 0.02,
+      "y": 0,
+      "w": 0.86,
+      "h": 0.42,
+      "what": "dozens of round warm bokeh discs and sharp specks scattered evenly over the background",
+      "why": "they are all the same colour, near-identical in shape and spread evenly with no clumping; real dust in a light beam bunches up inside the beam and fades at its edges, it does not fill the frame evenly like this",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tee8075bdaeb8",
+      "image": "plate",
+      "x": 0.14,
+      "y": 0.14,
+      "w": 0.22,
+      "h": 0.2,
+      "what": "a dark rectangle in the blurred background (doorway or frame) is the only room detail",
+      "why": "the room behind is a dim, even, featureless tone with no lights, objects or depth, like a backdrop card",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tf1b0ca7f73fc",
+      "image": "plate",
+      "x": 0.4,
+      "y": 0.28,
+      "w": 0.22,
+      "h": 0.08,
+      "what": "more drones hang in the air at the back with nothing holding them up",
+      "why": "no rods or wires are visible; the models float freely over the table",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t69cb3dc2df5c",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.4,
+      "w": 0.11,
+      "h": 0.04,
+      "what": "the drone's rotors are crisp static bars and the drone hangs in the air with no visible mount",
+      "why": "a flying drone would show blurred rotor discs, and a model drone on a diorama would need a rod or wire; this one has neither",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "ta5ac7ba220aa",
+      "image": "plate",
+      "x": 0,
+      "y": 0.42,
+      "w": 0.96,
+      "h": 0.16,
+      "what": "the white coastline strip keeps the same width and the same clean white along its whole run",
+      "why": "a hand-made shoreline would vary in width and pick up shadow or grime; this one is an even ribbon",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t278806469c28",
+      "image": "plate",
+      "x": 0.45,
+      "y": 0.42,
+      "w": 0.55,
+      "h": 0.58,
+      "what": "the same perfectly even orange across the whole lower right",
+      "why": "no pigment variation, wear or fingerprints on a hand-built board",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t17867151c7a5",
+      "image": "plate",
+      "x": 0.43,
+      "y": 0.43,
+      "w": 0.06,
+      "h": 0.14,
+      "what": "a thin dark column hangs straight down from the drone to the ground, the same width all the way",
+      "why": "real smoke drifts, spreads and thins as it rises; this is a rigid, even vertical streak",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t555b31827dd7",
+      "image": "plate",
+      "x": 0.6,
+      "y": 0.47,
+      "w": 0.13,
+      "h": 0.08,
+      "what": "the red vehicle has knife-straight edges, flat even colour and almost no contact darkening where it meets the ground",
+      "why": "a painted model shows edge wear, highlights on its bevels and a dark occlusion line at its base",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t88fb1d80c861",
+      "image": "plate",
+      "x": 0,
+      "y": 0.5,
+      "w": 0.45,
+      "h": 0.5,
+      "what": "the grey ground in the foreground is a flat, even tone with no texture or variation",
+      "why": "a real model surface shows grain, flock or paint texture even when out of focus",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t586cac2aaf61",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.54,
+      "w": 0.12,
+      "h": 0.07,
+      "what": "the drone casts a crisp X-shaped shadow on the ground with almost no penumbra, though it hangs well above the surface",
+      "why": "a shadow cast from that height by any real light would soften; this one is sharp like a point-light shadow, and no matching shadow can be seen at that spot in A or B",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t043b8eaece53",
+      "image": "plate",
+      "x": 0.48,
+      "y": 0.55,
+      "w": 0.5,
+      "h": 0.17,
+      "what": "the same evenly spaced two-tone granules across the orange terrain",
+      "why": "uniform size and density with no piling against the models or the border strip",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "te7a2e629263d",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.58,
+      "w": 0.08,
+      "h": 0.42,
+      "what": "a soft dark vertical smear runs straight down the seam between the grey and orange ground from the coastline to the bottom edge",
+      "why": "nothing above casts it and it does not follow the terrain; it reads as a dark band painted along the material boundary rather than a shadow or a stain",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t354a57761d85",
+      "image": "plate",
+      "x": 0.44,
+      "y": 0.58,
+      "w": 0.04,
+      "h": 0.42,
+      "what": "the boundary between the grey and orange ground is a ruler-straight vertical line from the coast to the bottom edge",
+      "why": "two painted or flocked areas on a real diorama would meet along an uneven, hand-made edge; here two flat colours meet along one straight line",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "tie",
+  "preferredByAspect": {
+    "plate": "tie"
+  },
+  "discarded": [],
+  "tie": true,
+  "droppedOtherImage": 22,
+  "biggest": {
+    "blind-AB-plate": "B: the background is filled with evenly spread, same-coloured round bokeh discs and specks, which reads as a dust overlay rather than dust in a real light beam.",
+    "blind-BA-plate": "A and B: the grey and orange ground meet along a ruler-straight vertical line, with an unexplained dark smear running down it to the bottom of the frame."
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "version": 2,
+  "round": "r05",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "65e327276f59e8522136cdfed7a2dd0f93dc65da087a1a2cd8851768ec02492b"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t835cfae05ba6",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.36,
+      "what": "the dim background has smooth, noise-free gradients",
+      "why": "a real low-light exposure would show grain in these shadows",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t778d41456fb6",
+      "image": "plate",
+      "x": 0.03,
+      "y": 0,
+      "w": 0.82,
+      "h": 0.4,
+      "what": "airborne dust is a uniform scatter of same-size bright pinpoints and perfect round bokeh discs",
+      "why": "the motes have no size range or motion, and the pinpoints read as fireflies in the dark area",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t966d01ca2a16",
+      "image": "plate",
+      "x": 0.58,
+      "y": 0,
+      "w": 0.4,
+      "h": 0.23,
+      "what": "a large soft cloud mass fills the top right in clay; the colour image has no matching shape",
+      "why": "the clay and colour images disagree about what is in the scene",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t400bdb92b7ee",
+      "image": "plate",
+      "x": 0.4,
+      "y": 0.28,
+      "w": 0.22,
+      "h": 0.08,
+      "what": "two more background drones and a blurred mass in the upper right exist in clay but not in B",
+      "why": "the geometry under the colour image does not match what B shows, so B's background is laid over the scene",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t9feb9d92f133",
+      "image": "plate",
+      "x": 0,
+      "y": 0.32,
+      "w": 1,
+      "h": 0.06,
+      "what": "the far edge of the board has an evenly noisy, ragged silhouette",
+      "why": "the jaggedness keeps one frequency all along the edge, like generated displacement",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t7fabaab989c6",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.385,
+      "w": 0.11,
+      "h": 0.04,
+      "what": "the rotors are frozen as sharp static bars on a supposedly flying drone",
+      "why": "spinning props should blur into discs; frozen blades with crisp edges look like a cut-out",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t572785e157b2",
+      "image": "plate",
+      "x": 0,
+      "y": 0.41,
+      "w": 0.98,
+      "h": 0.17,
+      "what": "the white border strip has constant width and clean edges, with no ridge in the clay view",
+      "why": "the strip's raised look comes from paint alone, and a hand-laid line would vary",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t6bf973ba56aa",
+      "image": "plate",
+      "x": 0.43,
+      "y": 0.42,
+      "w": 0.065,
+      "h": 0.16,
+      "what": "a thin dark column rises from the white border and ends exactly at the drone's belly",
+      "why": "it reads as a support stick or a painted streak rather than smoke, which would drift and spread",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t4fc71d11aa04",
+      "image": "plate",
+      "x": 0.47,
+      "y": 0.52,
+      "w": 0.5,
+      "h": 0.2,
+      "what": "grit on the orange terrain is evenly spaced identical grey dots",
+      "why": "real grit varies in size and gathers along ridges and edges",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tada2bafc26aa",
+      "image": "plate",
+      "x": 0,
+      "y": 0.55,
+      "w": 1,
+      "h": 0.45,
+      "what": "the orange territory is perfectly even in colour, with regular wavy streaks",
+      "why": "no brush marks, pooling or tone shifts across a large painted surface",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tb1119bc76546",
+      "image": "plate",
+      "x": 0,
+      "y": 0.55,
+      "w": 0.42,
+      "h": 0.45,
+      "what": "the grey territory is one flat colour across a large area with no fibres, smudges, paint strokes or dust build-up",
+      "why": "a painted or felt-covered model board shows brush marks, fading and handling wear; this surface is uniform from edge to edge",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tbe180d11a127",
+      "image": "plate",
+      "x": 0.23,
+      "y": 0.55,
+      "w": 0.15,
+      "h": 0.18,
+      "what": "the foreground tank is made of boxy blocks with flat faces and no bevel highlights or weathering",
+      "why": "a real model tank shows moulding detail, edge wear and paint chipping; this reads as simple primitives",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t4246211e62aa",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.555,
+      "w": 0.12,
+      "h": 0.065,
+      "what": "the hovering drone casts no visible shadow on the board",
+      "why": "B-clay shows a clear four-lobed drone shadow here; the colour image has none, so the drone looks composited",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tf6ca09defe92",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.555,
+      "w": 0.12,
+      "h": 0.065,
+      "what": "the drone's sharp four-lobed shadow is present in clay but missing in B",
+      "why": "the lighting puts a shadow here, so its absence in the colour image is a compositing or material gap",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t938e3e53afaa",
+      "image": "plate",
+      "x": 0.4,
+      "y": 0.58,
+      "w": 0.1,
+      "h": 0.4,
+      "what": "a soft dark vertical band runs down the grey/orange seam into the foreground",
+      "why": "no object casts it, and the clay view shows plain, even surface here, so the band is painted into the surface",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "tie",
+  "preferredByAspect": {
+    "plate": "tie"
+  },
+  "discarded": [],
+  "tie": true,
+  "droppedOtherImage": 24,
+  "biggest": {
+    "blind-AB-plate": "A (and identically B): a thin dark column rises from the board and ends exactly at the hovering drone's belly, so the drone looks mounted on a stick, while the drone casts no visible shadow even though the clay view shows one.",
+    "blind-BA-plate": "A (and B identically): the hovering drone throws no shadow on the board even though the clay view puts a crisp X-shaped shadow right below it, so it looks pasted in rather than lit by the same light."
+  }
+}

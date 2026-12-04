@@ -105,7 +105,8 @@
     },
     "materials": {
       "set": "board paint d9s2, walnut frame",
-      "r02": "Gemini AI texture sets (seamless, roughness + height derived) box-projected on stone, mosaic, lead, armour, wood, concrete, asphalt, canvas, basalt; farmland/mountain micro-detail and bump on the relief; scale ~1:80 miniature"
+      "r02": "Gemini AI texture sets (seamless, roughness + height derived) box-projected on stone, mosaic, lead, armour, wood, concrete, asphalt, canvas, basalt; farmland/mountain micro-detail and bump on the relief; scale ~1:80 miniature",
+      "r08": "owner: painted-miniature finish on every model and building: dark wash in recesses (local AO 0.35 mm), dry-brushed convex edges (Bevel 0.06 mm), matte value/roughness variation, clear coat cut to 15 %"
     },
     "camera": {
       "lens": 32,
@@ -117,7 +118,8 @@
       "r01": "twdetail models (vehicles, landmarks, FPV drones, crowd poses, flags), terrain seated under landmarks, miniature rock/scrub scatter, roads as ribbons",
       "r03": "aqueduct band above the arches: coursed ashlar (5 courses, staggered joints), hood mouldings, corbels",
       "r04": "per-arch hood mouldings (read as V-struts) replaced by a profiled string course over the crowns and a three-tier stepped cornice under the channel",
-      "r07": "owner: a room behind the board; the operations room (diorama build_room.py bake, emission-only, dim warm) and a brass bead on the frame"
+      "r07": "owner: a room behind the board; the operations room (diorama build_room.py bake, emission-only, dim warm) and a brass bead on the frame",
+      "r09": "room wall read as a lit beige backdrop (confirmed blocking in r08): room glow 0.09 -> 0.03"
     },
     "look": {
       "view": "AgX",

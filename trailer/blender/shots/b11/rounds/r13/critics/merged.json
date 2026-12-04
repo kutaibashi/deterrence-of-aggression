@@ -1,0 +1,302 @@
+{
+  "version": 2,
+  "round": "r13",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "16422e4061912198d89b16b93095ab93add72f42a6156f9fbda44072b493889e"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t8b9a7fc3794b",
+      "image": "plate",
+      "x": 0.32,
+      "y": 0.08,
+      "w": 0.37,
+      "h": 0.3,
+      "what": "in clay the bursts are solid streak geometry hanging in mid-air with no support or shadow",
+      "why": "nothing physical holds these objects above the terrain",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "ta71d301bcc35",
+      "image": "plate",
+      "x": 0.32,
+      "y": 0.08,
+      "w": 0.37,
+      "h": 0.4,
+      "what": "the three willow-shaped bursts drop trails that all stop at about the same length, in symmetric umbrella shapes, floating above the model",
+      "why": "real trails fade out unevenly and drift; these neat, matched domes look generated",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t9a4330aa6b01",
+      "image": "plate",
+      "x": 0.535,
+      "y": 0.08,
+      "w": 0.15,
+      "h": 0.18,
+      "what": "the white burst's streaks clip to flat pure white with no colour or falloff inside them",
+      "why": "real firework trails taper and change colour along their length; these are evenly saturated white lines",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t7666f96cbcd1",
+      "image": "plate",
+      "x": 0,
+      "y": 0.15,
+      "w": 0.12,
+      "h": 0.07,
+      "what": "the terrain ends abruptly at top left, showing a bare beige slab",
+      "why": "the hills stop at a clean cut with no base or edge finish",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t4c0ae92a1010",
+      "image": "plate",
+      "x": 0.28,
+      "y": 0.25,
+      "w": 0.38,
+      "h": 0.22,
+      "what": "the bright bursts put no light on the hills right under them",
+      "why": "glowing sources this close would lighten and tint the terrain; it keeps only the warm side light",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "ta6ccd556330c",
+      "image": "plate",
+      "x": 0.68,
+      "y": 0.31,
+      "w": 0.09,
+      "h": 0.12,
+      "what": "a hill at back right ends in a smooth, sharp cone peak",
+      "why": "this geometric spike does not fit the eroded terrain around it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tbcd6e501cb84",
+      "image": "plate",
+      "x": 0,
+      "y": 0.38,
+      "w": 0.5,
+      "h": 0.22,
+      "what": "the pebbles are the same size and evenly spread across the whole terrain",
+      "why": "stones on a real model bunch up in hollows and vary in size; this spacing is uniform and ignores the slope",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t918b18c73517",
+      "image": "plate",
+      "x": 0.68,
+      "y": 0.42,
+      "w": 0.32,
+      "h": 0.23,
+      "what": "the green plain on the right is one even saturated colour, sprinkled with the same dark pebble dashes at a constant density",
+      "why": "real flock and scatter vary in colour and clump together; this is uniform from one end to the other",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t447dae4d8bb9",
+      "image": "plate",
+      "x": 0.4,
+      "y": 0.44,
+      "w": 0.13,
+      "h": 0.17,
+      "what": "the central facade and the dome are washed in bright white light, while the walls on either side stay dim",
+      "why": "no source in or near the frame explains a light aimed this tightly; it lights one part of the building and stops",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t63e4d2f0e5e7",
+      "image": "plate",
+      "x": 0.21,
+      "y": 0.48,
+      "w": 0.5,
+      "h": 0.14,
+      "what": "the roof ridges and parapets are perfectly straight lines with no bevels or chips, and each roof plane is one even tone",
+      "why": "a physical model shows soft edges and uneven paint; these edges look modelled",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t6ac877cd8cb8",
+      "image": "plate",
+      "x": 0,
+      "y": 0.53,
+      "w": 0.17,
+      "h": 0.28,
+      "what": "the left crowd is the same few figures at the same scale",
+      "why": "identical silhouettes standing side by side, with no variety in clothing or stance",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t754d0a2ae785",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.58,
+      "w": 0.46,
+      "h": 0.13,
+      "what": "the courtyard floor is close to pure white and perfectly flat, with no texture or change in tone",
+      "why": "highlights clip across a large surface that shows no material detail, dust or wear",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t42180f87b5a1",
+      "image": "plate",
+      "x": 0.8,
+      "y": 0.59,
+      "w": 0.18,
+      "h": 0.07,
+      "what": "the raised flags are stiff flat rectangles with identical printing and no folds",
+      "why": "fabric or paper flags curl and catch light unevenly; these are perfect flat planes",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t4b05b674bb63",
+      "image": "plate",
+      "x": 0.56,
+      "y": 0.6,
+      "w": 0.44,
+      "h": 0.4,
+      "what": "the crowd on the right repeats the same figure and the same flat flag many times",
+      "why": "copies of one model are lined up where hand-placed miniatures would differ",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t8f46dea2870b",
+      "image": "plate",
+      "x": 0.21,
+      "y": 0.7,
+      "w": 0.33,
+      "h": 0.12,
+      "what": "the compound's front base is a perfectly straight silhouette against the ground",
+      "why": "a long ruler-straight edge with no gaps, glue or ground lapping up against it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t17f04791c754",
+      "image": "plate",
+      "x": 0,
+      "y": 0.72,
+      "w": 0.6,
+      "h": 0.25,
+      "what": "the foreground is crossed by parallel bands of light and shadow with hard straight edges",
+      "why": "nothing visible casts these regularly spaced bands",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "tie",
+  "preferredByAspect": {
+    "plate": "tie"
+  },
+  "discarded": [],
+  "tie": true,
+  "droppedOtherImage": 25,
+  "biggest": {
+    "blind-AB-plate": "A: the fireworks are perfectly radial stick bursts of identical rays hanging in mid-air above a tabletop model, and they cast no light on the terrain beneath them.",
+    "blind-BA-plate": "B: the fireworks are rigid starbursts of straight, equal-length rods that are sharp over blurred hills and light nothing under them."
+  }
+}

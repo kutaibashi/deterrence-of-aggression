@@ -1,0 +1,268 @@
+{
+  "version": 2,
+  "round": "r09",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "d0de226f8e3656039b12d023b6d29d96391cebca332db8495419856050f5e728"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t2322a90fe937",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.33,
+      "what": "the background is an empty dark void with only vague rectangular slabs",
+      "why": "no recognisable room, table edge or objects; the subject seems to float in nowhere",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t2c95b21fbf60",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.32,
+      "what": "the dark background behind the light shafts is perfectly clean with no noise",
+      "why": "deep shadow areas in a real low-light photo show grain; here the tones are smooth and noiseless",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tc3002b250aa6",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.42,
+      "what": "several straight, evenly spaced diagonal light shafts cross the whole upper background",
+      "why": "the beams are ruler-straight with constant width and soft identical falloff, all parallel, and no window, gap or source is visible to cast them; haze shafts in a real room flicker, break up and converge on an opening",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t48dbfefdeaa9",
+      "image": "plate",
+      "x": 0.22,
+      "y": 0.3,
+      "w": 0.52,
+      "h": 0.07,
+      "what": "the stone courses on the aqueduct are one evenly lit ochre with a regular repeating block pattern",
+      "why": "the brick texture repeats at a constant scale and roughness, with no weathering, paint edges or variation from block to block",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tb63de32fb5c9",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.3,
+      "w": 0.45,
+      "h": 0.03,
+      "what": "small identical white studs evenly spaced along the top edge of the aqueduct",
+      "why": "they are the same size and brightness and spaced at mechanical intervals, like placed markers rather than part of a model",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tefb97b5a4f1b",
+      "image": "plate",
+      "x": 0.19,
+      "y": 0.31,
+      "w": 0.6,
+      "h": 0.26,
+      "what": "the three water wheels have perfectly regular spokes and rims with knife-thin, clean edges",
+      "why": "every spoke has the same thickness and spacing and there is no bevel highlight, glue blob or wobble, as you would see in laser-cut or hand-made parts",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t0daa59cc9c94",
+      "image": "plate",
+      "x": 0.37,
+      "y": 0.36,
+      "w": 0.18,
+      "h": 0.06,
+      "what": "the arch openings are filled with a flat yellow-green glow",
+      "why": "what lies behind the arches is one smooth uniform colour with no detail or shading, like an emissive card",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tf97ec0e5ed7e",
+      "image": "plate",
+      "x": 0.76,
+      "y": 0.43,
+      "w": 0.24,
+      "h": 0.17,
+      "what": "same evenly scattered gravel on a flat-coloured green ground on the right",
+      "why": "uniform speck density and size with no variation in the turf colour",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "te9c4d0d77c3b",
+      "image": "plate",
+      "x": 0,
+      "y": 0.44,
+      "w": 1,
+      "h": 0.18,
+      "what": "the green ground is one even fuzzy green with pebbles scattered evenly across it",
+      "why": "the debris is spread at a constant density with no clumping, paths or wear, like a random scatter",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "taa63c54aa191",
+      "image": "plate",
+      "x": 0.33,
+      "y": 0.45,
+      "w": 0.1,
+      "h": 0.07,
+      "what": "out-of-focus white spheres on the figures clip to flat white",
+      "why": "the highlights burn out to pure flat discs with no texture inside",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t23b630c7badc",
+      "image": "plate",
+      "x": 0.37,
+      "y": 0.5,
+      "w": 0.42,
+      "h": 0.07,
+      "what": "a row of identical green cones evenly spaced along the front of the plank",
+      "why": "same height, colour and spacing, copied in a line with no variation",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t2189f63849ba",
+      "image": "plate",
+      "x": 0.2,
+      "y": 0.53,
+      "w": 0.62,
+      "h": 0.08,
+      "what": "the plank and the block under the left wheel have sharp, unbevelled corners",
+      "why": "the edges catch no highlight at all, which is what perfect mathematical corners look like",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t13ef0c180c50",
+      "image": "plate",
+      "x": 0.2,
+      "y": 0.54,
+      "w": 0.63,
+      "h": 0.08,
+      "what": "same featureless, perfectly even plinth with a ruler-straight front edge",
+      "why": "uniform colour and no grain or wear over a large surface; sharp corner with no bevel catchlight",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t15d78225e3b9",
+      "image": "plate",
+      "x": 0,
+      "y": 0.6,
+      "w": 1,
+      "h": 0.4,
+      "what": "the foreground blur is a clean, noise-free smear with uniform round bokeh discs",
+      "why": "the defocus has no grain, the discs are all the same soft disc with no cat-eye or onion-ring texture, and the blur rolls off far too smoothly for the apparent close focus",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 24,
+  "biggest": {
+    "blind-AB-plate": "B: the ruler-straight, evenly spaced parallel light shafts across the top have no visible source and read as an added volumetric effect.",
+    "blind-BA-plate": "A: the crisp, evenly spaced, parallel light shafts across the black void behind the model have no source and sit on the background like an overlay."
+  }
+}

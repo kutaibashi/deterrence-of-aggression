@@ -1,0 +1,302 @@
+{
+  "version": 2,
+  "round": "r16",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "bed52067aa82a9e91542b716d10e1bb3b262fecfdbf3212b11a9da3d50f0878a"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t2322a90fe937",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.36,
+      "what": "the back wall is an even dim brown with regular vertical planks and a flat dark rectangle in the middle, with no sensor noise in the dark areas",
+      "why": "a real low-light room shows grain in the shadows and uneven falloff from a lamp; this is smooth and evenly dim from edge to edge",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t33c0e3caa4ee",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "what": "smooth gaussian focus falloff and noise-free dark areas",
+      "why": "a real lens and sensor would leave bokeh shape, fringing and grain in the dark wall",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t835cfae05ba6",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.34,
+      "what": "the room behind the table is a pure black void in clay",
+      "why": "the wall and window in the colour image have no geometry; the backdrop is a flat picture",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t2415246bf82f",
+      "image": "plate",
+      "x": 0.08,
+      "y": 0.18,
+      "w": 0.8,
+      "h": 0.32,
+      "what": "dozens of identical, perfectly round bright dots hang in the air over the far half of the table",
+      "why": "real dust only shows where a beam of light catches it, and then as uneven specks; these are evenly bright, the same size and spread evenly through dark air with no beam",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t240afd7466ac",
+      "image": "plate",
+      "x": 0,
+      "y": 0.3,
+      "w": 1,
+      "h": 0.12,
+      "what": "the horizon is soft, blobby grey lumps and smoke-like masses with no hard edges",
+      "why": "they read as smooth generated bumps and volumes rather than modelled hills or real smoke",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t572785e157b2",
+      "image": "plate",
+      "x": 0,
+      "y": 0.4,
+      "w": 1,
+      "h": 0.14,
+      "what": "the white shoreline band keeps an even width and soft edge across the whole table",
+      "why": "a painted boundary wobbles and has stray material; this one is mechanically even",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t58c4480a546f",
+      "image": "plate",
+      "x": 0.78,
+      "y": 0.46,
+      "w": 0.22,
+      "h": 0.04,
+      "what": "the rotor blade is a perfectly straight, even-width hairline",
+      "why": "model rotors droop and taper; this is ruler-straight",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t835d042d7d8b",
+      "image": "plate",
+      "x": 0,
+      "y": 0.47,
+      "w": 1,
+      "h": 0.53,
+      "what": "the sand is one flat salmon colour across the whole board, with only faint repeated swirl lines and evenly spaced round dimples (lower right)",
+      "why": "a large real surface varies in tone and wear; here the colour is perfectly even and the marks repeat",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "ta082b45f187d",
+      "image": "plate",
+      "x": 0,
+      "y": 0.47,
+      "w": 1,
+      "h": 0.53,
+      "what": "pebbles are scattered at an even density over all the sand, with no clumps or bare patches",
+      "why": "hand-sprinkled scatter bunches and drifts; this is evenly random",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t3cfd52d4fe6c",
+      "image": "plate",
+      "x": 0.72,
+      "y": 0.54,
+      "w": 0.18,
+      "h": 0.12,
+      "what": "the low tracked vehicle is a set of flat slabs with perfectly straight, crisp silhouettes and the same even brown on every face",
+      "why": "no edge wear, no paint variation, no softening at the corners; the faces are uniform in colour and roughness",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t03643f11ebb8",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.56,
+      "w": 0.28,
+      "h": 0.21,
+      "what": "the two central tanks are stacked rectangular blocks with knife-sharp edges, tracks are plain boxes with no road wheels",
+      "why": "scale models have moulded detail and softened edges; these silhouettes are perfectly straight with no bevel highlight",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t555070f2a2f6",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.56,
+      "w": 0.65,
+      "h": 0.21,
+      "what": "all vehicles share one flat matte brown finish with no wear, weathering or paint variation",
+      "why": "one even roughness over every hull reads as a single assigned material, not paint on plastic",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t874d8cc9c5af",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.57,
+      "w": 0.27,
+      "h": 0.17,
+      "what": "tanks in clay are hard-cornered boxes with no bevels",
+      "why": "ideal 90 degree edges with no rounding do not occur on physical models",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t32fa7d23878b",
+      "image": "plate",
+      "x": 0.52,
+      "y": 0.59,
+      "w": 0.23,
+      "h": 0.13,
+      "what": "the sandbag ring around the gun is identical small white blocks laid in a clean arc",
+      "why": "handmade sandbags vary in size and spacing; these are one block repeated along a curve",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t28385547548f",
+      "image": "plate",
+      "x": 0.91,
+      "y": 0.67,
+      "w": 0.09,
+      "h": 0.09,
+      "what": "a blurred dark blade shape floats above the sand at the right edge with no visible support",
+      "why": "nothing in frame casts or holds it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t5d19bf205260",
+      "image": "plate",
+      "x": 0.75,
+      "y": 0.84,
+      "w": 0.25,
+      "h": 0.13,
+      "what": "rows of evenly spaced, identical round dimples in the sand",
+      "why": "a repeating identical depression pattern reads as a tiled texture",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "tie",
+  "preferredByAspect": {
+    "plate": "tie"
+  },
+  "discarded": [],
+  "tie": true,
+  "droppedOtherImage": 27,
+  "biggest": {
+    "blind-AB-plate": "A (and identically B): the evenly bright, perfectly round specks floating through the dark air above the table, with no light beam to show them, give the image away at first glance.",
+    "blind-BA-plate": "A (and identically B): the tanks are bare boxes and cylinders with knife-sharp unbevelled edges and no detail or wear, sitting among evenly sprinkled identical pebbles under evenly spread glowing specks in the air."
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "version": 2,
+  "round": "r11",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "9daebc1ceb36c0d5ca2f82e5f69f612d75b223fab4aa03fe9d050682bb7d6f40"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [
+    {
+      "id": "t6aad07ec620a",
+      "image": "plate",
+      "x": 0.43,
+      "y": 0.2,
+      "w": 0.11,
+      "h": 0.07,
+      "what": "the clock faces are flat near-white glowing discs with no glass reflection",
+      "why": "uniform emitters rather than backlit glass",
+      "severity": "minor",
+      "confirmed": true,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [
+        "plate.fireflies"
+      ],
+      "bothOrders": true
+    },
+    {
+      "id": "t56d322737683",
+      "image": "plate",
+      "x": 0.37,
+      "y": 0.52,
+      "w": 0.13,
+      "h": 0.11,
+      "what": "the big centre flag is a thick rigid slab floating over the crowd with no visible pole and no folds",
+      "why": "cloth sags and needs support; this is a hovering board",
+      "severity": "blocking",
+      "confirmed": true,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [
+        "plate.fireflies"
+      ],
+      "bothOrders": true
+    }
+  ],
+  "unconfirmed": [
+    {
+      "id": "t86e43decfc28",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.48,
+      "what": "the wall and framed maps are evenly dim and catch no shadow or light spill from the scene",
+      "why": "reads as a flat backdrop, not a lit room",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t86e43decfc28-2",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.5,
+      "what": "black void above a dead-straight ground edge; the room seen in B is absent",
+      "why": "the background is not geometry lit along with the crowd",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t0abc1906516c",
+      "image": "plate",
+      "x": 0.44,
+      "y": 0.28,
+      "w": 0.1,
+      "h": 0.33,
+      "what": "the tower has dead-straight silhouettes, the same panel repeated on every tier and an even unworn stone texture",
+      "why": "no bevel highlights, seams or wear",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t8414a662a624",
+      "image": "plate",
+      "x": 0.1,
+      "y": 0.465,
+      "w": 0.65,
+      "h": 0.04,
+      "what": "background building windows clip to pure white rectangles on plain boxes",
+      "why": "blown, edge-perfect light on detail-free blocks",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t3c5fc44d7651",
+      "image": "plate",
+      "x": 0,
+      "y": 0.49,
+      "w": 1,
+      "h": 0.12,
+      "what": "the back flags stand in an evenly spaced, level row, all flat with identical stripes",
+      "why": "too orderly for flags held by a crowd",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "td85e187aad32",
+      "image": "plate",
+      "x": 0.05,
+      "y": 0.51,
+      "w": 0.12,
+      "h": 0.07,
+      "what": "the left flag is a flat, perfectly rectangular block with no visible support",
+      "why": "same rigid floating flag construction",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t74fb3bbbd6d7",
+      "image": "plate",
+      "x": 0.25,
+      "y": 0.55,
+      "w": 0.2,
+      "h": 0.08,
+      "what": "back-row figures repeat the same raised-arm pose exactly",
+      "why": "duplicated poses",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.58,
+      "w": 1,
+      "h": 0.42,
+      "what": "the crowd is one featureless mannequin figure repeated, with the same body, blank head and height throughout",
+      "why": "real figures vary; these are copies",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t07deeb667265",
+      "image": "plate",
+      "x": 0.58,
+      "y": 0.615,
+      "w": 0.035,
+      "h": 0.03,
+      "what": "a small perfectly smooth green dome lies on the ground near the tower base",
+      "why": "a stray primitive-looking object with no detail, unrelated to the figures around it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t07deeb667265-2",
+      "image": "plate",
+      "x": 0.58,
+      "y": 0.615,
+      "w": 0.035,
+      "h": 0.03,
+      "what": "the dome near the tower base is a perfect smooth hemisphere",
+      "why": "a bare primitive shape",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tca5a94310138",
+      "image": "plate",
+      "x": 0,
+      "y": 0.62,
+      "w": 0.3,
+      "h": 0.36,
+      "what": "the foreground figures are blurred into smeared, doubled outlines, but the blur is the same on every figure in the band whatever its distance",
+      "why": "optical defocus grows steadily with distance from the focal plane; here the blur jumps in an even band, like a gradient applied over the image",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "taa96423f0e71",
+      "image": "plate",
+      "x": 0,
+      "y": 0.72,
+      "w": 1,
+      "h": 0.28,
+      "what": "the green ground is one even, featureless colour with no texture, dust, seams or paint variation right up to the frame edge",
+      "why": "a real diorama base shows flocking, brush marks or dirt; this surface is perfectly uniform",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t7e38a8ab9a75",
+      "image": "plate",
+      "x": 0,
+      "y": 0.75,
+      "w": 1,
+      "h": 0.25,
+      "what": "every figure casts the same sharp-edged shadow toward the lower left at the same angle and length, from a single light",
+      "why": "a single uniform key light with identical crisp shadows and little fill or bounce reads as a staged point light, not room light",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "tie",
+  "preferredByAspect": {
+    "plate": "tie"
+  },
+  "discarded": [],
+  "tie": true,
+  "droppedOtherImage": 23,
+  "biggest": {
+    "blind-AB-plate": "A: the crowd is one blank-headed mannequin copied over and over, holding rigid slab flags that hover with no folds and in places no pole.",
+    "blind-BA-plate": "A (and equally B): the flags are identical rigid slabs with no fold or droop, copied across the crowd, and the nearest ones float in front of the tower with nothing holding them."
+  }
+}

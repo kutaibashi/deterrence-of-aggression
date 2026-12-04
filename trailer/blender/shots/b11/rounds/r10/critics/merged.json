@@ -1,0 +1,305 @@
+{
+  "version": 2,
+  "round": "r10",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "5bfb4effb52a705e5faa99e77957bbc74f4e78ce971747b7fdd5544ea6ad9177"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [
+    {
+      "id": "t4e996aa8b288",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.49,
+      "w": 0.1,
+      "h": 0.07,
+      "what": "the dome windows are clipped pure-white rectangles with no interior or glow falloff",
+      "why": "they read as emission patches rather than lit openings",
+      "severity": "minor",
+      "confirmed": true,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [
+        "plate.fireflies"
+      ],
+      "bothOrders": true
+    }
+  ],
+  "unconfirmed": [
+    {
+      "id": "t14ea2ea6e1a0",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.22,
+      "what": "an indoor wall with a framed board sits behind the fireworks and hills",
+      "why": "fireworks in front of a room wall make no physical sense; the scales contradict each other",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tdf804201d684",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.22,
+      "what": "black void behind the terrain; the wall seen in B does not exist as geometry",
+      "why": "the room behind the model is a flat backing, not part of the scene",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t094bdb0e25b2",
+      "image": "plate",
+      "x": 0.25,
+      "y": 0.08,
+      "w": 0.5,
+      "h": 0.42,
+      "what": "the coloured bursts light nothing below them; the hills keep only the warm key light",
+      "why": "emissive sources this bright should tint nearby terrain",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t2193c5e28fc7",
+      "image": "plate",
+      "x": 0.31,
+      "y": 0.08,
+      "w": 0.385,
+      "h": 0.285,
+      "what": "the firework bursts are flat radial strokes of even thickness with no glow, smoke or falling trails",
+      "why": "real bursts bloom and leave smoke and curved trails; these are 2D stamps over the scene",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tc5cbd0216850",
+      "image": "plate",
+      "x": 0,
+      "y": 0.15,
+      "w": 1,
+      "h": 0.85,
+      "what": "the bright fireworks throw no light at all: the terrain, mosque roofs and the back wall show no coloured spill or glow under the bursts",
+      "why": "sources this bright, this close to the model, would tint and light the surfaces below them; the whole scene is lit only by the warm raking key from the right",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t1d3c431c259f",
+      "image": "plate",
+      "x": 0.44,
+      "y": 0.22,
+      "w": 0.13,
+      "h": 0.13,
+      "what": "the pink burst appears only as a faint translucent ghost over the hills",
+      "why": "the fireworks have no physical presence; they act as overlays",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tf7f7d69b5505",
+      "image": "plate",
+      "x": 0.08,
+      "y": 0.28,
+      "w": 0.45,
+      "h": 0.25,
+      "what": "the mountain slopes are covered in tiny round pebbles of the same size, spread evenly across every slope",
+      "why": "a uniform scatter of identical spheres, with no gathering in hollows or at the foot of slopes",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tbc781ec8f01a",
+      "image": "plate",
+      "x": 0.66,
+      "y": 0.4,
+      "w": 0.34,
+      "h": 0.27,
+      "what": "an even fuzzy fibre texture with uniformly scattered dark specks across the plain",
+      "why": "uniform procedural scatter with no clumping or bare patches",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tac2a3372dee2",
+      "image": "plate",
+      "x": 0,
+      "y": 0.5,
+      "w": 0.17,
+      "h": 0.33,
+      "what": "flags on the left are rigid flat planes with clean colour bands and no folds",
+      "why": "cloth would droop and crease",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t9360d860585e",
+      "image": "plate",
+      "x": 0.21,
+      "y": 0.57,
+      "w": 0.6,
+      "h": 0.25,
+      "what": "the mosque's walls and base are perfectly straight with knife-sharp corners and no wear where they meet the ground",
+      "why": "a physical model shows soft edges, glue lines or small gaps at the base",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t81cc720d5e3c",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.57,
+      "w": 0.47,
+      "h": 0.16,
+      "what": "the courtyard is a single flat grey value with no seams, dirt or variation",
+      "why": "a large surface under low raking light shows variation; this does not",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t4b05b674bb63",
+      "image": "plate",
+      "x": 0.57,
+      "y": 0.59,
+      "w": 0.43,
+      "h": 0.41,
+      "what": "repeated identical crowd figures with the same pose and identical rigid flag cards",
+      "why": "instanced copies with no variation in pose, size or paint",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t230c1d876f82",
+      "image": "plate",
+      "x": 0.6,
+      "y": 0.6,
+      "w": 0.4,
+      "h": 0.4,
+      "what": "identical blob figures and zero-thickness flag planes",
+      "why": "repeated low-detail instances",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "te3d34c6abc2e",
+      "image": "plate",
+      "x": 0.21,
+      "y": 0.68,
+      "w": 0.33,
+      "h": 0.13,
+      "what": "the front wall and its base are knife-straight lines with razor-sharp corners and no chipped or softened edges",
+      "why": "a built model's edges catch small bevel highlights and show glue or paint imperfections; these are mathematically clean",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t3577262f42d9",
+      "image": "plate",
+      "x": 0,
+      "y": 0.78,
+      "w": 1,
+      "h": 0.22,
+      "what": "smooth, symmetric blur bands top and bottom around a sharp middle strip, with noise-free shadows",
+      "why": "the focus falloff is too clean and even to come from a real lens",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "tie",
+  "preferredByAspect": {
+    "plate": "tie"
+  },
+  "discarded": [],
+  "tie": true,
+  "droppedOtherImage": 25,
+  "biggest": {
+    "blind-AB-plate": "A and B alike: the fireworks are flat, evenly stroked radial starbursts with no glow, smoke or trails, they light nothing, and they hang in front of an indoor wall.",
+    "blind-BA-plate": "A and B alike: the three bright fireworks are perfect radial starbursts that throw no coloured light onto the model below them, and they stay sharp while everything around them at the same depth is blurred."
+  }
+}
