@@ -14,7 +14,6 @@
         "places": [
           { "nameAr": "قبتان الجبل", "lat": 36.263, "lon": 36.949, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought", "sources": ["stv-live-1127"] },
           { "nameAr": "الشيخ عقيل", "lat": 36.311, "lon": 36.9405, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought" },
-          { "nameAr": "القاسمية", "lat": 36.234, "lon": 36.959, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1127"] },
           { "nameAr": "عنجارة", "lat": 36.218, "lon": 36.947, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1127"] }
         ],
         "arrows": [{ "from": [36.88, 36.22], "to": [36.945, 36.22] }],
@@ -23,8 +22,10 @@
         "places": [
           { "nameAr": "الفوج 46", "lat": 36.125, "lon": 36.889, "actor": "liberated", "kind": "base", "radiusKm": 3, "how": "fought" },
           { "nameAr": "أورم الكبرى", "lat": 36.1478, "lon": 36.944, "actor": "liberated", "kind": "town" },
-          { "nameAr": "عويجل", "lat": 36.178, "lon": 36.9547, "actor": "liberated", "kind": "town" },
-          { "nameAr": "الهوتة", "lat": 36.2038, "lon": 36.957, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1127"] }
+          { "nameAr": "أورم الصغرى", "lat": 36.1315, "lon": 36.901, "actor": "liberated", "kind": "town" },
+          { "nameAr": "معمل الزعتري", "lat": 36.144, "lon": 36.931, "actor": "liberated", "kind": "base", "radiusKm": 1, "approx": true },
+          { "nameAr": "الهوتة", "lat": 36.2038, "lon": 36.957, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1127"] },
+          { "nameAr": "القاسمية", "lat": 36.234, "lon": 36.959, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1127"] }
         ],
         "arrows": [{ "from": [36.84, 36.15], "to": [36.885, 36.128] }],
         "events": [
@@ -51,9 +52,17 @@
     "quote": { "textAr": "باتت خريطة السيطرة تتغير ساعة بعد ساعة.", "source": "series-d2" },
     "stats": [{ "labelAr": "كم² دخلت السيطرة", "value": 348 }],
     "steps": [
+      { "id": "d2s8", "time": "06:00", "labelAr": "ضربة دقيقة على غرفة عمليات النظام السابق في حلب",
+        "places": [{ "nameAr": "حلب", "lat": 36.202, "lon": 37.134, "actor": "regime", "kind": "city", "capture": false }],
+        "arrows": [{ "from": [36.96, 36.2], "to": [37.13, 36.202], "kind": "strike" }],
+        "events": [
+          { "kind": "drone", "by": "liberated", "lat": 36.202, "lon": 37.134, "nameAr": "غرفة العمليات في حلب", "sources": ["series-d2"] }
+        ],
+        "sources": ["series-d2"] },
       { "id": "d2s1", "time": "07:00", "labelAr": "تحرير أرناز وكفر بسين",
         "places": [
           { "nameAr": "أرناز", "lat": 36.1, "lon": 36.897, "actor": "liberated", "kind": "town" },
+          { "nameAr": "حوّر", "lat": 36.229, "lon": 36.975, "actor": "liberated", "kind": "town" },
           { "nameAr": "كفر بسين", "lat": 36.271, "lon": 37.001, "actor": "liberated", "kind": "town" }
         ],
         "arrows": [], "sources": ["series-d2", "wp-nw"] },
@@ -66,7 +75,8 @@
         "sources": ["series-d2", "wp-nw"] },
       { "id": "d2s3", "time": "10:38", "labelAr": "التقدم إلى بسرطون والشيخ علي",
         "places": [
-          { "nameAr": "بسرطون", "lat": 36.2026, "lon": 36.9109, "actor": "liberated", "kind": "town" },
+          { "nameAr": "بسرطون", "lat": 36.2026, "lon": 36.9109, "actor": "regime", "kind": "town", "capture": false },
+          { "nameAr": "عويجل", "lat": 36.178, "lon": 36.9547, "actor": "liberated", "kind": "town" },
           { "nameAr": "الشيخ علي", "lat": 36.0975, "lon": 36.915, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1128"] }
         ],
         "arrows": [], "sources": ["series-d2"] },
@@ -74,8 +84,15 @@
         "places": [{ "nameAr": "كفر ناها", "lat": 36.1657, "lon": 36.977, "actor": "liberated", "kind": "town", "how": "fought" }],
         "arrows": [{ "from": [36.95, 36.17], "to": [36.975, 36.166] }],
         "sources": ["series-d2"] },
+      { "id": "d2s9", "time": "13:32", "labelAr": "اقتحام كفر جوم",
+        "places": [{ "nameAr": "كفر جوم", "lat": 36.111, "lon": 36.957, "actor": "regime", "kind": "town", "capture": false }],
+        "arrows": [{ "from": [36.925, 36.12], "to": [36.952, 36.112] }],
+        "sources": ["series-d2"] },
       { "id": "d2s5", "time": "15:00", "labelAr": "تحرير الزربة وقطع الطريق M5",
-        "places": [{ "nameAr": "الزربة", "lat": 36.0685, "lon": 36.9795, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought", "sources": ["stv-live-1128"] }],
+        "places": [
+          { "nameAr": "الزربة", "lat": 36.0685, "lon": 36.9795, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought", "sources": ["stv-live-1128"] },
+          { "nameAr": "كفر جوم", "lat": 36.111, "lon": 36.957, "actor": "liberated", "kind": "town", "how": "fought" }
+        ],
         "arrows": [{ "from": [36.93, 36.09], "to": [36.975, 36.07] }],
         "events": [
           { "kind": "airstrike", "by": "russia", "lat": 36.133, "lon": 36.817, "nameAr": "الأتارب", "sources": ["wp-offensives", "wp-nw"] }
@@ -107,7 +124,9 @@
           { "nameAr": "بابيص", "lat": 36.247, "lon": 37.011, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1128"] },
           { "nameAr": "بشقاتين", "lat": 36.203, "lon": 36.9945, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1128"] },
           { "nameAr": "بشنطرة", "lat": 36.22, "lon": 37.001, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1128"] },
-          { "nameAr": "الأربيخ", "lat": 36.004, "lon": 36.849, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1128"] }
+          { "nameAr": "الأربيخ", "lat": 36.004, "lon": 36.849, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1128"] },
+          { "nameAr": "بسرطون", "lat": 36.2026, "lon": 36.9109, "actor": "liberated", "kind": "town" },
+          { "nameAr": "برقوم", "lat": 36.0359, "lon": 36.9471, "actor": "liberated", "kind": "town" }
         ],
         "arrows": [], "sources": ["series-d3", "wp-aleppo"] },
       { "id": "d3s2", "time": "11:00", "labelAr": "خان طومان وبلدات ريف حلب الجنوبي",
@@ -116,7 +135,8 @@
           { "nameAr": "جب كاس", "lat": 35.9825, "lon": 36.8726, "actor": "liberated", "kind": "town" },
           { "nameAr": "الطلحية", "lat": 35.967, "lon": 36.836, "actor": "liberated", "kind": "town" },
           { "nameAr": "البوابية", "lat": 36.0135, "lon": 36.891, "actor": "liberated", "kind": "town" },
-          { "nameAr": "زيتان", "lat": 36.058, "lon": 37.012, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1129"] }
+          { "nameAr": "زيتان", "lat": 36.058, "lon": 37.012, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1129"] },
+          { "nameAr": "تل كراتين", "lat": 35.938, "lon": 36.846, "actor": "liberated", "kind": "town" }
         ],
         "flips": [
           { "lat": 36.1422, "lon": 37.0125, "radiusKm": 2, "actor": "liberated" },
@@ -129,8 +149,7 @@
       { "id": "d3s3", "time": "14:00", "labelAr": "السيطرة الكاملة على بلدة الحاضر",
         "places": [
           { "nameAr": "الحاضر", "lat": 35.995, "lon": 37.03, "actor": "liberated", "kind": "town", "radiusKm": 3, "approx": true },
-          { "nameAr": "السابقية", "lat": 36.063, "lon": 37.1, "actor": "liberated", "kind": "town" },
-          { "nameAr": "حوير العيس", "lat": 35.9193, "lon": 36.978, "actor": "liberated", "kind": "town", "radiusKm": 3 }
+          { "nameAr": "سد شغيدلة", "lat": 36.0174, "lon": 37.0743, "actor": "liberated", "kind": "area", "radiusKm": 1.5 }
         ],
         "arrows": [{ "from": [37.0, 36.04], "to": [37.025, 36.0] }],
         "sources": ["series-d3"] },
@@ -144,12 +163,20 @@
           { "nameAr": "الترنبة", "lat": 35.866, "lon": 36.77, "actor": "liberated", "kind": "town", "approx": true }
         ],
         "arrows": [], "sources": ["series-d3"] },
+      { "id": "d3s8", "time": "19:00", "labelAr": "رسم صهريج ورسم العيس وتل مرديخ",
+        "places": [
+          { "nameAr": "رسم صهريج", "lat": 35.971, "lon": 36.946, "actor": "liberated", "kind": "town" },
+          { "nameAr": "رسم العيس", "lat": 35.9649, "lon": 36.9197, "actor": "liberated", "kind": "town" },
+          { "nameAr": "حوير العيس", "lat": 35.9193, "lon": 36.978, "actor": "liberated", "kind": "town", "radiusKm": 3 },
+          { "nameAr": "تل مرديخ", "lat": 35.811, "lon": 36.7906, "actor": "liberated", "kind": "town" }
+        ],
+        "arrows": [{ "from": [36.88, 35.97], "to": [36.915, 35.965] }], "sources": ["series-d3"] },
       { "id": "d3s6", "time": "20:00", "labelAr": "تحرير مدينة سراقب",
         "places": [{ "nameAr": "سراقب", "lat": 35.864, "lon": 36.809, "actor": "liberated", "kind": "city", "radiusKm": 4, "how": "fought" }],
         "arrows": [{ "from": [36.76, 35.83], "to": [36.8, 35.86] }],
         "sources": ["series-d3", "wp-aleppo"] },
       { "id": "d3s7", "time": "23:59", "labelAr": "إعلان تحرير مدينة حلب",
-        "places": [{ "nameAr": "حلب", "lat": 36.202, "lon": 37.134, "actor": "liberated", "kind": "city", "radiusKm": 10, "from": "regime", "how": "fought", "retreatTo": [37.372, 36.076], "abandoned": true, "sources": ["wp-nw", "aj-ar-howwon-1203"] }],
+        "places": [{ "nameAr": "حلب", "lat": 36.202, "lon": 37.134, "actor": "regime", "kind": "city", "capture": false }],
         "arrows": [],
         "sources": ["series-d3", "wp-aleppo", "aj-1130"] }
     ]
@@ -162,7 +189,10 @@
     "stats": [{ "labelAr": "كم² دخلت السيطرة", "value": 3985 }],
     "steps": [
       { "id": "d4s1", "time": "10:00", "labelAr": "تحرير مطار النيرب العسكري",
-        "places": [{ "nameAr": "مطار النيرب", "lat": 36.185, "lon": 37.235, "actor": "liberated", "kind": "airport", "radiusKm": 3, "approx": true, "how": "withdrawal", "abandoned": true, "sources": ["aj-ar-story-1208"] }],
+        "places": [
+          { "nameAr": "حلب", "lat": 36.202, "lon": 37.134, "actor": "liberated", "kind": "city", "radiusKm": 10, "from": "regime", "how": "fought", "retreatTo": [37.372, 36.076], "abandoned": true, "sources": ["wp-nw", "aj-ar-howwon-1203"] },
+          { "nameAr": "مطار النيرب", "lat": 36.185, "lon": 37.235, "actor": "liberated", "kind": "airport", "radiusKm": 3, "approx": true, "how": "withdrawal", "abandoned": true, "sources": ["aj-ar-story-1208"] }
+        ],
         "arrows": [{ "from": [37.16, 36.2], "to": [37.225, 36.188] }],
         "events": [
           { "kind": "airstrike", "by": "russia", "lat": 36.202, "lon": 37.134, "nameAr": "دوار الباسل في حلب", "sources": ["wp-ar-offensive", "wp-aleppo"] }
@@ -176,7 +206,7 @@
           { "nameAr": "عندان", "lat": 36.294, "lon": 37.048, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["aj-ar-1130"] },
           { "nameAr": "حريتان", "lat": 36.285, "lon": 37.086, "actor": "liberated", "kind": "town" }
         ],
-        "arrows": [{ "from": [36.86, 35.8], "to": [37.0, 35.74] }],
+        "arrows": [{ "from": [36.84, 35.85], "to": [36.95, 35.79] }],
         "events": [
           { "kind": "airstrike", "by": "russia", "lat": 35.931, "lon": 36.634, "nameAr": "مدينة إدلب", "sources": ["wp-offensives", "wp-ar-offensive"] }
         ],
@@ -203,11 +233,13 @@
         "places": [
           { "nameAr": "كفرزيتا", "lat": 35.375, "lon": 36.6, "actor": "liberated", "kind": "town", "radiusKm": 4 },
           { "nameAr": "مورك", "lat": 35.373, "lon": 36.689, "actor": "liberated", "kind": "town", "radiusKm": 3 },
-          { "nameAr": "اللطامنة", "lat": 35.322, "lon": 36.623, "actor": "liberated", "kind": "town", "radiusKm": 3 }
+          { "nameAr": "كفر نبودة", "lat": 35.432, "lon": 36.492, "actor": "liberated", "kind": "town" },
+          { "nameAr": "تل هواش", "lat": 35.442, "lon": 36.462, "actor": "liberated", "kind": "town" },
+          { "nameAr": "جنابرة", "lat": 35.413, "lon": 36.445, "actor": "liberated", "kind": "town" }
         ],
         "arrows": [{ "from": [36.65, 35.43], "to": [36.66, 35.36] }],
         "sources": ["series-d4", "wp-ar-offensive"] },
-      { "id": "d4s7", "time": "17:01", "labelAr": "إعلان السيطرة على مطار حلب الدولي",
+      { "id": "d4s7", "time": "16:58", "labelAr": "إعلان السيطرة على مطار حلب الدولي",
         "places": [
           { "nameAr": "مطار حلب الدولي", "lat": 36.174, "lon": 37.229, "actor": "liberated", "kind": "airport", "radiusKm": 3, "how": "entered" },
           { "nameAr": "تادف", "lat": 36.346, "lon": 37.531, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought", "sources": ["stv-live-1130", "wp-dawn"] },
@@ -259,7 +291,6 @@
         "sources": ["series-d5"] },
       { "id": "d5s4", "time": "17:00", "labelAr": "قرى جديدة في ريف حماة الشمالي",
         "places": [{ "nameAr": "طيبة الاسم", "lat": 35.318, "lon": 36.863, "actor": "liberated", "kind": "town" }],
-        "flips": [{ "lat": 35.38, "lon": 36.923, "radiusKm": 2, "actor": "liberated" }],
         "arrows": [], "sources": ["series-d5"] },
       { "id": "d5s5", "time": "18:34", "labelAr": "الجيش الوطني يسيطر على تل رفعت ومطار منغ بعد انسحاب قسد منهما",
         "places": [{ "nameAr": "تل رفعت", "lat": 36.473, "lon": 37.097, "actor": "liberated", "kind": "town", "radiusKm": 10, "approx": true, "how": "fought", "quiet": true, "sources": ["aa-minnigh", "stv-live-1202"] },
@@ -270,16 +301,17 @@
   {
     "day": 6, "date": "2024-12-02", "weekdayAr": "الاثنين",
     "headlineAr": "حلب تبدأ إدارة شؤونها",
-    "narrativeAr": "تقدّمت القوات ببطء في ريف حماة تحت قصف روسي كثيف وهجوم معاكس لقوات النظام السابق. وفي حلب بدأت ترتيبات تأمين المرافق والخدمات، ووجّهت حكومة الإنقاذ رسالة إلى أكراد سوريا.",
+    "narrativeAr": "واصلت القوات تقدّمها في ريف حماة تحت قصف روسي كثيف، فسيطرت عصراً على الكركات وحرشها في سهل الغاب، وعلى بلدة الحماميات وتلّتها شمال حماة. وفي حلب بدأت ترتيبات تأمين المرافق والخدمات، ووجّهت حكومة الإنقاذ رسالة إلى أكراد سوريا.",
     "quote": { "textAr": "مرحلة تجاوزت فيها التحولات حدود الميدان لتمتد إلى أبعاد مدنية وسياسية.", "source": "series-d6" },
     "stats": [{ "labelAr": "كم² دخلت السيطرة", "value": 250 }],
     "steps": [
       { "id": "d6s1", "time": "11:34", "labelAr": "مسيّرات تستهدف جبل زين العابدين ومطار حماة",
         "places": [
           { "nameAr": "جبل زين العابدين", "lat": 35.203, "lon": 36.767, "actor": "regime", "kind": "base", "capture": false },
-          { "nameAr": "مطار حماة العسكري", "lat": 35.119, "lon": 36.711, "actor": "regime", "kind": "airport", "capture": false }
+          { "nameAr": "مطار حماة العسكري", "lat": 35.119, "lon": 36.711, "actor": "regime", "kind": "airport", "capture": false },
+          { "nameAr": "قصر أبو سمرة", "lat": 35.354, "lon": 36.971, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought", "sources": ["stv-live-1201"] }
         ],
-        "arrows": [{ "from": [36.62, 35.32], "to": [36.767, 35.203], "kind": "strike" }, { "from": [36.62, 35.32], "to": [36.711, 35.119], "kind": "strike" }], "events": [
+        "arrows": [{ "from": [36.62, 35.32], "to": [36.767, 35.203], "kind": "strike" }, { "from": [36.62, 35.32], "to": [36.711, 35.119], "kind": "strike" }, { "from": [36.5, 35.35], "to": [36.34, 35.066], "kind": "strike" }], "events": [
           { "kind": "drone", "by": "liberated", "lat": 35.203, "lon": 36.767, "nameAr": "جبل زين العابدين", "sources": ["series-d6", "wp-hama"] },
           { "kind": "drone", "by": "liberated", "lat": 35.119, "lon": 36.711, "nameAr": "مطار حماة العسكري", "sources": ["series-d6"] },
           { "kind": "drone", "by": "liberated", "lat": 35.066, "lon": 36.34, "nameAr": "مصياف", "sources": ["series-d6"] }
@@ -293,50 +325,57 @@
         "sources": ["series-d6"] },
       { "id": "d6s3", "time": "16:40", "labelAr": "الكركات في سهل الغاب وتلة الحماميات",
         "places": [
-          { "nameAr": "الكركات", "lat": 35.4436, "lon": 36.3859, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought", "sources": ["stv-live-1201"] },
+          { "nameAr": "الكركات", "lat": 35.4436, "lon": 36.3859, "actor": "liberated", "kind": "town", "radiusKm": 3, "scope": "radius", "how": "fought", "sources": ["stv-live-1201"] },
           { "nameAr": "الحماميات", "lat": 35.378, "lon": 36.5383, "actor": "liberated", "kind": "town", "radiusKm": 3 },
-          { "nameAr": "قصر أبو سمرة", "lat": 35.354, "lon": 36.971, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought", "sources": ["stv-live-1201"] }
-        ],
-        "flips": [{ "lat": 35.413, "lon": 36.385, "radiusKm": 2, "actor": "liberated" }],
-        "arrows": [{ "from": [36.55, 35.42], "to": [36.54, 35.385] }],
-        "sources": ["series-d6", "wp-hama"] },
-      { "id": "d6s4", "time": "21:56", "labelAr": "تقدم مسائي في كرناز وتل ملح، وتحرير صوران",
-        "places": [
-          { "nameAr": "الجبين", "lat": 35.339, "lon": 36.5133, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1201"] },
-          { "nameAr": "تل ملح", "lat": 35.306, "lon": 36.519, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1201"] },
-          { "nameAr": "بريديج", "lat": 35.387, "lon": 36.461, "actor": "liberated", "kind": "town" },
           { "nameAr": "كرناز", "lat": 35.385, "lon": 36.488, "actor": "liberated", "kind": "town", "how": "fought" },
-          { "nameAr": "صوران", "lat": 35.291, "lon": 36.747, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought", "sources": ["stv-live-1202"] }
+          { "nameAr": "تل ملح", "lat": 35.306, "lon": 36.519, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1201"] },
+          { "nameAr": "الجبين", "lat": 35.339, "lon": 36.5133, "actor": "liberated", "kind": "town", "how": "fought", "sources": ["stv-live-1201"] },
+          { "nameAr": "بريديج", "lat": 35.387, "lon": 36.461, "actor": "liberated", "kind": "town" },
+          { "nameAr": "اللطامنة", "lat": 35.322, "lon": 36.623, "actor": "liberated", "kind": "town", "radiusKm": 3 },
+          { "nameAr": "لحايا", "lat": 35.334, "lon": 36.6834, "actor": "liberated", "kind": "town" }
         ],
-        "arrows": [], "sources": ["wp-hama"] }
+        "arrows": [{ "from": [36.55, 35.42], "to": [36.54, 35.385] }],
+        "sources": ["series-d6", "wp-hama"] }
     ]
   },
   {
     "day": 7, "date": "2024-12-03", "weekdayAr": "الثلاثاء",
-    "headlineAr": "على أبواب حماة",
-    "narrativeAr": "بعد صدّ الهجوم المعاكس استعادت القوات زمام المبادرة شمال حماة، فسيطرت على طيبة الإمام وحلفايا ومعردس وجبل كفراع، ووصلت إلى أطراف المدينة.",
+    "headlineAr": "اتساع محور ريف حماة",
+    "narrativeAr": "في السابعة صباحاً أُعلن تقدّم القوات شمال حماة في صوران وطيبة الإمام وحلفايا ومعردس. وعند الخامسة مساءً امتدّ التقدّم إلى ريف حماة الشرقي، فدخلت القوات الرهجان ومعرشحور.",
+    "quote": { "textAr": "كانت خرائط السيطرة في ريف حماة قد شهدت تغيّرات جديدة.", "source": "series-d7" },
+    "stats": [{ "labelAr": "كم² دخلت السيطرة", "value": 200 }],
     "steps": [
-      { "id": "d7s1", "time": "03:20", "labelAr": "تحرير طيبة الإمام وحلفايا ومعردس وجبل كفراع",
+      { "id": "d7s1", "time": "07:00", "labelAr": "صوران وطيبة الإمام وحلفايا ومعردس",
         "places": [
+          { "nameAr": "صوران", "lat": 35.291, "lon": 36.747, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought", "sources": ["stv-live-1202"] },
           { "nameAr": "طيبة الإمام", "lat": 35.267, "lon": 36.711, "actor": "liberated", "kind": "town", "radiusKm": 4, "how": "fought", "sources": ["stv-live-1201", "stv-live-1202"] },
           { "nameAr": "حلفايا", "lat": 35.261, "lon": 36.606, "actor": "liberated", "kind": "town", "radiusKm": 4, "how": "fought", "sources": ["stv-live-1201"] },
-          { "nameAr": "معردس", "lat": 35.258, "lon": 36.7558, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought", "sources": ["stv-live-1201"] },
-          { "nameAr": "كفراع", "lat": 35.2184, "lon": 36.8075, "actor": "liberated", "kind": "town", "radiusKm": 2, "sources": ["stv-live-1203"] }
+          { "nameAr": "معردس", "lat": 35.258, "lon": 36.7558, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought", "sources": ["stv-live-1201"] }
         ],
-        "arrows": [{ "from": [36.7, 35.34], "to": [36.74, 35.22] }],
-        "sources": ["wp-hama", "isw-1203"] }
+        "arrows": [{ "from": [36.7, 35.34], "to": [36.74, 35.26] }],
+        "sources": ["series-d7", "wp-hama", "isw-1203"] },
+      { "id": "d7s2", "time": "17:00", "labelAr": "التقدم في ريف حماة الشرقي: الرهجان ومعرشحور",
+        "places": [
+          { "nameAr": "معرشحور", "lat": 35.207, "lon": 36.853, "actor": "liberated", "kind": "town", "radiusKm": 2 },
+          { "nameAr": "أم ميال", "lat": 35.3505, "lon": 37.087, "actor": "liberated", "kind": "town", "approx": true, "capture": false },
+          { "nameAr": "الرهجان", "lat": 35.405, "lon": 37.429, "actor": "liberated", "kind": "town", "capture": false }
+        ],
+        "flips": [{ "stamp": { "type": "Polygon", "coordinates": [[[37.07, 35.335], [37.1, 35.372], [37.25, 35.398], [37.4, 35.425], [37.445, 35.418], [37.44, 35.392], [37.26, 35.37], [37.12, 35.335], [37.07, 35.335]]] }, "paint": true, "lat": 35.39, "lon": 37.3, "actor": "liberated", "from": "liberated" }],
+        "arrows": [{ "from": [37.2, 35.38], "to": [37.41, 35.4] }],
+        "sources": ["series-d7"] }
     ]
   },
   {
     "day": 8, "date": "2024-12-04", "weekdayAr": "الأربعاء",
-    "headlineAr": "حماة محاصرة من ثلاث جهات",
+    "headlineAr": "على أبواب حماة",
     "narrativeAr": "قطعت القوات طريقي حماة الرقة وحماة حلب، وأصبحت على بعد نحو أربعة كيلومترات من المدينة.",
     "steps": [
       { "id": "d8s2", "time": "15:51", "labelAr": "قطع طريقي حماة الرقة وحماة حلب",
         "places": [
           { "nameAr": "الشيخ هلال", "lat": 35.249, "lon": 37.503, "actor": "liberated", "kind": "town", "radiusKm": 5, "how": "fought", "sources": ["stv-live-1203"] },
           { "nameAr": "خطاب", "lat": 35.197, "lon": 36.667, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought" },
-          { "nameAr": "المباركات", "lat": 35.122, "lon": 36.862, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought" }
+          { "nameAr": "المباركات", "lat": 35.122, "lon": 36.862, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "fought" },
+          { "nameAr": "كفراع", "lat": 35.2184, "lon": 36.8075, "actor": "liberated", "kind": "town", "radiusKm": 2, "sources": ["stv-live-1203"] }
         ],
         "flips": [{ "lat": 35.1735, "lon": 36.835, "radiusKm": 2, "actor": "liberated" }],
         "arrows": [{ "from": [37.0, 35.33], "to": [36.88, 35.14] }, { "from": [36.62, 35.25], "to": [36.67, 35.2] }],
