@@ -7,6 +7,7 @@ import type { Loaded } from '../data/loadScene';
 import { heightAt, toWorld, WORLD_WIDTH } from '../geo/world';
 import { positionOf } from '../playback/playback';
 import { choreograph } from '../story/choreograph';
+import { snapshotHolder } from '../story/positions';
 import { hourOf, MEMORIAL_HOUR } from './daylight';
 import { openingPlays, ROOM_WAIT_MS, STILL_FADE_MS } from './rigPlan';
 import { CameraRig, ORBIT_LIMITS, type CameraAction, type CloseUp } from './CameraRig';
@@ -124,11 +125,13 @@ function Scene({ data, tier, assetTier, playback, onReady, onShown, onOpened }: 
     }, [meta, assets.field]);
     const places = useMemo(() => placeIndex(data.days), [data.days]);
     const ground = useMemo(() => ({ field: assets.field, meta, segments: terrainSegments(assetTier) }), [assets.field, meta, assetTier]);
-    // The landmarks standing in place of pins (landmarks.ts), each on the highest ground under it.
-    const landmarks = useMemo<LandmarkStand[]>(
-        () => landmarkSites(data.days, basemap.cities, meta).map((site) => ({ site, y: landmarkBaseY(site, (x, z) => groundHeight(ground, x, z)) })),
-        [data.days, basemap, meta, ground],
-    );
+    // The landmarks standing in place of pins (landmarks.ts), each on the highest ground under it; one whose place the
+    // liberating forces held in the first step's snapshot, and the data never has captured, is lit from the start.
+    const landmarks = useMemo<LandmarkStand[]>(() => {
+        const first = snapshotHolder(data.control[data.days[0]?.steps[0]?.control ?? '']);
+        const held = (lon: number, lat: number) => first(lon, lat) === 'liberated';
+        return landmarkSites(data.days, basemap.cities, meta, held).map((site) => ({ site, y: landmarkBaseY(site, (x, z) => groundHeight(ground, x, z)) }));
+    }, [data.days, data.control, basemap, meta, ground]);
     const cityNames = useMemo(() => new Set(basemap.cities.map((c) => c.nameAr.trim())), [basemap]);
     const board = useMemo(() => ({ width: WORLD_WIDTH, depth: boardDepth(meta), base: BLOCK_BASE }), [meta]);
     const prefersReduced = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);

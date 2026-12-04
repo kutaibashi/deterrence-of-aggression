@@ -4,12 +4,15 @@ import controlJson from '../../public/data/control.json';
 import daysJson from '../../public/data/days.json';
 import { unpackControl, type PackedControl } from '../data/controlPack';
 import type { Basemap, GeoDay, TerrainMeta } from '../data/types';
+import { hillLift } from '../geo/hills';
 import { toWorld } from '../geo/world';
+import { snapshotHolder } from '../story/positions';
 import { penetration } from './layout';
 import {
     clearOfLandmarks,
     COLUMN_REACH,
     gateOpen,
+    HELD_BEFORE,
     isLandmarkPlace,
     landmarkBaseY,
     landmarkFor,
@@ -34,7 +37,7 @@ const FLAT = days.flatMap((d) => d.steps);
 const TOTAL = FLAT.length;
 
 describe('LANDMARKS: which place gets which model', () => {
-    it('the five cities and Saydnaya prison, by place name', () => {
+    it('the five cities, Saydnaya prison and Idlib, by place name', () => {
         expect(LANDMARKS.map((l) => [l.place, l.model])).toEqual([
             ['حلب', 'citadel'],
             ['حماة', 'norias'],
@@ -42,11 +45,13 @@ describe('LANDMARKS: which place gets which model', () => {
             ['دمشق', 'umayyad'],
             ['درعا', 'omari'],
             ['سجن صيدنايا', 'saydnaya'],
+            ['إدلب', 'idlib'],
         ]);
         expect(landmarkFor(' دمشق ')?.model).toBe('umayyad');
         expect(isLandmarkPlace('سجن صيدنايا')).toBe(true);
         expect(isLandmarkPlace('حماة')).toBe(true);
-        expect(isLandmarkPlace('إدلب')).toBe(false);
+        expect(isLandmarkPlace('إدلب')).toBe(true);
+        expect(isLandmarkPlace('سراقب')).toBe(false);
     });
     it('no footprint is more than about twice a base pad (1.49 x 1.29)', () => {
         for (const l of LANDMARKS) {
@@ -71,13 +76,39 @@ describe('litIndex: the step each place is liberated, found in the data', () => 
 describe('landmarkSites: where each stands', () => {
     const sites = landmarkSites(days, basemap.cities, meta);
     it('the cities where their pins stood, Saydnaya where the data puts it', () => {
-        expect(sites).toHaveLength(6);
+        expect(sites).toHaveLength(7);
         const aleppo = sites.find((s) => s.def.model === 'citadel')!;
         const pin = basemap.cities.find((c) => c.nameAr === 'حلب')!;
         expect([aleppo.x, aleppo.z]).toEqual(toWorld(pin.lon, pin.lat, meta));
         const prison = sites.find((s) => s.def.model === 'saydnaya')!;
         expect([prison.x, prison.z]).toEqual(toWorld(36.33, 33.666, meta));
         expect(prison.litAt).toBe(litIndex(days, 'سجن صيدنايا'));
+    });
+    it('Idlib, held before the battle, is lit from the first step: never captured in the data, its ground liberated in the first snapshot', () => {
+        expect(litIndex(days, 'إدلب')).toBeNull();
+        expect(sites.find((s) => s.def.model === 'idlib')!.litAt).toBeNull();
+        const first = snapshotHolder(control[FLAT[0].control]);
+        const held = landmarkSites(days, basemap.cities, meta, (lon, lat) => first(lon, lat) === 'liberated');
+        const idlib = held.find((s) => s.def.model === 'idlib')!;
+        expect(idlib.litAt).toBe(HELD_BEFORE);
+        expect(landmarkLight(idlib.litAt, 0, 0, 3600, false)).toBe(1);
+        expect(gateOpen(idlib.litAt, 0, 0, 3600, false)).toBe(1);
+        // A place liberated during the battle keeps its step.
+        expect(held.find((s) => s.def.model === 'citadel')!.litAt).toBe(litIndex(days, 'حلب'));
+    });
+    it('the norias stand on the plain, clear of Jabal Zayn al-Abidin’s foot, near Hama’s pin', () => {
+        const hama = sites.find((s) => s.def.model === 'norias')!;
+        const pin = basemap.cities.find((c) => c.nameAr === 'حماة')!;
+        const [px, pz] = toWorld(pin.lon, pin.lat, meta);
+        expect(Math.hypot(hama.x - px, hama.z - pz)).toBeLessThan(0.35);
+        const r = hama.def.rect;
+        const m = 0.1;
+        for (let u = 0; u <= 1; u += 0.05)
+            for (let v = 0; v <= 1; v += 0.05) {
+                const x = hama.x + r.minX - m + (r.maxX - r.minX + 2 * m) * u;
+                const z = hama.z + r.minZ - m + (r.maxZ - r.minZ + 2 * m) * v;
+                expect(hillLift(x, z, meta)).toBe(0);
+            }
     });
     it('no two landmarks overlap', () => {
         for (let i = 0; i < sites.length; i++)
@@ -144,7 +175,8 @@ describe('the pads keep off the landmarks', () => {
     });
     it('at the fall of each city no standing pad overlaps its landmark', () => {
         for (const s of sites) {
-            const slots = positionSlots({ days, index: s.litAt!, actions: [], meta, control, reduced: false, live: true, keepOff });
+            if (s.litAt === null || s.litAt < 0) continue;
+            const slots = positionSlots({ days, index: s.litAt, actions: [], meta, control, reduced: false, live: true, keepOff });
             for (const slot of slots.filter((p) => p.retire !== 'gone')) {
                 const pad = { x: slot.x, z: slot.z, yaw: slot.yaw, rect: slot.kind === 'base' ? { minX: -0.747, maxX: 0.747, minZ: -0.647, maxZ: 0.647 } : { minX: -0.668, maxX: 0.628, minZ: -1.648, maxZ: 1.648 } };
                 const scaled = { ...pad, rect: { minX: pad.rect.minX * slot.scale, maxX: pad.rect.maxX * slot.scale, minZ: pad.rect.minZ * slot.scale, maxZ: pad.rect.maxZ * slot.scale } };

@@ -16,15 +16,15 @@ export const MODELS = [
   'motorcycle', 'technical', 'bmp1', 't55', 'shaheen', 'rocket-pickup', 't72',
   'artillery', 'base', 'airbase', 'jet', 'armoured-car', 'walker', 'guard',
   // The landmarks (blender/build_landmarks.py): painted stone with lit windows, no faction paint.
-  'citadel', 'norias', 'clock', 'umayyad', 'omari', 'saydnaya',
+  'citadel', 'norias', 'clock', 'umayyad', 'omari', 'saydnaya', 'idlib',
 ];
 /** Figures on foot: no glass, no lamps; their skin, boots and wraps are cloth. */
 const FIGURES = new Set(['walker', 'guard']);
 const MATERIALS = ['paint', 'metal', 'glass', 'light'];
 /** Landmarks: every colour is in COLOR_0 on `stone`; `light` is their windows and lamps. Each stays small. */
-const LANDMARKS = new Set(['citadel', 'norias', 'clock', 'umayyad', 'omari', 'saydnaya']);
+const LANDMARKS = new Set(['citadel', 'norias', 'clock', 'umayyad', 'omari', 'saydnaya', 'idlib']);
 const LANDMARK_MATERIALS = ['stone', 'light'];
-const MAX_LANDMARK = 60 * 1024;
+const MAX_LANDMARK = 120 * 1024;
 /** Landmarks whose gate leaves the page swings open (nodes hinged at their origins). */
 const GATES = { saydnaya: ['gate_l', 'gate_r'] };
 const MAX_TOTAL = 3 * 1024 * 1024;

@@ -1,13 +1,14 @@
 // The landmarks that stand in place of the brass pins (owner, 4 Dec): the Citadel of Aleppo, the norias of Hama, the
-// new clock tower of Homs, the Umayyad Mosque, the Omari Mosque of Daraa, and Saydnaya prison. Pure: which place gets
-// which model, where it stands, the step its place is liberated (found in the data, never hard-coded), how lit it is
-// at a clock time, and how the fighting (fire, smoke, impacts, tracers, left equipment) and the pads keep off it.
+// new clock tower of Homs, the Umayyad Mosque, the Omari Mosque of Daraa, Saydnaya prison, and the clock tower of Idlib
+// (held before the battle, so lit from the first step). Pure: which place gets which model, where it stands, the step
+// its place is liberated (found in the data, never hard-coded), how lit it is at a clock time, and how the fighting
+// (fire, smoke, impacts, tracers, left equipment) and the pads keep off it.
 
 import type { GeoDay, TerrainMeta } from '../data/types';
 import { toWorld } from '../geo/world';
 import { FOOTPRINT_GAP, type Placed, type Rect } from './layout';
 
-export type LandmarkModel = 'citadel' | 'norias' | 'clock' | 'umayyad' | 'omari' | 'saydnaya';
+export type LandmarkModel = 'citadel' | 'norias' | 'clock' | 'umayyad' | 'omari' | 'saydnaya' | 'idlib';
 
 export interface LandmarkDef {
     /** The place's name as the data writes it (a city of the basemap, or a place in days.json). */
@@ -21,16 +22,26 @@ export interface LandmarkDef {
     height: number;
     /** How bright its windows come on (1 full): Saydnaya's soft, as befits the place. */
     glow: number;
+    /**
+     * World offset (x east, z south; scene units, 1 is about 8 km) from its place's pin to where it stands, when the
+     * oversized model would otherwise stand on something the board raises there. Only the norias: Hama's pin is under a
+     * unit south of Jabal Zayn al-Abidin's summit (geo/hills.ts), so they stand 2 km south, on the plain at its foot.
+     */
+    nudge?: [number, number];
 }
 
 export const LANDMARKS: LandmarkDef[] = [
-    { place: 'حلب', model: 'citadel', rect: { minX: -0.84, maxX: 0.84, minZ: -0.72, maxZ: 0.97 }, height: 0.568, glow: 1 },
-    { place: 'حماة', model: 'norias', rect: { minX: -0.798, maxX: 0.798, minZ: -0.498, maxZ: 0.498 }, height: 0.554, glow: 1 },
-    { place: 'حمص', model: 'clock', rect: { minX: -0.43, maxX: 0.43, minZ: -0.43, maxZ: 0.43 }, height: 1.205, glow: 1 },
-    { place: 'دمشق', model: 'umayyad', rect: { minX: -0.778, maxX: 0.778, minZ: -0.498, maxZ: 0.498 }, height: 0.675, glow: 1 },
-    { place: 'درعا', model: 'omari', rect: { minX: -0.458, maxX: 0.458, minZ: -0.408, maxZ: 0.408 }, height: 0.492, glow: 1 },
-    { place: 'سجن صيدنايا', model: 'saydnaya', rect: { minX: -0.728, maxX: 0.728, minZ: -0.668, maxZ: 0.668 }, height: 0.22, glow: 0.55 },
+    { place: 'حلب', model: 'citadel', rect: { minX: -0.839, maxX: 0.839, minZ: -0.719, maxZ: 0.974 }, height: 0.595, glow: 1 },
+    { place: 'حماة', model: 'norias', rect: { minX: -0.71, maxX: 0.698, minZ: -0.348, maxZ: 0.39 }, height: 0.47, glow: 1, nudge: [0, 0.25] },
+    { place: 'حمص', model: 'clock', rect: { minX: -0.429, maxX: 0.429, minZ: -0.429, maxZ: 0.429 }, height: 1.235, glow: 1 },
+    { place: 'دمشق', model: 'umayyad', rect: { minX: -0.778, maxX: 0.778, minZ: -0.498, maxZ: 0.498 }, height: 0.695, glow: 1 },
+    { place: 'درعا', model: 'omari', rect: { minX: -0.458, maxX: 0.458, minZ: -0.408, maxZ: 0.408 }, height: 0.51, glow: 1 },
+    { place: 'سجن صيدنايا', model: 'saydnaya', rect: { minX: -0.728, maxX: 0.728, minZ: -0.668, maxZ: 0.668 }, height: 0.238, glow: 0.55 },
+    { place: 'إدلب', model: 'idlib', rect: { minX: -0.399, maxX: 0.399, minZ: -0.399, maxZ: 0.399 }, height: 0.795, glow: 1 },
 ];
+
+/** litAt of a landmark whose place was held by the liberating forces before the battle: lit on every step. */
+export const HELD_BEFORE = -1;
 
 /** The landmark that stands for a place, if any (by its name). */
 export const landmarkFor = (nameAr: string): LandmarkDef | undefined => LANDMARKS.find((l) => l.place === nameAr.trim());
@@ -58,17 +69,29 @@ export interface LandmarkSite {
     /** World x, z of its centre. */
     x: number;
     z: number;
-    /** Flat index of the step it lights (litIndex). */
+    /** Flat index of the step it lights (litIndex), HELD_BEFORE when lit from the start, null never. */
     litAt: number | null;
 }
 
-/** Every landmark the data has a place for: at its city's pin (basemap), else where days.json puts the place. */
-export function landmarkSites(days: GeoDay[], cities: { nameAr: string; lon: number; lat: number }[], meta: TerrainMeta): LandmarkSite[] {
+/**
+ * Every landmark the data has a place for: at its city's pin (basemap), else where days.json puts the place, moved by
+ * its nudge. `heldAtStart` (who holds a place in the first step's snapshot is the liberating forces) lights from the
+ * first step a place the data never has captured, because it was held before the battle (Idlib).
+ */
+export function landmarkSites(
+    days: GeoDay[],
+    cities: { nameAr: string; lon: number; lat: number }[],
+    meta: TerrainMeta,
+    heldAtStart?: (lon: number, lat: number) => boolean,
+): LandmarkSite[] {
     return LANDMARKS.flatMap((def) => {
         const where = cities.find((c) => c.nameAr.trim() === def.place) ?? days.flatMap((d) => d.steps.flatMap((s) => s.places)).find((p) => p.nameAr.trim() === def.place);
         if (!where) return [];
-        const [x, z] = toWorld(where.lon, where.lat, meta);
-        return [{ def, lon: where.lon, lat: where.lat, x, z, litAt: litIndex(days, def.place) }];
+        const [px, pz] = toWorld(where.lon, where.lat, meta);
+        const [dx, dz] = def.nudge ?? [0, 0];
+        const lit = litIndex(days, def.place);
+        const litAt = lit === null && heldAtStart?.(where.lon, where.lat) ? HELD_BEFORE : lit;
+        return [{ def, lon: where.lon, lat: where.lat, x: px + dx, z: pz + dz, litAt }];
     });
 }
 
