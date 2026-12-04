@@ -135,12 +135,13 @@ describe('cityParties: which cities celebrate on a step and in the finale', () =
 });
 
 describe('finaleTour: the landmarks in the order of liberation, Damascus last', () => {
-    it('Aleppo, Hama, Daraa, Homs, Saydnaya, then the capital', () => {
+    it('Idlib (free before the battle), then Aleppo, Hama, Daraa, Homs, Saydnaya, then the capital', () => {
         const tour = finaleTour(sites, days);
-        expect(tour.stops.map((s) => s.place)).toEqual(['حلب', 'حماة', 'درعا', 'حمص', 'سجن صيدنايا']);
+        expect(tour.stops.map((s) => s.place)).toEqual(['إدلب', 'حلب', 'حماة', 'درعا', 'حمص', 'سجن صيدنايا']);
         expect(tour.capital?.place).toBe('دمشق');
         // Each stop says when its place was freed (the step's date).
-        expect(tour.stops[0].date).toBe('2024-11-29');
+        expect(tour.stops[0].date).toBeNull();
+        expect(tour.stops[1].date).toBe('2024-11-29');
         expect(tour.capital?.date).toBe('2024-12-08');
     });
     it('a landmark the data never shows taken (already free before the battle) comes first', () => {
