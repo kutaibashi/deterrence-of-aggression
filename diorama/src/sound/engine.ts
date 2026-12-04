@@ -3,7 +3,7 @@
 // its clip has decoded or if it fails. A chunk of its own, fetched only once the visitor turns sound on. Sober, for a memorial: a very low room tone, a soft tick
 // on each step, the fighting far off (small arms while tracers fly, guns and rockets launched and landing, air strikes
 // with their jet, drones buzzing and diving), the columns' rumble, a chime when a city is freed, and the celebrations
-// (a freed city's crowd, the capital's bells, the final page's morning in Damascus). The voices are in synth.ts, the
+// (a freed city's crowd, the capital's bell tolling, the final page's morning in Damascus). The voices are in synth.ts, the
 // desk in core.ts. Everything passes one low master and a gentle compressor. The context is suspended while the tab
 // is hidden or the sound is off.
 

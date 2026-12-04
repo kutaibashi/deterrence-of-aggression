@@ -34,7 +34,8 @@ export const GAIN = {
     crowd: 0.9,
     ulul: 0.2,
     horn: 0.05,
-    festive: 0.14,
+    // Gunfire in the air for joy (each round of a burst): clearly heard, still some 7 LU under the crowd at mid distance.
+    festive: 0.3,
     bell: 0.36,
     /** Fireworks over a freed city, far off. */
     fireworks: 0.3,

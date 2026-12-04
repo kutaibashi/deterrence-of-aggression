@@ -9,27 +9,22 @@ import type { SoundEvent } from './bus';
 import { bikeGain, GAIN, rumbleGain } from './cues';
 import type { Library } from './library';
 import * as real from './real';
-import { boomVariant, CLIPS, rumbleMix, TRIM, type ClipName } from './samples';
-import { burstsBetween, celebrationPlan, DIVE_S, droneGain, finalePlan, limiter, seeded, type PlanItem } from './plan';
+import { boomVariant, BURST_CLIPS, CLIPS, rumbleMix, SINGLE_CLIPS, TRIM, type ClipName } from './samples';
+import { burstsBetween, celebrationPlan, DIVE_S, droneGain, finalePlan, limiter, seeded, tollTimes, type PlanItem } from './plan';
 import { APPROACH_MS } from '../scene/plans';
 import {
-    bellBuffer,
     burst,
     buzz,
     clap,
     crowd,
     dive,
     envelope,
-    festive,
     horn,
     impact,
     jet,
     launch,
     makeKit,
-    pealStrikes,
     shout,
-    strike,
-    TOWERS,
     ululation,
     valleyVerb,
     whistle,
@@ -210,6 +205,7 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode, lib: Pick<Libr
     // Strikes that land in the same instant (several drones at once) are let through a few at a time.
     const impactRoom = { drone: limiter(3, 0.15), airstrike: limiter(2, 0.15), shelling: limiter(3, 0.15) };
     const diveRoom = limiter(2, 0.2);
+    const shotsRoom = limiter(3, 1);
     const jetRoom = limiter(1, 1);
 
     // ---------- small arms ----------
@@ -218,12 +214,6 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode, lib: Pick<Libr
     const fireRand = seeded(12345);
 
     // ---------- scenes ----------
-    const bells = new Map<number, AudioBuffer>();
-    const bell = (hz: number) => {
-        let b = bells.get(hz);
-        if (!b) bells.set(hz, (b = bellBuffer(ctx, hz)));
-        return b;
-    };
     interface Scene {
         start: number;
         jobs: Job[];
@@ -278,26 +268,42 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode, lib: Pick<Libr
                 if (b) real.fireworks(k, sbus, b, big ? TRIM.barrage : TRIM.fireworks, at, i.level, i.pan, i.dur ?? 5, i.v ?? 0);
                 break;
             }
+            case 'shots': {
+                // Gunfire in the air for joy: recorded once a set exists and has decoded (samples.BURST_CLIPS), else
+                // synthesised; never more than a few bursts in a second, whatever scenes overlap.
+                if (!shotsRoom(at)) break;
+                const rounds = i.rounds ?? 4;
+                const set = (rounds === 1 ? SINGLE_CLIPS : BURST_CLIPS).map(clip).filter((b): b is AudioBuffer => b !== null);
+                const far = i.far ?? 0.9;
+                if (set.length) real.gunfire(k, sbus, set[(i.v ?? 0) % set.length], at, GAIN.festive * 2 * i.level, i.pan, far, i.v ?? 0);
+                else burst(k, sbus, at, { rounds, rate: i.rate ?? 10, pan: i.pan, far }, GAIN.festive * i.level * 2);
+                break;
+            }
+            // The bells: one recording (a single church bell), struck once (the morning's first bell, Idlib's clock
+            // tower) or tolling slowly far off; silent until it decodes (no synthesised bells: they sounded like
+            // clashing pianos).
             case 'clock': {
                 const b = clip('bell');
                 if (b) real.single(k, sbus, b, at, GAIN.clock * TRIM.clock * i.level, i.pan, 0.72);
-                else strike(k, sbus, bell(TOWERS[0][0]), at, GAIN.bell * i.level, i.pan, 0.72);
                 break;
             }
-            case 'shots':
-                festive(k, sbus, at, i.level, i.pan, i.v ?? 0);
+            case 'bell': {
+                const b = clip('bell');
+                if (b) real.single(k, sbus, b, at, GAIN.bell * TRIM.clock * i.level, i.pan, 0.8);
                 break;
-            case 'bell':
-                strike(k, sbus, bell(TOWERS[0][0]), at, GAIN.bell * i.level, i.pan, 0.75);
-                break;
-            case 'peal': {
-                const tower = TOWERS[((i.v ?? 1) - 1) % TOWERS.length];
-                for (const [s, b, l] of pealStrikes(i.dur ?? 12, i.v ?? 1)) {
-                    const lvl = GAIN.bell * i.level * l;
-                    sc.jobs.push({ at: at + s, run: (t) => strike(k, sbus, bell(tower[b]), t, lvl, i.pan + (b - 1.5) * 0.06, 0.62) });
+            }
+            case 'toll':
+                for (const s of tollTimes(i.dur ?? 12, i.v ?? 1)) {
+                    const lvl = GAIN.bell * TRIM.clock * i.level * 0.8;
+                    sc.jobs.push({
+                        at: at + s,
+                        run: (t) => {
+                            const b = clip('bell');
+                            if (b) real.single(k, sbus, b, t, lvl, i.pan, 0.86);
+                        },
+                    });
                 }
                 break;
-            }
         }
     };
     const startScene = (plan: PlanItem[], t: number) => {
@@ -397,7 +403,7 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode, lib: Pick<Libr
                     break;
                 case 'finale': {
                     const plan = finalePlan(1);
-                    // Idlib's clock tower strikes once as the camera reaches it (synth.strike until the bell decodes).
+                    // Idlib's clock tower strikes once as the camera reaches it (silent if the bell has not decoded).
                     if (e.bellAt !== undefined) plan.push({ at: Math.max(0, e.bellAt - 0.2), voice: 'clock', level: 1, pan: 0.15 });
                     startScene(plan, t + 0.2);
                     break;

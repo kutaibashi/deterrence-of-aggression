@@ -55,13 +55,24 @@ export const TRIM = {
     crowdB: 1.4,
     // The convoy's horns ride on its engines: 11 dB of the 13.6 measured, so they never jump out of the crowd.
     horn: 3.5,
-    // Fireworks 2 LU above the shots fired in the air.
+    // Fireworks about as loud as the gunfire fired in the air.
     fireworks: 0.44,
     barrage: 0.57,
     // The bell matched to the synthesised bell's strike; the door 3 dB under it.
     clock: 1.9,
     door: 3,
+    // Recorded celebratory gunfire, once there is some: set by measurement against the synthesised bursts.
+    gunfire: 1,
 } as const;
+
+/**
+ * Recorded celebratory gunfire, when there is some: bursts (3 or more rounds) and single shots fired in the air. Empty
+ * for now (no clean recording of distant bursts yet): the synthesised bursts play. To drop a set in, cut the clips
+ * (scripts/sound-clips.py), list them in CLIPS, and name them here; each burst or single shot of a celebration then
+ * plays one of them (picked by the plan's variant), the synthesised voice still standing in until they decode.
+ */
+export const BURST_CLIPS: readonly ClipName[] = [];
+export const SINGLE_CLIPS: readonly ClipName[] = [];
 
 /** Where a clip is fetched from, in the order to try: Opus in WebM where the browser says it plays it, then AAC. */
 export function clipUrls(name: ClipName, opus: boolean): string[] {

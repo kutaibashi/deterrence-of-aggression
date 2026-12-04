@@ -141,15 +141,19 @@ export function burstsBetween(lanes: number, from: number, to: number, rand: () 
 export interface PlanItem {
     /** Start, s from the scene's start. */
     at: number;
-    voice: 'crowd' | 'ulul' | 'horn' | 'shots' | 'bell' | 'peal' | 'fireworks' | 'clock';
+    voice: 'crowd' | 'ulul' | 'horn' | 'shots' | 'bell' | 'toll' | 'fireworks' | 'clock';
     /** 0..1 of the voice's own GAIN. */
     level: number;
     pan: number;
-    /** Length (s) where the voice has one: a crowd swell, an ululation, a peal, a spell of fireworks. */
+    /** Length (s) where the voice has one: a crowd swell, an ululation, a bell's tolling, a spell of fireworks. */
     dur?: number;
     /** A crowd that stays on (a quiet bed) until the page changes. */
     hold?: boolean;
-    /** A variant (horn pattern, bell, number of rounds), picked from the seed. */
+    /** Celebratory gunfire: rounds in the burst (1 a single shot), rounds a second, and distance (0 near .. 1 far). */
+    rounds?: number;
+    rate?: number;
+    far?: number;
+    /** A variant (horn pattern, toll, fireworks spell), picked from the seed. */
     v?: number;
 }
 
@@ -169,9 +173,62 @@ function scatter(r: () => number, voice: PlanItem['voice'], count: number, a: nu
 
 const sorted = (p: PlanItem[]) => p.sort((x, y) => x.at - y.at);
 
+/** Celebratory gunfire's ceiling: at most this many bursts start in a second, never closer than the gap (s). */
+export const SHOTS_PER_S = 3;
+export const SHOTS_GAP_S = 0.25;
+
+/**
+ * Gunfire fired in the air for joy, between `a` and `b` s: `count` bursts of 3 to 12 rounds and some single shots,
+ * across the stereo field, mostly far and some at mid distance; denser at the swell (`swell`, s) and thinning out
+ * towards the end; held under SHOTS_PER_S and SHOTS_GAP_S so it never turns into noise.
+ */
+export function gunfire(r: () => number, count: number, a: number, b: number, swell: number): PlanItem[] {
+    // A triangular spread peaking at the swell.
+    const m = Math.min(Math.max((swell - a) / (b - a), 0), 1);
+    // Stratified draws (one in each 1/count of the spread, jittered), so even a few bursts keep its shape.
+    const draw = (i: number) => {
+        const u = (i + 0.2 + 0.6 * r()) / count;
+        const k = u < m ? Math.sqrt(u * m) : 1 - Math.sqrt((1 - u) * (1 - m));
+        return a + (b - a) * k;
+    };
+    const times = Array.from({ length: count }, (_, i) => draw(i)).sort((x, y) => x - y);
+    const kept: number[] = [];
+    for (let t of times) {
+        if (kept.length) t = Math.max(t, kept[kept.length - 1] + SHOTS_GAP_S);
+        while (kept.filter((k) => k > t - 1).length >= SHOTS_PER_S) t = kept[kept.length - SHOTS_PER_S] + 1;
+        if (t > b) break;
+        kept.push(t);
+    }
+    return kept.map((at) => {
+        const single = r() < 0.25;
+        const mid = r() < 0.25;
+        return {
+            at,
+            voice: 'shots' as const,
+            level: 0.55 + 0.45 * r(),
+            pan: (r() * 2 - 1) * 0.95,
+            rounds: single ? 1 : 3 + Math.floor(r() * 10),
+            rate: 8 + r() * 4,
+            far: mid ? 0.45 + r() * 0.25 : 0.7 + r() * 0.25,
+            v: Math.floor(r() * 1000),
+        };
+    });
+}
+
+/**
+ * When a toll's strikes fall (s from its start) over `dur` s: one bell, struck every 2.5 to 4 s, the way a single
+ * church bell tolls far off (never a peal of several bells, which the synthesised bells made into clashing pianos).
+ */
+export function tollTimes(dur: number, v: number): number[] {
+    const r = seeded(v * 2654435761);
+    const out: number[] = [];
+    for (let t = 0; t < dur; t += 2.5 + 1.5 * r()) out.push(t);
+    return out;
+}
+
 /**
  * A freed city's people come out: a distant crowd swelling, ululation (زغاريد) from here and there, car horns, a few
- * bursts fired in the air far off. The capital: larger, longer, with church bells pealing.
+ * bursts fired in the air for joy, far off and nearer. The capital: larger, longer, with a church bell tolling slowly far off.
  */
 export function celebrationPlan(size: 'city' | 'capital', seed: number): PlanItem[] {
     const r = seeded(seed * 7919 + (size === 'capital' ? 17 : 3));
@@ -180,7 +237,7 @@ export function celebrationPlan(size: 'city' | 'capital', seed: number): PlanIte
             { at: 0, voice: 'crowd', level: 0.9, pan: 0, dur: 14, v: 1 },
             ...scatter(r, 'ulul', 3, 1.5, 10, 0.6, 1, [1.8, 3]),
             ...scatter(r, 'horn', 4, 2, 11.5, 0.5, 0.9),
-            ...scatter(r, 'shots', 3, 2.5, 11, 0.5, 0.85),
+            ...gunfire(r, 10, 1.5, 12, 5),
             // Fireworks while the city's shells fly (celebrate.ts PARTY.shells: from 0.5 s to 5.6 s of the party).
             { at: 0.1, voice: 'fireworks', level: 0.8, pan: (r() * 2 - 1) * 0.3, dur: 5.5, v: Math.floor(r() * 1000) },
         ]);
@@ -188,18 +245,19 @@ export function celebrationPlan(size: 'city' | 'capital', seed: number): PlanIte
     return sorted([
         { at: 0, voice: 'crowd', level: 0.85, pan: 0, dur: 22, v: 2 },
         { at: 1.5, voice: 'crowd', level: 0.5, pan: 0.4, dur: 18, v: 3 },
-        { at: 3, voice: 'peal', level: 0.65, pan: -0.35, dur: 13, v: 1 },
+        { at: 3, voice: 'toll', level: 0.6, pan: -0.35, dur: 13, v: 1 },
         ...scatter(r, 'ulul', 7, 1, 18, 0.6, 1, [1.8, 3.2]),
         ...scatter(r, 'horn', 8, 1.5, 19, 0.5, 1),
-        ...scatter(r, 'shots', 5, 2, 18, 0.5, 0.9),
+        ...gunfire(r, 18, 1.5, 20, 8),
         { at: 0.1, voice: 'fireworks', level: 1, pan: -0.15, dur: 5.5, v: Math.floor(r() * 1000) },
         { at: 2.2, voice: 'fireworks', level: 0.7, pan: 0.35, dur: 6, v: Math.floor(r() * 1000) },
     ]);
 }
 
 /**
- * The final page: the morning in Damascus. One bell far off, then the city rising: two churches' peals, the crowd
- * swelling to its height in the middle, ululation and horns everywhere, shots in the air far off; then it settles into
+ * The final page: the morning in Damascus. One bell far off, struck twice (Idlib's clock tower answers as the camera
+ * reaches it: core.ts), then the city rising: the bell tolling slowly from across the city, the crowd swelling to its
+ * height in the middle, ululation and horns everywhere, gunfire in the air for joy; then it settles into
  * a quiet crowd that stays while the page is open.
  */
 export function finalePlan(seed: number): PlanItem[] {
@@ -208,14 +266,13 @@ export function finalePlan(seed: number): PlanItem[] {
     return sorted([
         { at: 0, voice: 'bell', level: 0.55, pan: -0.3, v: 0 },
         { at: 0.5, voice: 'crowd', level: 0.9, pan: 0, dur: S, v: 4 },
-        { at: 4.5, voice: 'bell', level: 0.6, pan: -0.3, v: 0 },
-        { at: 8, voice: 'peal', level: 0.75, pan: -0.35, dur: 30, v: 1 },
+        { at: 3.5, voice: 'bell', level: 0.6, pan: -0.3, v: 0 },
+        { at: 9, voice: 'toll', level: 0.65, pan: -0.35, dur: 26, v: 1 },
         { at: 9, voice: 'crowd', level: 0.55, pan: -0.45, dur: 30, v: 5 },
         { at: 11, voice: 'crowd', level: 0.55, pan: 0.45, dur: 28, v: 6 },
-        { at: 16, voice: 'peal', level: 0.55, pan: 0.5, dur: 20, v: 2 },
         ...scatter(r, 'ulul', 14, 5, S - 6, 0.55, 1, [1.8, 3.4], true),
         ...scatter(r, 'horn', 14, 5, S - 5, 0.45, 1, undefined, true),
-        ...scatter(r, 'shots', 6, 8, S - 8, 0.5, 0.9, undefined, true),
+        ...gunfire(r, 30, 6, S - 6, S / 2),
         { at: S - 6, voice: 'crowd', level: 0.4, pan: 0, dur: 12, hold: true, v: 7 },
         // Fireworks over the cities the camera passes, then over Damascus (story/finale.ts: the tour and the capital).
         { at: 7, voice: 'fireworks', level: 0.6, pan: 0.3, dur: 7, v: Math.floor(r() * 1000) },
