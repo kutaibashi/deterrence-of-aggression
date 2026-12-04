@@ -125,7 +125,7 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode, lib: Pick<Libr
         f.connect(wet).connect(verbIn);
         return f;
     };
-    const beds: { apc?: real.Bed; tank?: real.Bed; moto?: real.Bed; wind?: boolean; buzz?: boolean; gunA?: real.Bed; gunB?: real.Bed } = {};
+    const beds: { apc?: real.Bed; tank?: real.Bed; moto?: real.Bed; wind?: boolean; gunA?: real.Bed; gunB?: real.Bed } = {};
     const setRumble = (t: number) => {
         const m = rumbleMix(movingNow);
         beds.apc?.set(m.apc * TRIM.rumble, t);
@@ -165,14 +165,7 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode, lib: Pick<Libr
         const gunB = !beds.gunB && clip('gunbed-b');
         if (gunB) beds.gunB = real.bed(k, gunB, far(1300), CLIPS['gunbed-b'].seconds, 1.02);
         if (gunA || gunB) setGunbed(t);
-        const buzzClip = !beds.buzz && clip('buzz');
-        if (buzzClip) {
-            beds.buzz = true;
-            drones.adopt((into, rate) => {
-                const b = real.bed(k, buzzClip, into, CLIPS.buzz.seconds, rate);
-                return (level, at) => b.set(level * TRIM.buzz, at, 0.3);
-            }, t);
-        }
+        // Drones keep the synth buzz: the owner found the recorded quadcopter whine wrong (these are not FPV drones).
     };
 
     // A soft paper-and-brass tick: a breath of filtered noise and a small high ring.
@@ -420,9 +413,8 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode, lib: Pick<Libr
                     break;
                 case 'dive':
                     if (diveRoom(t)) {
-                        const b = clip(hitRand() < 0.6 ? 'dive-a' : 'dive-b');
-                        if (b) real.dive(k, bus, b, t + 0.01, DIVE_S, ear.near, ear.pan);
-                        else dive(k, bus, t + 0.01, DIVE_S, ear.near, ear.pan);
+                        // The synth dive: the owner found the recorded FPV whine wrong for these drones.
+                        dive(k, bus, t + 0.01, DIVE_S, ear.near, ear.pan);
                     }
                     break;
                 case 'firefight':

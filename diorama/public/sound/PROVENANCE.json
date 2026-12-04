@@ -1,625 +1,583 @@
 {
- "note": "The board's sound clips, cut by diorama/scripts/sound-clips.py. Sources: CC0 recordings from Freesound and BigSoundBank (licence read on each page, 2026-12-04; screened for speech in trailer/sound/sfx/PROVENANCE.json and sfx/screen/SAFETY.json; the crowd, convoy and fireworks-barrage cuts cleared by the owner by ear, 2026-12-04), and two generated FPV dives (MOSS-SoundEffect, owner-approved). in/out: seconds of the original file (a loop also uses loopCrossfade s after its out point, crossfaded into its head). No speech, chant, takbir or announcement in any clip. The gunfire clips (burst-*, single-*, gunbed-a/b) were cut by trailer/sound/sfx/web_export.py from CC0 Freesound recordings, screened for speech in trailer/sound/sfx/PROVENANCE.json and sfx/screen/SAFETY-guns.json (gunbed-c, awaiting the owner's listen, is not on the board).",
- "clips": {
-  "rumble-tank": {
-   "files": [
-    "rumble-tank.webm",
-    "rumble-tank.m4a"
-   ],
-   "kind": "loop",
-   "source": "trailer/sound/refs/sfx/572292__monosfera__tank_ride_stereo.wav",
-   "in": 143.0,
-   "out": 155.0,
-   "title": "tank_ride_stereo.wav",
-   "author": "monosfera",
-   "url": "https://freesound.org/people/monosfera/sounds/572292/",
-   "licence": "CC0 1.0",
-   "loopCrossfade": 1.0,
-   "seconds": 12.0
-  },
-  "rumble-apc": {
-   "files": [
-    "rumble-apc.webm",
-    "rumble-apc.m4a"
-   ],
-   "kind": "loop",
-   "source": "trailer/sound/refs/sfx/405086__kyles__truck-large-diesel-or-military-tank-apc-armored-personnel-carrier-accelerate-big-rev-and-pull-away-then-other-distant-engine-rev-and-another-one-close-pass-by-saravena-colombia-2016.flac",
-   "in": 64.0,
-   "out": 78.0,
-   "title": "truck large diesel or military tank APC accelerate, big rev and pull away, then other distant engine rev and another one close pass by, Saravena, Colombia 2016",
-   "author": "kyles",
-   "url": "https://freesound.org/people/kyles/sounds/405086/",
-   "licence": "CC0 1.0",
-   "loopCrossfade": 1.0,
-   "seconds": 14.0
-  },
-  "moto": {
-   "files": [
-    "moto.webm",
-    "moto.m4a"
-   ],
-   "kind": "loop",
-   "source": "trailer/sound/refs/sfx/405020__kyles__motorcycle-real-pass-by-slow-saravena-colombia-2016.flac",
-   "in": 3.0,
-   "out": 11.0,
-   "title": "motorcycle real pass by slow, Saravena, Colombia 2016",
-   "author": "kyles",
-   "url": "https://freesound.org/people/kyles/sounds/405020/",
-   "licence": "CC0 1.0",
-   "loopCrossfade": 1.0,
-   "seconds": 8.0
-  },
-  "buzz": {
-   "files": [
-    "buzz.webm",
-    "buzz.m4a"
-   ],
-   "kind": "loop",
-   "source": "trailer/sound/refs/sfx/524331__5demayo__quadcopter-flyby-multiple.mp3",
-   "in": 16.8,
-   "out": 21.8,
-   "title": "Quadcopter Flyby (Multiple).mp3",
-   "author": "5deMayo",
-   "url": "https://freesound.org/people/5deMayo/sounds/524331/",
-   "licence": "CC0 1.0",
-   "loopCrossfade": 0.6,
-   "seconds": 4.6327
-  },
-  "wind": {
-   "files": [
-    "wind.webm",
-    "wind.m4a"
-   ],
-   "kind": "loop",
-   "source": "trailer/sound/refs/sfx/156414__felixblume__wind-blowing-into-some-cactus-spine-on-the-top-of-the-mountain-in-the-desert-of-atacama-chile.wav",
-   "in": 12.0,
-   "out": 28.0,
-   "title": "wind blowing into some cactus spine on the top of the mountain in the desert of Atacama, Chile",
-   "author": "felix.blume",
-   "url": "https://freesound.org/people/felix.blume/sounds/156414/",
-   "licence": "CC0 1.0",
-   "loopCrossfade": 2.0,
-   "seconds": 16.0
-  },
-  "jet": {
-   "files": [
-    "jet.webm",
-    "jet.m4a"
-   ],
-   "kind": "shot",
-   "source": "trailer/sound/refs/sfx/324370__klangfabrik__f15-eagle-flyover.wav",
-   "in": 3.5,
-   "out": 20.0,
-   "title": "F15 Eagle flyover.wav",
-   "author": "klangfabrik",
-   "url": "https://freesound.org/people/klangfabrik/sounds/324370/",
-   "licence": "CC0 1.0",
-   "seconds": 16.5
-  },
-  "boom-a": {
-   "files": [
-    "boom-a.webm",
-    "boom-a.m4a"
-   ],
-   "kind": "shot",
-   "source": "trailer/sound/refs/sfx/613560__garuda1982__small-explosion-in-city-far-away.wav",
-   "in": 5.35,
-   "out": 9.55,
-   "title": "small explosion in city far away",
-   "author": "Garuda1982",
-   "url": "https://freesound.org/people/Garuda1982/sounds/613560/",
-   "licence": "CC0 1.0",
-   "seconds": 4.2
-  },
-  "boom-b": {
-   "files": [
-    "boom-b.webm",
-    "boom-b.m4a"
-   ],
-   "kind": "shot",
-   "source": "trailer/sound/refs/sfx/bsb-1023-explosion-far-away.wav",
-   "in": 0.0,
-   "out": 2.0,
-   "title": "Explosion far Away #1",
-   "author": "Joseph Sardin, BigSoundBank",
-   "url": "https://bigsoundbank.com/explosion-far-away-s1023.html",
-   "licence": "CC0 1.0",
-   "seconds": 2.0
-  },
-  "dive-a": {
-   "files": [
-    "dive-a.webm",
-    "dive-a.m4a"
-   ],
-   "kind": "shot",
-   "source": "trailer/sound/sfx/gen/fpv-dive-s12.wav",
-   "in": 0.8,
-   "out": 3.2,
-   "origin": "generated, MOSS-SoundEffect v2.0 (Apache-2.0), seed 12",
-   "licence": "generated (owner-approved)",
-   "seconds": 2.4
-  },
-  "dive-b": {
-   "files": [
-    "dive-b.webm",
-    "dive-b.m4a"
-   ],
-   "kind": "shot",
-   "source": "trailer/sound/sfx/gen/fpv-dive-pass-s11.wav",
-   "in": 1.6,
-   "out": 3.6,
-   "origin": "generated, MOSS-SoundEffect v2.0 (Apache-2.0), seed 11",
-   "licence": "generated (owner-approved)",
-   "seconds": 2.0
-  },
-  "crowd-a": {
-   "files": [
-    "crowd-a.webm",
-    "crowd-a.m4a"
-   ],
-   "kind": "loop",
-   "source": "trailer/sound/refs/sfx/637438__kyles__crowd-ext-large-cheering-parade-whistling-loud-close-montreal-canada.flac",
-   "in": 0.0,
-   "out": 9.0,
-   "title": "crowd ext large cheering parade +whistling loud close, Montreal, Canada",
-   "author": "kyles",
-   "url": "https://freesound.org/people/kyles/sounds/637438/",
-   "licence": "CC0 1.0",
-   "loopCrossfade": 1.0,
-   "seconds": 9.0
-  },
-  "crowd-b": {
-   "files": [
-    "crowd-b.webm",
-    "crowd-b.m4a"
-   ],
-   "kind": "loop",
-   "source": "trailer/sound/refs/sfx/455659__kyles__applause-cheer-ext-medium-crowd-enthusiastic-whistling-for-outdoor-show-nice-if-take-out-close-claps.flac",
-   "in": 0.0,
-   "out": 14.0,
-   "title": "applause cheer ext medium crowd enthusiastic whistling for outdoor show (nice if take out close claps)",
-   "author": "kyles",
-   "url": "https://freesound.org/people/kyles/sounds/455659/",
-   "licence": "CC0 1.0",
-   "loopCrossfade": 1.5,
-   "seconds": 14.0
-  },
-  "convoy": {
-   "files": [
-    "convoy.webm",
-    "convoy.m4a"
-   ],
-   "kind": "shot",
-   "source": "trailer/sound/refs/sfx/405007__kyles__group-of-motorcycles-pass-by-slow-speed-blaring-horns-celebrating-saravena-colombia-2016.flac",
-   "in": 2.0,
-   "out": 8.5,
-   "title": "group of motorcycles pass by slow speed blaring horns celebrating, Saravena, Colombia 2016",
-   "author": "kyles",
-   "url": "https://freesound.org/people/kyles/sounds/405007/",
-   "licence": "CC0 1.0",
-   "seconds": 6.5
-  },
-  "barrage": {
-   "files": [
-    "barrage.webm",
-    "barrage.m4a"
-   ],
-   "kind": "shot",
-   "source": "trailer/sound/refs/sfx/bsb-0831-fireworks.wav",
-   "in": 146.0,
-   "out": 160.0,
-   "title": "Fireworks #1",
-   "author": "Joseph Sardin, BigSoundBank",
-   "url": "https://bigsoundbank.com/fireworks-s0831.html",
-   "licence": "CC0 1.0",
-   "seconds": 14.0
-  },
-  "fireworks": {
-   "files": [
-    "fireworks.webm",
-    "fireworks.m4a"
-   ],
-   "kind": "shot",
-   "source": "trailer/sound/refs/sfx/212671__monotraum__fireworks-distant.wav",
-   "in": 0.8,
-   "out": 14.3,
-   "title": "fireworks, distant.wav",
-   "author": "monotraum",
-   "url": "https://freesound.org/people/monotraum/sounds/212671/",
-   "licence": "CC0 1.0",
-   "seconds": 13.5
-  },
-  "bell": {
-   "files": [
-    "bell.webm",
-    "bell.m4a"
-   ],
-   "kind": "shot",
-   "source": "trailer/sound/refs/sfx/bsb-3445-bell-5-oclock.wav",
-   "in": 8.7,
-   "out": 12.5,
-   "title": "Bell 5 O'clock",
-   "author": "Joseph Sardin, BigSoundBank",
-   "url": "https://bigsoundbank.com/bell-5-o-clock-s3445.html",
-   "licence": "CC0 1.0",
-   "seconds": 3.8
-  },
-  "door": {
-   "files": [
-    "door.webm",
-    "door.m4a"
-   ],
-   "kind": "shot",
-   "source": "trailer/sound/refs/sfx/661642__brunoauzet__locking-cells-door2.wav",
-   "in": 7.65,
-   "out": 10.45,
-   "title": "locking cell's door2.wav",
-   "author": "bruno.auzet",
-   "url": "https://freesound.org/people/bruno.auzet/sounds/661642/",
-   "licence": "CC0 1.0",
-   "seconds": 2.8
-  },
-  "burst-a": {
-   "files": [
-    "burst-a.webm",
-    "burst-a.m4a"
-   ],
-   "kind": "shot",
-   "set": "BURST",
-   "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
-   "in": 5.05,
-   "out": 6.24,
-   "title": "AK-47",
-   "author": "qubodup",
-   "url": "https://freesound.org/people/qubodup/sounds/184750/",
-   "licence": "CC0 1.0",
-   "screen": "clean",
-   "seconds": 1.19,
-   "cutBy": "trailer/sound/sfx/web_export.py"
-  },
-  "burst-b": {
-   "files": [
-    "burst-b.webm",
-    "burst-b.m4a"
-   ],
-   "kind": "shot",
-   "set": "BURST",
-   "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
-   "in": 2.32,
-   "out": 3.7,
-   "title": "AK-47",
-   "author": "qubodup",
-   "url": "https://freesound.org/people/qubodup/sounds/184750/",
-   "licence": "CC0 1.0",
-   "screen": "clean",
-   "seconds": 1.38,
-   "cutBy": "trailer/sound/sfx/web_export.py"
-  },
-  "burst-c": {
-   "files": [
-    "burst-c.webm",
-    "burst-c.m4a"
-   ],
-   "kind": "shot",
-   "set": "BURST",
-   "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
-   "in": 9.71,
-   "out": 12.31,
-   "title": "AK-47",
-   "author": "qubodup",
-   "url": "https://freesound.org/people/qubodup/sounds/184750/",
-   "licence": "CC0 1.0",
-   "screen": "clean",
-   "seconds": 2.6,
-   "cutBy": "trailer/sound/sfx/web_export.py"
-  },
-  "burst-d": {
-   "files": [
-    "burst-d.webm",
-    "burst-d.m4a"
-   ],
-   "kind": "shot",
-   "set": "BURST",
-   "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
-   "in": 41.94,
-   "out": 43.95,
-   "title": "AK-47",
-   "author": "qubodup",
-   "url": "https://freesound.org/people/qubodup/sounds/184750/",
-   "licence": "CC0 1.0",
-   "screen": "clean",
-   "seconds": 2.01,
-   "cutBy": "trailer/sound/sfx/web_export.py"
-  },
-  "burst-e": {
-   "files": [
-    "burst-e.webm",
-    "burst-e.m4a"
-   ],
-   "kind": "shot",
-   "set": "BURST",
-   "source": "trailer/sound/refs/sfx/520935__ninebilly__ak-47-burst.mp3",
-   "in": 0.12,
-   "out": 1.99,
-   "title": "ak 47 - burst.mp3",
-   "author": "ninebilly",
-   "url": "https://freesound.org/people/ninebilly/sounds/520935/",
-   "licence": "CC0 1.0",
-   "screen": "clean",
-   "seconds": 1.87,
-   "cutBy": "trailer/sound/sfx/web_export.py"
-  },
-  "burst-f": {
-   "files": [
-    "burst-f.webm",
-    "burst-f.m4a"
-   ],
-   "kind": "shot",
-   "set": "BURST",
-   "source": "trailer/sound/refs/sfx/205588__qubodup__gunfire.flac",
-   "in": 46.17,
-   "out": 48.18,
-   "title": "Gunfire",
-   "author": "qubodup",
-   "url": "https://freesound.org/people/qubodup/sounds/205588/",
-   "licence": "CC0 1.0",
-   "screen": "clean",
-   "seconds": 2.01,
-   "cutBy": "trailer/sound/sfx/web_export.py"
-  },
-  "burst-g": {
-   "files": [
-    "burst-g.webm",
-    "burst-g.m4a"
-   ],
-   "kind": "shot",
-   "set": "BURST",
-   "source": "trailer/sound/refs/sfx/855244__qubodup__distant-gunfire-3.flac",
-   "in": 1.01,
-   "out": 2.3,
-   "title": "Distant Gunfire 3",
-   "author": "qubodup",
-   "url": "https://freesound.org/people/qubodup/sounds/855244/",
-   "licence": "CC0 1.0",
-   "screen": "clean",
-   "seconds": 1.29,
-   "cutBy": "trailer/sound/sfx/web_export.py"
-  },
-  "burst-h": {
-   "files": [
-    "burst-h.webm",
-    "burst-h.m4a"
-   ],
-   "kind": "shot",
-   "set": "BURST",
-   "source": "trailer/sound/refs/sfx/702225__areniporgen__fn-scar-h.wav",
-   "in": 1.51,
-   "out": 3.03,
-   "title": "FN SCAR-H",
-   "author": "areniporgen",
-   "url": "https://freesound.org/people/areniporgen/sounds/702225/",
-   "licence": "CC0 1.0",
-   "screen": "clean",
-   "seconds": 1.5157,
-   "cutBy": "trailer/sound/sfx/web_export.py"
-  },
-  "burst-far-echo": {
-   "files": [
-    "burst-far-echo.webm",
-    "burst-far-echo.m4a"
-   ],
-   "kind": "shot",
-   "set": "BURST",
-   "source": "trailer/sound/refs/sfx/706145__felixblume__gock-gun-cal-40-shooting-in-marines-military-range-with-resonance-in-the-mountain-and-motorcycle-far-away.wav",
-   "in": 33.48,
-   "out": 38.8,
-   "title": "Gock gun cal 40 shooting in marines military range with resonance in the mountain and motorcycle far away",
-   "author": "felix.blume",
-   "url": "https://freesound.org/people/felix.blume/sounds/706145/",
-   "licence": "CC0 1.0",
-   "screen": "clean",
-   "seconds": 5.32,
-   "cutBy": "trailer/sound/sfx/web_export.py"
-  },
-  "single-a": {
-   "files": [
-    "single-a.webm",
-    "single-a.m4a"
-   ],
-   "kind": "shot",
-   "set": "SINGLE",
-   "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
-   "in": 26.08,
-   "out": 26.56,
-   "title": "AK-47",
-   "author": "qubodup",
-   "url": "https://freesound.org/people/qubodup/sounds/184750/",
-   "licence": "CC0 1.0",
-   "screen": "clean",
-   "seconds": 0.48,
-   "cutBy": "trailer/sound/sfx/web_export.py"
-  },
-  "single-b": {
-   "files": [
-    "single-b.webm",
-    "single-b.m4a"
-   ],
-   "kind": "shot",
-   "set": "SINGLE",
-   "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
-   "in": 18.99,
-   "out": 19.9,
-   "title": "AK-47",
-   "author": "qubodup",
-   "url": "https://freesound.org/people/qubodup/sounds/184750/",
-   "licence": "CC0 1.0",
-   "screen": "clean",
-   "seconds": 0.91,
-   "cutBy": "trailer/sound/sfx/web_export.py"
-  },
-  "single-c": {
-   "files": [
-    "single-c.webm",
-    "single-c.m4a"
-   ],
-   "kind": "shot",
-   "set": "SINGLE",
-   "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
-   "in": 46.19,
-   "out": 46.79,
-   "title": "AK-47",
-   "author": "qubodup",
-   "url": "https://freesound.org/people/qubodup/sounds/184750/",
-   "licence": "CC0 1.0",
-   "screen": "clean",
-   "seconds": 0.6,
-   "cutBy": "trailer/sound/sfx/web_export.py"
-  },
-  "single-d": {
-   "files": [
-    "single-d.webm",
-    "single-d.m4a"
-   ],
-   "kind": "shot",
-   "set": "SINGLE",
-   "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
-   "in": 60.2,
-   "out": 60.94,
-   "title": "AK-47",
-   "author": "qubodup",
-   "url": "https://freesound.org/people/qubodup/sounds/184750/",
-   "licence": "CC0 1.0",
-   "screen": "clean",
-   "seconds": 0.74,
-   "cutBy": "trailer/sound/sfx/web_export.py"
-  },
-  "single-e": {
-   "files": [
-    "single-e.webm",
-    "single-e.m4a"
-   ],
-   "kind": "shot",
-   "set": "SINGLE",
-   "source": "trailer/sound/refs/sfx/702225__areniporgen__fn-scar-h.wav",
-   "in": 0.69,
-   "out": 1.53,
-   "title": "FN SCAR-H",
-   "author": "areniporgen",
-   "url": "https://freesound.org/people/areniporgen/sounds/702225/",
-   "licence": "CC0 1.0",
-   "screen": "clean",
-   "seconds": 0.84,
-   "cutBy": "trailer/sound/sfx/web_export.py"
-  },
-  "single-f": {
-   "files": [
-    "single-f.webm",
-    "single-f.m4a"
-   ],
-   "kind": "shot",
-   "set": "SINGLE",
-   "source": "trailer/sound/refs/sfx/702225__areniporgen__fn-scar-h.wav",
-   "in": 0.0,
-   "out": 0.71,
-   "title": "FN SCAR-H",
-   "author": "areniporgen",
-   "url": "https://freesound.org/people/areniporgen/sounds/702225/",
-   "licence": "CC0 1.0",
-   "screen": "clean",
-   "seconds": 0.71,
-   "cutBy": "trailer/sound/sfx/web_export.py"
-  },
-  "single-h": {
-   "files": [
-    "single-h.webm",
-    "single-h.m4a"
-   ],
-   "kind": "shot",
-   "set": "SINGLE",
-   "source": "trailer/sound/refs/sfx/706145__felixblume__gock-gun-cal-40-shooting-in-marines-military-range-with-resonance-in-the-mountain-and-motorcycle-far-away.wav",
-   "in": 25.59,
-   "out": 30.4,
-   "title": "Gock gun cal 40 shooting in marines military range with resonance in the mountain and motorcycle far away",
-   "author": "felix.blume",
-   "url": "https://freesound.org/people/felix.blume/sounds/706145/",
-   "licence": "CC0 1.0",
-   "screen": "clean",
-   "seconds": 4.81,
-   "cutBy": "trailer/sound/sfx/web_export.py"
-  },
-  "single-i": {
-   "files": [
-    "single-i.webm",
-    "single-i.m4a"
-   ],
-   "kind": "shot",
-   "set": "SINGLE",
-   "source": "trailer/sound/refs/sfx/706145__felixblume__gock-gun-cal-40-shooting-in-marines-military-range-with-resonance-in-the-mountain-and-motorcycle-far-away.wav",
-   "in": 217.18,
-   "out": 222.0,
-   "title": "Gock gun cal 40 shooting in marines military range with resonance in the mountain and motorcycle far away",
-   "author": "felix.blume",
-   "url": "https://freesound.org/people/felix.blume/sounds/706145/",
-   "licence": "CC0 1.0",
-   "screen": "clean",
-   "seconds": 4.82,
-   "cutBy": "trailer/sound/sfx/web_export.py"
-  },
-  "single-j": {
-   "files": [
-    "single-j.webm",
-    "single-j.m4a"
-   ],
-   "kind": "shot",
-   "set": "SINGLE",
-   "source": "trailer/sound/refs/sfx/706145__felixblume__gock-gun-cal-40-shooting-in-marines-military-range-with-resonance-in-the-mountain-and-motorcycle-far-away.wav",
-   "in": 390.98,
-   "out": 395.8,
-   "title": "Gock gun cal 40 shooting in marines military range with resonance in the mountain and motorcycle far away",
-   "author": "felix.blume",
-   "url": "https://freesound.org/people/felix.blume/sounds/706145/",
-   "licence": "CC0 1.0",
-   "screen": "clean",
-   "seconds": 4.82,
-   "cutBy": "trailer/sound/sfx/web_export.py"
-  },
-  "gunbed-a": {
-   "files": [
-    "gunbed-a.webm",
-    "gunbed-a.m4a"
-   ],
-   "kind": "loop",
-   "set": "BED",
-   "source": "trailer/sound/refs/sfx/205588__qubodup__gunfire.flac",
-   "in": 27.1,
-   "out": 38.2,
-   "loopCrossfade": 1.0,
-   "title": "Gunfire",
-   "author": "qubodup",
-   "url": "https://freesound.org/people/qubodup/sounds/205588/",
-   "licence": "CC0 1.0",
-   "screen": "clean",
-   "seconds": 11.1,
-   "cutBy": "trailer/sound/sfx/web_export.py"
-  },
-  "gunbed-b": {
-   "files": [
-    "gunbed-b.webm",
-    "gunbed-b.m4a"
-   ],
-   "kind": "loop",
-   "set": "BED",
-   "source": "trailer/sound/refs/sfx/205588__qubodup__gunfire.flac",
-   "in": 7.3,
-   "out": 16.6,
-   "loopCrossfade": 1.0,
-   "title": "Gunfire",
-   "author": "qubodup",
-   "url": "https://freesound.org/people/qubodup/sounds/205588/",
-   "licence": "CC0 1.0",
-   "screen": "clean",
-   "seconds": 9.3,
-   "cutBy": "trailer/sound/sfx/web_export.py"
+  "note": "The board's sound clips, cut by diorama/scripts/sound-clips.py. Sources: CC0 recordings from Freesound and BigSoundBank (licence read on each page, 2026-12-04; screened for speech in trailer/sound/sfx/PROVENANCE.json and sfx/screen/SAFETY.json; the crowd, convoy and fireworks-barrage cuts cleared by the owner by ear, 2026-12-04). in/out: seconds of the original file (a loop also uses loopCrossfade s after its out point, crossfaded into its head). No speech, chant, takbir or announcement in any clip. The gunfire clips (burst-*, single-*, gunbed-a/b) were cut by trailer/sound/sfx/web_export.py from CC0 Freesound recordings, screened for speech in trailer/sound/sfx/PROVENANCE.json and sfx/screen/SAFETY-guns.json (gunbed-c, awaiting the owner's listen, is not on the board). The drones keep the synth buzz and dive (owner, 2026-12-05: these are not FPV drones).",
+  "clips": {
+    "rumble-tank": {
+      "files": [
+        "rumble-tank.webm",
+        "rumble-tank.m4a"
+      ],
+      "kind": "loop",
+      "source": "trailer/sound/refs/sfx/572292__monosfera__tank_ride_stereo.wav",
+      "in": 143.0,
+      "out": 155.0,
+      "title": "tank_ride_stereo.wav",
+      "author": "monosfera",
+      "url": "https://freesound.org/people/monosfera/sounds/572292/",
+      "licence": "CC0 1.0",
+      "loopCrossfade": 1.0,
+      "seconds": 12.0
+    },
+    "rumble-apc": {
+      "files": [
+        "rumble-apc.webm",
+        "rumble-apc.m4a"
+      ],
+      "kind": "loop",
+      "source": "trailer/sound/refs/sfx/405086__kyles__truck-large-diesel-or-military-tank-apc-armored-personnel-carrier-accelerate-big-rev-and-pull-away-then-other-distant-engine-rev-and-another-one-close-pass-by-saravena-colombia-2016.flac",
+      "in": 64.0,
+      "out": 78.0,
+      "title": "truck large diesel or military tank APC accelerate, big rev and pull away, then other distant engine rev and another one close pass by, Saravena, Colombia 2016",
+      "author": "kyles",
+      "url": "https://freesound.org/people/kyles/sounds/405086/",
+      "licence": "CC0 1.0",
+      "loopCrossfade": 1.0,
+      "seconds": 14.0
+    },
+    "moto": {
+      "files": [
+        "moto.webm",
+        "moto.m4a"
+      ],
+      "kind": "loop",
+      "source": "trailer/sound/refs/sfx/405020__kyles__motorcycle-real-pass-by-slow-saravena-colombia-2016.flac",
+      "in": 3.0,
+      "out": 11.0,
+      "title": "motorcycle real pass by slow, Saravena, Colombia 2016",
+      "author": "kyles",
+      "url": "https://freesound.org/people/kyles/sounds/405020/",
+      "licence": "CC0 1.0",
+      "loopCrossfade": 1.0,
+      "seconds": 8.0
+    },
+    "wind": {
+      "files": [
+        "wind.webm",
+        "wind.m4a"
+      ],
+      "kind": "loop",
+      "source": "trailer/sound/refs/sfx/156414__felixblume__wind-blowing-into-some-cactus-spine-on-the-top-of-the-mountain-in-the-desert-of-atacama-chile.wav",
+      "in": 12.0,
+      "out": 28.0,
+      "title": "wind blowing into some cactus spine on the top of the mountain in the desert of Atacama, Chile",
+      "author": "felix.blume",
+      "url": "https://freesound.org/people/felix.blume/sounds/156414/",
+      "licence": "CC0 1.0",
+      "loopCrossfade": 2.0,
+      "seconds": 16.0
+    },
+    "jet": {
+      "files": [
+        "jet.webm",
+        "jet.m4a"
+      ],
+      "kind": "shot",
+      "source": "trailer/sound/refs/sfx/324370__klangfabrik__f15-eagle-flyover.wav",
+      "in": 3.5,
+      "out": 20.0,
+      "title": "F15 Eagle flyover.wav",
+      "author": "klangfabrik",
+      "url": "https://freesound.org/people/klangfabrik/sounds/324370/",
+      "licence": "CC0 1.0",
+      "seconds": 16.5
+    },
+    "boom-a": {
+      "files": [
+        "boom-a.webm",
+        "boom-a.m4a"
+      ],
+      "kind": "shot",
+      "source": "trailer/sound/refs/sfx/613560__garuda1982__small-explosion-in-city-far-away.wav",
+      "in": 5.35,
+      "out": 9.55,
+      "title": "small explosion in city far away",
+      "author": "Garuda1982",
+      "url": "https://freesound.org/people/Garuda1982/sounds/613560/",
+      "licence": "CC0 1.0",
+      "seconds": 4.2
+    },
+    "boom-b": {
+      "files": [
+        "boom-b.webm",
+        "boom-b.m4a"
+      ],
+      "kind": "shot",
+      "source": "trailer/sound/refs/sfx/bsb-1023-explosion-far-away.wav",
+      "in": 0.0,
+      "out": 2.0,
+      "title": "Explosion far Away #1",
+      "author": "Joseph Sardin, BigSoundBank",
+      "url": "https://bigsoundbank.com/explosion-far-away-s1023.html",
+      "licence": "CC0 1.0",
+      "seconds": 2.0
+    },
+    "crowd-a": {
+      "files": [
+        "crowd-a.webm",
+        "crowd-a.m4a"
+      ],
+      "kind": "loop",
+      "source": "trailer/sound/refs/sfx/637438__kyles__crowd-ext-large-cheering-parade-whistling-loud-close-montreal-canada.flac",
+      "in": 0.0,
+      "out": 9.0,
+      "title": "crowd ext large cheering parade +whistling loud close, Montreal, Canada",
+      "author": "kyles",
+      "url": "https://freesound.org/people/kyles/sounds/637438/",
+      "licence": "CC0 1.0",
+      "loopCrossfade": 1.0,
+      "seconds": 9.0
+    },
+    "crowd-b": {
+      "files": [
+        "crowd-b.webm",
+        "crowd-b.m4a"
+      ],
+      "kind": "loop",
+      "source": "trailer/sound/refs/sfx/455659__kyles__applause-cheer-ext-medium-crowd-enthusiastic-whistling-for-outdoor-show-nice-if-take-out-close-claps.flac",
+      "in": 0.0,
+      "out": 14.0,
+      "title": "applause cheer ext medium crowd enthusiastic whistling for outdoor show (nice if take out close claps)",
+      "author": "kyles",
+      "url": "https://freesound.org/people/kyles/sounds/455659/",
+      "licence": "CC0 1.0",
+      "loopCrossfade": 1.5,
+      "seconds": 14.0
+    },
+    "convoy": {
+      "files": [
+        "convoy.webm",
+        "convoy.m4a"
+      ],
+      "kind": "shot",
+      "source": "trailer/sound/refs/sfx/405007__kyles__group-of-motorcycles-pass-by-slow-speed-blaring-horns-celebrating-saravena-colombia-2016.flac",
+      "in": 2.0,
+      "out": 8.5,
+      "title": "group of motorcycles pass by slow speed blaring horns celebrating, Saravena, Colombia 2016",
+      "author": "kyles",
+      "url": "https://freesound.org/people/kyles/sounds/405007/",
+      "licence": "CC0 1.0",
+      "seconds": 6.5
+    },
+    "barrage": {
+      "files": [
+        "barrage.webm",
+        "barrage.m4a"
+      ],
+      "kind": "shot",
+      "source": "trailer/sound/refs/sfx/bsb-0831-fireworks.wav",
+      "in": 146.0,
+      "out": 160.0,
+      "title": "Fireworks #1",
+      "author": "Joseph Sardin, BigSoundBank",
+      "url": "https://bigsoundbank.com/fireworks-s0831.html",
+      "licence": "CC0 1.0",
+      "seconds": 14.0
+    },
+    "fireworks": {
+      "files": [
+        "fireworks.webm",
+        "fireworks.m4a"
+      ],
+      "kind": "shot",
+      "source": "trailer/sound/refs/sfx/212671__monotraum__fireworks-distant.wav",
+      "in": 0.8,
+      "out": 14.3,
+      "title": "fireworks, distant.wav",
+      "author": "monotraum",
+      "url": "https://freesound.org/people/monotraum/sounds/212671/",
+      "licence": "CC0 1.0",
+      "seconds": 13.5
+    },
+    "bell": {
+      "files": [
+        "bell.webm",
+        "bell.m4a"
+      ],
+      "kind": "shot",
+      "source": "trailer/sound/refs/sfx/bsb-3445-bell-5-oclock.wav",
+      "in": 8.7,
+      "out": 12.5,
+      "title": "Bell 5 O'clock",
+      "author": "Joseph Sardin, BigSoundBank",
+      "url": "https://bigsoundbank.com/bell-5-o-clock-s3445.html",
+      "licence": "CC0 1.0",
+      "seconds": 3.8
+    },
+    "door": {
+      "files": [
+        "door.webm",
+        "door.m4a"
+      ],
+      "kind": "shot",
+      "source": "trailer/sound/refs/sfx/661642__brunoauzet__locking-cells-door2.wav",
+      "in": 7.65,
+      "out": 10.45,
+      "title": "locking cell's door2.wav",
+      "author": "bruno.auzet",
+      "url": "https://freesound.org/people/bruno.auzet/sounds/661642/",
+      "licence": "CC0 1.0",
+      "seconds": 2.8
+    },
+    "burst-a": {
+      "files": [
+        "burst-a.webm",
+        "burst-a.m4a"
+      ],
+      "kind": "shot",
+      "set": "BURST",
+      "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
+      "in": 5.05,
+      "out": 6.24,
+      "title": "AK-47",
+      "author": "qubodup",
+      "url": "https://freesound.org/people/qubodup/sounds/184750/",
+      "licence": "CC0 1.0",
+      "screen": "clean",
+      "seconds": 1.19,
+      "cutBy": "trailer/sound/sfx/web_export.py"
+    },
+    "burst-b": {
+      "files": [
+        "burst-b.webm",
+        "burst-b.m4a"
+      ],
+      "kind": "shot",
+      "set": "BURST",
+      "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
+      "in": 2.32,
+      "out": 3.7,
+      "title": "AK-47",
+      "author": "qubodup",
+      "url": "https://freesound.org/people/qubodup/sounds/184750/",
+      "licence": "CC0 1.0",
+      "screen": "clean",
+      "seconds": 1.38,
+      "cutBy": "trailer/sound/sfx/web_export.py"
+    },
+    "burst-c": {
+      "files": [
+        "burst-c.webm",
+        "burst-c.m4a"
+      ],
+      "kind": "shot",
+      "set": "BURST",
+      "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
+      "in": 9.71,
+      "out": 12.31,
+      "title": "AK-47",
+      "author": "qubodup",
+      "url": "https://freesound.org/people/qubodup/sounds/184750/",
+      "licence": "CC0 1.0",
+      "screen": "clean",
+      "seconds": 2.6,
+      "cutBy": "trailer/sound/sfx/web_export.py"
+    },
+    "burst-d": {
+      "files": [
+        "burst-d.webm",
+        "burst-d.m4a"
+      ],
+      "kind": "shot",
+      "set": "BURST",
+      "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
+      "in": 41.94,
+      "out": 43.95,
+      "title": "AK-47",
+      "author": "qubodup",
+      "url": "https://freesound.org/people/qubodup/sounds/184750/",
+      "licence": "CC0 1.0",
+      "screen": "clean",
+      "seconds": 2.01,
+      "cutBy": "trailer/sound/sfx/web_export.py"
+    },
+    "burst-e": {
+      "files": [
+        "burst-e.webm",
+        "burst-e.m4a"
+      ],
+      "kind": "shot",
+      "set": "BURST",
+      "source": "trailer/sound/refs/sfx/520935__ninebilly__ak-47-burst.mp3",
+      "in": 0.12,
+      "out": 1.99,
+      "title": "ak 47 - burst.mp3",
+      "author": "ninebilly",
+      "url": "https://freesound.org/people/ninebilly/sounds/520935/",
+      "licence": "CC0 1.0",
+      "screen": "clean",
+      "seconds": 1.87,
+      "cutBy": "trailer/sound/sfx/web_export.py"
+    },
+    "burst-f": {
+      "files": [
+        "burst-f.webm",
+        "burst-f.m4a"
+      ],
+      "kind": "shot",
+      "set": "BURST",
+      "source": "trailer/sound/refs/sfx/205588__qubodup__gunfire.flac",
+      "in": 46.17,
+      "out": 48.18,
+      "title": "Gunfire",
+      "author": "qubodup",
+      "url": "https://freesound.org/people/qubodup/sounds/205588/",
+      "licence": "CC0 1.0",
+      "screen": "clean",
+      "seconds": 2.01,
+      "cutBy": "trailer/sound/sfx/web_export.py"
+    },
+    "burst-g": {
+      "files": [
+        "burst-g.webm",
+        "burst-g.m4a"
+      ],
+      "kind": "shot",
+      "set": "BURST",
+      "source": "trailer/sound/refs/sfx/855244__qubodup__distant-gunfire-3.flac",
+      "in": 1.01,
+      "out": 2.3,
+      "title": "Distant Gunfire 3",
+      "author": "qubodup",
+      "url": "https://freesound.org/people/qubodup/sounds/855244/",
+      "licence": "CC0 1.0",
+      "screen": "clean",
+      "seconds": 1.29,
+      "cutBy": "trailer/sound/sfx/web_export.py"
+    },
+    "burst-h": {
+      "files": [
+        "burst-h.webm",
+        "burst-h.m4a"
+      ],
+      "kind": "shot",
+      "set": "BURST",
+      "source": "trailer/sound/refs/sfx/702225__areniporgen__fn-scar-h.wav",
+      "in": 1.51,
+      "out": 3.03,
+      "title": "FN SCAR-H",
+      "author": "areniporgen",
+      "url": "https://freesound.org/people/areniporgen/sounds/702225/",
+      "licence": "CC0 1.0",
+      "screen": "clean",
+      "seconds": 1.5157,
+      "cutBy": "trailer/sound/sfx/web_export.py"
+    },
+    "burst-far-echo": {
+      "files": [
+        "burst-far-echo.webm",
+        "burst-far-echo.m4a"
+      ],
+      "kind": "shot",
+      "set": "BURST",
+      "source": "trailer/sound/refs/sfx/706145__felixblume__gock-gun-cal-40-shooting-in-marines-military-range-with-resonance-in-the-mountain-and-motorcycle-far-away.wav",
+      "in": 33.48,
+      "out": 38.8,
+      "title": "Gock gun cal 40 shooting in marines military range with resonance in the mountain and motorcycle far away",
+      "author": "felix.blume",
+      "url": "https://freesound.org/people/felix.blume/sounds/706145/",
+      "licence": "CC0 1.0",
+      "screen": "clean",
+      "seconds": 5.32,
+      "cutBy": "trailer/sound/sfx/web_export.py"
+    },
+    "single-a": {
+      "files": [
+        "single-a.webm",
+        "single-a.m4a"
+      ],
+      "kind": "shot",
+      "set": "SINGLE",
+      "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
+      "in": 26.08,
+      "out": 26.56,
+      "title": "AK-47",
+      "author": "qubodup",
+      "url": "https://freesound.org/people/qubodup/sounds/184750/",
+      "licence": "CC0 1.0",
+      "screen": "clean",
+      "seconds": 0.48,
+      "cutBy": "trailer/sound/sfx/web_export.py"
+    },
+    "single-b": {
+      "files": [
+        "single-b.webm",
+        "single-b.m4a"
+      ],
+      "kind": "shot",
+      "set": "SINGLE",
+      "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
+      "in": 18.99,
+      "out": 19.9,
+      "title": "AK-47",
+      "author": "qubodup",
+      "url": "https://freesound.org/people/qubodup/sounds/184750/",
+      "licence": "CC0 1.0",
+      "screen": "clean",
+      "seconds": 0.91,
+      "cutBy": "trailer/sound/sfx/web_export.py"
+    },
+    "single-c": {
+      "files": [
+        "single-c.webm",
+        "single-c.m4a"
+      ],
+      "kind": "shot",
+      "set": "SINGLE",
+      "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
+      "in": 46.19,
+      "out": 46.79,
+      "title": "AK-47",
+      "author": "qubodup",
+      "url": "https://freesound.org/people/qubodup/sounds/184750/",
+      "licence": "CC0 1.0",
+      "screen": "clean",
+      "seconds": 0.6,
+      "cutBy": "trailer/sound/sfx/web_export.py"
+    },
+    "single-d": {
+      "files": [
+        "single-d.webm",
+        "single-d.m4a"
+      ],
+      "kind": "shot",
+      "set": "SINGLE",
+      "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
+      "in": 60.2,
+      "out": 60.94,
+      "title": "AK-47",
+      "author": "qubodup",
+      "url": "https://freesound.org/people/qubodup/sounds/184750/",
+      "licence": "CC0 1.0",
+      "screen": "clean",
+      "seconds": 0.74,
+      "cutBy": "trailer/sound/sfx/web_export.py"
+    },
+    "single-e": {
+      "files": [
+        "single-e.webm",
+        "single-e.m4a"
+      ],
+      "kind": "shot",
+      "set": "SINGLE",
+      "source": "trailer/sound/refs/sfx/702225__areniporgen__fn-scar-h.wav",
+      "in": 0.69,
+      "out": 1.53,
+      "title": "FN SCAR-H",
+      "author": "areniporgen",
+      "url": "https://freesound.org/people/areniporgen/sounds/702225/",
+      "licence": "CC0 1.0",
+      "screen": "clean",
+      "seconds": 0.84,
+      "cutBy": "trailer/sound/sfx/web_export.py"
+    },
+    "single-f": {
+      "files": [
+        "single-f.webm",
+        "single-f.m4a"
+      ],
+      "kind": "shot",
+      "set": "SINGLE",
+      "source": "trailer/sound/refs/sfx/702225__areniporgen__fn-scar-h.wav",
+      "in": 0.0,
+      "out": 0.71,
+      "title": "FN SCAR-H",
+      "author": "areniporgen",
+      "url": "https://freesound.org/people/areniporgen/sounds/702225/",
+      "licence": "CC0 1.0",
+      "screen": "clean",
+      "seconds": 0.71,
+      "cutBy": "trailer/sound/sfx/web_export.py"
+    },
+    "single-h": {
+      "files": [
+        "single-h.webm",
+        "single-h.m4a"
+      ],
+      "kind": "shot",
+      "set": "SINGLE",
+      "source": "trailer/sound/refs/sfx/706145__felixblume__gock-gun-cal-40-shooting-in-marines-military-range-with-resonance-in-the-mountain-and-motorcycle-far-away.wav",
+      "in": 25.59,
+      "out": 30.4,
+      "title": "Gock gun cal 40 shooting in marines military range with resonance in the mountain and motorcycle far away",
+      "author": "felix.blume",
+      "url": "https://freesound.org/people/felix.blume/sounds/706145/",
+      "licence": "CC0 1.0",
+      "screen": "clean",
+      "seconds": 4.81,
+      "cutBy": "trailer/sound/sfx/web_export.py"
+    },
+    "single-i": {
+      "files": [
+        "single-i.webm",
+        "single-i.m4a"
+      ],
+      "kind": "shot",
+      "set": "SINGLE",
+      "source": "trailer/sound/refs/sfx/706145__felixblume__gock-gun-cal-40-shooting-in-marines-military-range-with-resonance-in-the-mountain-and-motorcycle-far-away.wav",
+      "in": 217.18,
+      "out": 222.0,
+      "title": "Gock gun cal 40 shooting in marines military range with resonance in the mountain and motorcycle far away",
+      "author": "felix.blume",
+      "url": "https://freesound.org/people/felix.blume/sounds/706145/",
+      "licence": "CC0 1.0",
+      "screen": "clean",
+      "seconds": 4.82,
+      "cutBy": "trailer/sound/sfx/web_export.py"
+    },
+    "single-j": {
+      "files": [
+        "single-j.webm",
+        "single-j.m4a"
+      ],
+      "kind": "shot",
+      "set": "SINGLE",
+      "source": "trailer/sound/refs/sfx/706145__felixblume__gock-gun-cal-40-shooting-in-marines-military-range-with-resonance-in-the-mountain-and-motorcycle-far-away.wav",
+      "in": 390.98,
+      "out": 395.8,
+      "title": "Gock gun cal 40 shooting in marines military range with resonance in the mountain and motorcycle far away",
+      "author": "felix.blume",
+      "url": "https://freesound.org/people/felix.blume/sounds/706145/",
+      "licence": "CC0 1.0",
+      "screen": "clean",
+      "seconds": 4.82,
+      "cutBy": "trailer/sound/sfx/web_export.py"
+    },
+    "gunbed-a": {
+      "files": [
+        "gunbed-a.webm",
+        "gunbed-a.m4a"
+      ],
+      "kind": "loop",
+      "set": "BED",
+      "source": "trailer/sound/refs/sfx/205588__qubodup__gunfire.flac",
+      "in": 27.1,
+      "out": 38.2,
+      "loopCrossfade": 1.0,
+      "title": "Gunfire",
+      "author": "qubodup",
+      "url": "https://freesound.org/people/qubodup/sounds/205588/",
+      "licence": "CC0 1.0",
+      "screen": "clean",
+      "seconds": 11.1,
+      "cutBy": "trailer/sound/sfx/web_export.py"
+    },
+    "gunbed-b": {
+      "files": [
+        "gunbed-b.webm",
+        "gunbed-b.m4a"
+      ],
+      "kind": "loop",
+      "set": "BED",
+      "source": "trailer/sound/refs/sfx/205588__qubodup__gunfire.flac",
+      "in": 7.3,
+      "out": 16.6,
+      "loopCrossfade": 1.0,
+      "title": "Gunfire",
+      "author": "qubodup",
+      "url": "https://freesound.org/people/qubodup/sounds/205588/",
+      "licence": "CC0 1.0",
+      "screen": "clean",
+      "seconds": 9.3,
+      "cutBy": "trailer/sound/sfx/web_export.py"
+    }
   }
- }
 }

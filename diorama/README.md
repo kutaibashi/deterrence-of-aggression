@@ -81,15 +81,15 @@ Anniversary: from 27 November to 8 December an address without `?day=` opens on 
   (each recording matched to the synthesised voice it replaces by its loudest 400 ms, K-weighted). Recorded: the
   columns' rumble (a wheeled APC loop, a tank loop joining as more columns move), the motorcycles riding at the head of
   the liberating columns, strikes (two distant explosions, varied per hit in pitch and attack), far guns, the F-15's
-  pass (its closest point on the strike), the drones' buzz and their dives (generated, owner-approved), wind as room
+  pass (its closest point on the strike), wind as room
   tone, the crowds, the convoy's horns and fireworks (owner-cleared by ear), the bell of Idlib's clock tower as the
   finale's camera reaches it, a single church bell tolling slowly far off (every 2.5-4 s, one bell, never a peal)
   in the capital and the finale, a cell door when the step frees Saydnaya prison, and the gunfire: 8 bursts and 6
   single shots recorded near, an echoing burst and 3 single shots recorded far off (the distant layer), each shot a
   random clip never repeated back to back, pitched about 4% either way and nudged across the stereo field
   (`samples.ts` shotVariant), in the celebrations and the fighting alike, with two loops of a far firefight
-  (gunbed-a, gunbed-b) low under the fighting as more tracer lanes fire. Still synthesised: the rocket ripple, the
-  tick, the chime and ululation. There are no synthesised bells.
+  (gunbed-a, gunbed-b) low under the fighting as more tracer lanes fire. Still synthesised: the drones' buzz and dives (the owner
+  preferred them: these are not FPV drones), the rocket ripple, the tick, the chime and ululation. There are no synthesised bells.
   Sober, for a memorial: a
   very low room tone, a soft tick on each step, the columns' rumble, and the fighting kept far off, mostly in one
   shared valley reverb: bursts of small arms while tracers fly (the rate grows with the square root of the lanes

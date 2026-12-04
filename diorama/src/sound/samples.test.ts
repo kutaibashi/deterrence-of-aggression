@@ -30,7 +30,13 @@ describe('the clips', () => {
             expect(t, voice).toBeGreaterThan(0);
             expect(t, voice).toBeLessThan(20);
         }
-        for (const name of ['rumble-tank', 'rumble-apc', 'moto', 'buzz', 'wind', 'crowd-a', 'crowd-b'] as ClipName[]) expect((CLIPS[name] as Clip).loop, name).toBe(true);
+        for (const name of ['rumble-tank', 'rumble-apc', 'moto', 'wind', 'crowd-a', 'crowd-b'] as ClipName[]) expect((CLIPS[name] as Clip).loop, name).toBe(true);
+    });
+
+    it('drones keep the synth buzz: the owner rejected the recorded FPV whine (these are not FPV drones)', () => {
+        expect(Object.keys(CLIPS)).not.toContain('buzz');
+        expect(Object.keys(CLIPS)).not.toContain('dive-a');
+        expect(Object.keys(CLIPS)).not.toContain('dive-b');
         expect(JET_PEAK_S).toBeLessThan(CLIPS.jet.seconds);
     });
     it('Opus in WebM first where the browser plays it, AAC in M4A otherwise or after a failed decode; relative to the page', () => {
