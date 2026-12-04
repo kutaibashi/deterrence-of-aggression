@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import daysJson from '../../public/data/days.json';
 import type { GeoDay } from '../data/types';
-import { along, alongInto, columnModels, dustPuffs, footFormation, FOOT_MAX, SNA_STEPS, leaderProgress, makePath, puffRange, UNIT_SPACING, unitDistance } from './fleet';
+import { along, alongInto, columnModels, dustPuffs, footFormation, FOOT_MAX, SNA_STEPS, leaderProgress, makePath, modelUrl, puffRange, UNIT_SPACING, unitDistance } from './fleet';
+
+describe('modelUrl: the trailer detailed T-55 on the high tier', () => {
+    it('LOD0 (high tier) draws the T-55 from t55-detail.glb, the low tier from t55.glb; the rest are one file', () => {
+        expect(modelUrl('t55', 0)).toBe('./models/t55-detail.glb');
+        expect(modelUrl('t55', 1)).toBe('./models/t55.glb');
+        expect(modelUrl('t55')).toBe('./models/t55.glb');
+        expect(modelUrl('t72', 0)).toBe('./models/t72.glb');
+    });
+});
 
 describe('columnModels', () => {
     it('liberated columns: technical, BMP-1, rocket pickup; T-55 joins from day 8 (Hama)', () => {

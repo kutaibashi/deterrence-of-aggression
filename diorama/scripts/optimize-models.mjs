@@ -8,7 +8,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const src = join(root, 'blender', 'build', 'raw');
+// --src <dir> (from diorama/): another folder of raw GLBs, e.g. blender/build/raw-detail (build_detailed_t55.py).
+const si = process.argv.indexOf('--src');
+const src = si > 0 ? join(root, process.argv[si + 1]) : join(root, 'blender', 'build', 'raw');
 const out = join(root, 'public', 'models');
 const cli = join(root, 'node_modules', '.bin', 'gltf-transform');
 mkdirSync(out, { recursive: true });

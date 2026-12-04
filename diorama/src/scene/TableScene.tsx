@@ -183,7 +183,7 @@ function Scene({ data, tier, assetTier, playback, onReady, onShown, onOpened }: 
     }, [onReady]);
     useEffect(() => {
         if (!drawn) return;
-        import('./models').then((m) => m.preloadModels(ALL_MODELS), () => undefined);
+        import('./models').then((m) => m.preloadModels(ALL_MODELS, tier === 'high' ? 0 : 1), () => undefined);
         import('./Landmarks').then((m) => m.preloadLandmarks(LANDMARKS.map((l) => l.model)), () => undefined);
     }, [drawn]);
     // The opening shot (CameraRig), decided once: it stands at its pose until the table is drawn and the room is in

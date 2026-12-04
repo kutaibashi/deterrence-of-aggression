@@ -13,7 +13,7 @@ import { MeshoptDecoder } from 'meshoptimizer';
 
 const DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'models');
 export const MODELS = [
-  'motorcycle', 'technical', 'bmp1', 't55', 'shaheen', 'rocket-pickup', 't72',
+  'motorcycle', 'technical', 'bmp1', 't55', 't55-detail', 'shaheen', 'rocket-pickup', 't72',
   'artillery', 'base', 'airbase', 'jet', 'armoured-car', 'walker', 'guard',
   // The landmarks (blender/build_landmarks.py): painted stone with lit windows, no faction paint.
   'citadel', 'norias', 'clock', 'umayyad', 'omari', 'saydnaya', 'idlib',
