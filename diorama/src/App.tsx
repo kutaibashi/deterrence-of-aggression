@@ -33,6 +33,7 @@ import { soundBus } from './sound/bus';
 import { TextRecord } from './ui/TextRecord';
 import { Timeline } from './ui/Timeline';
 import { hasWebGL } from './ui/webgl';
+import { useCaptureClock } from './playback/captureClock';
 import './ui/ui.css';
 import './ui/board.css';
 
@@ -294,10 +295,12 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
     const skipFinale = useCallback(() => setFinale((f) => (f.phase === 'playing' ? { phase: 'done', startedAt: 0 } : f)), []);
     const [finaleT, setFinaleT] = useState(0);
     const tourStops = scenePort.tour?.stops.length ?? 0;
+    // A frozen page (?t=) can be stepped frame by frame by a capture script (playback/captureClock.ts).
+    const frozenT = useCaptureClock(motion.frozen ? (testPlayback().freezeAt ?? 0) : null);
     useEffect(() => {
         if (finale.phase !== 'playing') return;
         if (motion.frozen) {
-            setFinaleT(testPlayback().freezeAt ?? 0);
+            setFinaleT(frozenT ?? 0);
             return;
         }
         let id = 0;
@@ -312,7 +315,7 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
         };
         tick();
         return () => window.clearTimeout(id);
-    }, [finale, motion.frozen, tourStops]);
+    }, [finale, motion.frozen, tourStops, frozenT]);
     const finalePlaying = p.memorial && finale.phase === 'playing';
     // A click or drag on the table, or Escape, skips it (CameraRig also hands the camera to the visitor then).
     useEffect(() => {
@@ -343,8 +346,8 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
     }, [finalePlaying, finaleT, tourStops]);
 
     const playback = useMemo<Playback>(
-        () => ({ index: state.index, paused: hidden, warm, warmer, closeUp, finale: p.memorial ? finale : null, ...testPlayback() }),
-        [state.index, hidden, warm, warmer, closeUp, finale, p.memorial],
+        () => ({ index: state.index, paused: hidden, warm, warmer, closeUp, finale: p.memorial ? finale : null, ...testPlayback(), freezeAt: frozenT }),
+        [state.index, hidden, warm, warmer, closeUp, finale, p.memorial, frozenT],
     );
 
     const closeAbout = useCallback(() => {
