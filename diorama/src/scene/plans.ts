@@ -243,7 +243,7 @@ const MAX_PAD_SHIFT = 1.75;
  */
 function layOut(items: Laid[], keepOff: Placed[]) {
     const guardAt = ({ slot, ctx }: Laid): Guard | null =>
-        ctx.guarded ? placeGuard({ kind: slot.kind, x: slot.x, z: slot.z, yaw: slot.yaw, front: ctx.front, inside: ctx.inside, scale: slot.scale }) : null;
+        ctx.guarded ? placeGuard({ kind: slot.kind, x: slot.x, z: slot.z, yaw: slot.yaw, front: ctx.front, inside: ctx.inside, scale: slot.scale, keepOff }) : null;
     const boxes = () => items.map(({ slot }) => footprint(slot.kind, slot.x, slot.z, slot.yaw, slot.guard, slot.scale));
     const home = ({ slot, ctx }: Laid) => padInside(slot.kind, slot.x, slot.z, slot.yaw, ctx.home, slot.scale);
     for (let round = 0; round < LAYOUT_ROUNDS; round++) {
@@ -284,7 +284,7 @@ function layOut(items: Laid[], keepOff: Placed[]) {
                 // Placing the guard is the dearest test: only in the last rounds, and only on the holder's ground.
                 if (!ctx.guarded || crowd) return true;
                 if (!padInside(slot.kind, pad.x, pad.z, pad.yaw, ctx.home, scale)) return false;
-                const g = placeGuard({ kind: slot.kind, ...pad, front: ctx.front, inside: ctx.inside, scale });
+                const g = placeGuard({ kind: slot.kind, ...pad, front: ctx.front, inside: ctx.inside, scale, keepOff });
                 const full = footprint(slot.kind, pad.x, pad.z, pad.yaw, g, scale);
                 return keepOff.every((k) => !penetration(k, full)) && b.every((q, j) => j === i || !penetration(q, full));
             };

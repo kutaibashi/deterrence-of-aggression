@@ -9,7 +9,10 @@ import terrainJson from '../../public/terrain/terrain.json';
 import { hillAt, hillLift, summitLift } from '../geo/hills';
 import { fromWorld, toWorld } from '../geo/world';
 import { snapshotHolder } from '../story/positions';
-import { fitPad, guarded, PAD_SCALES, padInside, padRect, penetration, separate, UNIT, type Rect, type Stand } from './layout';
+import basemapJson from '../../public/data/basemap.json';
+import type { Basemap } from '../data/types';
+import { fitPad, footprint, GUARD_GAP, guarded, PAD_SCALES, padInside, padRect, penetration, placeGuard, separate, UNIT, type Rect, type Stand } from './layout';
+import { landmarkPlaced, landmarkSites } from './landmarks';
 import { positionSlots } from './plans';
 import type { PositionSlot } from './Positions';
 import { unpackControl, type PackedControl } from '../data/controlPack';
@@ -294,6 +297,51 @@ describe('camps on named hills', () => {
             }
         expect(seen).toBeGreaterThan(0);
         expect(bad).toEqual([]);
+    });
+});
+
+describe('the camp on the hill beside the norias of Hama', () => {
+    const sites = landmarkSites(days, (basemapJson as unknown as Basemap).cities, meta);
+    const keepOff = sites.map(landmarkPlaced);
+    it('with the landmarks kept off, the camp still stands on its summit, and no footprint (pad and guard) is on a landmark', () => {
+        const bad: string[] = [];
+        let seen = 0;
+        for (const i of INDICES) {
+            const slots = positionSlots({ days, index: i, actions: [], meta, control, reduced: false, live: i < steps.length, keepOff }).filter((s) => s.retire !== 'gone');
+            for (const s of slots) {
+                const box = footprint(s.kind, s.x, s.z, s.yaw, s.guard, s.scale);
+                for (const k of keepOff) if (penetration(k, box)) bad.push(`step ${i} ${s.id}: on a landmark`);
+                const hill = hillAt(s.lon, s.lat);
+                if (!hill) continue;
+                const [hx, hz] = toWorld(hill.lon, hill.lat, meta);
+                const holder = snapshotHolder(control[(steps[i] ?? steps[steps.length - 1]).control]);
+                const own = (x: number, z: number) => holder(...fromWorld(x, z, meta)) === s.after!.actor;
+                const fits = Array.from({ length: 24 }, (_, k) => (k * Math.PI) / 12).some((yaw) => padInside(s.kind, hx, hz, yaw, own, PAD_SCALES[PAD_SCALES.length - 1]));
+                if (!fits) continue;
+                seen++;
+                const off = Math.hypot(s.x - hx, s.z - hz);
+                if (off > 0.05) bad.push(`step ${i} ${s.id}: ${off.toFixed(2)} off the summit`);
+            }
+        }
+        expect(seen).toBeGreaterThan(0);
+        expect(bad).toEqual([]);
+    });
+});
+
+describe('placeGuard: kept off the landmarks', () => {
+    it('a unit whose spot falls on a landmark is turned round the pad to a clear one', () => {
+        const pad = { kind: 'base' as const, x: 0, z: 0, yaw: 0, front: [[[-5, 3], [5, 3]]] as [number, number][][], inside: () => true, scale: 0.55 };
+        const free = placeGuard(pad)!;
+        // The gun stands behind (south of the front line, so at -Z); put a landmark there.
+        expect(free.gun.z).toBeLessThan(0);
+        const block = { x: 0, z: -1.2, yaw: 0, rect: { minX: -0.6, maxX: 0.6, minZ: -0.6, maxZ: 0.6 } };
+        const g = placeGuard({ ...pad, keepOff: [block] })!;
+        expect(g).not.toBeNull();
+        for (const [unit, st] of [
+            ['gun', g.gun],
+            ['tank', g.tank],
+        ] as const)
+            expect(penetration(block, { x: st.x, z: st.z, yaw: Math.atan2(st.dx, st.dz), rect: UNIT[unit] }, GUARD_GAP)).toBeNull();
     });
 });
 

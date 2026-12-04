@@ -23,22 +23,31 @@ export interface Hill {
     /** Half-widths of its foot (scene units, about 8 km each), east-west and north-south. */
     footX: number;
     footZ: number;
-    /** Part of the foot (0..1) that is the flat summit the camp stands on. */
+    /**
+     * The foot's half-width on the south side, when a landmark stands there and the foot is pulled in to leave it the
+     * plain (the flank is then steeper on that side). footZ when omitted.
+     */
+    footS?: number;
+    /** Part of the foot (0..1) that is the flat summit the camp stands on: top x footX by top x footZ, on every side. */
     top: number;
     /** The camp on its summit is drawn at this size (1 as built), so it fits the summit. */
     padScale: number;
 }
 
 /**
- * The table of named hills. Jabal Zayn al-Abidin (days.json d6s1, a regime base): narrower north-south, so Hama city a
- * unit to its south stands at the very end of its foot, on the plain; its camp is drawn small enough for the summit.
+ * The table of named hills. Jabal Zayn al-Abidin (days.json d6s1, a regime base): narrower north-south, and its foot
+ * pulled in on the south, where it rises steeply over Hama, so the norias of Hama (landmarks.ts) stand on the plain
+ * apart from it; its camp is drawn small enough for the summit.
  */
 export const HILLS: Hill[] = [
-    { id: 'zayn-al-abidin', nameAr: 'جبل زين العابدين', lon: 36.767, lat: 35.203, riseM: 300, boost: 3.5, footX: 1.7, footZ: 1.0, top: 0.5, padScale: 0.55 },
+    { id: 'zayn-al-abidin', nameAr: 'جبل زين العابدين', lon: 36.767, lat: 35.203, riseM: 300, boost: 3.5, footX: 1.7, footZ: 1.0, footS: 0.72, top: 0.5, padScale: 0.5 },
 ];
 
-/** How far the outline wobbles in and out with direction (a fraction of the distance), so no hill is a perfect cone. */
+/** How far the foot's outline wobbles in and out with direction (a fraction of the distance), so no hill is a cone. */
 const WOBBLE = 0.08;
+
+/** How far south of its summit a hill reaches at most (its foot there, the wobble included), in scene units. */
+export const southReach = (hill: Hill) => (hill.footS ?? hill.footZ) / (1 - WOBBLE);
 
 /**
  * Height share at normalised distance d from the summit (0 summit, 1 the foot): whole on the flat top (d <= top),
@@ -65,16 +74,23 @@ function phase(id: string): number {
 const SPURS = 0.6;
 
 /**
- * Height share at (dx, dz) from the summit: the foot's ellipse, its outline wobbled with direction, and the flanks
- * between summit and foot cut into spurs and gullies (the share raised to a power that swings with direction, so the
- * summit and the foot stay where they are and every direction still falls steadily).
+ * Height share at (dx, dz) from the summit: whole on the flat summit's ellipse (top x the foot), nothing past the
+ * foot's ellipse (footS its south half-width, its outline wobbled with direction), and between them, along each ray
+ * from the summit, the falloff from the summit's edge to the foot. The flanks are cut into spurs and gullies (the share
+ * raised to a power that swings with direction, so the summit and the foot stay where they are and every direction
+ * still falls steadily).
  */
 function share(hill: Hill, dx: number, dz: number, ph: number): number {
-    const d = Math.hypot(dx / hill.footX, dz / hill.footZ);
-    if (d === 0) return 1;
+    const dT = Math.hypot(dx / (hill.top * hill.footX), dz / (hill.top * hill.footZ));
+    if (dT <= 1) return 1;
     const a = Math.atan2(dz / hill.footZ, dx / hill.footX);
     const wob = 0.6 * Math.sin(3 * a + ph) + 0.4 * Math.sin(5 * a + ph * 1.7);
-    const f = hillFalloff(d * (1 + WOBBLE * wob), hill.top);
+    const footZ = dz > 0 ? (hill.footS ?? hill.footZ) : hill.footZ;
+    const dF = Math.hypot(dx / hill.footX, dz / footZ) * (1 + WOBBLE * wob);
+    if (dF >= 1) return 0;
+    // Both grow in proportion along the ray, so this is 0 at the summit's edge and 1 at the foot, linear between.
+    const t = ((dT - 1) * dF) / (dT - dF);
+    const f = hillFalloff(hill.top + t * (1 - hill.top), hill.top);
     if (f <= 0 || f >= 1) return f;
     const spur = 0.6 * Math.sin(7 * a + ph * 2.3) + 0.4 * Math.sin(12 * a + ph * 3.1);
     return Math.pow(f, 1 + SPURS * spur);
@@ -87,7 +103,7 @@ export function hillLift(x: number, z: number, meta: TerrainMeta, hills: Hill[] 
         const [cx, cz] = toWorld(hill.lon, hill.lat, meta);
         const dx = x - cx;
         const dz = z - cz;
-        if (Math.abs(dx) > hill.footX * 1.2 || Math.abs(dz) > hill.footZ * 1.2) continue;
+        if (Math.abs(dx) > hill.footX * 1.2 || dz < -hill.footZ * 1.2 || dz > southReach(hill)) continue;
         lift += summitLift(hill, meta) * share(hill, dx, dz, phase(hill.id));
     }
     return lift;
