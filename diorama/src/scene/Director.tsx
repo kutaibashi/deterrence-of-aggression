@@ -15,9 +15,9 @@ import { choreograph, type Action } from '../story/choreograph';
 import { startGround } from '../story/routes';
 import type { DronePlan } from './Aircraft';
 import type { ColumnPlan } from './Columns';
-import { along, columnModels, footFormation, makePath, SNA_STEPS, UNIT_SPACING } from './fleet';
+import { along, columnModels, makePath, SNA_STEPS } from './fleet';
 import { groundHeight, type Ground } from './ground';
-import { displayedKey, haltOutside, impactCues, jetPlans, positionSlots, STEP_END_MS, stepStartClock, switchAt, townLeftovers } from './plans';
+import { columnPlan, displayedKey, impactCues, jetPlans, positionSlots, STEP_END_MS, stepStartClock, switchAt, townLeftovers } from './plans';
 import { aimAt, glowSites, smokeColumns, tracerLanes } from '../fx/fxPlans';
 import { Fire, type FirePlan } from '../fx/Fire';
 import { FireGlow } from '../fx/FireGlow';
@@ -25,7 +25,7 @@ import { share } from '../fx/gpu';
 import { Impact, type ImpactPlan } from '../fx/Impact';
 import { Smoke, type SmokePlan } from '../fx/Smoke';
 import { Tracers, type TracerPlan } from '../fx/Tracers';
-import { clearOfLandmarks, landmarkPlaced, routeAroundLandmarks, tracerClear, type LandmarkSite } from './landmarks';
+import { clearOfLandmarks, landmarkPlaced, tracerClear } from './landmarks';
 import type { LandmarkStand } from './Landmarks';
 import type { Tier } from './Room';
 import { terrainSegments } from './Terrain';
@@ -89,18 +89,6 @@ export interface DirectorProps {
     finale?: { clock: PartyClock; tour: FinaleTour; playing: boolean } | null;
 }
 
-/** A column action as the scene draws it: its tail (where the rest wait) joined before its drive, in world units. */
-function columnPlan(a: Extract<Action, { type: 'column' }>, models: ColumnPlan['models'], meta: TerrainMeta, slots: { x: number; z: number }[], sites: LandmarkSite[]): ColumnPlan {
-    const w = (p: [number, number]) => toWorld(p[0], p[1], meta);
-    // Every leg keeps off the landmarks: round one it would drive through, short of one it would end on.
-    const drive = routeAroundLandmarks(haltOutside(a.path.map(w), slots), sites);
-    const tail = routeAroundLandmarks((a.tail ?? []).slice(1).reverse().map(w), sites);
-    // A retreat sets off from inside the place it gives up: its last unit there, the rest already on the way.
-    const path = makePath(a.retreat ? routeAroundLandmarks(a.path.map(w), sites) : [...tail, ...drive]);
-    const start = a.retreat ? Math.min((models.length - 1) * UNIT_SPACING, path.length * 0.4) : tail.length ? makePath([...tail, drive[0]]).length : 0;
-    const foot = models.includes('walker') ? footFormation(a.units) : undefined;
-    return { actor: a.actor, models, at: a.at, dur: a.dur, path, start, foot, ...(a.local ? { appearAt: a.appearAt, spacing: LOCAL_SPACING } : {}) };
-}
 /** How far round its spot a city's left equipment reaches (collapse.ts TOWN_SPOTS), kept clear of a landmark. */
 const LEFT_REACH = 0.85;
 const BURN_REACH = 0.7;
@@ -110,8 +98,6 @@ const IMPACT_REACH = 0.35;
 const SOUND_LANES = 24;
 /** How often (step-clock ms) the nearest drone's place is told to the sound. */
 const EAR_MS = 120;
-/** A local rising stands parked closer together than a column on the move. */
-const LOCAL_SPACING = 0.55;
 
 const NO_LANDMARKS: LandmarkStand[] = [];
 const NO_CITIES = new Set<string>();

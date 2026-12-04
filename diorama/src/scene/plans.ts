@@ -11,6 +11,9 @@ import { positionState, positionTimeline, snapshotHolder, type HolderAt, type Po
 import type { JetPlan } from './Aircraft';
 import { fitPad, footprint, gridded, guarded, nearestOn, PAD_SCALES, padInside, penetration, placeGuard, separate, yawFacing, yawOf, type Guard, type Lines, type Placed } from './layout';
 import type { PositionSlot } from './Positions';
+import type { ColumnPlan } from './Columns';
+import { footFormation, makePath, UNIT_SPACING } from './fleet';
+import { routeAroundLandmarks, type LandmarkSite } from './landmarks';
 
 /** Every action of a step is finished by then (choreograph keeps them inside the 6000 ms hold). */
 export const STEP_END_MS = 6000;
@@ -247,11 +250,27 @@ const MAX_PAD_SHIFT = 1.75;
  * ground at the step's end (spec 6.1.1), a few rounds, until the guards stay put, nothing overlaps and every pad is
  * home.
  */
+/** Whether the straight way from a pad's true place to `to` runs over a landmark's footprint (one its true place is on aside). */
+function acrossLandmark(from: [number, number], to: [number, number], keepOff: Placed[]): boolean {
+    const dot = { minX: -0.01, maxX: 0.01, minZ: -0.01, maxZ: 0.01 };
+    const on = (o: Placed, x: number, z: number) => !!penetration(o, { x, z, yaw: 0, rect: dot });
+    const crossed = keepOff.filter((o) => !on(o, from[0], from[1]));
+    if (!crossed.length) return false;
+    const n = Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / 0.08);
+    for (let k = 1; k < n; k++) {
+        const x = from[0] + ((to[0] - from[0]) * k) / n;
+        const z = from[1] + ((to[1] - from[1]) * k) / n;
+        if (crossed.some((o) => on(o, x, z))) return true;
+    }
+    return false;
+}
+
 function layOut(items: Laid[], keepOff: Placed[]) {
     const guardAt = ({ slot, ctx }: Laid): Guard | null =>
         ctx.guarded ? placeGuard({ kind: slot.kind, x: slot.x, z: slot.z, yaw: slot.yaw, front: ctx.front, inside: ctx.inside, scale: slot.scale, keepOff }) : null;
     const boxes = () => items.map(({ slot }) => footprint(slot.kind, slot.x, slot.z, slot.yaw, slot.guard, slot.scale));
-    const home = ({ slot, ctx }: Laid) => padInside(slot.kind, slot.x, slot.z, slot.yaw, ctx.home, slot.scale);
+    const astride = new Set<string>();
+    const home = ({ slot, ctx }: Laid) => astride.has(slot.id) || padInside(slot.kind, slot.x, slot.z, slot.yaw, ctx.home, slot.scale);
     for (let round = 0; round < LAYOUT_ROUNDS; round++) {
         for (const it of items) it.slot.guard = guardAt(it);
         let b = boxes();
@@ -296,16 +315,31 @@ function layOut(items: Laid[], keepOff: Placed[]) {
             };
             const at = { kind: slot.kind, x: slot.x, z: slot.z, yaw: slot.yaw, inside: ctx.home, quick: ctx.quickHome, maxShift, origin: ctx.origin };
             // Full size first, clear of the neighbours, then (early) on them; smaller only when its ground has no room.
+            // Never past a landmark: a pad is not carried across a city to wider ground on the far side.
             const small = PAD_SCALES.filter((s) => s < slot.scale);
+            const near = (pad: { x: number; z: number }) => !acrossLandmark(ctx.origin, [pad.x, pad.z], keepOff);
+            const nearClear = (pad: { x: number; z: number; yaw: number }, scale: number) => near(pad) && clear(pad, scale);
             const fit =
-                fitPad({ ...at, scales: [slot.scale], clear }) ??
-                (crowd ? fitPad({ ...at, scales: [slot.scale] }) : null) ??
-                fitPad({ ...at, scales: small, clear }) ??
-                (crowd ? fitPad({ ...at, scales: small }) : null) ??
+                fitPad({ ...at, scales: [slot.scale], clear: nearClear }) ??
+                (crowd ? fitPad({ ...at, scales: [slot.scale], clear: near }) : null) ??
+                fitPad({ ...at, scales: small, clear: nearClear }) ??
+                (crowd ? fitPad({ ...at, scales: small, clear: near }) : null) ??
                 // A hill's camp leaves its summit only when the front cuts across the summit itself (never astride it).
                 (ctx.pinned && !padInside(slot.kind, ctx.origin[0], ctx.origin[1], slot.yaw, ctx.home, PAD_SCALES[PAD_SCALES.length - 1])
                     ? (fitPad({ ...at, maxShift: MAX_PAD_SHIFT, scales: [slot.scale, ...small], clear }) ?? fitPad({ ...at, maxShift: MAX_PAD_SHIFT, scales: [slot.scale, ...small] }))
                     : null);
+            // Its own ground has room only across a landmark (Nayrab airbase at its capture, east of Aleppo): it stands at
+            // its true place, at its smallest, astride the front.
+            if (!fit && !ctx.pinned && fitPad({ ...at, scales: [slot.scale, ...small] })) {
+                slot.x = ctx.origin[0];
+                slot.z = ctx.origin[1];
+                slot.scale = PAD_SCALES[PAD_SCALES.length - 1];
+                slot.astride = true;
+                astride.add(slot.id);
+                slot.guard = guardAt(it);
+                b[i] = footprint(slot.kind, slot.x, slot.z, slot.yaw, slot.guard, slot.scale);
+                return;
+            }
             if (!fit) return;
             slot.x = fit.x;
             slot.z = fit.z;
@@ -393,4 +427,20 @@ export function paintKey(hex: number, light: number): number {
 export function defended(slot: Pick<PositionSlot, 'before' | 'after' | 'switchAt'>, t: number): boolean {
     const standing = slot.before !== slot.after && t < slot.switchAt ? slot.before : slot.after;
     return guarded(standing);
+}
+
+/** A local rising stands parked closer together than a column on the move. */
+const LOCAL_SPACING = 0.55;
+
+/** A column action as the scene draws it: its tail (where the rest wait) joined before its drive, in world units. */
+export function columnPlan(a: Extract<Action, { type: 'column' }>, models: ColumnPlan['models'], meta: TerrainMeta, slots: { x: number; z: number }[], sites: LandmarkSite[]): ColumnPlan {
+    const w = (p: [number, number]) => toWorld(p[0], p[1], meta);
+    // Every leg keeps off the landmarks: round one it would drive through, short of one it would end on.
+    const drive = routeAroundLandmarks(haltOutside(a.path.map(w), slots), sites);
+    const tail = routeAroundLandmarks((a.tail ?? []).slice(1).reverse().map(w), sites);
+    // A retreat sets off from inside the place it gives up: its last unit there, the rest already on the way.
+    const path = makePath(a.retreat ? routeAroundLandmarks(a.path.map(w), sites) : [...tail, ...drive]);
+    const start = a.retreat ? Math.min((models.length - 1) * UNIT_SPACING, path.length * 0.4) : tail.length ? makePath([...tail, drive[0]]).length : 0;
+    const foot = models.includes('walker') ? footFormation(a.units) : undefined;
+    return { actor: a.actor, models, at: a.at, dur: a.dur, path, start, foot, ...(a.local ? { appearAt: a.appearAt, spacing: LOCAL_SPACING } : {}) };
 }

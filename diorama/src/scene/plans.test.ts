@@ -5,6 +5,10 @@ import controlJson from '../../public/data/control.json';
 import type { Action } from '../story/choreograph';
 import { defended, displayedKey, impactCues, jetPlans, paintKey, positionSlots, retirement, fadeLeft, FADE_AT, FADE_DUR, STEP_END_MS, stepStartClock, townLeftovers } from './plans';
 import { gateStands } from './layout';
+import { toWorld } from '../geo/world';
+import basemapJson from '../../public/data/basemap.json';
+import type { Basemap } from '../data/types';
+import { landmarkPlaced, landmarkSites } from './landmarks';
 import { unpackControl, type PackedControl } from '../data/controlPack';
 
 const meta: TerrainMeta = { bbox: [34, 31, 43, 38], minM: -2190, maxM: 3573 };
@@ -57,6 +61,20 @@ describe('positionSlots', () => {
             const s = slotsAt(i);
             expect(s.every((x) => x.after !== null && x.after.actor !== 'idf')).toBe(true);
             expect(s.some((x) => x.id.includes('صيدنايا'))).toBe(false);
+        }
+    });
+    // Owner, 2026-12-05: on its capture step (d4s1) Nayrab airbase jumped from east of Aleppo to south-west of it: its
+    // own green near its true place has no room for the pad, and the nearest that does lies across the city.
+    it('Nayrab airbase is never carried across Aleppo: east of the city before, on and after its capture step, and near its true place on it', () => {
+        const flat = days.flatMap((d) => d.steps);
+        const at = flat.findIndex((st) => st.id === 'd4s1');
+        const keepOff = landmarkSites(days, (basemapJson as unknown as Basemap).cities, meta).map(landmarkPlaced);
+        const [ax] = toWorld(37.134, 36.202, meta);
+        for (const i of [at - 1, at, at + 1]) {
+            const s = positionSlots({ days, index: i, actions: [], meta, control, reduced: false, live: true, keepOff }).find((x) => Math.abs(x.lon - 37.235) < 0.01 && Math.abs(x.lat - 36.185) < 0.01)!;
+            expect(s.x, flat[i].id).toBeGreaterThan(ax);
+            const [ox, oz] = toWorld(s.lon, s.lat, meta);
+            if (i === at) expect(Math.hypot(s.x - ox, s.z - oz)).toBeLessThanOrEqual(0.6);
         }
     });
     // Overlap and how far pads move: layout.test.ts (real footprints, every step).

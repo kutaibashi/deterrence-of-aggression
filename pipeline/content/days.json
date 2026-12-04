@@ -91,7 +91,7 @@
       { "id": "d2s9", "time": "13:32", "labelAr": "اقتحام كفر جوم",
         "flips": [{ "stamp": {"type": "MultiPolygon", "coordinates": [[[[37.0147, 36.1727], [37.0247, 36.1677], [37.0173, 36.1493], [36.9948, 36.1448], [37.0147, 36.1727]]]]}, "lat": 36.1585, "lon": 37.0128, "actor": "liberated", "from": "liberated", "paint": true }],
         "places": [{ "nameAr": "كفر جوم", "lat": 36.111, "lon": 36.957, "actor": "regime", "kind": "town", "capture": false }],
-        "arrows": [{ "from": [36.925, 36.12], "to": [36.952, 36.112] }],
+        "arrows": [{ "from": [36.915, 36.122], "to": [36.94, 36.115] }],
         "sources": ["series-d2"] },
       { "id": "d2s5", "time": "15:00", "labelAr": "تحرير الزربة وقطع الطريق M5",
         "flips": [{ "stamp": {"type": "MultiPolygon", "coordinates": [[[[36.974, 36.1245], [36.9934, 36.1051], [36.974, 36.1003], [36.974, 36.1245]]]]}, "lat": 36.1148, "lon": 36.9788, "actor": "liberated", "from": "liberated", "paint": true }],
@@ -203,7 +203,7 @@
           { "nameAr": "حلب", "lat": 36.202, "lon": 37.134, "actor": "liberated", "kind": "city", "radiusKm": 10, "from": "regime", "how": "fought", "retreatTo": [37.372, 36.076], "abandoned": true, "sources": ["wp-nw", "aj-ar-howwon-1203"] },
           { "nameAr": "مطار النيرب", "lat": 36.185, "lon": 37.235, "actor": "liberated", "kind": "airport", "radiusKm": 3, "approx": true, "how": "withdrawal", "abandoned": true, "sources": ["aj-ar-story-1208"] }
         ],
-        "arrows": [{ "from": [37.16, 36.2], "to": [37.225, 36.188] }],
+        "arrows": [{ "from": [37.06, 36.175], "to": [37.225, 36.188] }],
         "events": [
           { "kind": "airstrike", "by": "russia", "lat": 36.202, "lon": 37.134, "nameAr": "دوار الباسل في حلب", "sources": ["wp-ar-offensive", "wp-aleppo"] }
         ],
