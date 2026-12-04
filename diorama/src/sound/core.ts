@@ -175,7 +175,7 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode): Core {
                 const dur = i.dur ?? 10;
                 sc.stops.push(crowd(k, sbus, at, i.level, dur, i.pan, !!i.hold));
                 // Voices rising out of it: shouts, whistles; claps in the finale's main crowd at its height.
-                const span = i.hold ? 600 : dur - 1;
+                const span = i.hold ? 600 : dur - 2.5;
                 let s = 0.4;
                 while (s < span) {
                     const u = s / Math.max(dur, 1);

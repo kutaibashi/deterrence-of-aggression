@@ -177,7 +177,7 @@ export function celebrationPlan(size: 'city' | 'capital', seed: number): PlanIte
     const r = seeded(seed * 7919 + (size === 'capital' ? 17 : 3));
     if (size === 'city') {
         return sorted([
-            { at: 0, voice: 'crowd', level: 0.75, pan: 0, dur: 14, v: 1 },
+            { at: 0, voice: 'crowd', level: 0.9, pan: 0, dur: 14, v: 1 },
             ...scatter(r, 'ulul', 3, 1.5, 10, 0.6, 1, [1.8, 3]),
             ...scatter(r, 'horn', 4, 2, 11.5, 0.5, 0.9),
             ...scatter(r, 'shots', 3, 2.5, 11, 0.5, 0.85),

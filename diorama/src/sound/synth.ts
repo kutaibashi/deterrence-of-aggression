@@ -378,8 +378,8 @@ export function crowd(k: Kit, bus: Bus, t: number, level: number, dur: number, p
     env.gain.setValueAtTime(0, t);
     env.gain.linearRampToValueAtTime(level * GAIN.crowd, t + Math.min(4, dur * 0.3));
     if (!hold) {
-        env.gain.setValueAtTime(level * GAIN.crowd, t + dur - 3.5);
-        env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        env.gain.setValueAtTime(level * GAIN.crowd, t + dur - 4);
+        env.gain.linearRampToValueAtTime(0, t + dur);
     }
     // The swell: slow, uneven surges.
     const swell = ctx.createGain();
@@ -398,9 +398,9 @@ export function crowd(k: Kit, bus: Bus, t: number, level: number, dur: number, p
     const src = noise(k, k.pink, t, life);
     // Many open vowels at once: three formants that drift.
     for (const [hz, q, share, drift, dhz] of [
-        [680, 1.4, 0.6, 90, 0.09],
-        [1180, 1.8, 0.5, 160, 0.06],
-        [2600, 2.4, 0.2, 220, 0.11],
+        [680, 1.4, 0.8, 90, 0.09],
+        [1180, 1.8, 0.65, 160, 0.06],
+        [2600, 2.4, 0.28, 220, 0.11],
     ]) {
         const f = filter(k, 'bandpass', hz, q);
         const d = osc(k, 'sine', dhz, t, life);
@@ -556,7 +556,7 @@ export function horn(k: Kit, bus: Bus, t: number, level: number, pan: number, v:
     const pattern = HORN_PATTERNS[v % HORN_PATTERNS.length];
     const total = pattern.reduce((s, [on, off]) => s + on + off, 0);
     const f = 360 + ((v * 37) % 160);
-    const out = place(k, bus, 0.6 + ((v * 13) % 30) / 100, pan, t, total + 0.3);
+    const out = place(k, bus, 0.7 + ((v * 13) % 25) / 100, pan, t, total + 0.3);
     const g = k.ctx.createGain();
     g.gain.value = 0;
     const lp = filter(k, 'lowpass', 2400, 0.8);
