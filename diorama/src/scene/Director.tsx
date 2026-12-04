@@ -33,7 +33,7 @@ import { GLOW_MS, glowEnvelope, Wash, type WashPainter } from './Wash';
 import { soundBus } from '../sound/bus';
 import type { Celebration, FinaleTour } from './celebrate';
 import { Celebrations, useFinaleWash, type PartyClock } from './Celebrations';
-import { cueSounds, movingCount, stepCues } from '../sound/cues';
+import { bikesMoving, cueSounds, movingCount, stepCues } from '../sound/cues';
 import { airborne, divesBetween, droneEar, firingLanes } from '../sound/plan';
 import { droneLift } from './flight';
 
@@ -267,7 +267,7 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
         const fights = reduced ? full.flatMap((a) => (a.type === 'tracers' ? [{ at: a.at, dur: a.dur, lanes: SOUND_LANES }] : [])) : fx.tracers.map((t) => ({ at: t.at, dur: t.dur, lanes: t.lanes.length }));
         return { cues: stepCues({ actions: full, step, announced }), flights, fights };
     }, [actions, reduced, step, prev, meta, control, days, index, fx, announced]);
-    const heard = useRef({ index, fired: new Set<number>(), last: clock.current, moving: -1, drones: -1, lanes: -1, ear: { near: -1, pan: 0 }, earAt: 0 });
+    const heard = useRef({ index, fired: new Set<number>(), last: clock.current, moving: -1, bikes: -1, drones: -1, lanes: -1, ear: { near: -1, pan: 0 }, earAt: 0 });
     useFrame(({ camera }) => {
         const h = heard.current;
         if (h.index !== index) {
@@ -283,6 +283,11 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
             if (moving !== h.moving) {
                 h.moving = moving;
                 soundBus.emit({ type: 'moving', count: moving });
+            }
+            const bikes = reduced ? 0 : bikesMoving(columns, now);
+            if (bikes !== h.bikes) {
+                h.bikes = bikes;
+                soundBus.emit({ type: 'bikes', count: bikes });
             }
             const flying = airborne(sound.flights, now);
             if (flying !== h.drones) {
@@ -314,6 +319,7 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
             }
         } else {
             h.moving = -1;
+            h.bikes = -1;
             h.drones = -1;
             h.lanes = -1;
             h.ear = { near: -1, pan: 0 };

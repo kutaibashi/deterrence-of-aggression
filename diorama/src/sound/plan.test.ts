@@ -10,6 +10,8 @@ import {
     droneEar,
     droneGain,
     finalePlan,
+    tollTimes,
+    idlibBellAt,
     firingLanes,
     limiter,
     MIN_BURST_GAP_S,
@@ -155,12 +157,12 @@ describe('celebrations', () => {
         const cap = celebrationPlan('capital', 1);
         expect(span(cap)).toBeGreaterThan(span(city));
         expect(n(cap, 'ulul')).toBeGreaterThan(n(city, 'ulul'));
-        expect(n(cap, 'bell') + n(cap, 'peal')).toBeGreaterThan(0);
+        expect(n(cap, 'toll')).toBeGreaterThan(0);
     });
-    it('the finale is the longest, its bells pealing, its joy densest in the middle, then it settles and stays', () => {
+    it('the finale is the longest, a bell tolling, its joy densest in the middle, then it settles and stays', () => {
         const f = finalePlan(1);
         expect(span(f)).toBeGreaterThan(span(celebrationPlan('capital', 1)));
-        expect(n(f, 'peal')).toBeGreaterThan(0);
+        expect(n(f, 'toll')).toBeGreaterThan(0);
         const third = span(f) / 3;
         const density = (a: number, b: number) => f.filter((i) => i.voice !== 'crowd' && i.at >= a && i.at < b).length;
         expect(density(third, 2 * third)).toBeGreaterThan(density(0, third));
@@ -169,7 +171,10 @@ describe('celebrations', () => {
     });
     it('dignified, never gamey: shots in the air are sparse, every level is at most 1, and items come in time order', () => {
         for (const p of [celebrationPlan('city', 2), celebrationPlan('capital', 2), finalePlan(2)]) {
-            expect(n(p, 'shots') / span(p)).toBeLessThan(0.6);
+            // Never noise: at most three bursts start in any second, at least 0.25 s apart.
+            const shots = p.filter((i) => i.voice === 'shots');
+            for (let k = 1; k < shots.length; k++) expect(shots[k].at - shots[k - 1].at).toBeGreaterThanOrEqual(0.25 - 1e-9);
+            for (const a of shots) expect(shots.filter((b) => b.at >= a.at && b.at < a.at + 1).length).toBeLessThanOrEqual(3);
             for (const i of p) {
                 expect(i.level).toBeGreaterThan(0);
                 expect(i.level).toBeLessThanOrEqual(1);
@@ -184,9 +189,117 @@ describe('celebrations', () => {
     });
 });
 
+describe('celebratory gunfire in the air', () => {
+    const shots = (p: PlanItem[]) => p.filter((i) => i.voice === 'shots');
+    const plans = () => [celebrationPlan('city', 1), celebrationPlan('city', 9), celebrationPlan('capital', 1), finalePlan(1)];
+    it('clearly present in every celebration, the capital more than a city, the finale most', () => {
+        expect(shots(celebrationPlan('city', 1)).length).toBeGreaterThanOrEqual(8);
+        expect(shots(celebrationPlan('capital', 1)).length).toBeGreaterThan(shots(celebrationPlan('city', 1)).length);
+        expect(shots(finalePlan(1)).length).toBeGreaterThan(shots(celebrationPlan('capital', 1)).length);
+    });
+    it('bursts of 3 to 12 rounds and some single shots, across the stereo field, mostly far and some mid distance', () => {
+        const all = plans().flatMap(shots);
+        for (const b of all) {
+            expect(b.rounds).toBeGreaterThanOrEqual(1);
+            expect(b.rounds).toBeLessThanOrEqual(12);
+            expect(b.rounds === 1 || b.rounds! >= 3).toBe(true);
+            expect(b.far).toBeGreaterThanOrEqual(0.45);
+            expect(b.far).toBeLessThanOrEqual(0.97);
+        }
+        const singles = all.filter((b) => b.rounds === 1).length / all.length;
+        expect(singles).toBeGreaterThan(0.1);
+        expect(singles).toBeLessThan(0.45);
+        const farShare = all.filter((b) => b.far! >= 0.7).length / all.length;
+        expect(farShare).toBeGreaterThan(0.55);
+        expect(farShare).toBeLessThan(0.95);
+        expect(Math.max(...all.map((b) => b.pan)) - Math.min(...all.map((b) => b.pan))).toBeGreaterThan(1.4);
+        expect(Math.max(...all.map((b) => b.rounds!))).toBeGreaterThanOrEqual(9);
+    });
+    it('more of them at the swell, thinning out towards the end', () => {
+        for (const p of plans()) {
+            const s = shots(p);
+            const a = s[0].at;
+            const z = s[s.length - 1].at;
+            const q = (z - a) / 4;
+            const inside = (lo: number, hi: number) => s.filter((b) => b.at >= lo && b.at < hi).length;
+            // Denser in the middle half (the swell) than in the last quarter (per second).
+            expect(inside(a + 3 * q, z + 1) / q).toBeLessThan(inside(a + q, a + 3 * q) / (2 * q));
+        }
+    });
+    it('under the crowd', () => {
+        expect(GAIN.festive).toBeLessThan(GAIN.crowd);
+    });
+    it('a distant layer under it: guns far across the city, fewer than the near ones, spread over the whole celebration', () => {
+        const distant = (p: PlanItem[]) => p.filter((i) => i.voice === 'distant');
+        for (const p of plans()) {
+            const d = distant(p);
+            expect(d.length).toBeGreaterThanOrEqual(3);
+            expect(d.length).toBeLessThan(shots(p).length);
+            for (const i of d) {
+                expect(i.far).toBeGreaterThanOrEqual(0.9);
+                expect(i.far).toBeLessThanOrEqual(1);
+                expect(i.level).toBeGreaterThan(0);
+                expect(i.level).toBeLessThanOrEqual(1);
+            }
+            for (let k = 1; k < d.length; k++) expect(d[k].at - d[k - 1].at).toBeGreaterThanOrEqual(1 - 1e-9);
+            const s = shots(p);
+            // From near the first shot to near the last, not bunched at one end.
+            expect(d[0].at).toBeLessThan(s[0].at + (s[s.length - 1].at - s[0].at) / 3);
+            expect(d[d.length - 1].at).toBeGreaterThan(s[0].at + (2 * (s[s.length - 1].at - s[0].at)) / 3);
+            expect(Math.max(...d.map((i) => i.pan)) - Math.min(...d.map((i) => i.pan))).toBeGreaterThan(0.8);
+        }
+        expect(distant(finalePlan(1)).length).toBeGreaterThan(distant(celebrationPlan('city', 1)).length);
+    });
+});
+
+describe('the bells: one recorded bell tolling slowly, never a peal', () => {
+    it('no plan chimes a peal; every bell is a slow toll of one bell, one at a time', () => {
+        for (const p of [celebrationPlan('city', 1), celebrationPlan('capital', 1), finalePlan(1), finalePlan(2)]) {
+            expect(p.some((i) => (i.voice as string) === 'peal')).toBe(false);
+            // Never two tolls or bells running at the same time.
+            const bells = p.filter((i) => i.voice === 'toll' || i.voice === 'bell').sort((a, b) => a.at - b.at);
+            for (let k = 1; k < bells.length; k++) expect(bells[k].at).toBeGreaterThanOrEqual(bells[k - 1].at + (bells[k - 1].dur ?? 0) + 2.5 - 1e-9);
+        }
+    });
+    it('a toll strikes every 2.5 to 4 s, within its length, the same for a seed', () => {
+        for (const v of [1, 2, 77]) {
+            const t = tollTimes(30, v);
+            expect(t[0]).toBe(0);
+            for (let k = 1; k < t.length; k++) {
+                expect(t[k] - t[k - 1]).toBeGreaterThanOrEqual(2.5);
+                expect(t[k] - t[k - 1]).toBeLessThanOrEqual(4);
+            }
+            expect(t[t.length - 1]).toBeLessThan(30);
+            expect(tollTimes(30, v)).toEqual(t);
+        }
+    });
+});
+
+describe('fireworks and the bell of Idlib', () => {
+    it('every celebration sends up fireworks while its shells fly (within the first seconds), the capital more', () => {
+        const city = celebrationPlan('city', 3);
+        const cap = celebrationPlan('capital', 3);
+        expect(n(city, 'fireworks')).toBeGreaterThan(0);
+        expect(n(cap, 'fireworks')).toBeGreaterThan(n(city, 'fireworks'));
+        for (const i of city.filter((x) => x.voice === 'fireworks')) expect(i.at).toBeLessThan(5);
+        expect(n(finalePlan(1), 'fireworks')).toBeGreaterThan(0);
+    });
+    it('the bell rings once as the camera of the finale reaches Idlib (its first stop), and not when Idlib is not on the tour', () => {
+        const stops = ['إدلب', 'حلب', 'حماة', 'درعا', 'حمص', 'سجن صيدنايا'];
+        const at = idlibBellAt(stops);
+        // Six stops share the 10 s window from 5.2 s: the first flight takes 1 s.
+        expect(at).toBeCloseTo(6.2, 9);
+        expect(idlibBellAt(['حلب', 'إدلب'])).toBeGreaterThan(at!);
+        expect(idlibBellAt(['حلب'])).toBeNull();
+        expect(idlibBellAt([])).toBeNull();
+    });
+});
+
 describe('gain staging of the new voices', () => {
     it('the fighting is distant: small arms, the drone buzz and the jet sit under a strike', () => {
         expect(GAIN.shot).toBeLessThan(GAIN.thud);
+        // The recorded far firefight is a bed under the bursts, never over them.
+        expect(GAIN.gunbed).toBeLessThan(GAIN.shot / 2);
         expect(GAIN.drone).toBeLessThan(GAIN.thud);
         expect(GAIN.jet).toBeLessThan(GAIN.thud);
         expect(GAIN.room).toBeLessThan(Math.min(GAIN.shot, GAIN.drone, GAIN.crowd));

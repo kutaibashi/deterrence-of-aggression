@@ -275,6 +275,11 @@ export function impact(k: Kit, bus: Bus, t: number, kind: 'drone' | 'airstrike' 
 export interface Buzz {
     set(gain: number, count: number, t: number): void;
     ear(near: number, pan: number, t: number): void;
+    /**
+     * Swaps the synthesised engines for a recorded buzz loop (`play` starts it into the given node at a playback rate
+     * and returns its level control): one loop, a second a little higher for two or more drones.
+     */
+    adopt(play: (into: AudioNode, rate: number) => (level: number, t: number) => void, t: number): void;
 }
 
 export function buzz(k: Kit, bus: Bus): Buzz {
@@ -288,6 +293,9 @@ export function buzz(k: Kit, bus: Bus): Buzz {
     master.connect(tone).connect(pan);
     pan.connect(bus.dry);
     pan.connect(wet).connect(bus.wet);
+    // The synthesised engines pass `synth`, faded out once a recording is adopted.
+    const synth = ctx.createGain();
+    synth.connect(master);
     const engines = [148, 157, 171].map((hz, i) => {
         const o = ctx.createOscillator();
         o.type = 'sawtooth';
@@ -311,7 +319,7 @@ export function buzz(k: Kit, bus: Bus): Buzz {
         flutter.connect(fg).connect(am.gain);
         const g = ctx.createGain();
         g.gain.value = 0;
-        o.connect(hp).connect(whine).connect(am).connect(g).connect(master);
+        o.connect(hp).connect(whine).connect(am).connect(g).connect(synth);
         o.start();
         wob.start();
         flutter.start();
@@ -319,15 +327,28 @@ export function buzz(k: Kit, bus: Bus): Buzz {
     });
     let near = 0.5;
     let level = 0;
+    let drones = 0;
+    let loops: ((level: number, t: number) => void)[] = [];
     const apply = (t: number) => {
         master.gain.setTargetAtTime(level * (0.35 + 0.65 * near), t, 0.25);
         tone.frequency.setTargetAtTime(1400 + 4200 * near, t, 0.25);
     };
+    const voices = (t: number) => {
+        engines.forEach((g, i) => g.gain.setTargetAtTime(drones > i ? (i === 0 ? 1 : 0.7) : 0, t, 0.3));
+        loops.forEach((set, i) => set(drones > i ? (i === 0 ? 1 : 0.7) : 0, t));
+    };
     return {
         set(gain, count, t) {
             level = gain;
-            engines.forEach((g, i) => g.gain.setTargetAtTime(count > i ? (i === 0 ? 1 : 0.7) : 0, t, 0.3));
+            drones = count;
+            voices(t);
             apply(t);
+        },
+        adopt(play, t) {
+            if (loops.length) return;
+            loops = [play(master, 1), play(master, 1.07)];
+            synth.gain.setTargetAtTime(0, t, 0.3);
+            voices(t);
         },
         ear(n, p, t) {
             near = n;
@@ -572,88 +593,4 @@ export function horn(k: Kit, bus: Bus, t: number, level: number, pan: number, v:
         g.gain.linearRampToValueAtTime(0, at + on);
         at += on + off;
     }
-}
-
-/** Bursts fired in the air far off, for joy: no impact, a long echo. */
-export function festive(k: Kit, bus: Bus, t: number, level: number, pan: number, v: number): void {
-    const n = 1 + (v % 3);
-    let at = t;
-    for (let i = 0; i < n; i++) {
-        const rounds = 3 + ((v >> (i + 1)) % 7);
-        burst(k, bus, at, { rounds, rate: 9 + (v % 3), pan: pan + (i - 1) * 0.1, far: 0.93 }, GAIN.festive * level * 2);
-        at += rounds / 10 + 0.35 + ((v * (i + 3)) % 50) / 100;
-    }
-}
-
-/**
- * A church bell's strike, rendered once per pitch into a buffer (sums of its partials: hum, prime, minor-third tierce,
- * quint, nominal and the upper ones, each a slowly beating pair, the low ones ringing longest).
- */
-const PARTIALS: [number, number, number][] = [
-    [0.5, 0.55, 3.6],
-    [1, 0.45, 3],
-    [1.19, 0.5, 2.6],
-    [1.5, 0.22, 2.6],
-    [2, 0.65, 2.8],
-    [2.51, 0.18, 1.7],
-    [2.66, 0.16, 1.5],
-    [3.01, 0.2, 1.2],
-    [4.07, 0.13, 0.8],
-    [5.4, 0.07, 0.5],
-];
-
-export function bellBuffer(ctx: BaseAudioContext, prime: number, seconds = 5): AudioBuffer {
-    const rate = ctx.sampleRate;
-    const len = Math.floor(rate * seconds);
-    const buf = ctx.createBuffer(1, len, rate);
-    const d = buf.getChannelData(0);
-    for (const [ratio, amp, decay] of PARTIALS) {
-        const f = prime * ratio;
-        if (f > rate / 2.2) continue;
-        const beat = 0.35 + Math.random() * 0.8;
-        const w1 = (2 * Math.PI * f) / rate;
-        const w2 = (2 * Math.PI * (f + beat)) / rate;
-        const ph = Math.random() * 6.28;
-        for (let i = 0; i < len; i++) d[i] += amp * Math.exp(-i / rate / decay) * 0.5 * (Math.sin(w1 * i + ph) + Math.sin(w2 * i));
-    }
-    // The clapper's knock.
-    for (let i = 0; i < rate * 0.01; i++) d[i] += (Math.random() * 2 - 1) * 0.3 * (1 - i / (rate * 0.01));
-    let peak = 0;
-    for (let i = 0; i < len; i++) peak = Math.max(peak, Math.abs(d[i]));
-    // A soft attack, so the knock never clicks, and a fade to nothing at the buffer's end.
-    const tail = rate * 1.5;
-    for (let i = 0; i < len; i++) d[i] = (d[i] / peak) * Math.min(1, i / (rate * 0.002), (len - i) / tail);
-    return buf;
-}
-
-/** Bells by church (v): pitches of the prime, the big bell first. */
-export const TOWERS: number[][] = [
-    [196, 293.7, 349.2, 392],
-    [233.1, 311.1, 370, 466.2],
-];
-
-export function strike(k: Kit, bus: Bus, buf: AudioBuffer, t: number, level: number, pan: number, far = 0.6): void {
-    const out = place(k, bus, far, pan, t, buf.duration + 0.1);
-    const s = k.ctx.createBufferSource();
-    s.buffer = buf;
-    const g = k.ctx.createGain();
-    g.gain.value = level;
-    s.connect(g).connect(out);
-    s.start(t);
-}
-
-/**
- * A festive peal (as Damascus's churches rang on the morning of 8 December): the big bell tolling slowly under the
- * small ones chiming a quick, joyful pattern. Returns the strikes (time from start, bell index, level).
- */
-export function pealStrikes(dur: number, v: number): [number, number, number][] {
-    const out: [number, number, number][] = [];
-    const toll = v === 1 ? 2.2 : 1.9;
-    for (let t = 0; t < dur; t += toll) out.push([t, 0, 1]);
-    const beat = v === 1 ? 0.27 : 0.31;
-    const pattern = v === 1 ? [3, 2, 1, 2, 3, 2, 1, 1] : [2, 3, 1, 3, 2, 3, 1, 3];
-    let i = 0;
-    // Rung by hand: never quite even, in time or in weight.
-    for (let t = 1.1; t < dur - 1; t += beat * (0.9 + Math.random() * 0.2), i++) out.push([t + (Math.random() - 0.5) * 0.06, pattern[i % pattern.length], 0.4 + 0.35 * Math.random()]);
-    return out.sort((a, b) => a[0] - b[0]);
 }
