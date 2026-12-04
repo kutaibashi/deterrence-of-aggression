@@ -68,6 +68,38 @@ describe('hillLift', () => {
     });
 });
 
+describe('a foot pulled in on one side (footS)', () => {
+    const lop: Hill = { ...hill, footS: 0.6 };
+    const [cx, cz] = toWorld(lop.lon, lop.lat, meta);
+    it('is nothing south of the shorter foot (its wobble included), and still reaches the long foot to the north', () => {
+        for (let a = 0.15; a < Math.PI - 0.15; a += 0.1) {
+            const dx = Math.cos(a) * 2 * 1.1;
+            const dz = Math.sin(a) * 0.6 * 1.1;
+            expect(hillLift(cx + dx, cz + dz, meta, [lop])).toBe(0);
+        }
+        expect(hillLift(cx, cz - 0.8, meta, [lop])).toBeGreaterThan(0);
+        expect(hillLift(cx, cz + 0.8, meta, [lop])).toBe(0);
+    });
+    it('keeps its flat summit whole on that side too (top x footZ), where the camp stands', () => {
+        const top = summitLift(lop, meta);
+        for (const [dx, dz] of [
+            [0, 0.38],
+            [0.3, 0.3],
+            [-0.6, 0.2],
+        ])
+            expect(hillLift(cx + dx, cz + dz, meta, [lop])).toBeCloseTo(top, 9);
+    });
+    it('falls steadily from the summit to the short foot', () => {
+        let last = Infinity;
+        for (let dz = 0.4; dz <= 0.66; dz += 0.01) {
+            const h = hillLift(cx, cz + dz, meta, [lop]);
+            expect(h).toBeLessThanOrEqual(last + 1e-12);
+            last = h;
+        }
+        expect(last).toBe(0);
+    });
+});
+
 describe('raiseHills', () => {
     const w = 201;
     const h = 141;

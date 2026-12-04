@@ -178,6 +178,8 @@ export interface GuardInput {
     inside: (x: number, z: number) => boolean;
     /** The pad's size (padRect); 1 when omitted. */
     scale?: number;
+    /** Footprints no unit may stand on (the landmarks): a spot on one is turned round the pad like one off its ground. */
+    keepOff?: Placed[];
 }
 
 /** Turns tried around the pad, in order, when a unit's preferred spot is not on its holder's own ground. */
@@ -189,7 +191,7 @@ const TURNS = Array.from({ length: 25 }, (_, i) => (i === 0 ? 0 : (Math.ceil(i /
  * around the pad, 15 degrees at a time either way, to the nearest one on it. No guard when either unit has nowhere
  * to stand (a position surrounded by enemy ground).
  */
-export function placeGuard({ kind, x, z, yaw, front, inside, scale = 1 }: GuardInput): Guard | null {
+export function placeGuard({ kind, x, z, yaw, front, inside, scale = 1, keepOff = [] }: GuardInput): Guard | null {
     const pad: Placed = { x, z, yaw, rect: padRect(kind, scale) };
     const ahead = frontHeading(kind, yaw);
     const facing = (ux: number, uz: number, fallback: number): [number, number] => {
@@ -197,7 +199,13 @@ export function placeGuard({ kind, x, z, yaw, front, inside, scale = 1 }: GuardI
         if (f && Math.hypot(f[0] - ux, f[1] - uz) > 1e-6) return [f[0] - ux, f[1] - uz];
         return [Math.sin(fallback), Math.cos(fallback)];
     };
-    const place = (unit: 'tank' | 'gun', base: number, avoid: Placed | null): { stand: Stand; at: Placed } | null => {
+    // The position's whole footprint (its pad-frame box round the pad and the units placed so far) keeps off them.
+    const offLandmarks = (units: (readonly ['tank' | 'gun', Stand])[]) => {
+        if (!keepOff.length) return true;
+        const box = footprintWith(kind, x, z, yaw, units, scale);
+        return keepOff.every((k) => !penetration(k, box));
+    };
+    const place = (unit: 'tank' | 'gun', base: number, avoid: { stand: Stand; at: Placed } | null): { stand: Stand; at: Placed } | null => {
         for (const turn of TURNS) {
             const h = base + turn;
             const ux = Math.sin(h);
@@ -209,15 +217,18 @@ export function placeGuard({ kind, x, z, yaw, front, inside, scale = 1 }: GuardI
                 const [dx, dz] = facing(px, pz, ahead);
                 const at: Placed = { x: px, z: pz, yaw: heading(dx, dz), rect: UNIT[unit] };
                 if (penetration(pad, at, GUARD_GAP)) continue;
-                if (!inside(px, pz) || (avoid && penetration(avoid, at, GUARD_GAP))) break;
-                return { stand: { x: px, z: pz, dx, dz }, at };
+                if (!inside(px, pz) || (avoid && penetration(avoid.at, at, GUARD_GAP))) break;
+                const stand: Stand = { x: px, z: pz, dx, dz };
+                const units: (readonly ['tank' | 'gun', Stand])[] = avoid ? [['gun', avoid.stand], [unit, stand]] : [[unit, stand]];
+                if (!offLandmarks(units)) break;
+                return { stand, at };
             }
         }
         return null;
     };
     const gun = place('gun', ahead + Math.PI, null);
     if (!gun) return null;
-    const tank = place('tank', ahead, gun.at);
+    const tank = place('tank', ahead, gun);
     if (!tank) return null;
     return { tank: tank.stand, gun: gun.stand };
 }
@@ -227,26 +238,38 @@ export function placeGuard({ kind, x, z, yaw, front, inside, scale = 1 }: GuardI
  * (so two footprints that just touch leave FOOTPRINT_GAP between what they hold).
  */
 export function footprint(kind: PadKind, x: number, z: number, yaw: number, guard: Guard | null, scale = 1): Placed {
+    return footprintWith(
+        kind,
+        x,
+        z,
+        yaw,
+        guard
+            ? [
+                  ['tank', guard.tank],
+                  ['gun', guard.gun],
+              ]
+            : [],
+        scale,
+    );
+}
+
+/** footprint() with any of the guard's units (placeGuard tests a spot with the units placed so far). */
+function footprintWith(kind: PadKind, x: number, z: number, yaw: number, units: (readonly ['tank' | 'gun', Stand])[], scale: number): Placed {
     const r = padRect(kind, scale);
-    if (guard) {
-        const c = Math.cos(yaw);
-        const s = Math.sin(yaw);
-        for (const [unit, st] of [
-            ['tank', guard.tank],
-            ['gun', guard.gun],
-        ] as const)
-            for (const [wx, wz] of cornersOf({ x: st.x, z: st.z, yaw: heading(st.dx, st.dz), rect: UNIT[unit] })) {
-                // World back to the pad's frame (the inverse of toFrame).
-                const ox = wx - x;
-                const oz = wz - z;
-                const lx = ox * c - oz * s;
-                const lz = ox * s + oz * c;
-                r.minX = Math.min(r.minX, lx);
-                r.maxX = Math.max(r.maxX, lx);
-                r.minZ = Math.min(r.minZ, lz);
-                r.maxZ = Math.max(r.maxZ, lz);
-            }
-    }
+    const c = Math.cos(yaw);
+    const s = Math.sin(yaw);
+    for (const [unit, st] of units)
+        for (const [wx, wz] of cornersOf({ x: st.x, z: st.z, yaw: heading(st.dx, st.dz), rect: UNIT[unit] })) {
+            // World back to the pad's frame (the inverse of toFrame).
+            const ox = wx - x;
+            const oz = wz - z;
+            const lx = ox * c - oz * s;
+            const lz = ox * s + oz * c;
+            r.minX = Math.min(r.minX, lx);
+            r.maxX = Math.max(r.maxX, lx);
+            r.minZ = Math.min(r.minZ, lz);
+            r.maxZ = Math.max(r.maxZ, lz);
+        }
     const g = FOOTPRINT_GAP / 2;
     return { x, z, yaw, rect: { minX: r.minX - g, maxX: r.maxX + g, minZ: r.minZ - g, maxZ: r.maxZ + g } };
 }

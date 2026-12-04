@@ -86,17 +86,19 @@ Never name anything like a body or a casualty (the check rejects such words).
 
 # The landmarks (Blender → GLB)
 
-`build_landmarks.py` builds six landmarks that stand in place of the brass pins (the page's `src/scene/landmarks.ts`
+`build_landmarks.py` builds seven landmarks that stand in place of the brass pins (the page's `src/scene/landmarks.ts`
 says where and when they light): the Citadel of Aleppo (`citadel`), the norias of Hama (`norias`), the new clock tower
 of Homs (`clock`), the Umayyad Mosque (`umayyad`), the Omari Mosque of Daraa (`omari`) and Saydnaya prison
 (`saydnaya`: the Y-shaped red building in its walled compound, the white L building, and the gate's two leaves
-`gate_l` / `gate_r`, separate nodes hinged at their origins). It imports `build_models.py`'s Builder, so the look,
+`gate_l` / `gate_r`, separate nodes hinged at their origins), and the clock tower in Idlib's central square
+(`idlib`: four panelled piers joined by round arches, the clock stage, the round square with its basin and palms).
+It imports `build_models.py`'s Builder, so the look,
 the wear bake and the LOD rules are the same.
 
 ```sh
 ~/.local/bin/blender -b --factory-startup --python-exit-code 2 -P blender/build_landmarks.py -- \
   --out blender/build/raw [--only citadel,umayyad]
-node scripts/optimize-models.mjs && node scripts/check-models.mjs     # each landmark at most 60 KB
+node scripts/optimize-models.mjs && node scripts/check-models.mjs     # each landmark at most 120 KB
 ~/.local/bin/blender -b --factory-startup --python-exit-code 2 -P blender/render_landmarks.py -- \
   --in blender/build/raw --out blender/renders/landmarks               # 3/4, board, top and LOD1 stills
 ```

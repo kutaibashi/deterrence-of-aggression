@@ -216,7 +216,7 @@ export function CityPins({ basemap, field, meta, tier, focus, landmarks = [] }: 
                 .map((c) => {
                     const [x, z] = toWorld(c.lon, c.lat, meta);
                     const stand = landmarks.find((l) => l.site.def.place === c.nameAr.trim());
-                    if (stand) return { ...c, x, z, y: stand.y, h: stand.site.def.height, head: 0, landmark: stand.site.def.model };
+                    if (stand) return { ...c, x: stand.site.x, z: stand.site.z, y: stand.y, h: stand.site.def.height, head: 0, landmark: stand.site.def.model };
                     const h = PIN_HEIGHT * (c.rank === 1 ? 1.25 : c.rank === 2 ? 1 : 0.8);
                     const head = c.rank === 1 ? 0.42 : 0.32;
                     return { ...c, x, z, y: heightAt(x, z, field, meta), h, head, landmark: null };

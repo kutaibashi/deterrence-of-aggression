@@ -3,7 +3,7 @@
 // in node.
 
 import type { Actor, ControlFile, GeoDay, GeoEvent, Snapshot, TerrainMeta } from '../data/types';
-import { hillAt } from '../geo/hills';
+import { HILLS, hillAt, hillLift, summitLift } from '../geo/hills';
 import { fromWorld, toWorld } from '../geo/world';
 import type { Action } from '../story/choreograph';
 import { abandonedAt, townPiecesAt, townsLeft, type AbandonedPiece } from '../story/collapse';
@@ -171,7 +171,10 @@ export function positionSlots({ days, index, actions, meta, control, reduced, li
         const state = (guardedBefore ? from : after) as Position;
         const snapshot = guardedBefore ? before : here;
         // The holder's ground at the step's end, where the pad must stand wholly; remembered on a grid for quick looks.
-        const home = insideOf(here, after.actor, meta);
+        // A named hill belongs to the camp on its summit: any other pad keeps to the plain, off its flanks.
+        const held = insideOf(here, after.actor, meta);
+        const flank = hill ? Infinity : HILL_FLANK * Math.max(...HILLS.map((h) => summitLift(h, meta)));
+        const home = hill ? held : (hx: number, hz: number) => held(hx, hz) && hillLift(hx, hz, meta) <= flank;
         const ctx = {
             actor: state.actor,
             front: hostileFront(snapshot, state.actor, meta),
@@ -233,6 +236,9 @@ type Laid = {
     };
 };
 
+/** How far up a named hill (a share of its summit's rise) a pad other than its summit camp may stand. */
+const HILL_FLANK = 0.05;
+
 /** Farthest a pad is drawn from its true place (scene units; 1 unit is about 8 km). */
 const MAX_PAD_SHIFT = 1.75;
 
@@ -243,7 +249,7 @@ const MAX_PAD_SHIFT = 1.75;
  */
 function layOut(items: Laid[], keepOff: Placed[]) {
     const guardAt = ({ slot, ctx }: Laid): Guard | null =>
-        ctx.guarded ? placeGuard({ kind: slot.kind, x: slot.x, z: slot.z, yaw: slot.yaw, front: ctx.front, inside: ctx.inside, scale: slot.scale }) : null;
+        ctx.guarded ? placeGuard({ kind: slot.kind, x: slot.x, z: slot.z, yaw: slot.yaw, front: ctx.front, inside: ctx.inside, scale: slot.scale, keepOff }) : null;
     const boxes = () => items.map(({ slot }) => footprint(slot.kind, slot.x, slot.z, slot.yaw, slot.guard, slot.scale));
     const home = ({ slot, ctx }: Laid) => padInside(slot.kind, slot.x, slot.z, slot.yaw, ctx.home, slot.scale);
     for (let round = 0; round < LAYOUT_ROUNDS; round++) {
@@ -284,7 +290,7 @@ function layOut(items: Laid[], keepOff: Placed[]) {
                 // Placing the guard is the dearest test: only in the last rounds, and only on the holder's ground.
                 if (!ctx.guarded || crowd) return true;
                 if (!padInside(slot.kind, pad.x, pad.z, pad.yaw, ctx.home, scale)) return false;
-                const g = placeGuard({ kind: slot.kind, ...pad, front: ctx.front, inside: ctx.inside, scale });
+                const g = placeGuard({ kind: slot.kind, ...pad, front: ctx.front, inside: ctx.inside, scale, keepOff });
                 const full = footprint(slot.kind, pad.x, pad.z, pad.yaw, g, scale);
                 return keepOff.every((k) => !penetration(k, full)) && b.every((q, j) => j === i || !penetration(q, full));
             };

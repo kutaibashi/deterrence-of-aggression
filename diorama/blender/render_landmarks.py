@@ -13,7 +13,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from render_models import render  # noqa: E402
 
-NAMES = ['citadel', 'norias', 'clock', 'umayyad', 'omari', 'saydnaya']
+NAMES = ['citadel', 'norias', 'clock', 'umayyad', 'omari', 'saydnaya', 'idlib']
 
 
 def main():
