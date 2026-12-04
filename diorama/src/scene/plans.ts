@@ -8,7 +8,7 @@ import type { Action } from '../story/choreograph';
 import { abandonedAt, townPiecesAt, townsLeft, type AbandonedPiece } from '../story/collapse';
 import { positionState, positionTimeline, snapshotHolder, type HolderAt, type Position } from '../story/positions';
 import type { JetPlan } from './Aircraft';
-import { fitPad, footprint, gridded, guarded, nearestOn, PAD_SCALES, padInside, penetration, placeGuard, separate, yawFacing, yawOf, type Guard, type Lines } from './layout';
+import { fitPad, footprint, gridded, guarded, nearestOn, PAD_SCALES, padInside, penetration, placeGuard, separate, yawFacing, yawOf, type Guard, type Lines, type Placed } from './layout';
 import type { PositionSlot } from './Positions';
 
 /** Every action of a step is finished by then (choreograph keeps them inside the 6000 ms hold). */
@@ -90,6 +90,12 @@ const km = (a: [number, number], b: [number, number]) => {
     return Math.hypot(dx, (a[1] - b[1]) * 111.32);
 };
 
+/** Clock time (ms) a place changes hands this step: its lights-out or burn-out cue, else the default switch. */
+export function switchAt(actions: Action[], lonlat: [number, number]): number {
+    const cue = actions.find((a) => (a.type === 'lightsOut' || a.type === 'burnout') && km(a.at_, lonlat) < SAME_KM) as Extract<Action, { at_: [number, number] }> | undefined;
+    return (cue ?? DEFAULT_SWITCH).at;
+}
+
 export interface SlotInput {
     days: GeoDay[];
     index: number;
@@ -99,6 +105,8 @@ export interface SlotInput {
     reduced: boolean;
     /** False on the memorial: nothing changes hands, everything shows its final state. */
     live: boolean;
+    /** Footprints no pad may stand on (the landmarks, landmarks.landmarkPlaced). */
+    keepOff?: Placed[];
 }
 
 /**
@@ -138,7 +146,7 @@ const LAYOUT_ROUNDS = 10;
  * across), so neighbours would overlap: their real footprints (pad and guard) are pushed apart until none do. All of
  * it depends only on the step's data, so it is the same on every frame of a step and changes when the front moves.
  */
-export function positionSlots({ days, index, actions, meta, control, reduced, live }: SlotInput): PositionSlot[] {
+export function positionSlots({ days, index, actions, meta, control, reduced, live, keepOff = [] }: SlotInput): PositionSlot[] {
     const holderAt = firstHolder(days, control);
     const steps = days.flatMap((d) => d.steps);
     const here = control[(steps[index] ?? steps[steps.length - 1])?.control ?? ''];
@@ -177,7 +185,7 @@ export function positionSlots({ days, index, actions, meta, control, reduced, li
         return [{ slot, ctx }];
     });
     // A position that is only its flag stands at its true place and pushes no pad.
-    layOut(slots.filter((s) => s.slot.retire !== 'gone'));
+    layOut(slots.filter((s) => s.slot.retire !== 'gone'), keepOff);
     return slots.map((s) => s.slot);
 }
 
@@ -227,7 +235,7 @@ const MAX_PAD_SHIFT = 1.75;
  * ground at the step's end (spec 6.1.1), a few rounds, until the guards stay put, nothing overlaps and every pad is
  * home.
  */
-function layOut(items: Laid[]) {
+function layOut(items: Laid[], keepOff: Placed[]) {
     const guardAt = ({ slot, ctx }: Laid): Guard | null =>
         ctx.guarded ? placeGuard({ kind: slot.kind, x: slot.x, z: slot.z, yaw: slot.yaw, front: ctx.front, inside: ctx.inside, scale: slot.scale }) : null;
     const boxes = () => items.map(({ slot }) => footprint(slot.kind, slot.x, slot.z, slot.yaw, slot.guard, slot.scale));
@@ -235,7 +243,7 @@ function layOut(items: Laid[]) {
     for (let round = 0; round < LAYOUT_ROUNDS; round++) {
         for (const it of items) it.slot.guard = guardAt(it);
         let b = boxes();
-        const overlap = b.some((p, i) => b.some((q, j) => j > i && penetration(p, q)));
+        const overlap = b.some((p, i) => b.some((q, j) => j > i && penetration(p, q)) || keepOff.some((k) => penetration(k, p)));
         if (!overlap && items.every(home)) return;
         // A push that would carry a pad off its own ground, or too far from its true place, goes to its neighbour instead,
         // where the neighbour can take it.
@@ -247,6 +255,7 @@ function layOut(items: Laid[]) {
                         (x: number, z: number) =>
                             ctx.inside(x, z) && Math.hypot(x - ctx.origin[0], z - ctx.origin[1]) <= MAX_PAD_SHIFT && padInside(slot.kind, x, z, slot.yaw, ctx.quickHome, slot.scale),
                 ),
+                keepOff,
             ).forEach(([x, z], i) => {
                 items[i].slot.x = x;
                 items[i].slot.z = z;
@@ -258,16 +267,18 @@ function layOut(items: Laid[]) {
         items.forEach((it, i) => {
             const { slot, ctx } = it;
             const settled = home(it) && Math.hypot(slot.x - ctx.origin[0], slot.z - ctx.origin[1]) <= MAX_PAD_SHIFT;
-            if (settled && (crowd || b.every((q, j) => j === i || !penetration(q, b[i])))) return;
+            const offLandmarks = keepOff.every((k) => !penetration(k, b[i]));
+            if (settled && offLandmarks && (crowd || b.every((q, j) => j === i || !penetration(q, b[i])))) return;
             const clear = (pad: { x: number; z: number; yaw: number }, scale: number) => {
                 const bare = footprint(slot.kind, pad.x, pad.z, pad.yaw, null, scale);
+                if (!keepOff.every((k) => !penetration(k, bare))) return false;
                 if (!b.every((q, j) => j === i || !penetration(q, bare))) return false;
                 // Placing the guard is the dearest test: only in the last rounds, and only on the holder's ground.
                 if (!ctx.guarded || crowd) return true;
                 if (!padInside(slot.kind, pad.x, pad.z, pad.yaw, ctx.home, scale)) return false;
                 const g = placeGuard({ kind: slot.kind, ...pad, front: ctx.front, inside: ctx.inside, scale });
                 const full = footprint(slot.kind, pad.x, pad.z, pad.yaw, g, scale);
-                return b.every((q, j) => j === i || !penetration(q, full));
+                return keepOff.every((k) => !penetration(k, full)) && b.every((q, j) => j === i || !penetration(q, full));
             };
             const at = { kind: slot.kind, x: slot.x, z: slot.z, yaw: slot.yaw, inside: ctx.home, quick: ctx.quickHome, maxShift: MAX_PAD_SHIFT, origin: ctx.origin };
             // Full size first, clear of the neighbours, then (early) on them; smaller only when its ground has no room.
@@ -333,8 +344,8 @@ function firstHolder(days: GeoDay[], control: ControlFile) {
     return h;
 }
 
-/** Shortens a world path whose end falls inside a position, so the leader parks outside it. */
-export function haltOutside(pts: [number, number][], slots: PositionSlot[]): [number, number][] {
+/** Shortens a world path whose end falls inside a position (or a landmark), so the leader parks outside it. */
+export function haltOutside(pts: [number, number][], slots: { x: number; z: number }[]): [number, number][] {
     if (pts.length < 2) return pts;
     const end = pts[pts.length - 1];
     const start = pts[pts.length - 2];

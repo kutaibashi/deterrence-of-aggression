@@ -389,13 +389,22 @@ const SEPARATE_PASSES = 400;
 /**
  * Moves overlapping footprints apart until none overlap (or SEPARATE_PASSES sweeps). Each overlapping pair is pushed
  * apart along its least-overlap axis, half each; when one side's half would carry its centre off its holder's own
- * ground and the other's would not, the other takes the whole push. Returns the new centres, in order; true places
- * are the starting ones.
+ * ground and the other's would not, the other takes the whole push; `fixed` footprints (the landmarks) never move.
+ * Returns the new centres, in order; true places are the starting ones.
  */
-export function separate(boxes: Placed[], inside: ((x: number, z: number) => boolean)[]): [number, number][] {
+export function separate(boxes: Placed[], inside: ((x: number, z: number) => boolean)[], fixed: Placed[] = []): [number, number][] {
     const at = boxes.map((b) => ({ ...b }));
     for (let pass = 0; pass < SEPARATE_PASSES; pass++) {
         let moved = false;
+        // A fixed footprint (a landmark) never moves: whatever overlaps it takes the whole push.
+        for (const f of fixed)
+            for (const b of at) {
+                const p = penetration(f, b);
+                if (!p) continue;
+                b.x += p.nx * (p.depth + 1e-4);
+                b.z += p.nz * (p.depth + 1e-4);
+                moved = true;
+            }
         for (let i = 0; i < at.length; i++)
             for (let j = i + 1; j < at.length; j++) {
                 const p = penetration(at[i], at[j]);

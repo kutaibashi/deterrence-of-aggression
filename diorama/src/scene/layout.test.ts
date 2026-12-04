@@ -8,7 +8,7 @@ import controlJson from '../../public/data/control.json';
 import terrainJson from '../../public/terrain/terrain.json';
 import { fromWorld, toWorld } from '../geo/world';
 import { snapshotHolder } from '../story/positions';
-import { fitPad, guarded, PAD_SCALES, padInside, padRect, UNIT, type Rect, type Stand } from './layout';
+import { fitPad, guarded, PAD_SCALES, padInside, padRect, penetration, separate, UNIT, type Rect, type Stand } from './layout';
 import { positionSlots } from './plans';
 import type { PositionSlot } from './Positions';
 import { unpackControl, type PackedControl } from '../data/controlPack';
@@ -253,5 +253,15 @@ describe('pads off the front', () => {
             }
         }
         expect(bad).toEqual([]);
+    });
+});
+
+describe('separate: fixed footprints (the landmarks)', () => {
+    const sq = (x: number, z: number, h = 0.5) => ({ x, z, yaw: 0, rect: { minX: -h, maxX: h, minZ: -h, maxZ: h } });
+    it('a pad on a fixed footprint is pushed wholly off it, and the fixed one does not move', () => {
+        const fixed = sq(0, 0);
+        const [[x, z]] = separate([sq(0.3, 0.1)], [() => true], [fixed]);
+        expect(penetration(fixed, sq(x, z))).toBeNull();
+        expect(Math.hypot(x - 0.3, z - 0.1)).toBeLessThan(1);
     });
 });
