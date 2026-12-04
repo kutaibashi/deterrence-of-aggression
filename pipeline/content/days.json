@@ -520,7 +520,8 @@
         "places": [
           { "nameAr": "اللاذقية", "lat": 35.525, "lon": 35.793, "actor": "liberated", "kind": "city", "how": "entered" },
           { "nameAr": "طرطوس", "lat": 34.893, "lon": 35.887, "actor": "liberated", "kind": "city", "how": "entered" },
-          { "nameAr": "جبلة", "lat": 35.361, "lon": 35.926, "actor": "liberated", "kind": "town", "how": "withdrawal", "sources": ["stv-jableh"] }
+          { "nameAr": "جبلة", "lat": 35.361, "lon": 35.926, "actor": "liberated", "kind": "town", "how": "withdrawal", "sources": ["stv-jableh"] },
+          { "nameAr": "قلعة المضيق", "lat": 35.413, "lon": 36.385, "actor": "liberated", "kind": "town", "scope": "radius", "sources": ["wp-madiq"] }
         ],
         "flips": [{ "all": "regime", "actor": "liberated" }],
         "arrows": [], "sources": ["wp-damascus", "isw-1208"] },
