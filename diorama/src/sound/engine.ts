@@ -180,7 +180,8 @@ function build(): SoundEngine {
         if (e.type === 'step') click();
         else if (e.type === 'thud') thud(e.weight);
         else if (e.type === 'chime') chime();
-        else rumbleGainNode.gain.setTargetAtTime(rumbleGain(e.count), ctx.currentTime, 0.5);
+        else if (e.type === 'moving') rumbleGainNode.gain.setTargetAtTime(rumbleGain(e.count), ctx.currentTime, 0.5);
+        // drones, dive, firefight, celebrate and finale: not voiced yet.
     };
 
     let on = false;

@@ -6,7 +6,17 @@ export type SoundEvent =
     | { type: 'step' }
     | { type: 'thud'; weight: number }
     | { type: 'chime' }
-    | { type: 'moving'; count: number };
+    | { type: 'moving'; count: number }
+    /** Drones in the air now (0 when none): a thin buzz whose level follows the count. */
+    | { type: 'drones'; count: number }
+    /** A drone starts its dive (the strike's own thud follows on impact). */
+    | { type: 'dive' }
+    /** Small-arms fire now: how many tracer lanes are firing (0 when none). */
+    | { type: 'firefight'; count: number }
+    /** A whole city is freed and its people come out: 'city' (Aleppo, Hama, Homs, Daraa), 'capital' (Damascus). */
+    | { type: 'celebrate'; city: string; size: 'city' | 'capital' }
+    /** The final page opens: the climax of the whole board. */
+    | { type: 'finale' };
 
 type Listener = (e: SoundEvent) => void;
 let listener: Listener | null = null;
