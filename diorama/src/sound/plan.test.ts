@@ -229,6 +229,27 @@ describe('celebratory gunfire in the air', () => {
     it('under the crowd', () => {
         expect(GAIN.festive).toBeLessThan(GAIN.crowd);
     });
+    it('a distant layer under it: guns far across the city, fewer than the near ones, spread over the whole celebration', () => {
+        const distant = (p: PlanItem[]) => p.filter((i) => i.voice === 'distant');
+        for (const p of plans()) {
+            const d = distant(p);
+            expect(d.length).toBeGreaterThanOrEqual(3);
+            expect(d.length).toBeLessThan(shots(p).length);
+            for (const i of d) {
+                expect(i.far).toBeGreaterThanOrEqual(0.9);
+                expect(i.far).toBeLessThanOrEqual(1);
+                expect(i.level).toBeGreaterThan(0);
+                expect(i.level).toBeLessThanOrEqual(1);
+            }
+            for (let k = 1; k < d.length; k++) expect(d[k].at - d[k - 1].at).toBeGreaterThanOrEqual(1 - 1e-9);
+            const s = shots(p);
+            // From near the first shot to near the last, not bunched at one end.
+            expect(d[0].at).toBeLessThan(s[0].at + (s[s.length - 1].at - s[0].at) / 3);
+            expect(d[d.length - 1].at).toBeGreaterThan(s[0].at + (2 * (s[s.length - 1].at - s[0].at)) / 3);
+            expect(Math.max(...d.map((i) => i.pan)) - Math.min(...d.map((i) => i.pan))).toBeGreaterThan(0.8);
+        }
+        expect(distant(finalePlan(1)).length).toBeGreaterThan(distant(celebrationPlan('city', 1)).length);
+    });
 });
 
 describe('the bells: one recorded bell tolling slowly, never a peal', () => {
@@ -277,6 +298,8 @@ describe('fireworks and the bell of Idlib', () => {
 describe('gain staging of the new voices', () => {
     it('the fighting is distant: small arms, the drone buzz and the jet sit under a strike', () => {
         expect(GAIN.shot).toBeLessThan(GAIN.thud);
+        // The recorded far firefight is a bed under the bursts, never over them.
+        expect(GAIN.gunbed).toBeLessThan(GAIN.shot / 2);
         expect(GAIN.drone).toBeLessThan(GAIN.thud);
         expect(GAIN.jet).toBeLessThan(GAIN.thud);
         expect(GAIN.room).toBeLessThan(Math.min(GAIN.shot, GAIN.drone, GAIN.crowd));

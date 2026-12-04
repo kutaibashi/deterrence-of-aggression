@@ -3,13 +3,15 @@
 // small-arms scheduler and the celebration scenes, and turns bus events into voices. Things that run on (bursts,
 // a scene's voices) are scheduled a little ahead by tick(), so a long scene never builds all its nodes at once.
 // A voice plays its recording (real.ts) once the clip library has it, else its synthesised self (synth.ts); a bed
-// crossfades to its recording when the clip arrives (checked on each tick).
+// crossfades to its recording when the clip arrives (checked on each tick). Gunfire, in the celebrations and the
+// fighting alike, plays a random recorded burst or shot (never the one just heard) once they decode, with two loops of a
+// far firefight low under the fighting.
 
 import type { SoundEvent } from './bus';
 import { bikeGain, GAIN, rumbleGain } from './cues';
 import type { Library } from './library';
 import * as real from './real';
-import { boomVariant, BURST_CLIPS, CLIPS, rumbleMix, SINGLE_CLIPS, TRIM, type ClipName } from './samples';
+import { boomVariant, CLIPS, FAR_CLIPS, gunbedMix, rumbleMix, shotVariant, TRIM, type ClipName } from './samples';
 import { burstsBetween, celebrationPlan, DIVE_S, droneGain, finalePlan, limiter, seeded, tollTimes, type PlanItem } from './plan';
 import { APPROACH_MS } from '../scene/plans';
 import {
@@ -104,6 +106,8 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode, lib: Pick<Libr
     rumble.start();
     let movingNow = 0;
     let bikesNow = 0;
+    // Tracer lanes firing now.
+    let lanes = 0;
 
     const drones = buzz(k, bus);
     let ear = { near: 0.5, pan: 0 };
@@ -121,13 +125,18 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode, lib: Pick<Libr
         f.connect(wet).connect(verbIn);
         return f;
     };
-    const beds: { apc?: real.Bed; tank?: real.Bed; moto?: real.Bed; wind?: boolean; buzz?: boolean } = {};
+    const beds: { apc?: real.Bed; tank?: real.Bed; moto?: real.Bed; wind?: boolean; buzz?: boolean; gunA?: real.Bed; gunB?: real.Bed } = {};
     const setRumble = (t: number) => {
         const m = rumbleMix(movingNow);
         beds.apc?.set(m.apc * TRIM.rumble, t);
         beds.tank?.set(m.tank * TRIM.rumble, t);
         // The synthesised rumble only while the APC loop (which carries a single column) has not arrived.
         rumbleGainNode.gain.setTargetAtTime(beds.apc ? 0 : rumbleGain(movingNow), t, 0.5);
+    };
+    const setGunbed = (t: number) => {
+        const m = gunbedMix(lanes);
+        beds.gunA?.set(m.a * GAIN.gunbed * TRIM.gunbedA, t, 1.2);
+        beds.gunB?.set(m.b * GAIN.gunbed * TRIM.gunbedB, t, 1.2);
     };
     const adopt = (t: number) => {
         const apc = !beds.apc && clip('rumble-apc');
@@ -150,6 +159,12 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode, lib: Pick<Libr
             real.bed(k, wind, f, CLIPS.wind.seconds).set(TRIM.room, t, 2);
             roomSynth.gain.setTargetAtTime(0, t, 2);
         }
+        // The far firefight under the fighting: two loops a hair apart in speed, so they never fall into step.
+        const gunA = !beds.gunA && clip('gunbed-a');
+        if (gunA) beds.gunA = real.bed(k, gunA, far(1600), CLIPS['gunbed-a'].seconds, 0.98);
+        const gunB = !beds.gunB && clip('gunbed-b');
+        if (gunB) beds.gunB = real.bed(k, gunB, far(1300), CLIPS['gunbed-b'].seconds, 1.02);
+        if (gunA || gunB) setGunbed(t);
         const buzzClip = !beds.buzz && clip('buzz');
         if (buzzClip) {
             beds.buzz = true;
@@ -209,9 +224,25 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode, lib: Pick<Libr
     const jetRoom = limiter(1, 1);
 
     // ---------- small arms ----------
-    let lanes = 0;
     const fire = { next: 0, until: 0 };
     const fireRand = seeded(12345);
+    const distantRoom = limiter(2, 1);
+
+    // One gun, recorded: a random clip of its kind, never the one heard just before (whatever played it: a celebration
+    // or the fighting), varied in pitch and place; false while nothing new has decoded (the caller synthesises it).
+    let lastShot: ClipName | null = null;
+    const shotRand = seeded(4242);
+    const decoded = (name: ClipName) => clip(name) !== null;
+    const gun = (b: Bus, at: number, kind: 'burst' | 'single', layer: 'near' | 'distant', pan: number, far: number, level: number) => {
+        const shot = shotVariant(kind, layer, pan, shotRand, lastShot, decoded);
+        const buf = shot && clip(shot.clip);
+        if (!shot || !buf) return false;
+        lastShot = shot.clip;
+        // A far recording already carries its distance (and the valley's echo): placed nearer, so it is not darkened twice.
+        const recordedFar = FAR_CLIPS.has(shot.clip);
+        real.gunfire(k, b, buf, at, level, shot.pan, recordedFar ? Math.min(far, 0.6) : far, shot.rate, recordedFar ? TRIM.gunfireFar : TRIM.gunfire);
+        return true;
+    };
 
     // ---------- scenes ----------
     interface Scene {
@@ -268,15 +299,16 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode, lib: Pick<Libr
                 if (b) real.fireworks(k, sbus, b, big ? TRIM.barrage : TRIM.fireworks, at, i.level, i.pan, i.dur ?? 5, i.v ?? 0);
                 break;
             }
-            case 'shots': {
-                // Gunfire in the air for joy: recorded once a set exists and has decoded (samples.BURST_CLIPS), else
-                // synthesised; never more than a few bursts in a second, whatever scenes overlap.
-                if (!shotsRoom(at)) break;
+            case 'shots':
+            case 'distant': {
+                // Gunfire in the air for joy: a recorded burst or single shot once they decode (the near guns from the
+                // near recordings, the distant layer from the far ones), else synthesised; never more than a few
+                // bursts in a second, whatever scenes overlap.
+                if (!(i.voice === 'shots' ? shotsRoom : distantRoom)(at)) break;
                 const rounds = i.rounds ?? 4;
-                const set = (rounds === 1 ? SINGLE_CLIPS : BURST_CLIPS).map(clip).filter((b): b is AudioBuffer => b !== null);
                 const far = i.far ?? 0.9;
-                if (set.length) real.gunfire(k, sbus, set[(i.v ?? 0) % set.length], at, GAIN.festive * 2 * i.level, i.pan, far, i.v ?? 0);
-                else burst(k, sbus, at, { rounds, rate: i.rate ?? 10, pan: i.pan, far }, GAIN.festive * i.level * 2);
+                const level = GAIN.festive * 2 * i.level;
+                if (!gun(sbus, at, rounds === 1 ? 'single' : 'burst', i.voice === 'shots' ? 'near' : 'distant', i.pan, far, level)) burst(k, sbus, at, { rounds, rate: i.rate ?? 10, pan: i.pan, far }, level);
                 break;
             }
             // The bells: one recording (a single church bell), struck once (the morning's first bell, Idlib's clock
@@ -397,6 +429,7 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode, lib: Pick<Libr
                     lanes = e.count;
                     if (lanes <= 0) fire.next = 0;
                     if (fire.until < t) fire.until = t;
+                    setGunbed(t);
                     break;
                 case 'celebrate':
                     startScene(celebrationPlan(e.size, hashText(e.city)), t + 0.6);
@@ -413,7 +446,12 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode, lib: Pick<Libr
         tick(until) {
             adopt(ctx.currentTime);
             if (lanes > 0 && until > fire.until) {
-                for (const b of burstsBetween(lanes, fire.until, until, fireRand, fire)) burst(k, bus, b.at, b);
+                // The fighting's bursts: the recorded guns once they decode (a far one now and then from the far
+                // recordings), each at the synthesised burst's gain and place; synthesised until then.
+                for (const b of burstsBetween(lanes, fire.until, until, fireRand, fire)) {
+                    const layer = b.far >= 0.9 && shotRand() < 0.35 ? 'distant' : 'near';
+                    if (!gun(bus, b.at, b.rounds >= 3 ? 'burst' : 'single', layer, b.pan, b.far, GAIN.shot)) burst(k, bus, b.at, b);
+                }
                 fire.until = until;
             }
             for (const sc of scenes) {
@@ -433,6 +471,7 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode, lib: Pick<Libr
             drones.set(0, 0, t);
             lanes = 0;
             fire.next = 0;
+            setGunbed(t);
             for (const sc of scenes.splice(0)) {
                 for (const g of [sc.group, sc.wet]) g.gain.setTargetAtTime(0, t, 0.1);
                 for (const s of sc.stops) s(t);

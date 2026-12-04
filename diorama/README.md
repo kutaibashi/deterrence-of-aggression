@@ -73,8 +73,9 @@ Anniversary: from 27 November to 8 December an address without `?day=` opens on 
   with its day; choosing one goes to its step, flies the camera to it and opens its slip.
 - **Sound** (`src/ui/SoundToggle.tsx`, `src/sound/`): «الصوت» among the page buttons, off unless the visitor turns it on
   (remembered in localStorage; a remembered choice waits for the first tap or key). It plays short CC0 recordings
-  (`public/sound/`: 17 clips, Opus in WebM with AAC in M4A for older Safari, about 0.8 MB per visitor; cut by
-  `scripts/sound-clips.py` from the trailer's screened sources, see `public/sound/PROVENANCE.json`), fetched and decoded
+  (`public/sound/`: 37 clips, Opus in WebM with AAC in M4A for older Safari, about 1.1 MB per visitor (1.3 MB as AAC); cut by
+  `scripts/sound-clips.py`, the gunfire by `trailer/sound/sfx/web_export.py`, from the trailer's screened sources, see
+  `public/sound/PROVENANCE.json`), fetched and decoded
   only once sound is on (`library.ts`), never at page load; every voice is synthesised (`synth.ts`) until its clip has
   decoded, or if it fails. The recorded voices are in `real.ts`, the clip choices and the level trims in `samples.ts`
   (each recording matched to the synthesised voice it replaces by its loudest 400 ms, K-weighted). Recorded: the
@@ -83,9 +84,12 @@ Anniversary: from 27 November to 8 December an address without `?day=` opens on 
   pass (its closest point on the strike), the drones' buzz and their dives (generated, owner-approved), wind as room
   tone, the crowds, the convoy's horns and fireworks (owner-cleared by ear), the bell of Idlib's clock tower as the
   finale's camera reaches it, a single church bell tolling slowly far off (every 2.5-4 s, one bell, never a peal)
-  in the capital and the finale, and a cell door when the step frees Saydnaya prison. Still synthesised: small arms
-  and the gunfire fired in the air (no recording of distant bursts yet; `samples.ts` BURST_CLIPS takes one when it
-  exists), the rocket ripple, the tick, the chime and ululation. There are no synthesised bells.
+  in the capital and the finale, a cell door when the step frees Saydnaya prison, and the gunfire: 8 bursts and 6
+  single shots recorded near, an echoing burst and 3 single shots recorded far off (the distant layer), each shot a
+  random clip never repeated back to back, pitched about 4% either way and nudged across the stereo field
+  (`samples.ts` shotVariant), in the celebrations and the fighting alike, with two loops of a far firefight
+  (gunbed-a, gunbed-b) low under the fighting as more tracer lanes fire. Still synthesised: the rocket ripple, the
+  tick, the chime and ululation. There are no synthesised bells.
   Sober, for a memorial: a
   very low room tone, a soft tick on each step, the columns' rumble, and the fighting kept far off, mostly in one
   shared valley reverb: bursts of small arms while tracers fly (the rate grows with the square root of the lanes
@@ -94,9 +98,9 @@ Anniversary: from 27 November to 8 December an address without `?day=` opens on 
   deep long roll, a drone warhead's short crack, a shell), the drones' thin propeller buzz (level by how many fly,
   nearness and pan by the nearest drone from the camera) and each dive's rising whine into its strike. A freed city
   chimes; a `celebrate` event plays its people coming out, heard from across the city: a crowd swelling with wordless
-  shouts and whistles, ululation (زغاريد), car horns, fireworks, and gunfire in the air for joy (bursts of 3-12
-  rounds and single shots across the stereo field, mostly far, densest at the swell, at most 3 a second, under the
-  crowd); the capital is larger and a church bell tolls. `finale` plays the morning in Damascus (about 45 s: a far bell, Idlib's clock tower, a bell tolling, the crowd at
+  shouts and whistles, ululation (زغاريد), car horns, fireworks, and gunfire in the air for joy (bursts and single
+  shots across the stereo field, mostly far, densest at the swell, at most 3 a second, under the crowd, over a
+  distant layer of guns far across the city, at least 1 s apart); the capital is larger and a church bell tolls. `finale` plays the morning in Damascus (about 45 s: a far bell, Idlib's clock tower, a bell tolling, the crowd at
   its height, then a quiet crowd that stays until the page changes). No music, no words, no voice of
   prayer (takbir or adhan are never synthesised, and every recording was screened for speech and cleared). Gains are in `cues.ts` (`GAIN`), the timing and thinning in
   `plan.ts`; the scene says what happens on `sound/bus.ts`. The audio pauses while the tab is hidden; with reduced

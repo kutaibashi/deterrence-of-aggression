@@ -94,11 +94,14 @@ export function fireworks(k: Kit, bus: Bus, buf: AudioBuffer, trim: number, t: n
     play(k, buf, out, t, { level: GAIN.fireworks * trim * level, offset, dur, fadeIn: 0.15, fadeOut: 1.2 });
 }
 
-/** Gunfire in the air for joy, recorded: one burst or single shot, a touch higher or lower each time. */
-export function gunfire(k: Kit, bus: Bus, buf: AudioBuffer, t: number, level: number, pan: number, far: number, v: number): void {
-    const rate = 0.94 + ((v * 37) % 100) / 850;
+/**
+ * One gun, recorded: a burst or single shot (fired in the air for joy, or in the fighting), at `rate` (its pitch varied
+ * per shot: samples.shotVariant), placed at `far` and quieter with it as the synthesised burst is; `trim` matches the
+ * recording to the synthesised voice (TRIM.gunfire, or TRIM.gunfireFar for the far recordings).
+ */
+export function gunfire(k: Kit, bus: Bus, buf: AudioBuffer, t: number, level: number, pan: number, far: number, rate: number, trim: number): void {
     const out = place(k, bus, far, pan, t, buf.duration / rate + 0.3);
-    play(k, buf, out, t, { level: level * TRIM.gunfire * (1 - far * 0.45), rate, fadeOut: 0.15 });
+    play(k, buf, out, t, { level: level * trim * (1 - far * 0.45), rate, fadeOut: 0.15 });
 }
 
 /** A single recorded strike or clank heard from across the valley: Idlib's bell, Saydnaya's cell door. */

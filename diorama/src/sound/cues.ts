@@ -23,6 +23,8 @@ export const GAIN = {
     chime: 0.2,
     /** A distant burst of small arms (each round's peak). */
     shot: 0.32,
+    /** The recorded far firefight looped low under the fighting's bursts (at its fullest, with many lanes firing). */
+    gunbed: 0.1,
     /** A far gun or rocket launch. */
     launch: 0.3,
     /** A jet's roar at its closest. */

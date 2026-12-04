@@ -1,7 +1,25 @@
 import { describe, expect, it } from 'vitest';
 import { rumbleGain } from './cues';
 import { seeded } from './plan';
-import { boomVariant, CLIPS, clipUrls, diveSpan, jetStart, JET_PEAK_S, rumbleMix, TRIM, type Clip, type ClipName } from './samples';
+import {
+    boomVariant,
+    BURST_CLIPS,
+    CLIPS,
+    clipUrls,
+    diveSpan,
+    FAR_CLIPS,
+    GUNBED_CLIPS,
+    gunbedMix,
+    jetStart,
+    JET_PEAK_S,
+    rumbleMix,
+    shotVariant,
+    SINGLE_CLIPS,
+    TRIM,
+    type Clip,
+    type ClipName,
+    type Shot,
+} from './samples';
 
 describe('the clips', () => {
     it('every clip has a length, loops know where they turn round, and the jet knows where it is closest', () => {
@@ -77,6 +95,85 @@ describe('the columns: tank and APC loops', () => {
         for (const n of [1, 2, 3, 5, 12]) {
             const m = rumbleMix(n);
             expect(Math.hypot(m.apc, m.tank)).toBeCloseTo(rumbleGain(n), 9);
+        }
+    });
+});
+
+describe('the recorded gunfire', () => {
+    const all = (_: ClipName) => true;
+    it('bursts, single shots and two distant beds are clips; gunbed-c (awaiting the owner) is not', () => {
+        expect(BURST_CLIPS).toHaveLength(9);
+        expect(SINGLE_CLIPS).toHaveLength(9);
+        for (const name of [...BURST_CLIPS, ...SINGLE_CLIPS, ...GUNBED_CLIPS]) expect(CLIPS[name], name).toBeDefined();
+        for (const name of GUNBED_CLIPS) expect((CLIPS[name] as Clip).loop, name).toBe(true);
+        expect(GUNBED_CLIPS).toEqual(['gunbed-a', 'gunbed-b']);
+        expect(Object.keys(CLIPS)).not.toContain('gunbed-c');
+        // The distant layer: the far echoing burst and the three far single shots.
+        expect([...FAR_CLIPS].sort()).toEqual(['burst-far-echo', 'single-h', 'single-i', 'single-j']);
+    });
+    it('a burst plays one of the bursts, a single shot one of the shots, the distant layer only the far recordings', () => {
+        const r = seeded(5);
+        for (let i = 0; i < 300; i++) {
+            const b = shotVariant('burst', 'near', 0, r, null, all)!;
+            expect(BURST_CLIPS).toContain(b.clip);
+            expect(FAR_CLIPS.has(b.clip)).toBe(false);
+            const s = shotVariant('single', 'near', 0, r, null, all)!;
+            expect(SINGLE_CLIPS).toContain(s.clip);
+            expect(FAR_CLIPS.has(s.clip)).toBe(false);
+            expect(FAR_CLIPS.has(shotVariant('burst', 'distant', 0, r, null, all)!.clip)).toBe(true);
+            expect(FAR_CLIPS.has(shotVariant('single', 'distant', 0, r, null, all)!.clip)).toBe(true);
+        }
+    });
+    it('never the same clip twice in a row, and every clip of a set is heard', () => {
+        const r = seeded(11);
+        let last: ClipName | null = null;
+        const seen = new Set<ClipName>();
+        for (let i = 0; i < 600; i++) {
+            const kind = r() < 0.6 ? 'burst' : 'single';
+            const layer = r() < 0.2 ? 'distant' : 'near';
+            const s: Shot = shotVariant(kind, layer, 0, r, last, all)!;
+            expect(s.clip).not.toBe(last);
+            seen.add(s.clip);
+            last = s.clip;
+        }
+        for (const name of [...BURST_CLIPS, ...SINGLE_CLIPS]) expect(seen.has(name), name).toBe(true);
+    });
+    it('each shot a touch higher or lower (about 4% either way) and spread across the stereo field', () => {
+        const r = seeded(3);
+        const v = Array.from({ length: 300 }, () => shotVariant('burst', 'near', 0.5, r, null, all)!);
+        for (const s of v) {
+            expect(s.rate).toBeGreaterThanOrEqual(0.96);
+            expect(s.rate).toBeLessThanOrEqual(1.04);
+            expect(Math.abs(s.pan)).toBeLessThanOrEqual(1);
+        }
+        expect(Math.max(...v.map((s) => s.rate)) - Math.min(...v.map((s) => s.rate))).toBeGreaterThan(0.06);
+        const pans = v.map((s) => s.pan);
+        expect(Math.max(...pans) - Math.min(...pans)).toBeGreaterThan(0.15);
+        expect(Math.max(...pans) - Math.min(...pans)).toBeLessThan(0.5);
+        // At the edge of the field it stays inside it.
+        for (let i = 0; i < 50; i++) expect(Math.abs(shotVariant('single', 'near', 1, r, null, all)!.pan)).toBeLessThanOrEqual(1);
+    });
+    it('only decoded clips play; nothing decoded (or only the clip just heard) leaves the synthesised voice', () => {
+        const r = seeded(9);
+        const only = (names: ClipName[]) => (n: ClipName) => names.includes(n);
+        expect(shotVariant('burst', 'near', 0, r, null, () => false)).toBeNull();
+        for (let i = 0; i < 50; i++) expect(['burst-c', 'burst-d']).toContain(shotVariant('burst', 'near', 0, r, null, only(['burst-c', 'burst-d']))!.clip);
+        // The distant layer borrows a near clip rather than repeat its one decoded far recording.
+        expect(shotVariant('burst', 'distant', 0, r, 'burst-far-echo', only(['burst-far-echo', 'burst-a']))!.clip).toBe('burst-a');
+        expect(shotVariant('burst', 'near', 0, r, 'burst-a', only(['burst-a']))).toBeNull();
+    });
+});
+
+describe('the distant gunfire bed under the fighting', () => {
+    it('silent with no lanes firing; gunbed-a carries a little fire, gunbed-b joins as more lanes fire; never past its ceiling', () => {
+        expect(gunbedMix(0)).toEqual({ a: 0, b: 0 });
+        expect(gunbedMix(1).a).toBeGreaterThan(0);
+        expect(gunbedMix(1).b).toBe(0);
+        expect(gunbedMix(12).b).toBeGreaterThan(gunbedMix(6).b);
+        expect(gunbedMix(6).a + gunbedMix(6).b).toBeGreaterThan(gunbedMix(2).a + gunbedMix(2).b);
+        for (const n of [1, 4, 10, 40, 400]) {
+            const m = gunbedMix(n);
+            expect(Math.hypot(m.a, m.b)).toBeLessThanOrEqual(1 + 1e-9);
         }
     });
 });

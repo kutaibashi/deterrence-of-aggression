@@ -141,7 +141,7 @@ export function burstsBetween(lanes: number, from: number, to: number, rand: () 
 export interface PlanItem {
     /** Start, s from the scene's start. */
     at: number;
-    voice: 'crowd' | 'ulul' | 'horn' | 'shots' | 'bell' | 'toll' | 'fireworks' | 'clock';
+    voice: 'crowd' | 'ulul' | 'horn' | 'shots' | 'distant' | 'bell' | 'toll' | 'fireworks' | 'clock';
     /** 0..1 of the voice's own GAIN. */
     level: number;
     pan: number;
@@ -215,6 +215,33 @@ export function gunfire(r: () => number, count: number, a: number, b: number, sw
     });
 }
 
+/** The distant layer's least gap between two guns (s): each far recording rolls on for seconds in its echo. */
+export const DISTANT_GAP_S = 1;
+
+/**
+ * The distant layer of a celebration's gunfire, between `a` and `b` s: `count` guns far across the city (far 0.9 to
+ * 1), each a burst or a single shot rolling off the hills, spread evenly over the whole span (one in each 1/count of
+ * it, jittered: never a metronome) and across the stereo field, at least DISTANT_GAP_S apart.
+ */
+export function distantGunfire(r: () => number, count: number, a: number, b: number): PlanItem[] {
+    const out: PlanItem[] = [];
+    for (let i = 0; i < count; i++) {
+        let at = a + ((b - a) * (i + 0.1 + 0.8 * r())) / count;
+        if (out.length) at = Math.max(at, out[out.length - 1].at + DISTANT_GAP_S);
+        if (at > b) break;
+        out.push({
+            at,
+            voice: 'distant',
+            level: 0.6 + 0.4 * r(),
+            pan: (r() * 2 - 1) * 0.9,
+            rounds: r() < 0.4 ? 1 : 3 + Math.floor(r() * 8),
+            far: 0.9 + 0.1 * r(),
+            v: Math.floor(r() * 1000),
+        });
+    }
+    return out;
+}
+
 /**
  * When a toll's strikes fall (s from its start) over `dur` s: one bell, struck every 2.5 to 4 s, the way a single
  * church bell tolls far off (never a peal of several bells, which the synthesised bells made into clashing pianos).
@@ -238,6 +265,7 @@ export function celebrationPlan(size: 'city' | 'capital', seed: number): PlanIte
             ...scatter(r, 'ulul', 3, 1.5, 10, 0.6, 1, [1.8, 3]),
             ...scatter(r, 'horn', 4, 2, 11.5, 0.5, 0.9),
             ...gunfire(r, 10, 1.5, 12, 5),
+            ...distantGunfire(r, 4, 1, 12.5),
             // Fireworks while the city's shells fly (celebrate.ts PARTY.shells: from 0.5 s to 5.6 s of the party).
             { at: 0.1, voice: 'fireworks', level: 0.8, pan: (r() * 2 - 1) * 0.3, dur: 5.5, v: Math.floor(r() * 1000) },
         ]);
@@ -249,6 +277,7 @@ export function celebrationPlan(size: 'city' | 'capital', seed: number): PlanIte
         ...scatter(r, 'ulul', 7, 1, 18, 0.6, 1, [1.8, 3.2]),
         ...scatter(r, 'horn', 8, 1.5, 19, 0.5, 1),
         ...gunfire(r, 18, 1.5, 20, 8),
+        ...distantGunfire(r, 7, 1, 20.5),
         { at: 0.1, voice: 'fireworks', level: 1, pan: -0.15, dur: 5.5, v: Math.floor(r() * 1000) },
         { at: 2.2, voice: 'fireworks', level: 0.7, pan: 0.35, dur: 6, v: Math.floor(r() * 1000) },
     ]);
@@ -273,6 +302,7 @@ export function finalePlan(seed: number): PlanItem[] {
         ...scatter(r, 'ulul', 14, 5, S - 6, 0.55, 1, [1.8, 3.4], true),
         ...scatter(r, 'horn', 14, 5, S - 5, 0.45, 1, undefined, true),
         ...gunfire(r, 30, 6, S - 6, S / 2),
+        ...distantGunfire(r, 12, 5, S - 4),
         { at: S - 6, voice: 'crowd', level: 0.4, pan: 0, dur: 12, hold: true, v: 7 },
         // Fireworks over the cities the camera passes, then over Damascus (story/finale.ts: the tour and the capital).
         { at: 7, voice: 'fireworks', level: 0.6, pan: 0.3, dur: 7, v: Math.floor(r() * 1000) },

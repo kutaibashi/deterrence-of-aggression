@@ -29,6 +29,27 @@ export const CLIPS = {
     fireworks: { seconds: 13.5 },
     bell: { seconds: 3.8 },
     door: { seconds: 2.8 },
+    // Gunfire (trailer/sound/sfx/web_export.py): bursts and single shots, near and far, and two distant beds.
+    'burst-a': { seconds: 1.19 },
+    'burst-b': { seconds: 1.38 },
+    'burst-c': { seconds: 2.6 },
+    'burst-d': { seconds: 2.01 },
+    'burst-e': { seconds: 1.87 },
+    'burst-f': { seconds: 2.01 },
+    'burst-g': { seconds: 1.29 },
+    'burst-h': { seconds: 1.5157 },
+    'burst-far-echo': { seconds: 5.32 },
+    'single-a': { seconds: 0.48 },
+    'single-b': { seconds: 0.91 },
+    'single-c': { seconds: 0.6 },
+    'single-d': { seconds: 0.74 },
+    'single-e': { seconds: 0.84 },
+    'single-f': { seconds: 0.71 },
+    'single-h': { seconds: 4.81 },
+    'single-i': { seconds: 4.82 },
+    'single-j': { seconds: 4.82 },
+    'gunbed-a': { seconds: 11.1, loop: true },
+    'gunbed-b': { seconds: 9.3, loop: true },
 } satisfies Record<string, Clip>;
 
 export type ClipName = keyof typeof CLIPS;
@@ -38,7 +59,7 @@ export type ClipName = keyof typeof CLIPS;
  * the loudness of the synthesised voice it stands in for at its loudest (the loudest 400 ms, K-weighted: README,
  * Sound), so each GAIN means the same with either. The new voices (bikes, fireworks, door, the clock's bell) are set
  * against their neighbours: the bikes under the rumble, the fireworks as the shots in the air, the door and the bell
- * as the bells of the capital. (Small arms stay synthesised: no recording of distant bursts exists.)
+ * as the bells of the capital.
  */
 export const TRIM = {
     // Measured (synth -> recording, dB of the loudest 400 ms): strikes -9.8 (air), -9 (shell), -4 (drone), raised 7 dB,
@@ -61,18 +82,68 @@ export const TRIM = {
     // The bell matched to the synthesised bell's strike; the door 3 dB under it.
     clock: 1.9,
     door: 3,
-    // Recorded celebratory gunfire, once there is some: set by measurement against the synthesised bursts.
+    // Recorded gunfire (normalised to a -1 dBFS peak, as the synthesised round peaks at its gain): a burst's loudest
+    // 400 ms sits 13-17 dB under its peak (levels.json), about where a synthesised burst at 10 rounds a second sits, so
+    // the near clips play at the synthesised voice's own gain. The far recordings (the echoing burst, the far single
+    // shots) are 7-11 dB quieter as cut: raised 3 dB (and placed nearer, core.ts), so they stay a distant layer.
     gunfire: 1,
+    gunfireFar: 1.4,
+    // The distant beds (peak-normalised loops of far firefights): gunbed-b is 4.5 dB hotter than gunbed-a.
+    gunbedA: 1,
+    gunbedB: 0.6,
 } as const;
 
 /**
- * Recorded celebratory gunfire, when there is some: bursts (3 or more rounds) and single shots fired in the air. Empty
- * for now (no clean recording of distant bursts yet): the synthesised bursts play. To drop a set in, cut the clips
- * (scripts/sound-clips.py), list them in CLIPS, and name them here; each burst or single shot of a celebration then
- * plays one of them (picked by the plan's variant), the synthesised voice still standing in until they decode.
+ * Recorded gunfire (trailer/sound/sfx/web_export.py, CC0: public/sound/PROVENANCE.json): bursts and single shots. Each
+ * burst or single shot of a celebration, and each burst of the fighting, plays one of them (shotVariant), the
+ * synthesised voice still standing in until they decode. The far recordings (FAR_CLIPS) are the distant layer.
  */
-export const BURST_CLIPS: readonly ClipName[] = [];
-export const SINGLE_CLIPS: readonly ClipName[] = [];
+export const BURST_CLIPS: readonly ClipName[] = ['burst-a', 'burst-b', 'burst-c', 'burst-d', 'burst-e', 'burst-f', 'burst-g', 'burst-h', 'burst-far-echo'];
+export const SINGLE_CLIPS: readonly ClipName[] = ['single-a', 'single-b', 'single-c', 'single-d', 'single-e', 'single-f', 'single-h', 'single-i', 'single-j'];
+/** Recorded far off, with the valley's echo in them: guns across the city, under the near ones. */
+export const FAR_CLIPS: ReadonlySet<ClipName> = new Set<ClipName>(['burst-far-echo', 'single-h', 'single-i', 'single-j']);
+/** Two loops of a far firefight, a low bed under the fighting. */
+export const GUNBED_CLIPS = ['gunbed-a', 'gunbed-b'] as const satisfies readonly ClipName[];
+
+export interface Shot {
+    clip: ClipName;
+    /** Playback rate (pitch and length together), about 4% either way. */
+    rate: number;
+    pan: number;
+}
+
+/**
+ * One gun's shot or burst, recorded: a random clip of its kind (a near one, or for the distant layer one of the far
+ * recordings), never the clip heard just before (`last`), only among the decoded ones (`has`); pitched a touch either
+ * way and nudged across the stereo field. When its own pool has nothing else, the other layer's clips of any kind
+ * stand in; null when nothing new has decoded (the synthesised voice plays).
+ */
+export function shotVariant(kind: 'burst' | 'single', layer: 'near' | 'distant', pan: number, r: () => number, last: ClipName | null, has: (name: ClipName) => boolean): Shot | null {
+    const ok = (n: ClipName) => n !== last && has(n);
+    const near = (kind === 'burst' ? BURST_CLIPS : SINGLE_CLIPS).filter((n) => !FAR_CLIPS.has(n));
+    const far = [...FAR_CLIPS];
+    const anyNear = [...BURST_CLIPS, ...SINGLE_CLIPS].filter((n) => !FAR_CLIPS.has(n));
+    const pools = layer === 'distant' ? [far, anyNear] : [near, far.filter((n) => (kind === 'burst' ? BURST_CLIPS : SINGLE_CLIPS).includes(n)), anyNear];
+    for (const pool of pools) {
+        const choice = pool.filter(ok);
+        if (!choice.length) continue;
+        const clip = choice[Math.min(choice.length - 1, Math.floor(r() * choice.length))];
+        return { clip, rate: 0.96 + 0.08 * r(), pan: Math.max(-1, Math.min(1, pan + (r() * 2 - 1) * 0.15)) };
+    }
+    return null;
+}
+
+/**
+ * The distant gun beds for this many tracer lanes firing (shares of the bed's level, 0..1): gunbed-a carries a little
+ * fire, gunbed-b joins as more lanes fire; their combined loudness (root of the summed squares) grows with the square
+ * root of the lanes to 1 at twelve.
+ */
+export function gunbedMix(lanes: number): { a: number; b: number } {
+    if (lanes <= 0) return { a: 0, b: 0 };
+    const g = Math.min(1, Math.sqrt(lanes / 12));
+    const b = Math.min(1, Math.max(0, (lanes - 2) / 8)) * Math.SQRT1_2;
+    return { a: g * Math.sqrt(1 - b * b), b: g * b };
+}
 
 /** Where a clip is fetched from, in the order to try: Opus in WebM where the browser says it plays it, then AAC. */
 export function clipUrls(name: ClipName, opus: boolean): string[] {
