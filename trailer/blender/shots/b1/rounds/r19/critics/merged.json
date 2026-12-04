@@ -1,0 +1,217 @@
+{
+  "version": 2,
+  "round": "r19",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "5e19facca89132ae14ef5c80ff1f06cb30572933a61dd901d442beefcced0ba3"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t835cfae05ba6",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.36,
+      "what": "behind the terrain there is only a black void",
+      "why": "the wall and furniture seen in A carry no geometry that catches light in clay. The room is a flat backdrop, not a space",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t2415246bf82f",
+      "image": "plate",
+      "x": 0.08,
+      "y": 0.18,
+      "w": 0.8,
+      "h": 0.3,
+      "what": "dozens of crisp white specks hang in mid-air over the back half of the board",
+      "why": "they are uniform round dots, not blurred dust. They sit at many depths but all render equally bright and sharp-edged, and nothing lights them, so they read as scattered particles or fireflies",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t8f44b7c05840",
+      "image": "plate",
+      "x": 0,
+      "y": 0.36,
+      "w": 1,
+      "h": 0.16,
+      "what": "the green terrain is one flat, saturated green with the same fuzzy grain everywhere, and the cream shoreline band between green and red stays the same width all the way across",
+      "why": "painted or flocked terrain varies in tone and coverage. This looks like a single uniform material with a constant border",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "te3aa00c1687f",
+      "image": "plate",
+      "x": 0,
+      "y": 0.41,
+      "w": 1,
+      "h": 0.12,
+      "what": "the pale border between the red ground and the green band keeps a constant width and clean colour",
+      "why": "a hand-made boundary wavers and picks up dirt; this looks like a procedural edge",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t58c4480a546f",
+      "image": "plate",
+      "x": 0.78,
+      "y": 0.45,
+      "w": 0.22,
+      "h": 0.04,
+      "what": "the helicopter rotor blade is a perfectly straight, hair-thin line with no droop, thickness or edge shading",
+      "why": "a physical blade has width and a slight sag and catches light along its edge. This one is a flat line",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "ta082b45f187d",
+      "image": "plate",
+      "x": 0,
+      "y": 0.47,
+      "w": 1,
+      "h": 0.53,
+      "what": "the gravel is spread at an even density over the whole red ground, and every stone is a similar small rounded lump",
+      "why": "real scattered grit clumps, drifts into hollows and varies in size. This spacing looks statistically uniform",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t03643f11ebb8",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.56,
+      "w": 0.28,
+      "h": 0.2,
+      "what": "both tanks are built from stacked boxes with knife-sharp edges and no bevel highlight; the tracks are rows of identical rectangular blocks",
+      "why": "a real model has moulded, rounded edges that catch a thin highlight. Here every edge is a hard, perfectly straight line",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t57ca14043db7",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.58,
+      "w": 0.47,
+      "h": 0.17,
+      "what": "two identical tanks sit exactly parallel side by side, and the artillery piece sits centred between two mirrored sandbag arcs",
+      "why": "this tidy, symmetric arrangement looks laid out by numbers, not by hand",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "te29987dad039",
+      "image": "plate",
+      "x": 0.52,
+      "y": 0.61,
+      "w": 0.24,
+      "h": 0.1,
+      "what": "two neat, symmetric arcs of identical blocks frame the artillery piece",
+      "why": "each block has the same size and spacing, placed too precisely for hand-built sandbags",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t90813b83b257",
+      "image": "plate",
+      "x": 0,
+      "y": 0.78,
+      "w": 1,
+      "h": 0.22,
+      "what": "focus drops off sharply in front of and behind a thin band at the tanks, and every foreground pebble turns into a clean, even soft disc",
+      "why": "the blur is very smooth and even, with no lens character such as onion rings, cat-eye shapes or chromatic fringing",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t83aaa9244051",
+      "image": "plate",
+      "x": 0.8,
+      "y": 0.8,
+      "w": 0.2,
+      "h": 0.18,
+      "what": "faint circular stamps repeat across the ground at bottom right",
+      "why": "same-size circles laid out in a regular pattern look like a repeating texture, not real craters or marks in sand",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 29,
+  "biggest": {
+    "blind-AB-plate": "B: the needle-spiked grey ridge and the elevation-banded green hills give it away as generated terrain at a glance.",
+    "blind-BA-plate": "A: identical round white beads hang frozen in the air above the terrain, evenly spaced and each with its own highlight, which no real dust does."
+  }
+}

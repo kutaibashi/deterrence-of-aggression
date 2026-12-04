@@ -119,7 +119,8 @@
       "r13": "critics (confirmed blocking: control coats hidden under the dust): board dust 0.8 -> 0.55, between r10's coats and r11's neutral sand",
       "r14": "owner (keep the colour, make it a deliberate painted coat): board dust 0.55 -> 0.3, coat edges crisped (wash alpha band 0.3), coat saturation x1.2",
       "r16": "owner: painted-miniature finish on every model and building: dark wash in recesses (local AO 0.35 mm), dry-brushed convex edges (Bevel 0.06 mm), matte value/roughness variation, clear coat cut to 15 %",
-      "r18": "coordinator: regime ground drifted to salmon (hue 18, sat 0.39 vs B2's 23/0.79); board dust 0.3 -> 0.12, paint saturation 1.2 -> 1.55, value 0.9"
+      "r18": "coordinator: regime ground drifted to salmon (hue 18, sat 0.39 vs B2's 23/0.79); board dust 0.3 -> 0.12, paint saturation 1.2 -> 1.55, value 0.9",
+      "r19": "r18 reached hue 18 / sat 0.56 (B2: 23 / 0.79): board dust 0.12 -> 0.06, paint saturation 1.55 -> 1.85"
     },
     "camera": {
       "lens": 28,
