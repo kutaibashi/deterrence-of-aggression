@@ -27,6 +27,8 @@ import { Impact, type ImpactPlan } from '../fx/Impact';
 import { Smoke, type SmokePlan } from '../fx/Smoke';
 import { Tracers, type TracerPlan } from '../fx/Tracers';
 import { Flags } from './Flags';
+import { clearOfLandmarks, landmarkPlaced, routeAroundLandmarks, tracerClear, type LandmarkSite } from './landmarks';
+import { Landmarks, type LandmarkStand } from './Landmarks';
 import { Positions } from './Positions';
 import type { Tier } from './Room';
 import { terrainSegments } from './Terrain';
@@ -72,23 +74,36 @@ export interface DirectorProps {
     models?: boolean;
     /** Where the camera looks (the rig writes it every frame): flags and their name tabs size by its distance. */
     focus?: Vector3;
+    /** The landmarks (TableScene places them): drawn here on the step clock; the pads and the fighting keep off them. */
+    landmarks?: LandmarkStand[];
+    /** The basemap's city names (their tabs are CityPins'; a landmark elsewhere draws its own). */
+    cities?: Set<string>;
 }
 
 /** A column action as the scene draws it: its tail (where the rest wait) joined before its drive, in world units. */
-function columnPlan(a: Extract<Action, { type: 'column' }>, models: ColumnPlan['models'], meta: TerrainMeta, slots: ReturnType<typeof positionSlots>): ColumnPlan {
+function columnPlan(a: Extract<Action, { type: 'column' }>, models: ColumnPlan['models'], meta: TerrainMeta, slots: { x: number; z: number }[], sites: LandmarkSite[]): ColumnPlan {
     const w = (p: [number, number]) => toWorld(p[0], p[1], meta);
-    const drive = haltOutside(a.path.map(w), slots);
-    const tail = (a.tail ?? []).slice(1).reverse().map(w);
+    // Every leg keeps off the landmarks: round one it would drive through, short of one it would end on.
+    const drive = routeAroundLandmarks(haltOutside(a.path.map(w), slots), sites);
+    const tail = routeAroundLandmarks((a.tail ?? []).slice(1).reverse().map(w), sites);
     // A retreat sets off from inside the place it gives up: its last unit there, the rest already on the way.
-    const path = makePath(a.retreat ? a.path.map(w) : [...tail, ...drive]);
+    const path = makePath(a.retreat ? routeAroundLandmarks(a.path.map(w), sites) : [...tail, ...drive]);
     const start = a.retreat ? Math.min((models.length - 1) * UNIT_SPACING, path.length * 0.4) : tail.length ? makePath([...tail, drive[0]]).length : 0;
     const foot = models.includes('walker') ? footFormation(a.units) : undefined;
     return { actor: a.actor, models, at: a.at, dur: a.dur, path, start, foot, ...(a.local ? { appearAt: a.appearAt, spacing: LOCAL_SPACING } : {}) };
 }
+/** How far round its spot a city's left equipment reaches (collapse.ts TOWN_SPOTS), kept clear of a landmark. */
+const LEFT_REACH = 0.85;
+const BURN_REACH = 0.7;
+const BURN_FRONT = 1.8;
+const IMPACT_REACH = 0.35;
 /** A local rising stands parked closer together than a column on the move. */
 const LOCAL_SPACING = 0.55;
 
-export function Director({ days, index, step, prev, day, control, meta, field, tier, assetTier = tier, painter, reduced, paused, freezeAt = null, warm, models = true, focus }: DirectorProps) {
+const NO_LANDMARKS: LandmarkStand[] = [];
+const NO_CITIES = new Set<string>();
+
+export function Director({ days, index, step, prev, day, control, meta, field, tier, assetTier = tier, painter, reduced, paused, freezeAt = null, warm, models = true, focus, landmarks = NO_LANDMARKS, cities = NO_CITIES }: DirectorProps) {
     const actions = useMemo(
         () => (step ? choreograph(step, prev, { reduced, meta, snapshot: control[step.control], ground: startGround(days.flatMap((d) => d.steps), index, control) }) : []),
         [step, prev, reduced, meta, control, days, index],
@@ -151,8 +166,29 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
     // ---------- what stands on the table ----------
     const ground = useMemo<Ground>(() => ({ field, meta, segments: terrainSegments(assetTier) }), [field, meta, assetTier]);
     const lod: 0 | 1 = tier === 'high' ? 0 : 1;
-    const slots = useMemo(() => positionSlots({ days, index, actions, meta, control, reduced, live: step !== null }), [days, index, actions, meta, control, reduced, step]);
-    const leftovers = useMemo(() => townLeftovers({ days, index, actions, meta, reduced, live: step !== null }), [days, index, actions, meta, reduced, step]);
+    const sites = useMemo(() => landmarks.map((l) => l.site), [landmarks]);
+    const keepOff = useMemo(() => sites.map(landmarkPlaced), [sites]);
+    const slots = useMemo(() => positionSlots({ days, index, actions, meta, control, reduced, live: step !== null, keepOff }), [days, index, actions, meta, control, reduced, step, keepOff]);
+    // Equipment left in a city with a landmark stands beside it, not on it (the pieces reach about LEFT_REACH round).
+    const leftovers = useMemo(
+        () =>
+            townLeftovers({ days, index, actions, meta, reduced, live: step !== null }).map((t) => {
+                const [x, z] = clearOfLandmarks(t.x, t.z, sites, LEFT_REACH);
+                return x === t.x && z === t.z ? t : { ...t, x, z };
+            }),
+        [days, index, actions, meta, reduced, step, sites],
+    );
+    // Columns halt short of a position or a landmark rather than drive into it.
+    const halts = useMemo(() => [...slots, ...sites], [slots, sites]);
+    // Where an effect lands: the position there (aimAt), never on a landmark: a burning place and its smoke column
+    // (which spreads as it rises) are kept BURN_REACH clear of it, and BURN_FRONT off its viewer side, where a column
+    // would stand in front of it; an impact's flash is kept IMPACT_REACH clear.
+    const aim = useMemo(
+        () =>
+            (lonlat: [number, number], reach = BURN_REACH) =>
+                clearOfLandmarks(...aimAt(lonlat, slots, meta), sites, reach, reach === BURN_REACH ? BURN_FRONT : 0),
+        [slots, meta, sites],
+    );
 
     const columns = useMemo<ColumnPlan[]>(
         () =>
@@ -160,9 +196,9 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
                 if (a.type !== 'column') return [];
                 const models = columnModels(a.actor, a.units, day, { sna: !!step && SNA_STEPS.has(step.id), retreat: !!a.retreat });
                 if (!models.length) return [];
-                return [columnPlan(a, models, meta, slots)];
+                return [columnPlan(a, models, meta, halts, sites)];
             }),
-        [actions, day, meta, slots, step],
+        [actions, day, meta, halts, sites, step],
     );
     const drones = useMemo<DronePlan[]>(
         () => actions.flatMap((a) => (a.type === 'drone' ? [{ at: a.at, dur: a.dur, path: makePath(a.path.map(([lon, lat]) => toWorld(lon, lat, meta))) }] : [])),
@@ -182,39 +218,41 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
                 let len = 0;
                 for (let k = 1; k < line.length; k++) len += Math.hypot(line[k][0] - line[k - 1][0], line[k][1] - line[k - 1][1]);
                 const count = share(Math.min(Math.max(Math.round(len * 14), 12), 56), low);
-                const lanes = tracerLanes(line, count, index * 37 + i).map((l) => ({ from: lift(...l.from), to: lift(...l.to), phase: l.phase, period: l.period }));
+                const lanes = tracerLanes(line, count, index * 37 + i)
+                    .filter((l) => tracerClear(l, sites))
+                    .map((l) => ({ from: lift(...l.from), to: lift(...l.to), phase: l.phase, period: l.period }));
                 tracers.push({ lanes, at: a.at, dur: a.dur });
             }
             if (a.type === 'burnout') {
-                const [x, z] = aimAt(a.at_, slots, meta);
+                const [x, z] = aim(a.at_);
                 fires.push({ x, z, at: a.at, end: STEP_END_MS });
             }
         });
         const impacts: ImpactPlan[] = impactCues(actions).map((c) => {
-            const [x, z] = aimAt([c.lon, c.lat], slots, meta);
+            const [x, z] = aim([c.lon, c.lat], IMPACT_REACH);
             return { x, z, at: c.at, kind: c.kind };
         });
         return { tracers, fires, impacts };
-    }, [actions, slots, meta, ground, low, index]);
+    }, [actions, aim, meta, ground, low, index, sites]);
     const smokes = useMemo<SmokePlan[]>(
         () =>
             smokeColumns(days, index, { meta, control, reduced }).map((c) => {
-                const [x, z] = aimAt([c.lon, c.lat], slots, meta);
+                const [x, z] = aim([c.lon, c.lat]);
                 return { x, z, age: c.age, at: c.at };
             }),
-        [days, index, meta, control, reduced, slots],
+        [days, index, meta, control, reduced, aim],
     );
     // The places glowing after dark: this step's fires and the burnt places of the steps before (their smoke columns;
     // with reduced motion there are no columns, but the places still glow, steadily).
     const glows = useMemo(() => {
         const cols = reduced
             ? smokeColumns(days, index, { meta, control, reduced: false }).map((c) => {
-                  const [x, z] = aimAt([c.lon, c.lat], slots, meta);
+                  const [x, z] = aim([c.lon, c.lat]);
                   return { x, z, age: c.age };
               })
             : smokes;
         return glowSites(fx.fires, cols);
-    }, [reduced, days, index, meta, control, slots, smokes, fx]);
+    }, [reduced, days, index, meta, control, aim, smokes, fx]);
 
     useEffect(() => {
         document.body.dataset.director = JSON.stringify({
@@ -242,6 +280,11 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
                     <Smoke plans={smokes} ground={ground} low={low} clock={clock} />
                     <Impact plans={fx.impacts} ground={ground} low={low} clock={clock} />
                 </>
+            )}
+            {models && (
+                <Suspense fallback={null}>
+                    <Landmarks stands={landmarks} cities={cities} ground={ground} lod={lod} index={index} actions={actions} reduced={reduced} clock={clock} />
+                </Suspense>
             )}
             {models && (
                 <Suspense fallback={null}>

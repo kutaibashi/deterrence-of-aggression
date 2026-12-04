@@ -23,6 +23,7 @@ import { heightAt, toWorld, VERTICAL_EXAGGERATION, WORLD_WIDTH } from '../geo/wo
 import { clampSea, paintBase, paintRegions, waterMasks } from './basePaint';
 import { PALETTE } from './palette';
 import type { Tier } from './Room';
+import type { LandmarkStand } from './Landmarks';
 import { PIN_FULL_AT, pinScale } from './pinScale';
 import { useTabs, type TabSpec } from './TabLayer';
 import { createTerrainMaterial } from './terrainMaterial';
@@ -194,7 +195,11 @@ const PIN_HEIGHT = 2.6;
 /** Below this width (CSS px) only rank 1-2 cities get a pin, as on the low tier. */
 const NARROW = 600;
 
-export function CityPins({ basemap, field, meta, tier, focus }: { basemap: Basemap; field: HeightField; meta: TerrainMeta; tier: Tier; focus?: Vector3 }) {
+/**
+ * The brass pins and the cities' name tabs. A city with a landmark (Landmarks.tsx) has no pin: its tab stands on the
+ * top of its landmark (which does not grow with distance), and the landmark's own box does not push it.
+ */
+export function CityPins({ basemap, field, meta, tier, focus, landmarks = [] }: { basemap: Basemap; field: HeightField; meta: TerrainMeta; tier: Tier; focus?: Vector3; landmarks?: LandmarkStand[] }) {
     const narrow = useThree((s) => s.size.width < NARROW);
     const camera = useThree((s) => s.camera);
     const scaled = useRef<(Group | null)[]>([]);
@@ -206,11 +211,13 @@ export function CityPins({ basemap, field, meta, tier, focus }: { basemap: Basem
                 .filter((c) => c.rank <= maxRank)
                 .map((c) => {
                     const [x, z] = toWorld(c.lon, c.lat, meta);
+                    const stand = landmarks.find((l) => l.site.def.place === c.nameAr.trim());
+                    if (stand) return { ...c, x, z, y: stand.y, h: stand.site.def.height, head: 0, landmark: stand.site.def.model };
                     const h = PIN_HEIGHT * (c.rank === 1 ? 1.25 : c.rank === 2 ? 1 : 0.8);
                     const head = c.rank === 1 ? 0.42 : 0.32;
-                    return { ...c, x, z, y: heightAt(x, z, field, meta), h, head };
+                    return { ...c, x, z, y: heightAt(x, z, field, meta), h, head, landmark: null };
                 }),
-        [basemap, field, meta, maxRank],
+        [basemap, field, meta, maxRank, landmarks],
     );
     // The name tabs (TabLayer): each stands on the top of its pin head (its bottom centre on the anchor, see .city-tab),
     // which rises and falls as the pins grow with the camera's distance. Placed by rank: capitals first.
@@ -222,7 +229,8 @@ export function CityPins({ basemap, field, meta, tier, focus }: { basemap: Basem
                 className: `city-tab city-tab--r${p.rank}`,
                 rank: p.rank,
                 push: -1,
-                anchor: new Vector3(p.x, p.y + (p.h + p.head) * scale.current, p.z),
+                ...(p.landmark ? { owner: `landmark:${p.landmark}` } : {}),
+                anchor: new Vector3(p.x, p.y + (p.h + p.head) * (p.landmark ? 1 : scale.current), p.z),
             })),
         [pins],
     );
@@ -232,11 +240,13 @@ export function CityPins({ basemap, field, meta, tier, focus }: { basemap: Basem
         if (s === scale.current) return;
         scale.current = s;
         for (const g of scaled.current) g?.scale.setScalar(s);
-        pins.forEach((p, i) => tabs[i].anchor.setY(p.y + (p.h + p.head) * s));
+        pins.forEach((p, i) => {
+            if (!p.landmark) tabs[i].anchor.setY(p.y + (p.h + p.head) * s);
+        });
     });
     return (
         <group>
-            {pins.map((p, i) => (
+            {pins.map((p, i) => p.landmark ? null : (
                 <group
                     key={p.nameAr}
                     position={[p.x, p.y, p.z]}
