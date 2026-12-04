@@ -19,6 +19,7 @@ import {
     touredByFocus,
     touredByStep,
     TOUR_DISTANCE,
+    TOUR_DWELL_MS,
     wantsDetail,
     type View,
 } from './landmarkDetail';
@@ -104,6 +105,16 @@ describe('the distance trigger', () => {
     it('near counts only while the landmark is in view: the whole country spans about 40 units, so a camera over Aleppo is within reach of Hama, under the frame', () => {
         expect(wantsDetail('approach', { near: true, seen: false, toured: false })).toBe(false);
         expect(wantsDetail('approach', { near: false, seen: false, toured: true })).toBe(true);
+    });
+    it("on the low tier a tour must hold TOUR_DWELL_MS first: a camera stop (6 s) loads its landmark, the finale's flyby (about 1.6 s a stop) does not", () => {
+        expect(wantsDetail('toured', { near: true, seen: true, toured: true, touredMs: TOUR_DWELL_MS - 100 })).toBe(false);
+        expect(wantsDetail('toured', { near: true, seen: true, toured: true, touredMs: TOUR_DWELL_MS })).toBe(true);
+        expect(wantsDetail('approach', { near: false, seen: false, toured: true, touredMs: 0 })).toBe(true);
+    });
+    it("the step's framing loads ahead on the high tier only: on a portrait phone that framing still shows the whole country", () => {
+        expect(wantsDetail('approach', { near: false, seen: false, toured: false, framed: true })).toBe(true);
+        expect(wantsDetail('toured', { near: false, seen: true, toured: false, framed: true, touredMs: 99999 })).toBe(false);
+        expect(wantsDetail('toured', { near: true, seen: true, toured: true, framed: true, touredMs: 99999 })).toBe(true);
     });
 });
 

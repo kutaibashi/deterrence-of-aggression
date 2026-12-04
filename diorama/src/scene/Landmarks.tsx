@@ -232,7 +232,8 @@ function Landmark({ stand, ground, lod, index, actions, reduced, clock, mode, fo
     const [compiled, setCompiled] = useState<Built | null>(null);
     const swap = useRef(swapStart());
     const faded = useRef(-1);
-    const gl = useThree((st) => st.gl);
+    const touredSince = useRef<number | null>(null);
+    const gl =useThree((st) => st.gl);
     const scene = useThree((st) => st.scene);
     const camera = useThree((st) => st.camera);
     useEffect(() => {
@@ -267,7 +268,7 @@ function Landmark({ stand, ground, lod, index, actions, reduced, clock, mode, fo
             st.camera.position.toArray(_view.camera);
             if (focus) focus.toArray(_view.focus);
             const near = nearLandmark(_view, stand.site, stand.y);
-            const tour = toured || (!!focus && touredByFocus(_view, stand.site, stand.y));
+            const tour = !!focus && touredByFocus(_view, stand.site, stand.y);
             let seen = false;
             if (near) {
                 const { rect, height } = stand.site.def;
@@ -276,7 +277,12 @@ function Landmark({ stand, ground, lod, index, actions, reduced, clock, mode, fo
                 _frustum.setFromProjectionMatrix(_pv.multiplyMatrices(st.camera.projectionMatrix, st.camera.matrixWorldInverse));
                 seen = _frustum.intersectsSphere(_sphere);
             }
-            if (wantsDetail(mode, { near, seen, toured: tour })) {
+            // How long this tour has held (the low tier waits TOUR_DWELL_MS, so the finale's flyby fetches nothing).
+            const at = performance.now();
+            if (tour) touredSince.current ??= at;
+            else touredSince.current = null;
+            const touredMs = touredSince.current === null ? 0 : at - touredSince.current;
+            if (wantsDetail(mode, { near, seen, toured: tour, framed: toured, touredMs })) {
                 swap.current = swapRequest(swap.current);
                 import('./detailGltf')
                     .then((m) => m.loadLandmarkDetail(model))

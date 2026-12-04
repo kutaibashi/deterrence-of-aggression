@@ -16,8 +16,8 @@ export const detailUrl = (m: LandmarkModel) => `./landmarks/${m}.glb`;
 // ---------- who loads them ----------
 
 /**
- * 'approach': any landmark the camera comes near (desktop GPUs, the high tier). 'toured': only a landmark the step or a
- * close stop is about (phones and weak GPUs, the low tier: one model at a time, when it fills the screen). 'off': the
+ * 'approach': any landmark the camera comes near (desktop GPUs, the high tier). 'toured': only a landmark a close stop is
+ * at, once it holds (phones and weak GPUs, the low tier: one model at a time, when it fills the screen). 'off': the
  * simple models only (Save-Data).
  */
 export type DetailMode = 'approach' | 'toured' | 'off';
@@ -80,13 +80,30 @@ export function touredByStep(actions: Action[], s: LandmarkSite, toWorld: (lon: 
 /**
  * Whether to fetch and show the detailed model now. `near` counts only while the landmark is `seen` (in the camera's
  * frustum): the whole country is about 40 units across, so a camera framing Aleppo at 25 is within reach of Hama too,
- * out of the frame below it.
+ * out of the frame below it. `toured` is a close stop the camera is at (touredByFocus), `framed` the step's framing
+ * (touredByStep, known before the camera lands). The low tier counts only the close stop, once it has held
+ * TOUR_DWELL_MS: a step framed on a landmark still shows the whole country on a portrait phone.
  */
-export function wantsDetail(mode: DetailMode, { near, seen, toured }: { near: boolean; seen: boolean; toured: boolean }): boolean {
+export function wantsDetail(
+    mode: DetailMode,
+    {
+        near,
+        seen,
+        toured,
+        framed = false,
+        touredMs = Infinity,
+    }: { near: boolean; seen: boolean; toured: boolean; framed?: boolean; touredMs?: number },
+): boolean {
     if (mode === 'off') return false;
-    if (mode === 'toured') return toured;
-    return (near && seen) || toured;
+    if (mode === 'toured') return toured && touredMs >= TOUR_DWELL_MS;
+    return (near && seen) || toured || framed;
 }
+
+/**
+ * The low tier fetches a toured landmark only once the tour has held this long (ms): a step's framing or a camera stop
+ * (6 s) does; the finale's flyby (about 1.6 s a stop) would have the model arrive on a slow line as the camera leaves.
+ */
+export const TOUR_DWELL_MS = 1500;
 
 // ---------- the swap ----------
 
