@@ -51,7 +51,7 @@ export function applyHolds(areas, holds) {
         if (!taken.length) continue;
         const actor = h.actor ?? 'regime';
         const rest = snap(polygonClipping.difference(out.liberated, h.area));
-        out = { ...out, liberated: rest.length ? rest : null, [actor]: snap(polygonClipping.union(...(out[actor]?.length ? [out[actor]] : []), taken)) };
+        out = { ...out, liberated: rest.length ? rest : null, [actor]: polygonClipping.union(...(out[actor]?.length ? [out[actor]] : []), taken) };
     }
     return out;
 }

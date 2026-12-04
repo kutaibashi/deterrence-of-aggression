@@ -220,3 +220,15 @@ test('shareOf is the percentage of the country an actor holds, by ground area', 
     const sq = (lat) => ({ x: [[[[36, lat], [37, lat], [37, lat + 1], [36, lat + 1], [36, lat]]]], y: [[[[37, lat], [38, lat], [38, lat + 1], [37, lat + 1], [37, lat]]]] });
     assert.equal(shareOf(sq(30), 'x'), 50);
 });
+
+// A traced stamp (paint: true) carries ground read off a map: it paints its area exactly and nothing else.
+const patch = { type: 'Polygon', coordinates: [[[37.5, 34.0], [37.55, 34.0], [37.55, 34.05], [37.5, 34.05], [37.5, 34.0]]] };
+test('a paint-only stamp turns no points and its anchor claims no Voronoi cell', () => {
+    const out = applyFlips(points, [{ stamp: patch, lat: 34.025, lon: 37.525, actor: 'liberated', from: 'regime', paint: true }]);
+    assert.equal(out.filter((p) => !p.stamp && p.actor === 'liberated').length, points.filter((p) => p.actor === 'liberated').length);
+    const areas = controlAreas(out, adm0);
+    assert.ok(Math.abs(area(polygonClipping.intersection(areas.liberated, [patch.coordinates])) - area([patch.coordinates])) < 1e-9);
+    // Without paint the anchor's own Voronoi cell would reach past 37.58.
+    assert.ok(!inside(areas.liberated, 37.58, 34.025));
+    assert.ok(!inside(areas.liberated, 37.525, 34.07));
+});
