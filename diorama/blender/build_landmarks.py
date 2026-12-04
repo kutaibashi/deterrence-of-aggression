@@ -45,6 +45,7 @@ LIME_LT = (0.93, 0.80, 0.60)
 PALE = (0.93, 0.90, 0.82)        # marble paving, plaster
 SOIL = (0.62, 0.46, 0.29)
 SOIL_DK = (0.42, 0.32, 0.21)
+TOWN = (0.52, 0.44, 0.33)         # the ground a landmark stands on
 DARK = (0.07, 0.06, 0.055)       # openings, painted shadow
 WATER = (0.20, 0.34, 0.36)
 WOOD = (0.36, 0.23, 0.12)
@@ -79,7 +80,7 @@ def frustum(b, rx0, ry0, rx1, ry1, z0, z1, loc=(0, 0, 0), seg=32, tint=None, bev
     b._commit(t, 'stone', mat4(loc), bev, tint)
 
 
-def plinth(b, w, d, top=0.02, depth=0.16, tint=SOIL):
+def plinth(b, w, d, top=0.02, depth=0.16, tint=TOWN):
     """The ground the landmark stands on: a low tapered block, sunk into the relief so no edge floats."""
     b.tbox((w, d, top + depth), (0, 0, (top - depth) / 2), top=(1 - 0.06 / w, 1 - 0.06 / d), mat='stone', tint=tint,
            bev=0.01)
@@ -143,8 +144,7 @@ def minaret_cap(b, r, h, z, seg=12, tint=LEAD):
 # ---------- حلب: the Citadel ----------
 
 def build_citadel(b):
-    plinth(b, 1.7, 1.5, tint=SOIL)
-    frustum(b, 0.80, 0.68, 0.79, 0.67, 0.0, 0.024, tint=SOIL_DK, seg=40)              # the dry moat's floor
+    frustum(b, 0.84, 0.72, 0.80, 0.68, -0.16, 0.024, tint=SOIL_DK, seg=36)            # the dry moat, sunk in
     frustum(b, 0.70, 0.58, 0.49, 0.39, 0.024, 0.26, tint=LIME, seg=36)      # the glacis
     frustum(b, 0.47, 0.37, 0.47, 0.37, 0.26, 0.27, tint=(0.66, 0.58, 0.42), seg=40)   # the plateau
     ring_wall(b, 0.475, 0.375, 0.26, 0.07, 0.03, 24, LIME_LT, towers=11, tower=(0.075, 0.115), lamps=True)
@@ -302,7 +302,7 @@ def gable(b, length, width, ridge, loc, axis='x', tint=LEAD, lod=(0, 1)):
 
 
 def build_umayyad(b):
-    plinth(b, 1.6, 1.04, tint=SOIL)
+    plinth(b, 1.56, 1.0, tint=TOWN)
     X, Y = 0.72, 0.46
     hall0, hall1 = -Y, -0.1                       # the prayer hall at the back, the courtyard toward the viewer
     b.box((2 * X - 0.1, Y - hall1 - 0.05, 0.012), (0, (hall1 + Y) / 2, 0.026), mat='stone', tint=PALE)
@@ -397,7 +397,7 @@ def build_umayyad(b):
 # ---------- درعا: the Omari Mosque ----------
 
 def build_omari(b):
-    plinth(b, 0.96, 0.86, tint=SOIL)
+    plinth(b, 0.92, 0.82, tint=TOWN)
     X, Y = 0.4, 0.34
     hall1 = -0.06
     b.box((2 * X - 0.06, Y - hall1, 0.01), (0, (Y + hall1) / 2, 0.025), mat='stone', tint=BASALT_LT)
@@ -463,7 +463,7 @@ def wing(b, ang, length, width, height, tint, z0=0.02):
 
 
 def build_saydnaya(b):
-    plinth(b, 1.5, 1.38, tint=SOIL)
+    plinth(b, 1.46, 1.34, tint=TOWN)
     X, Y = 0.68, 0.62
     b.box((2 * X - 0.04, 2 * Y - 0.04, 0.008), (0, 0, 0.024), mat='stone', tint=(0.55, 0.47, 0.36))
     # the compound wall, its corner watchtowers and the gate opening in the front wall (the leaves are separate)
