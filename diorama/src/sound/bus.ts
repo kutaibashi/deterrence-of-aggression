@@ -5,6 +5,14 @@
 export type SoundEvent =
     | { type: 'step' }
     | { type: 'thud'; weight: number }
+    /** A strike lands, heard by its kind: an air strike's bomb, a drone's warhead, a shell. */
+    | { type: 'impact'; kind: 'drone' | 'airstrike' | 'shelling'; weight: number }
+    /** A shelling salvo goes out far off (tube guns, or a rocket launcher's ripple), before it lands. */
+    | { type: 'launch'; rocket: boolean }
+    /** A jet's approach for an air strike: it is over the target APPROACH_MS later. */
+    | { type: 'jet' }
+    /** Where the nearest airborne drone is heard: 0..1 near the camera, -1..1 left to right. */
+    | { type: 'droneEar'; near: number; pan: number }
     | { type: 'chime' }
     | { type: 'moving'; count: number }
     /** Drones in the air now (0 when none): a thin buzz whose level follows the count. */
