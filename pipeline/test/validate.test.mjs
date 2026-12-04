@@ -206,3 +206,25 @@ test('rejects a strike arrow whose drone event has no source', () => {
     d[0].steps[0].arrows = [strike];
     assert.match(validate(d, sources).join('\n'), /step d1s1 arrow 1: strike arrow without a sourced drone event in its step/);
 });
+
+// Regime collapse (spec 6.1 item 2): retreatTo [lon, lat] and abandoned: true on a capture, each with the place's sources.
+test('accepts retreatTo and abandoned on a sourced capture', () => {
+    assert.deepEqual(validate(withPlace({ how: 'withdrawal', retreatTo: [36.72, 34.73], abandoned: true, sources: ['series-d1'] }), sources), []);
+});
+
+test('rejects a malformed, out-of-map or too-short retreatTo', () => {
+    for (const retreatTo of [[36.7], [36.7, 'x'], { lon: 36.7, lat: 34.7 }]) {
+        assert.match(validate(withPlace({ retreatTo, sources: ['series-d1'] }), sources).join('\n'), /d1s1 قبتان الجبل: retreatTo must be \[lon, lat\]/);
+    }
+    assert.match(validate(withPlace({ retreatTo: [30, 34], sources: ['series-d1'] }), sources).join('\n'), /retreatTo outside the map/);
+    // The place is at 36.9, 36.2: 0.02 degrees of longitude is about 2 km.
+    assert.match(validate(withPlace({ retreatTo: [36.92, 36.2], sources: ['series-d1'] }), sources).join('\n'), /retreatTo closer than 5 km/);
+});
+
+test("retreatTo and abandoned need the place's own sources and a capture taken from the regime", () => {
+    assert.match(validate(withPlace({ retreatTo: [36.72, 34.73] }), sources).join('\n'), /retreatTo without the place's own sources/);
+    assert.match(validate(withPlace({ abandoned: true }), sources).join('\n'), /abandoned without the place's own sources/);
+    assert.match(validate(withPlace({ abandoned: true, capture: false, sources: ['series-d1'] }), sources).join('\n'), /abandoned only on a capture/);
+    assert.match(validate(withPlace({ retreatTo: [36.72, 34.73], actor: 'regime', sources: ['series-d1'] }), sources).join('\n'), /retreatTo only on a capture/);
+    assert.match(validate(withPlace({ abandoned: 'yes', sources: ['series-d1'] }), sources).join('\n'), /abandoned must be true/);
+});

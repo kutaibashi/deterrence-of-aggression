@@ -7,7 +7,7 @@ import { useMemo, type RefObject } from 'react';
 import { AdditiveBlending, BufferAttribute, BufferGeometry, Points, ShaderMaterial } from 'three';
 import { hash01 } from './fxPlans';
 import { HASH_GLSL, share, useDisposeFx, useFxUniforms } from './gpu';
-import { groundHeight, type Ground } from '../scene/models';
+import { groundHeight, type Ground } from '../scene/ground';
 
 export interface FirePlan {
     /** World x, z of the burning position (its slot when it is one). */

@@ -9,7 +9,7 @@ import { BufferAttribute, BufferGeometry, Color, CustomBlending, OneFactor, OneM
 import type { EventKind } from '../data/types';
 import { hash01 } from './fxPlans';
 import { share, useDisposeFx, useFxUniforms } from './gpu';
-import { groundHeight, type Ground } from '../scene/models';
+import { groundHeight, type Ground } from '../scene/ground';
 
 export interface ImpactPlan {
     x: number;

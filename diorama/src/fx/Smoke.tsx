@@ -7,7 +7,7 @@ import { BufferAttribute, BufferGeometry, Color, NormalBlending, Points, ShaderM
 import { STEP_END_MS } from '../scene/plans';
 import { hash01, SMOKE_FADE_STEPS } from './fxPlans';
 import { share, useDisposeFx, useFxUniforms } from './gpu';
-import { groundHeight, type Ground } from '../scene/models';
+import { groundHeight, type Ground } from '../scene/ground';
 
 export interface SmokePlan {
     x: number;

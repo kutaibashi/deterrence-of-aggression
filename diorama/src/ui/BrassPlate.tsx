@@ -1,5 +1,5 @@
 // The brass plate: day, weekday, date and hour of the step on show, with the share liberated so far.
-// Numbers are set in the stencil face; Arabic in the display face. Screen readers hear the same in the live line.
+// Numbers and Arabic are set in the display face (its own digits). Screen readers hear the same in the live line.
 import type { GeoDay, GeoStep } from '../data/types';
 import { formatDateAr, hourOf, percent } from './format';
 

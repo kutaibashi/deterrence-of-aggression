@@ -1,7 +1,9 @@
 # Miniatures (Blender → GLB)
 
 Original painted miniatures for the diorama, built entirely from code. `build_models.py` is the
-only source; there is no `.blend` file to keep in sync. No people, ever: no crew, no figures.
+only source; there is no `.blend` file to keep in sync. People are painted-miniature figures (owner, 3 Dec
+2026: "add people and motorcycles"): riders on the motorcycles, a gunner in each technical, fighters on foot
+and defenders at the regime's gates. No bodies, blood or casualties.
 
 ## Rebuild
 
@@ -41,6 +43,8 @@ writes `shots/models/<name>.png` (LOD0, 768 px) and `<name>-lod1.png` (git-ignor
   - `light` — warm emissive (headlights, searchlights, runway and gate lamps, jet exhaust glow).
     Set its emissive to black when a position is taken.
   - `ground` — only in `base`, `airbase` and `artillery` (earth berms, concrete, runway). Never tint it.
+  - `cloth` — white matte; the figures' skin, head wraps, boots and rifle wood carry their colour in
+    `COLOR_0`. Never tint it (in `motorcycle`, `technical`, `walker`, `guard`).
 - Wear is baked into `COLOR_0` (per face corner, multiplied by the material colour by three.js):
   flat paint ≈ 0.55 linear, worn bevelled edges 1.0, a dark wash in recesses (ray-cast
   occlusion), sun-faded tops, dust on the lower parts of vehicles; ground parts carry their earth /
@@ -51,7 +55,8 @@ writes `shots/models/<name>.png` (LOD0, 768 px) and `<name>-lod1.png` (git-ignor
 
 | Model | What it is | L × W × H |
 |---|---|---|
-| technical | Hilux-class pickup, DShK-class HMG on a pedestal, gun shield | 0.41 × 0.15 × 0.17 |
+| motorcycle | dual-sport (enduro) bike: 21/18-inch knobby tyres, long forks, high front fender, narrow seat, high exhaust; its rider is part of the model (hands on the grips, rifle on his back); drawn at 1.5× the vehicle scale | 0.25 × 0.09 × 0.22 |
+| technical | Hilux-class pickup, DShK-class HMG on a pedestal, gun shield, a gunner standing in the bed (1.25× scale) | 0.41 × 0.15 × 0.19 |
 | rocket-pickup | same pickup, 12-tube 107 mm-class launcher | 0.41 × 0.15 × 0.14 |
 | armoured-car | generic 4×4 armoured car / MRAP with roof MG (SDF, SFA) | 0.47 × 0.18 × 0.29 |
 | bmp1 | BMP-1: ribbed shallow glacis, conical turret, 73 mm gun, Malyutka rail | 0.51 × 0.24 × 0.21 |
@@ -59,17 +64,78 @@ writes `shots/models/<name>.png` (LOD0, 768 px) and `<name>-lod1.png` (git-ignor
 | t72 | T-72: low wide turret with ERA, glacis ERA, 6 wheels, skirts, dozer blade | 0.78 × 0.28 × 0.24 |
 | artillery | D-30-class 122 mm howitzer, firing position, crates, horseshoe berm | 0.61 × 0.56 × 0.16 |
 | shaheen | small fixed-wing loitering drone, V-tail, pusher prop | 0.25 × 0.37 span × 0.07 |
-| jet | Su-24-class swing-wing strike jet, wings at 45°, bombs, **no markings** | 1.02 × 0.60 span × 0.24 |
+| walker | fighter on foot, mid-stride, rifle across the chest (columns); heroic proportions, 1.5× scale like the bikes | 0.16 × 0.07 × 0.20 |
+| guard | fighter standing on guard, rifle at the low ready (regime gates); same scale | 0.15 × 0.07 × 0.20 |
+| jet | Su-24 "Fencer": wide blunt nose with a light radome, side-by-side canopy, slab intake trunks with rectangular mouths, wings swept to 64°, one tall fin, two nozzles, drop tanks and bombs, **no markings** | 0.97 × 0.49 span × 0.25 |
 | base | fortified position: berm with gate, 3 bunkers, 2 towers, barracks, HQ, 3 revetments | 1.49 × 1.29 footprint, 0.42 high (mast) |
 | airbase | runway 3.0 long with edge lights, taxiway, apron, 4 hardened shelters, tower, hangar, 3 parked jets | 3.30 × 1.30 footprint |
 
 Vehicles share one scale (1 m = 0.075 units), so they read in proportion to each other; guns,
-barrels and small fittings are thickened so they survive at miniature size. The jet uses
+barrels and small fittings are thickened so they survive at miniature size. The motorcycle alone is
+drawn at 1.5× that scale (1 m = 0.1125): at true scale it is a 10-pixel sliver from the board's camera. The jet uses
 1 m = 0.04, the drone 1 m = 0.15; the set pieces are drawn in scene units.
 
 ## Editing
 
 All parts go through the `Builder` primitives (`box`, `tbox`, `extrude`, `cyl`, `dome`, `vault`,
 `loft`, `slab`, `wheel`, `track`); pass `lod=(0,)` for LOD0-only detail. Keep every model using all
-four required materials (the optimiser prunes unused ones and `check-models.mjs` fails). Never name
-a node, mesh or material after a person or role (the check rejects words like crew, driver, figure).
+four required materials (the optimiser prunes unused ones and `check-models.mjs` fails); the figures need
+paint, metal and cloth. Figures are built from joint positions (`figure()`, `*_joints()`): metres, +Y
+forward, feet on z = 0, 1.8 m tall with a big head and a thick rifle so a 6-pixel figure still reads.
+Never name anything like a body or a casualty (the check rejects such words).
+
+# The landmarks (Blender → GLB)
+
+`build_landmarks.py` builds seven landmarks that stand in place of the brass pins (the page's `src/scene/landmarks.ts`
+says where and when they light): the Citadel of Aleppo (`citadel`), the norias of Hama (`norias`), the new clock tower
+of Homs (`clock`), the Umayyad Mosque (`umayyad`), the Omari Mosque of Daraa (`omari`) and Saydnaya prison
+(`saydnaya`: the Y-shaped red building in its walled compound, the white L building, and the gate's two leaves
+`gate_l` / `gate_r`, separate nodes hinged at their origins), and the clock tower in Idlib's central square
+(`idlib`: four panelled piers joined by round arches, the clock stage, the round square with its basin and palms).
+It imports `build_models.py`'s Builder, so the look,
+the wear bake and the LOD rules are the same.
+
+```sh
+~/.local/bin/blender -b --factory-startup --python-exit-code 2 -P blender/build_landmarks.py -- \
+  --out blender/build/raw [--only citadel,umayyad]
+node scripts/optimize-models.mjs && node scripts/check-models.mjs     # each landmark at most 120 KB
+~/.local/bin/blender -b --factory-startup --python-exit-code 2 -P blender/render_landmarks.py -- \
+  --in blender/build/raw --out blender/renders/landmarks               # 3/4, board, top and LOD1 stills
+```
+
+- Scene units, origin at the ground centre, the front (gate, courtyard) at +Y, exported facing +Z (the viewer).
+  Each stands on a low tapered plinth that reaches 0.16 below its origin, so it never floats on the relief.
+- Materials: `stone` (white, matte; every colour is in COLOR_0, from limestone and basalt to the river and the lead
+  domes; the page mutes it before the place is liberated) and `light` (warm emissive windows, lamps, clock faces;
+  the page keeps it dark, then lights it). No textures.
+- The Umayyad Mosque is turned half round from its true bearing so its courtyard and golden transept front face
+  the board's viewer (who looks north); the minarets keep their places relative to the building.
+
+# The operations room (Blender → baked GLB)
+
+`build_room.py` builds the room around the table (walls with a painted dado, map and status
+boards, a clock, filing cabinets, a radio rack, a steel desk, sandbags at the window slit, chairs,
+the table's underframe) and bakes its light with Cycles into two atlases, so the page draws it with
+unlit materials and no lights: two meshes (`shell`: floor and walls; `props`: everything else) and
+the two clock hands (`clock_hour`, `clock_minute`, turned to the plate's hour at runtime).
+
+```sh
+~/.local/bin/blender -b --factory-startup --python-exit-code 2 -P blender/build_room.py -- \
+  --out blender/build/room [--samples 512]     # bake: shell.png, props.png (4096), room.glb
+node scripts/build-room.mjs [--quality 72]       # → public/room/{shell,props}-{2048,1024}.webp, room.glb
+~/.local/bin/blender -b --factory-startup --python-exit-code 2 -P blender/build_room.py -- \
+  --out blender/build/room --preview             # look-dev stills from the page's cameras
+```
+
+- Authored in metres, floor at z = 0, table centred; the page draws it at scale 80 with the floor
+  at y = -76.7, so the underframe meets the page's table exactly.
+- The page's camera never looks up (polar 25–65°), so the ceiling and the pendant lamps sit
+  above every camera position: they light the bake but are not exported. The real-time key and
+  pool lights hang where the baked pendants are (`src/scene/Daylight.tsx`).
+- Nothing taller than the table top stands near the table, so the room never hides the map.
+- The bake is combined diffuse light only (direct, indirect, emission; no gloss), so nothing in it
+  depends on where the camera stands. It is the lamp-lit room; the page tints it per hour.
+- Texel weights per part (`texel` face attribute) give the floor and the lower walls more of the
+  atlas than the upper walls and the wall behind the default camera.
+- Textures: Poly Haven CC0 scans (granite_tile, grey_plaster, concrete_wall_001, metal_plate,
+  rough_linen), downloaded into `blender/build/room/cache/` on the first run.

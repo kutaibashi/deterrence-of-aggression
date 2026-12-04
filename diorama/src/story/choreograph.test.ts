@@ -127,10 +127,11 @@ describe('choreograph', () => {
     it('d4s8 and d10s4: one sdf column and one lightsOut per place, none fight', () => {
         for (const id of ['d4s8', 'd10s4']) {
             const a = run(real(id));
+            const n = real(id).places.length;
             const cols = a.filter((x) => x.type === 'column');
-            expect(cols, id).toHaveLength(3);
+            expect(cols, id).toHaveLength(n);
             expect(cols.every((c) => c.type === 'column' && c.actor === 'sdf' && c.units === 3)).toBe(true);
-            expect(a.filter((x) => x.type === 'lightsOut'), id).toHaveLength(3);
+            expect(a.filter((x) => x.type === 'lightsOut'), id).toHaveLength(n);
         }
     });
     it('d1s1: an arrow towards a marked regime town (capture false) is a liberated column, never a regime one', () => {

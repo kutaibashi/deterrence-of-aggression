@@ -3,11 +3,13 @@ import type { GeoDay, GeoEvent, TerrainMeta } from '../data/types';
 import daysJson from '../../public/data/days.json';
 import controlJson from '../../public/data/control.json';
 import type { Action } from '../story/choreograph';
-import { displayedKey, impactCues, jetPlans, paintKey, positionSlots, STEP_END_MS, stepStartClock } from './plans';
+import { defended, displayedKey, impactCues, jetPlans, paintKey, positionSlots, retirement, fadeLeft, FADE_AT, FADE_DUR, STEP_END_MS, stepStartClock, townLeftovers } from './plans';
+import { gateStands } from './layout';
+import { unpackControl, type PackedControl } from '../data/controlPack';
 
 const meta: TerrainMeta = { bbox: [34, 31, 43, 38], minM: -2190, maxM: 3573 };
 const days = daysJson as unknown as GeoDay[];
-const control = controlJson as unknown as Parameters<typeof positionSlots>[0]['control'];
+const control = unpackControl(controlJson as unknown as PackedControl);
 
 const ev = (over: Partial<GeoEvent>): GeoEvent => ({ kind: 'airstrike', by: 'russia', lat: 35.9, lon: 36.6, nameAr: 'x', sources: ['s1'], ...over });
 const event = (e: GeoEvent, at = 2400): Action => ({ type: 'event', event: e, at, dur: 1200 });
@@ -57,10 +59,84 @@ describe('positionSlots', () => {
             expect(s.some((x) => x.id.includes('صيدنايا'))).toBe(false);
         }
     });
-    it('overlapping positions are pushed apart', () => {
-        const s = slotsAt(0);
-        for (let i = 0; i < s.length; i++)
-            for (let j = i + 1; j < s.length; j++) expect(Math.hypot(s[i].x - s[j].x, s[i].z - s[j].z)).toBeGreaterThan(1.8);
+    // Overlap and how far pads move: layout.test.ts (real footprints, every step).
+    it('carries the equipment the real data says was left at Nayrab airbase on its capture step (d4s1), fading with the base after, and at no other position', () => {
+        const flat = days.flatMap((d) => d.steps);
+        const at = flat.findIndex((st) => st.id === 'd4s1');
+        const nayrab = flat[at].places.find((p) => p.kind === 'airport')!;
+        const near = (x: { lon: number; lat: number }) => Math.hypot(x.lon - nayrab.lon, x.lat - nayrab.lat) < 0.03;
+        expect(slotsAt(at - 1).find(near)!.abandoned).toEqual([]);
+        expect(slotsAt(at).find(near)!.abandoned.length).toBeGreaterThan(0);
+        expect(slotsAt(at + 1).find(near)!.abandoned.length).toBe(slotsAt(at).find(near)!.abandoned.length);
+        expect(slotsAt(at + 3).find(near)!.abandoned).toEqual([]);
+        for (let i = 0; i <= 53; i++) expect(slotsAt(i).every((x) => near(x) || x.abandoned.length === 0)).toBe(true);
+    });
+    it('leaves the equipment abandoned in Aleppo beside the city on the step it fell, fading on the next and gone after', () => {
+        const flat = days.flatMap((d) => d.steps);
+        const at = flat.findIndex((st) => st.id === 'd3s7');
+        const left = (i: number, live = true) => townLeftovers({ days, index: i, actions: [], meta, reduced: false, live });
+        expect(left(at - 1)).toEqual([]);
+        const now = left(at);
+        expect(now).toHaveLength(1);
+        expect(now[0].pieces.length).toBeGreaterThan(0);
+        expect(now[0].pieces.every((p) => p.fromSwitch)).toBe(true);
+        expect(now[0].switchAt).toBeGreaterThan(0);
+        expect(now[0].retire).toBe('standing');
+        expect(left(at + 1)[0].retire).toBe('fading');
+        expect(left(at + 1)[0].pieces.every((p) => !p.fromSwitch)).toBe(true);
+        expect(left(at + 2)).toEqual([]);
+        expect(left(at, false)).toEqual([]);
+    });
+    // Owner, 2026-12-03 (design 6.1 item 10): a captured base plays its fall in full, then makes way for its flag.
+    it('a captured base stands in full on the step it falls, fades on the next, and is only its flag after', () => {
+        const total = days.flatMap((d) => d.steps).length;
+        for (let i = 1; i <= total; i++) {
+            const prev = new Map(slotsAt(i - 1).map((s) => [s.id, s]));
+            for (const s of slotsAt(i)) {
+                const p = prev.get(s.id);
+                if (s.retire === 'gone') {
+                    expect(s.guard).toBeNull();
+                    expect(s.abandoned).toEqual([]);
+                    expect(s.before).toBe(s.after);
+                } else if (s.retire === 'fading') {
+                    expect(p?.retire).toBe('standing');
+                    expect(s.guard).toBeNull();
+                    expect(s.before).toBe(s.after);
+                } else if (p && s.before !== s.after) {
+                    expect(p.retire).toBe('standing');
+                }
+            }
+        }
+        // By the last step every captured base is gone or fading; on the memorial each captured one is its flag only.
+        const memorial = positionSlots({ days, index: total, actions: [], meta, control, reduced: false, live: false });
+        expect(memorial.length).toBeGreaterThan(5);
+        expect(memorial.filter((s) => s.after?.lit === false).every((s) => s.retire === 'gone')).toBe(true);
+    });
+});
+
+describe('fadeLeft', () => {
+    it('is whole until the fade starts, eases down, and is nothing once it ends', () => {
+        expect(fadeLeft(0)).toBe(1);
+        expect(fadeLeft(FADE_AT)).toBe(1);
+        const mid = fadeLeft(FADE_AT + FADE_DUR / 2);
+        expect(mid).toBeGreaterThan(0.3);
+        expect(mid).toBeLessThan(0.7);
+        expect(fadeLeft(FADE_AT + FADE_DUR)).toBe(0);
+        expect(fadeLeft(99999)).toBe(0);
+        for (let t = 0; t < FADE_AT + FADE_DUR; t += 50) expect(fadeLeft(t + 50)).toBeLessThanOrEqual(fadeLeft(t));
+    });
+});
+
+describe('retirement', () => {
+    it('standing until and on its capture step, fading on the next, gone after; never fading with reduced motion or on the memorial', () => {
+        expect(retirement(null, 5, { live: true, reduced: false })).toBe('standing');
+        expect(retirement(5, 4, { live: true, reduced: false })).toBe('standing');
+        expect(retirement(5, 5, { live: true, reduced: false })).toBe('standing');
+        expect(retirement(5, 6, { live: true, reduced: false })).toBe('fading');
+        expect(retirement(5, 7, { live: true, reduced: false })).toBe('gone');
+        expect(retirement(5, 6, { live: true, reduced: true })).toBe('gone');
+        expect(retirement(5, 5, { live: false, reduced: false })).toBe('gone');
+        expect(retirement(null, 53, { live: false, reduced: false })).toBe('standing');
     });
 });
 
@@ -73,5 +149,31 @@ describe('paintKey', () => {
         expect(paintKey(0xffffff, 1)).not.toBe(paintKey(0, 1));
         // No two (colour, light) pairs share a key: light 1 of one colour is not light 0 of the next.
         expect(paintKey(0x000001, 0)).not.toBe(paintKey(0x000000, 1));
+    });
+});
+
+describe('defenders at the gates', () => {
+    const slot = (over: object) => ({ before: { actor: 'regime', lit: true }, after: { actor: 'liberated', lit: false }, switchAt: 3600, ...over }) as unknown as Parameters<typeof defended>[0];
+    it('stand while the regime holds the position and go when it falls (no bodies left behind)', () => {
+        expect(defended(slot({}), 0)).toBe(true);
+        expect(defended(slot({}), 3599)).toBe(true);
+        expect(defended(slot({}), 3600)).toBe(false);
+        const held = { actor: 'regime', lit: true };
+        expect(defended(slot({ before: held, after: held }), 5000)).toBe(true);
+        const taken = { actor: 'liberated', lit: false };
+        expect(defended(slot({ before: taken, after: taken }), 0)).toBe(false);
+    });
+    it('a few stand at a base’s gate and by an airbase’s tower, facing out', () => {
+        for (const kind of ['base', 'airport'] as const) {
+            const g = gateStands(kind);
+            expect(g.length).toBeGreaterThanOrEqual(2);
+            expect(g.length).toBeLessThanOrEqual(4);
+        }
+        for (const s of gateStands('base')) {
+            // the gate is the middle of the pad's +Z side
+            expect(Math.abs(s.x)).toBeLessThan(0.25);
+            expect(s.z).toBeGreaterThan(0.55);
+            expect(s.dz).toBeGreaterThan(0.9);
+        }
     });
 });

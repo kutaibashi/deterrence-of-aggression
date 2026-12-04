@@ -1,24 +1,23 @@
-// The war room (spec 5.1): a dark wood table with a brass rail, a dark room falling out of focus around it, one warm
-// key lamp from above-left with hard shadows, a cool rim from behind, and dust drifting in the lamp beam.
+// The war room (spec 5.1, 6.1 item 8): a dark wood table with a brass rail in a baked operations room (OpsRoom) that
+// falls out of focus around it; the lights follow the plate's clock (Daylight); dust drifts in the key lamp's beam.
 
 import { useTexture } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useMemo, useRef } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     AdditiveBlending,
     BufferAttribute,
     BufferGeometry,
     Color,
-    Object3D,
     PMREMGenerator,
     RepeatWrapping,
     ShaderMaterial,
-    SpotLight,
     SRGBColorSpace,
     type Texture,
     type WebGLRenderer,
 } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { Daylight, PENDANT_WEST } from './Daylight';
 import { PALETTE } from './palette';
 
 export type { Tier } from './tier';
@@ -83,15 +82,17 @@ function ShadowBaker({ tier }: { tier: Tier }) {
     return null;
 }
 
-/** The 1k JPGs re-encoded as WebP (colour and roughness q82, normal q90): 1.6 MB down to 0.23 MB. */
-const woodUrl = (k: string) => `./textures/black_walnut_veneer_02_${k}_1k.webp`;
+/** The 1k JPGs re-encoded as WebP (colour and roughness q82, normal q90): 1.6 MB down to 0.23 MB. The low tier
+ * (phones) loads 512 copies of them (Lanczos, q85: 51 KB), which hold up at its pixel ratio and table size. */
+const woodUrl = (k: string, tier: Tier) => `./textures/black_walnut_veneer_02_${k}_${tier === 'high' ? '1k' : '512'}.webp`;
+const WOOD_MAPS = ['diff', 'rough', 'nor_gl'];
 
 /**
  * The walnut maps with their own repeat. useTexture caches by URL, so each use gets clones: setting repeat on the
  * shared textures would let the last caller's repeat win everywhere.
  */
-function useWood(repeatX: number, repeatY: number) {
-    const shared = useTexture([woodUrl('diff'), woodUrl('rough'), woodUrl('nor_gl')]) as Texture[];
+function useWood(repeatX: number, repeatY: number, tier: Tier) {
+    const shared = useTexture(WOOD_MAPS.map((k) => woodUrl(k, tier))) as Texture[];
     const maps = useMemo(() => {
         const [map, roughnessMap, normalMap] = shared.map((t) => {
             const c = t.clone();
@@ -108,12 +109,36 @@ function useWood(repeatX: number, repeatY: number) {
     return maps;
 }
 
-function Table({ board }: { board: BoardSize }) {
-    const w = board.width + MARGIN_X * 2;
-    const d = board.depth + MARGIN_Z * 2;
+/** The baked operations room: its own chunk (with the glTF loader), loaded after the table's first frame. */
+const OpsRoom = lazy(() => import('./OpsRoom').then((m) => ({ default: m.OpsRoom })));
+
+type WoodMaps = ReturnType<typeof useWood>;
+const tableSize = (board: BoardSize) => ({ w: board.width + MARGIN_X * 2, d: board.depth + MARGIN_Z * 2 });
+
+/**
+ * The table does not hold up the first frame: until its walnut maps are in (requested when the table first renders, so
+ * they never take the line from the terrain and the scene code) it is drawn in the same stained colours without them, then swapped for the textured one.
+ */
+function Table({ board, tier }: { board: BoardSize; tier: Tier }) {
+    return (
+        <Suspense fallback={<TableBody board={board} wood={null} edgeWood={null} />}>
+            <WoodenTable board={board} tier={tier} />
+        </Suspense>
+    );
+}
+
+function WoodenTable({ board, tier }: { board: BoardSize; tier: Tier }) {
+    const { w, d } = tableSize(board);
+    const wood = useWood(w / 26, d / 26, tier);
+    const edgeWood = useWood(w / 26, 0.25, tier);
+    return <TableBody board={board} wood={wood} edgeWood={edgeWood} />;
+}
+
+function TableBody({ board, wood: woodMaps, edgeWood: edgeMaps }: { board: BoardSize; wood: WoodMaps | null; edgeWood: WoodMaps | null }) {
+    const { w, d } = tableSize(board);
     const top = board.base - PLINTH;
-    const wood = useWood(w / 26, d / 26);
-    const edgeWood = useWood(w / 26, 0.25);
+    const wood = woodMaps ?? {};
+    const edgeWood = edgeMaps ?? {};
     const rails = useMemo(() => {
         const y = top + RAIL_R * 0.55;
         const hx = w / 2 - RAIL_R * 1.4;
@@ -199,20 +224,23 @@ function Walls({ board }: { board: BoardSize }) {
     );
 }
 
-/** A dim studio environment so brass and resin have something to reflect. */
-function DimEnvironment() {
+/** A dim studio environment so brass and resin have something to reflect; its strength follows the daylight. */
+function DimEnvironment({ level }: { level: { current: number } }) {
     const { gl, scene } = useThree();
     useEffect(() => {
         const pmrem = new PMREMGenerator(gl);
         const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
         scene.environment = env;
-        scene.environmentIntensity = 0.12;
+        scene.environmentIntensity = level.current;
         return () => {
             scene.environment = null;
             env.dispose();
             pmrem.dispose();
         };
-    }, [gl, scene]);
+    }, [gl, scene, level]);
+    useFrame(() => {
+        scene.environmentIntensity = level.current;
+    });
     return null;
 }
 
@@ -272,8 +300,8 @@ function Dust({ count, lamp, aim, dpr }: { count: number; lamp: [number, number,
         const seed = new Float32Array(count);
         for (let i = 0; i < count; i++) {
             // Spread along the beam, from just under the lamp to just above the table.
-            const t = 0.15 + Math.random() * 0.8;
-            const r = Math.sqrt(Math.random()) * t * 34;
+            const t = 0.4 + Math.random() * 0.57;
+            const r = Math.sqrt(Math.random()) * t * 30;
             const a = Math.random() * Math.PI * 2;
             pos[i * 3] = lamp[0] + (aim[0] - lamp[0]) * t + Math.cos(a) * r;
             pos[i * 3 + 1] = lamp[1] + (aim[1] - lamp[1]) * t + (Math.random() - 0.5) * 6;
@@ -293,55 +321,51 @@ function Dust({ count, lamp, aim, dpr }: { count: number; lamp: [number, number,
 export interface RoomProps {
     board: BoardSize;
     tier: Tier;
+    /** The probed tier, which picks the texture sizes (wood, room atlases): a frame-rate drop does not reload them.
+     * Defaults to `tier`. */
+    assetTier?: Tier;
     /** Where the lamp points (the centre of Syria on the table). */
     focus: [number, number, number];
     reducedMotion?: boolean;
+    /** This step's hour on the plate (daylight.ts), the step index, and the playback clock state. */
+    hour: number;
+    stepKey: number;
+    paused?: boolean;
+    freezeAt?: number | null;
+    /** The operations room may load (after the table's first frame). */
+    showRoom?: boolean;
+    /** Called once the operations room is in the scene. */
+    onRoomReady?: () => void;
 }
 
-export function Room({ board, tier, focus, reducedMotion = false }: RoomProps) {
-    const spot = useRef<SpotLight>(null);
-    const target = useMemo(() => new Object3D(), []);
-    const lamp = useMemo<[number, number, number]>(() => [focus[0] - 84, 62, focus[2] + 30], [focus]);
+export function Room({ board, tier, assetTier = tier, focus, reducedMotion = false, hour, stepKey, paused = false, freezeAt = null, showRoom = false, onRoomReady }: RoomProps) {
     const dpr = useThree((s) => s.viewport.dpr);
-    useEffect(() => {
-        // Aim a little north-east of the focus so the pool sits on Syria and the plaster foreground falls off.
-        target.position.set(focus[0] + 1, focus[1], focus[2] + 1);
-        target.updateMatrixWorld();
-        if (spot.current) spot.current.target = target;
-    }, [focus, target]);
-    const shadowSize = tier === 'high' ? 4096 : 2048;
+    const env = useRef(0.12);
+    const onEnv = useCallback((v: number) => {
+        env.current = v;
+    }, []);
+    const [roomReady, setRoomReady] = useState(false);
+    const ready = useRef(onRoomReady);
+    ready.current = onRoomReady;
+    const roomLoaded = useCallback(() => {
+        setRoomReady(true);
+        ready.current?.();
+    }, []);
     return (
         <>
             <color attach="background" args={['#070605']} />
             <fog attach="fog" args={['#070605', 150, 420]} />
-            <DimEnvironment />
-            <hemisphereLight args={['#4a5260', '#140d08', 0.12]} />
-            {/* The key: one warm lamp, above-left, hard shadows. */}
-            <spotLight
-                ref={spot}
-                position={lamp}
-                color="#ffd6a3"
-                intensity={5.5}
-                decay={0}
-                distance={0}
-                angle={0.36}
-                penumbra={0.8}
-                castShadow
-                shadow-mapSize-width={shadowSize}
-                shadow-mapSize-height={shadowSize}
-                shadow-bias={-0.00025}
-                shadow-normalBias={0.04}
-                shadow-camera-near={60}
-                shadow-camera-far={260}
-                shadow-radius={tier === 'high' ? 2 : 1}
-            />
-            <primitive object={target} />
-            {/* Cool rim from behind the table. */}
-            <directionalLight position={[focus[0] + 30, 40, focus[2] - 120]} color="#8fb0d8" intensity={0.55} />
-            <Table board={board} />
+            <DimEnvironment level={env} />
+            <Daylight focus={focus} tier={tier} hour={hour} stepKey={stepKey} reduced={reducedMotion} paused={paused} freezeAt={freezeAt} onEnv={onEnv} />
+            <Table board={board} tier={assetTier} />
             <ShadowBaker tier={tier} />
-            <Walls board={board} />
-            {!reducedMotion && <Dust count={tier === 'high' ? 700 : 230} lamp={lamp} aim={focus} dpr={dpr} />}
+            {!roomReady && <Walls board={board} />}
+            {showRoom && (
+                <Suspense fallback={null}>
+                    <OpsRoom tier={assetTier} onReady={roomLoaded} />
+                </Suspense>
+            )}
+            {!reducedMotion && <Dust count={tier === 'high' ? 700 : 230} lamp={PENDANT_WEST} aim={focus} dpr={dpr} />}
         </>
     );
 }

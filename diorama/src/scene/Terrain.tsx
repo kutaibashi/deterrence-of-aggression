@@ -1,7 +1,6 @@
 // The relief model (spec 5.1): Syria and its neighbours as one plaster-and-paint block, displaced from the real
 // heightmap at x7, its cut edges showing the plaster section, with brass pins and printed name tabs on the cities.
 
-import { Html } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import {
@@ -17,13 +16,17 @@ import {
     SRGBColorSpace,
     type Group,
     type Texture,
-    type Vector3,
+    Vector3,
 } from 'three';
 import type { Basemap, HeightField, TerrainMeta } from '../data/types';
+import { raiseHills } from '../geo/hills';
 import { heightAt, toWorld, VERTICAL_EXAGGERATION, WORLD_WIDTH } from '../geo/world';
 import { clampSea, paintBase, paintRegions, waterMasks } from './basePaint';
 import { PALETTE } from './palette';
 import type { Tier } from './Room';
+import type { LandmarkStand } from './Landmarks';
+import { PIN_FULL_AT, pinScale } from './pinScale';
+import { useTabs, type TabSpec } from './TabLayer';
 import { createTerrainMaterial } from './terrainMaterial';
 import { TerrainMaterialContext } from './Wash';
 
@@ -72,11 +75,14 @@ function buildNormalTexture(field: HeightField, meta: TerrainMeta): Texture {
     return t;
 }
 
-/** Everything the terrain needs that is derived from the data once: the sea-clamped field and the paint textures. */
+/**
+ * Everything the terrain needs that is derived from the data once: the sea-clamped field with the named hills raised on
+ * it (geo/hills.ts; everything standing on the terrain samples this field) and the paint textures.
+ */
 export function useTerrainAssets(basemap: Basemap, field: HeightField, meta: TerrainMeta, tier: Tier) {
     const assets = useMemo(() => {
         const masks = waterMasks(field, meta);
-        const clamped = clampSea(field, masks);
+        const clamped = raiseHills(clampSea(field, masks), meta);
         const size = tier === 'high' ? 2048 : 1024;
         const base = new CanvasTexture(paintBase(basemap, meta, size, domCanvas, masks));
         base.colorSpace = SRGBColorSpace;
@@ -190,58 +196,18 @@ export function Terrain({ field, meta, baseTexture, regionTexture, normalTexture
 }
 
 const PIN_HEIGHT = 2.6;
-/** Camera distance at and beyond which pins are drawn full size, the smallest scale, and the scale's step. */
-const PIN_FULL_AT = 150;
-const PIN_MIN_SCALE = 0.3;
-const PIN_SCALE_STEP = 0.05;
 /** Below this width (CSS px) only rank 1-2 cities get a pin, as on the low tier. */
 const NARROW = 600;
 
 /**
- * Hides any tab that overlaps a tab already placed, placing by rank (capitals first), so no name ever sits hidden
- * under another. Runs every few frames, so it follows camera moves.
+ * The brass pins and the cities' name tabs. A city with a landmark (Landmarks.tsx) has no pin: its tab stands on the
+ * top of its landmark (which does not grow with distance), and the landmark's own box does not push it.
  */
-function useTabDeclutter(tabs: React.RefObject<(HTMLSpanElement | null)[]>, ranks: number[]) {
-    const frame = useRef(0);
-    useFrame(() => {
-        if (frame.current++ % 10 !== 0) return;
-        const els = tabs.current;
-        const order = ranks.map((r, i) => [r, i] as const).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-        const placed: DOMRect[] = [];
-        for (const [, i] of order) {
-            const el = els[i];
-            if (!el) continue;
-            el.style.visibility = 'visible';
-            const r = el.getBoundingClientRect();
-            const pad = 2;
-            const hit = placed.some((p) => r.left < p.right + pad && r.right > p.left - pad && r.top < p.bottom + pad && r.bottom > p.top - pad);
-            if (hit) el.style.visibility = 'hidden';
-            else placed.push(r);
-        }
-    });
-}
-
-/**
- * Pin size by camera distance: full size at the whole-table view, down to a third at the closest step views, so a
- * pin never towers over the miniatures. Pins do not cast into the baked shadow map (scaling them would re-bake it on
- * every flight and zoom); a pin stands in the relief, which grounds it. Quantised so the scale only changes in steps.
- */
-export function pinScale(distance: number): number {
-    const s = Math.min(Math.max(distance / PIN_FULL_AT, PIN_MIN_SCALE), 1);
-    return Math.round(s / PIN_SCALE_STEP) * PIN_SCALE_STEP;
-}
-
-export function CityPins({ basemap, field, meta, tier, focus }: { basemap: Basemap; field: HeightField; meta: TerrainMeta; tier: Tier; focus?: Vector3 }) {
+export function CityPins({ basemap, field, meta, tier, focus, landmarks = [] }: { basemap: Basemap; field: HeightField; meta: TerrainMeta; tier: Tier; focus?: Vector3; landmarks?: LandmarkStand[] }) {
     const narrow = useThree((s) => s.size.width < NARROW);
     const camera = useThree((s) => s.camera);
     const scaled = useRef<(Group | null)[]>([]);
     const scale = useRef(1);
-    useFrame(() => {
-        const s = pinScale(focus ? camera.position.distanceTo(focus) : PIN_FULL_AT);
-        if (s === scale.current) return;
-        scale.current = s;
-        for (const g of scaled.current) g?.scale.setScalar(s);
-    });
     const maxRank = tier === 'high' && !narrow ? 3 : 2;
     const pins = useMemo(
         () =>
@@ -249,51 +215,60 @@ export function CityPins({ basemap, field, meta, tier, focus }: { basemap: Basem
                 .filter((c) => c.rank <= maxRank)
                 .map((c) => {
                     const [x, z] = toWorld(c.lon, c.lat, meta);
-                    return { ...c, x, z, y: heightAt(x, z, field, meta) };
+                    const stand = landmarks.find((l) => l.site.def.place === c.nameAr.trim());
+                    if (stand) return { ...c, x: stand.site.x, z: stand.site.z, y: stand.y, h: stand.site.def.height, head: 0, landmark: stand.site.def.model };
+                    const h = PIN_HEIGHT * (c.rank === 1 ? 1.25 : c.rank === 2 ? 1 : 0.8);
+                    const head = c.rank === 1 ? 0.42 : 0.32;
+                    return { ...c, x, z, y: heightAt(x, z, field, meta), h, head, landmark: null };
                 }),
-        [basemap, field, meta, maxRank],
+        [basemap, field, meta, maxRank, landmarks],
     );
-    const tabs = useRef<(HTMLSpanElement | null)[]>([]);
-    const ranks = useMemo(() => pins.map((p) => p.rank), [pins]);
-    useTabDeclutter(tabs, ranks);
+    // The name tabs (TabLayer): each stands on the top of its pin head (its bottom centre on the anchor, see .city-tab),
+    // which rises and falls as the pins grow with the camera's distance. Placed by rank: capitals first.
+    const tabs = useMemo<TabSpec[]>(
+        () =>
+            pins.map((p) => ({
+                id: `city:${p.nameAr}`,
+                text: p.nameAr,
+                className: `city-tab city-tab--r${p.rank}`,
+                rank: p.rank,
+                push: -1,
+                ...(p.landmark ? { owner: `landmark:${p.landmark}` } : {}),
+                anchor: new Vector3(p.x, p.y + (p.h + p.head) * (p.landmark ? 1 : scale.current), p.z),
+            })),
+        [pins],
+    );
+    useTabs(tabs);
+    useFrame(() => {
+        const s = pinScale(focus ? camera.position.distanceTo(focus) : PIN_FULL_AT);
+        if (s === scale.current) return;
+        scale.current = s;
+        for (const g of scaled.current) g?.scale.setScalar(s);
+        pins.forEach((p, i) => {
+            if (!p.landmark) tabs[i].anchor.setY(p.y + (p.h + p.head) * s);
+        });
+    });
     return (
         <group>
-            {pins.map((p, i) => {
-                const h = PIN_HEIGHT * (p.rank === 1 ? 1.25 : p.rank === 2 ? 1 : 0.8);
-                const head = p.rank === 1 ? 0.42 : 0.32;
-                return (
-                    <group
-                        key={p.nameAr}
-                        position={[p.x, p.y, p.z]}
-                        scale={scale.current}
-                        ref={(g) => {
-                            scaled.current[i] = g;
-                        }}
-                    >
-                        <mesh position={[0, h / 2, 0]}>
-                            <cylinderGeometry args={[0.08, 0.05, h, 8]} />
-                            <meshStandardMaterial color={PALETTE.brass} metalness={1} roughness={0.35} />
-                        </mesh>
-                        <mesh position={[0, h, 0]}>
-                            <sphereGeometry args={[head, 20, 14]} />
-                            <meshStandardMaterial color={PALETTE.brass} metalness={1} roughness={0.28} />
-                        </mesh>
-                        {/* The anchor is the top of the pin head; the tab's bottom centre sits on it (see .city-tab). */}
-                        <Html position={[0, h + head, 0]} zIndexRange={[10, 0]} className="city-tab-anchor">
-                            <span
-                                ref={(el) => {
-                                    tabs.current[i] = el;
-                                }}
-                                className={`city-tab city-tab--r${p.rank}`}
-                                lang="ar"
-                                dir="rtl"
-                            >
-                                {p.nameAr}
-                            </span>
-                        </Html>
-                    </group>
-                );
-            })}
+            {pins.map((p, i) => p.landmark ? null : (
+                <group
+                    key={p.nameAr}
+                    position={[p.x, p.y, p.z]}
+                    scale={scale.current}
+                    ref={(g) => {
+                        scaled.current[i] = g;
+                    }}
+                >
+                    <mesh position={[0, p.h / 2, 0]}>
+                        <cylinderGeometry args={[0.08, 0.05, p.h, 8]} />
+                        <meshStandardMaterial color={PALETTE.brass} metalness={1} roughness={0.35} />
+                    </mesh>
+                    <mesh position={[0, p.h, 0]}>
+                        <sphereGeometry args={[p.head, 20, 14]} />
+                        <meshStandardMaterial color={PALETTE.brass} metalness={1} roughness={0.28} />
+                    </mesh>
+                </group>
+            ))}
         </group>
     );
 }

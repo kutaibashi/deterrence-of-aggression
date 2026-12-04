@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { TerrainMeta } from '../data/types';
-import { decodeHeight, heightAt, toWorld, VERTICAL_EXAGGERATION, WORLD_WIDTH } from './world';
+import { decodeHeight, fromWorld, heightAt, toWorld, VERTICAL_EXAGGERATION, WORLD_WIDTH } from './world';
 
 const meta: TerrainMeta = { bbox: [34, 31, 43, 38], minM: -2190, maxM: 3573 };
 
@@ -14,6 +14,11 @@ describe('toWorld', () => {
         expect(WORLD_WIDTH).toBe(100);
         expect(toWorld(43, 34.5, meta)[0]).toBeCloseTo(50, 6);
         expect(toWorld(34, 34.5, meta)[0]).toBeCloseTo(-50, 6);
+    });
+    it('fromWorld undoes it', () => {
+        const [lon, lat] = fromWorld(...toWorld(37.13, 36.2, meta), meta);
+        expect(lon).toBeCloseTo(37.13, 9);
+        expect(lat).toBeCloseTo(36.2, 9);
     });
     it('x is east, z is south', () => {
         const [x, z] = toWorld(36.29, 33.51, meta); // Damascus

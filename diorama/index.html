@@ -5,26 +5,35 @@
     <link rel="icon" href="data:," />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ردع العدوان: مجسّم المعركة</title>
-    <link rel="preload" href="./fonts/naskh.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="./fonts/saira-stencil.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/almarai-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/almarai-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/noto-kufi-arabic.woff2" as="font" type="font/woff2" crossorigin />
     <style>
-      /* Self-hosted, subset, SIL OFL 1.1 (licences beside the files in fonts/). */
-      @font-face { font-family: 'Diorama Naskh'; src: url('./fonts/naskh.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
-      @font-face { font-family: 'Diorama Kufi'; src: url('./fonts/reem-kufi.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
-      /* Stencil numerals only: digits and the signs around them. */
-      @font-face { font-family: 'Diorama Stencil'; src: url('./fonts/saira-stencil.woff2') format('woff2'); font-display: swap; unicode-range: U+0025, U+002B-002F, U+0030-003A; }
+      /* Self-hosted, subset, SIL OFL 1.1 (licences beside the files in fonts/). Text: Almarai; display and numerals:
+         Noto Kufi Arabic (variable, weights 400 to 700). */
+      @font-face { font-family: 'Diorama Text'; src: url('./fonts/almarai-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+      @font-face { font-family: 'Diorama Text'; src: url('./fonts/almarai-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'Diorama Display'; src: url('./fonts/noto-kufi-arabic.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
     </style>
     <style>
-      html, body, #root { margin: 0; height: 100%; background: #070605; color: #e9dfc4; font-family: 'Diorama Naskh', 'Noto Naskh Arabic', serif; }
+      html, body, #root { margin: 0; height: 100%; background: #070605; color: #e9dfc4; font-family: 'Diorama Text', 'Almarai', 'Noto Sans Arabic', sans-serif; }
       .page-loading, .page-error { margin: 0; padding: 24px; font-size: 18px; }
       /* City names: small printed paper tabs above the brass pins. */
-      /* drei Html puts the anchor's top-left on the pin head; the tab is centred on it and stands just above. */
-      .city-tab-anchor { pointer-events: none; position: relative; width: 0; height: 0; direction: ltr; }
+      /* The overlay over the canvas (TabLayer.tsx) moves each 0x0 anchor onto its pin head (a base's onto its pad's
+         corner); the tab is centred on it and stands just above (a base's hangs just below). */
+      .tab-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+      .city-tab-anchor { pointer-events: none; position: absolute; left: 0; top: 0; width: 0; height: 0; direction: ltr; }
       .city-tab { position: absolute; left: 0; bottom: 3px; transform: translateX(-50%); padding: 1px 5px 2px; background: #e9dfc4; color: #2b2116;
         font-size: 11px; line-height: 1.3; white-space: nowrap; border-radius: 1px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.55); }
       .city-tab--r1 { font-size: 13px; font-weight: 700; }
       .city-tab--r3 { font-size: 10px; opacity: 0.92; }
-      @media (max-width: 600px) { .city-tab { font-size: 9px; padding: 0 4px 1px; } .city-tab--r1 { font-size: 10px; } .city-tab--r3 { font-size: 8px; } }
+      .city-tab--base { bottom: auto; top: 2px; font-size: 9px; padding: 0 4px 1px; background: rgb(233 223 196 / 0.78); color: #3d3226; box-shadow: 0 1px 1px rgb(0 0 0 / 0.4); }
+      /* A tab the declutter hides fades out (and back in when it has room again); it is then visibility: hidden. */
+      .tab-layer .city-tab { transition: opacity 160ms ease-out; }
+      .tab-layer .city-tab--off { opacity: 0; visibility: hidden; transition: opacity 160ms ease-out, visibility 0s linear 160ms; }
+      @media (prefers-reduced-motion: reduce) { .tab-layer .city-tab, .tab-layer .city-tab--off { transition: none; } }
+      .city-tab--quiet { background: rgb(233 223 196 / 0.5); color: rgb(61 50 38 / 0.8); box-shadow: none; }
+      @media (max-width: 600px) { .city-tab { font-size: 9px; padding: 0 4px 1px; } .city-tab--r1 { font-size: 10px; } .city-tab--r3 { font-size: 8px; } .city-tab--base { font-size: 7.5px; padding: 0 3px; } }
     </style>
   </head>
   <body>

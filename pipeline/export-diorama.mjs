@@ -1,19 +1,23 @@
 // Exports the diorama's data in lon/lat into diorama/public/data/: days (places, arrows and events in lon/lat),
 // one control snapshot per changing step (areas, the ground gained, the front line), the basemap, and the sources
-// (sources.json, then the diorama-only sources-diorama.json). Snapshots come from lib/snapshots.mjs, as on the first board.
+// (sources.json, then the diorama-only sources-diorama.json). Snapshots come from lib/snapshots.mjs, as on the first board;
+// the diorama-only control overlays (content/control-diorama.json, lib/overlay.mjs) are applied on top of them here.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { ACTORS } from './lib/control.mjs';
 import { validate } from './lib/validate.mjs';
+import { applyOverlays, validateOverlays } from './lib/overlay.mjs';
 import { buildSnapshots, loadContext } from './lib/snapshots.mjs';
 import { frontLine } from './lib/front.mjs';
+import { packControl } from './lib/packControl.mjs';
 import { DIORAMA_BBOX, HIGHWAYS, NEIGHBOUR_LABELS, SEA_LABEL, euphratesOf, governoratesOf, neighboursOf, outlineOf } from './lib/basemap.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = join(here, '../diorama/public/data');
-// The 3D page downloads control.json whole on load; gzip is what goes over the wire.
+// The 3D page downloads control.json whole before its first frame, packed (lib/packControl.mjs); gzip is what goes
+// over the wire.
 const MAX_CONTROL_GZIP = 400 * 1024;
 const POINTS_FILE = process.argv.includes('--overview') ? 'raw/module-baseline.lua' : 'raw/gazetteer-detailed.lua';
 
@@ -21,8 +25,12 @@ const readJson = async (p) => JSON.parse(await readFile(join(here, p), 'utf8'));
 const days = await readJson('content/days.json');
 const sources = await readJson('content/sources.json');
 const dioramaSources = await readJson('content/sources-diorama.json');
+const overlays = await readJson('content/control-diorama.json');
 
-const errors = validate(days, sources, dioramaSources);
+const errors = [
+    ...validate(days, sources, dioramaSources),
+    ...validateOverlays(overlays, days, new Set([...sources, ...dioramaSources].map((s) => s.id))),
+];
 if (errors.length) {
     console.error(`content invalid, nothing written:\n  ${errors.join('\n  ')}`);
     process.exit(1);
@@ -58,17 +66,20 @@ const roundLines = (lines) => lines.map((l) => roundLine(l)).filter(Boolean);
 
 // --- control snapshots -------------------------------------------------------------------------------------------
 const snapshots = buildSnapshots(days, await loadContext(POINTS_FILE));
+const stepIndex = new Map(snapshots.map((s, i) => [s.stepId, i]));
 const control = {};
-for (const snap of snapshots) {
+for (const [i, snap] of snapshots.entries()) {
     if (!snap.fresh) continue;
+    // Overlays never touch liberated ground, so the gain and the share below stay the first board's.
+    const areas = applyOverlays(snap.areas, i, overlays, stepIndex);
     const entry = {};
     for (const a of ACTORS) {
-        const m = roundMulti(snap.areas[a]);
+        const m = roundMulti(areas[a]);
         if (m.length) entry[a] = m;
     }
     const gain = roundMulti(snap.gain);
     if (gain.length) entry.gain = gain;
-    const front = roundLines(frontLine(snap.areas.liberated, snap.areas.regime));
+    const front = roundLines(frontLine(areas.liberated, areas.regime));
     if (front.length) entry.front = front;
     control[snap.stepId] = entry;
 }
@@ -94,6 +105,8 @@ for (const day of days) {
                 ...(p.approx ? { approx: true } : {}),
                 ...(p.how ? { how: p.how } : {}),
                 ...(p.quiet ? { quiet: true } : {}),
+                ...(p.retreatTo ? { retreatTo: p.retreatTo } : {}),
+                ...(p.abandoned ? { abandoned: true } : {}),
                 ...(p.sources ? { sources: p.sources } : {}),
             })),
             arrows: step.arrows.map(({ from, to, kind }) => ({ from, to, ...(kind ? { kind } : {}) })),
@@ -127,7 +140,7 @@ const basemap = {
 };
 
 // --- write -------------------------------------------------------------------------------------------------------
-const controlJson = JSON.stringify(control);
+const controlJson = JSON.stringify(packControl(control));
 const controlGzip = gzipSync(controlJson).length;
 if (controlGzip > MAX_CONTROL_GZIP) {
     console.error(`control.json is ${(controlGzip / 1024).toFixed(0)} KB gzip (limit ${MAX_CONTROL_GZIP / 1024} KB), nothing written`);

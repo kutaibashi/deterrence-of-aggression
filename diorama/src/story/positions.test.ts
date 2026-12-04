@@ -4,9 +4,10 @@ import controlJson from '../../public/data/control.json';
 import daysJson from '../../public/data/days.json';
 import { indexOf } from '../playback/playback';
 import { positionsAt, snapshotHolder, type Position } from './positions';
+import { unpackControl, type PackedControl } from '../data/controlPack';
 
 const days = daysJson as unknown as GeoDay[];
-const control = controlJson as unknown as Record<string, Snapshot>;
+const control = unpackControl(controlJson as unknown as PackedControl);
 
 const NAYRAB: [number, number] = [37.235, 36.185];
 const REGIMENT_46: [number, number] = [36.889, 36.125];
@@ -57,9 +58,16 @@ describe('positionsAt', () => {
         expect(near(all, NAYRAB)).toHaveLength(1);
     });
 
+    it('the real opening snapshot holds the SDF pocket: Menagh flies the SDF flag until d5s5, then the liberated one', () => {
+        // The pocket comes from the diorama-only overlay (pipeline/content/control-diorama.json).
+        const holder = snapshotHolder(control.d1s1);
+        expect(holder(...MENAGH)).toBe('sdf');
+        expect(one(positionsAt(days, indexOf(5, 5, days) - 1, { holderAt: holder, control }), MENAGH)).toMatchObject({ actor: 'sdf', lit: true });
+        expect(one(positionsAt(days, indexOf(5, 5, days), { holderAt: holder, control }), MENAGH)).toMatchObject({ actor: 'liberated', lit: false, burnt: false });
+    });
+
     it('takes the first holder from holderAt when given', () => {
-        // control.json has no SDF pocket at Tal Rifaat, so Menagh (SDF-held before 1 Dec) reads as regime there; a
-        // snapshot that has it shows the mechanism.
+        // A synthetic snapshot shows the mechanism on its own.
         const ring = [[36.9, 36.4], [37.2, 36.4], [37.2, 36.6], [36.9, 36.6], [36.9, 36.4]] as [number, number][];
         const holder = snapshotHolder({ ...control.d1s1, sdf: [[ring]] });
         expect(holder(...MENAGH)).toBe('sdf');

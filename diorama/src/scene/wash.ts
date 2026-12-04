@@ -1,16 +1,16 @@
 // Control on the terrain (spec 5.1, 5.4): a step's snapshot painted as a tinted wash over the relief.
 // Each actor's ground is a translucent coat of its faction colour with a thin darker edge of the same colour (the
-// edge keeps slate-blue SFA ground readable on sand, where the coat alone has almost no contrast); SDF and Israel are
+// edge helps pale coats read on sand; the SFA's blue, which sand mutes most, also gets a thicker coat); SDF and Israel are
 // also hatched at 45 degrees. The front line is a thin bright line over everything. The ground taken in the step
 // (`gain`) goes to a separate glow canvas, so the terrain can light its edge briefly and let it fade.
 // Canvas pixels are linear in lon/lat over the terrain bbox, row 0 = north, like paintBase.
 
 import type { LonLat, MultiLine, MultiPolygon, Snapshot, TerrainMeta } from '../data/types';
 import { paintHeight, type CreateCanvas } from './basePaint';
-import { FACTIONS, type Faction } from './palette';
+import { COAT_ALPHA, FACTIONS, type Faction } from './palette';
 
-/** Opacity of an actor's coat. */
-export const WASH_ALPHA = 0.55;
+/** Opacity of the regime's coat (and SDF's and Israel's); each faction's is palette.COAT_ALPHA. */
+export const WASH_ALPHA = COAT_ALPHA.regime;
 /** The front line: bright parchment. */
 export const FRONT_COLOUR = '#f3ead2';
 /** Drawn hatched as well as tinted. */
@@ -70,11 +70,13 @@ function stripes(ctx: Ctx, w: number, h: number, period: number, colour: string)
 }
 
 /** One actor's coat: tint, optional hatch, inner band, darker edge. `trace` lays the path down. */
-function coat(ctx: Ctx, w: number, h: number, colour: string, hatched: boolean, trace: () => number) {
+function coat(ctx: Ctx, w: number, h: number, faction: Faction, trace: () => number) {
+    const colour = FACTIONS[faction];
+    const hatched = HATCHED.has(faction);
     ctx.beginPath();
     if (!trace()) return;
     const edge = shade(colour);
-    ctx.globalAlpha = WASH_ALPHA;
+    ctx.globalAlpha = COAT_ALPHA[faction];
     ctx.fillStyle = colour;
     ctx.fill('evenodd');
     ctx.save();
@@ -133,10 +135,10 @@ export function paintWash(snapshot: Snapshot, meta: TerrainMeta, size: number, c
     const px = projector(meta, w, h);
     for (const actor of ORDER) {
         const mp = snapshot[actor];
-        if (mp?.length) coat(ctx, w, h, FACTIONS[actor], HATCHED.has(actor), () => tracePolygons(ctx, mp, px));
+        if (mp?.length) coat(ctx, w, h, actor, () => tracePolygons(ctx, mp, px));
     }
     if (hatches.length)
-        coat(ctx, w, h, FACTIONS.idf, true, () => {
+        coat(ctx, w, h, 'idf', () => {
             for (const { at_, radiusKm } of hatches) {
                 const [cx, cy] = px(at_);
                 const [ex] = px([at_[0] + radiusKm / (KM_PER_DEG * Math.cos((at_[1] * Math.PI) / 180)), at_[1]]);

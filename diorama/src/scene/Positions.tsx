@@ -1,5 +1,6 @@
 // The regime's fixed positions on the terrain (spec 5.2, 5.3): fortified bases and airbase sets, a T-72 and a gun
-// beside each one the regime still holds. When a step takes one, at its lightsOut / burnout time its lamps fade out,
+// beside each one the regime still holds (the gun behind the pad aiming at the front, the tank before it; plans.ts
+// lays them out per step). When a step takes one, at its lightsOut / burnout time its lamps fade out,
 // its paint turns to the taker's colour (charred if it was fought for) and the guard pulls out.
 //
 // A base is 1.5 units across and an airbase runway 3, larger than the terrain's mesh cells, so a rigid model would
@@ -9,15 +10,19 @@
 // into the vertex colours, only when they change. Positions are static, so they cast into the baked shadow map,
 // which is re-rendered whenever they change.
 
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, type RefObject } from 'react';
-import { BufferAttribute, BufferGeometry, Color, Matrix4, Mesh, MeshBasicMaterial, type Material } from 'three';
+import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, Matrix4, Mesh, MeshBasicMaterial, PerspectiveCamera, ShaderMaterial, Vector3, type Material } from 'three';
 import { WORLD_WIDTH } from '../geo/world';
+import type { AbandonedPiece } from '../story/collapse';
 import type { Position } from '../story/positions';
 import { invalidateShadows } from './Room';
 import { BURNT, factionTint, groundHeight, standMatrix, toFloat, useFleet, useModelParts, type Ground, type Part, type Role } from './models';
 import type { Faction } from './palette';
-import { paintKey } from './plans';
+import { defended, fadeLeft, paintKey } from './plans';
+import { gateStands, toFrame, type Guard } from './layout';
+import type { Retire, TownLeftover } from './plans';
+import { sky } from './sky';
 
 export interface PositionSlot {
     id: string;
@@ -33,21 +38,24 @@ export interface PositionSlot {
     /** Clock time (ms) the change starts, and how long the lamps take to die. */
     switchAt: number;
     switchDur: number;
+    /** Turn of the pad about +Y (radians): its local +Z points at (sin yaw, cos yaw). */
+    yaw: number;
+    /**
+     * Size the pad is drawn at (1 as built): smaller only where its holder's ground has no room for it at full size
+     * (layout.fitPad). Scales the pad and everything placed in its frame (gate sentries, flag, name tab, leftovers).
+     */
+    scale: number;
+    /** Where its T-72 and gun stand and face while it is guarded (planned in plans.ts); null when it has none. */
+    guard: Guard | null;
+    /** The regime's vehicles and guns left there after it fell (collapse.abandonedAt), in the pad's frame. */
+    abandoned: AbandonedPiece[];
+    /** Standing, fading away at this step's start, or gone (only its flag): plans.retirement. */
+    retire: Retire;
 }
 
-/** Where the guard stands, in the position's frame: T-72 and gun. */
-const GUARD: Record<PositionSlot['kind'], { tank: [number, number]; gun: [number, number] }> = {
-    base: { tank: [1.2, 0.25], gun: [-1.25, -0.2] },
-    airport: { tank: [1.1, 0.9], gun: [-1.15, -0.85] },
-};
-const CAPACITY = 24;
-
-/** Deterministic yaw per position, so the same base always sits the same way. */
-export function yawOf(id: string): number {
-    let h = 2166136261;
-    for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619);
-    return ((h >>> 0) / 4294967296) * Math.PI * 2;
-}
+const CAPACITY = 48;
+/** Paint of equipment left behind: the regime's colour, dimmed and greyed (dust, no one tending it). */
+const LEFT_PAINT = factionTint('regime').clone().lerp(new Color(0.16, 0.15, 0.14), 0.55);
 
 const factionOf = (p: Position): Faction => (p.actor === 'isis' ? 'regime' : p.actor) as Faction;
 function tintOf(p: Position | null, out: Color): Color {
@@ -55,7 +63,6 @@ function tintOf(p: Position | null, out: Color): Color {
     out.copy(factionTint(factionOf(p)));
     return p.burnt ? out.lerp(BURNT, 0.82) : out;
 }
-const guarded = (p: Position | null) => !!p && p.actor === 'regime' && p.lit;
 
 // ---------- draping ----------
 
@@ -116,6 +123,9 @@ interface Layer {
     /** Base vertex colours (rgb) and each slot's vertex range in the merged mesh. */
     base: Float32Array;
     ranges: { start: number; count: number }[];
+    /** Positions as built, and each slot's centre on the ground: a fading position shrinks toward it. */
+    orig: Float32Array;
+    centres: [number, number, number][];
 }
 
 /** One merged, draped mesh per part for every slot of a kind. */
@@ -138,14 +148,15 @@ function buildLayers(parts: Part[], slots: PositionSlot[], ground: Ground): Laye
         const base = new Float32Array(per * 3 * slots.length);
         const ranges: Layer['ranges'] = [];
         slots.forEach((slot, si) => {
-            const yaw = yawOf(slot.id);
+            const yaw = slot.yaw;
+            const k = slot.scale;
             const c = Math.cos(yaw);
             const s = Math.sin(yaw);
             const o = si * per * 3;
             for (let i = 0; i < per; i++) {
-                const lx = p0.array[i * 3];
-                const ly = p0.array[i * 3 + 1];
-                const lz = p0.array[i * 3 + 2];
+                const lx = p0.array[i * 3] * k;
+                const ly = p0.array[i * 3 + 1] * k;
+                const lz = p0.array[i * 3 + 2] * k;
                 const wx = slot.x + lx * c + lz * s;
                 const wz = slot.z - lx * s + lz * c;
                 pos[o + i * 3] = wx;
@@ -177,7 +188,8 @@ function buildLayers(parts: Part[], slots: PositionSlot[], ground: Ground): Laye
         mesh.castShadow = part.role !== 'light';
         mesh.receiveShadow = part.role !== 'light';
         mesh.name = `positions:${part.material.name}`;
-        return { mesh, role: part.role, base, ranges };
+        const centres = slots.map((s) => [s.x, groundHeight(ground, s.x, s.z), s.z] as [number, number, number]);
+        return { mesh, role: part.role, base, ranges, orig: pos.slice(), centres };
     });
 }
 
@@ -200,13 +212,35 @@ function paintSlot(layers: Layer[], si: number, tint: Color, light: number) {
     }
 }
 
-const placeSignature = (slots: PositionSlot[]) => slots.map((s) => `${s.id}@${s.x.toFixed(3)},${s.z.toFixed(3)}`).join('|');
+/** Shrinks a slot's draped pad toward its centre on the ground (k = 1 as built, 0 a point: nothing to see). */
+function shrinkSlot(layers: Layer[], si: number, k: number) {
+    for (const l of layers) {
+        const attr = l.mesh.geometry.attributes.position as BufferAttribute;
+        const arr = attr.array as Float32Array;
+        const [cx, cy, cz] = l.centres[si];
+        const { start, count } = l.ranges[si];
+        for (let i = start * 3; i < (start + count) * 3; i += 3) {
+            arr[i] = cx + (l.orig[i] - cx) * k;
+            arr[i + 1] = cy + (l.orig[i + 1] - cy) * k;
+            arr[i + 2] = cz + (l.orig[i + 2] - cz) * k;
+        }
+        attr.needsUpdate = true;
+    }
+}
+
+const at = (p: { x: number; z: number }) => `${p.x.toFixed(3)},${p.z.toFixed(3)}`;
+const standSig = (p: { x: number; z: number; dx: number; dz: number }) => `${at(p)}>${p.dx.toFixed(3)},${p.dz.toFixed(3)}`;
+/** Where each pad stands and which way it is turned: the draped meshes depend only on this. */
+const padSignature = (slots: PositionSlot[]) => slots.map((s) => `${s.id}@${at(s)}~${s.yaw.toFixed(4)}x${s.scale}${s.retire[0]}`).join('|');
+/** Where each guard stands and faces: the guard matrices depend only on this. */
+const guardSignature = (slots: PositionSlot[]) => slots.map((s) => (s.guard ? `${s.id}:${standSig(s.guard.tank)}|${standSig(s.guard.gun)}` : '')).join('|');
 
 function useKind(kind: PositionSlot['kind'], lod: 0 | 1, slots: PositionSlot[], ground: Ground) {
     const parts = useModelParts(kind === 'base' ? 'base' : 'airbase', lod);
-    const mine = useMemo(() => slots.filter((s) => s.kind === kind), [slots, kind]);
+    // A captured position that is only its flag has no pad (design 6.1 item 10).
+    const mine = useMemo(() => slots.filter((s) => s.kind === kind && s.retire !== 'gone'), [slots, kind]);
     // The draped geometry depends only on where the positions stand, not on the step: rebuild only when that moves.
-    const sig = placeSignature(mine);
+    const sig = padSignature(mine);
     const mineRef = useRef(mine);
     mineRef.current = mine;
     const layers = useMemo(() => (mineRef.current.length ? buildLayers(parts, mineRef.current, ground) : []), [parts, sig, ground]);
@@ -221,42 +255,156 @@ function useKind(kind: PositionSlot['kind'], lod: 0 | 1, slots: PositionSlot[], 
     return { mine, layers };
 }
 
-export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]; ground: Ground; lod: 0 | 1; clock: RefObject<number> }) {
+// ---------- night glow ----------
+// After dark the lamps of a lit position glow (sky.night): a soft warm halo over each pad, so lights out reads at a
+// glance. One point sprite per position; its brightness follows the position's lamps (they die at the capture cue).
+
+const HALO_VERT = /* glsl */ `
+uniform float uScale;
+uniform float uNight;
+attribute float aLit;
+varying float vA;
+void main() {
+    vA = aLit * uNight;
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    gl_PointSize = vA > 0.001 ? uScale * 2.6 / -mv.z : 0.0;
+    gl_Position = projectionMatrix * mv;
+}`;
+
+const HALO_FRAG = /* glsl */ `
+varying float vA;
+void main() {
+    float r = length(gl_PointCoord - 0.5) * 2.0;
+    float a = pow(max(1.0 - r, 0.0), 2.2) * vA;
+    gl_FragColor = vec4(vec3(1.0, 0.68, 0.36) * 0.85 * a, a);
+}`;
+
+function useHalos(slots: PositionSlot[], ground: Ground) {
+    const camera = useThree((s) => s.camera) as PerspectiveCamera;
+    const size = useThree((s) => s.size);
+    const dpr = useThree((s) => s.viewport.dpr);
+    const material = useMemo(
+        () =>
+            new ShaderMaterial({
+                vertexShader: HALO_VERT,
+                fragmentShader: HALO_FRAG,
+                uniforms: { uScale: { value: 1 }, uNight: { value: 0 } },
+                transparent: true,
+                depthWrite: false,
+                blending: AdditiveBlending,
+            }),
+        [],
+    );
+    const sig = padSignature(slots);
+    const slotsRef = useRef(slots);
+    slotsRef.current = slots;
+    const geometry = useMemo(() => {
+        const list = slotsRef.current;
+        const pos = new Float32Array(list.length * 3);
+        list.forEach((s, i) => {
+            pos[i * 3] = s.x;
+            pos[i * 3 + 1] = groundHeight(ground, s.x, s.z) + 0.35;
+            pos[i * 3 + 2] = s.z;
+        });
+        const g = new BufferGeometry();
+        g.setAttribute('position', new BufferAttribute(pos, 3));
+        g.setAttribute('aLit', new BufferAttribute(new Float32Array(list.length), 1));
+        return g;
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [sig, ground]);
+    useEffect(() => () => geometry.dispose(), [geometry]);
+    useEffect(() => () => material.dispose(), [material]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const index = useMemo(() => new Map(slotsRef.current.map((s, i) => [s.id, i])), [geometry]);
+    useFrame(() => {
+        material.uniforms.uNight.value = sky.night;
+        material.uniforms.uScale.value = (size.height * dpr) / (2 * Math.tan((camera.fov * Math.PI) / 360));
+    });
+    const set = (id: string, lit: number) => {
+        const i = index.get(id);
+        if (i === undefined) return;
+        const a = geometry.attributes.aLit as BufferAttribute;
+        if (a.array[i] === lit) return;
+        (a.array as Float32Array)[i] = lit;
+        a.needsUpdate = true;
+    };
+    return { element: <points geometry={geometry} material={material} frustumCulled={false} renderOrder={2} />, set };
+}
+
+export function Positions({ slots, leftovers = [], ground, lod, clock }: { slots: PositionSlot[]; leftovers?: TownLeftover[]; ground: Ground; lod: 0 | 1; clock: RefObject<number> }) {
     const bases = useKind('base', lod, slots, ground);
     const airbases = useKind('airport', lod, slots, ground);
     const tank = useFleet('t72', lod, CAPACITY, { castShadow: true });
     const gun = useFleet('artillery', lod, CAPACITY, { castShadow: true });
+    const sentry = useFleet('guard', lod, CAPACITY * 3);
+    const halos = useHalos(slots, ground);
+    // The lamps burn brighter after dark (a little dimmer by day): their unlit material's colour, per frame.
+    const lampBase = useRef(new Map<Material, Color>());
 
-    // Guard placements depend only on where positions stand; the slot (for its state) is looked up per frame.
-    const sig = placeSignature(slots);
+    // Guard matrices depend only on where the guards stand (planned per step); the slot (for its state) is looked up per frame.
+    const sig = guardSignature(slots);
     const slotsRef = useRef(slots);
     slotsRef.current = slots;
     const guards = useMemo(
         () =>
-            slotsRef.current.map((slot) => {
-                const yaw = yawOf(slot.id);
-                const c = Math.cos(yaw);
-                const s = Math.sin(yaw);
-                const at = ([lx, lz]: [number, number]) => [slot.x + lx * c + lz * s, slot.z - lx * s + lz * c] as const;
-                const [tx, tz] = at(GUARD[slot.kind].tank);
-                const [gx, gz] = at(GUARD[slot.kind].gun);
-                return {
-                    id: slot.id,
-                    // The tank faces along the position, the gun points away from it.
-                    tank: standMatrix(ground, tx, tz, s, c, new Matrix4(), { reach: 0.38 }),
-                    gun: standMatrix(ground, gx, gz, gx - slot.x, gz - slot.z, new Matrix4(), { reach: 0.3 }),
-                };
+            slotsRef.current.flatMap((slot) => {
+                const g = slot.guard;
+                if (!g) return [];
+                return [
+                    {
+                        id: slot.id,
+                        tank: standMatrix(ground, g.tank.x, g.tank.z, g.tank.dx, g.tank.dz, new Matrix4(), { reach: 0.38 }),
+                        gun: standMatrix(ground, g.gun.x, g.gun.z, g.gun.dx, g.gun.dz, new Matrix4(), { reach: 0.3 }),
+                    },
+                ];
             }),
-            [sig, ground],
+        [sig, ground],
+    );
+
+    // Defenders at each pad's gate (layout.gateStands), standing while the guard does; they depend only on the pads.
+    const pads = padSignature(slots);
+    const sentries = useMemo(
+        () =>
+            slotsRef.current.flatMap((slot) =>
+                gateStands(slot.kind).map((g) => {
+                    const [x, z] = toFrame(slot.x, slot.z, slot.yaw, g.x * slot.scale, g.z * slot.scale);
+                    const c = Math.cos(slot.yaw);
+                    const s = Math.sin(slot.yaw);
+                    return { id: slot.id, m: standMatrix(ground, x, z, g.dx * c + g.dz * s, -g.dx * s + g.dz * c, new Matrix4(), { reach: 0.05 }) };
+                }),
+            ),
+        [pads, ground],
+    );
+
+    // Equipment left behind, askew where it was abandoned; it depends only on the pads and the pieces.
+    // Cities where equipment was abandoned (Aleppo) carry theirs around the city, with no pad (yaw 0).
+    const leftSig =
+        slots.map((s) => (s.abandoned.length ? `${s.id}@${at(s)}~${s.yaw.toFixed(4)}x${s.scale}:${s.abandoned.length}/${s.switchAt}${s.retire[0]}` : '')).join('|') +
+        '#' +
+        leftovers.map((t) => `${t.id}@${at(t)}:${t.pieces.length}/${t.switchAt}:${t.pieces.map((p) => +p.fromSwitch).join('')}${t.retire[0]}`).join('|');
+    const leftoversRef = useRef(leftovers);
+    leftoversRef.current = leftovers;
+    const left = useMemo(
+        () =>
+            [...slotsRef.current, ...leftoversRef.current.map((t) => ({ ...t, yaw: 0, scale: 1, abandoned: t.pieces }))].flatMap((slot) =>
+                slot.abandoned.map((p) => {
+                    const [x, z] = toFrame(slot.x, slot.z, slot.yaw, p.x * slot.scale, p.z * slot.scale);
+                    const h = slot.yaw + p.heading;
+                    const centre = new Vector3(slot.x, groundHeight(ground, slot.x, slot.z), slot.z);
+                    return { kind: p.kind, fromSwitch: p.fromSwitch, switchAt: slot.switchAt, fading: slot.retire === 'fading', centre, m: standMatrix(ground, x, z, Math.sin(h), Math.cos(h), new Matrix4(), { reach: p.kind === 'tank' ? 0.38 : 0.3 }) };
+                }),
+            ),
+        [leftSig, ground],
     );
 
     const byId = useMemo(() => new Map(slots.map((s) => [s.id, s])), [slots]);
     // What was last drawn: each slot's paint key, and which guards stood (1 per guard), so nothing is rebuilt per frame.
-    const state = useRef({ standing: new Uint8Array(0), painted: new Map<string, number>() });
+    const state = useRef({ standing: new Uint8Array(0), painted: new Map<string, number>(), left: 0, shrunk: new Map<string, number>() });
+    const shrink = useMemo(() => ({ m: new Matrix4(), s: new Matrix4(), t: new Matrix4() }), []);
     const tint = useMemo(() => ({ a: new Color(), b: new Color() }), []);
     const kinds = useMemo(() => [bases, airbases], [bases, airbases]);
     useEffect(() => {
-        state.current = { standing: new Uint8Array(guards.length), painted: new Map() };
+        state.current = { standing: new Uint8Array(guards.length), painted: new Map(), left: 0, shrunk: new Map() };
         invalidateShadows(3);
         // Read by scripts/shot.mjs-style checks: triangles in the draped position meshes.
         document.body.dataset.positionTris = String([...bases.layers, ...airbases.layers].reduce((n, l) => n + l.mesh.geometry.attributes.position.count / 3, 0));
@@ -264,6 +412,7 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
 
     useFrame(() => {
         const t = clock.current;
+        let shrinking = false;
         for (const { mine, layers } of kinds) {
             for (let si = 0; si < mine.length; si++) {
                 const slot = mine[si];
@@ -276,13 +425,32 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
                 tintOf(to, tint.b);
                 tint.a.lerp(tint.b, ease);
                 const light = (from?.lit ? 1 : 0) * (1 - ease) + (to?.lit ? 1 : 0) * ease;
+                halos.set(slot.id, light);
                 const key = paintKey(tint.a.getHex(), light);
                 if (state.current.painted.get(slot.id) !== key) {
                     state.current.painted.set(slot.id, key);
                     paintSlot(layers, si, tint.a, light);
                 }
+                // A position captured last step makes way for its flag (design 6.1 item 10).
+                if (slot.retire === 'fading') {
+                    const k = fadeLeft(t);
+                    if (state.current.shrunk.get(slot.id) !== k) {
+                        state.current.shrunk.set(slot.id, k);
+                        shrinkSlot(layers, si, k);
+                        shrinking = true;
+                    }
+                }
             }
         }
+        const glow = 0.7 + sky.night * 1.1;
+        for (const { layers } of kinds)
+            for (const l of layers) {
+                if (l.role !== 'light') continue;
+                const m = l.mesh.material as MeshBasicMaterial;
+                let base = lampBase.current.get(m);
+                if (!base) lampBase.current.set(m, (base = m.color.clone()));
+                m.color.copy(base).multiplyScalar(glow);
+            }
         let n = 0;
         let changed = false;
         const { standing: stood } = state.current;
@@ -290,8 +458,7 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
         for (let gi = 0; gi < guards.length; gi++) {
             const g = guards[gi];
             const slot = byId.get(g.id);
-            const standing = slot ? (slot.before !== slot.after && t < slot.switchAt ? slot.before : slot.after) : null;
-            const up = slot && guarded(standing) ? 1 : 0;
+            const up = slot && defended(slot, t) ? 1 : 0;
             if (stood[gi] !== up) {
                 stood[gi] = up;
                 changed = true;
@@ -301,9 +468,33 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
             gun.fleet.set(n, g.gun, regime);
             n++;
         }
-        tank.fleet.commit(n);
-        gun.fleet.commit(n);
-        if (changed) invalidateShadows(2);
+        let nt = n;
+        let ng = n;
+        for (const piece of left) {
+            if (piece.fromSwitch && t < piece.switchAt) continue;
+            let m = piece.m;
+            if (piece.fading) {
+                const k = fadeLeft(t);
+                if (k <= 0.001) continue;
+                const c = piece.centre;
+                m = shrink.m.makeTranslation(-c.x, -c.y, -c.z).premultiply(shrink.s.makeScale(k, k, k)).premultiply(shrink.t.makeTranslation(c.x, c.y, c.z)).multiply(piece.m);
+            }
+            if (piece.kind === 'tank') tank.fleet.set(nt++, m, LEFT_PAINT);
+            else gun.fleet.set(ng++, m, LEFT_PAINT);
+        }
+        if (left.length && (state.current.left !== nt + ng)) {
+            state.current.left = nt + ng;
+            changed = true;
+        }
+        tank.fleet.commit(nt);
+        gun.fleet.commit(ng);
+        let ns = 0;
+        for (const st of sentries) {
+            const slot = byId.get(st.id);
+            if (slot && defended(slot, t)) sentry.fleet.set(ns++, st.m, regime);
+        }
+        sentry.fleet.commit(ns);
+        if (changed || shrinking) invalidateShadows(2);
     });
 
     return (
@@ -313,6 +504,8 @@ export function Positions({ slots, ground, lod, clock }: { slots: PositionSlot[]
             ))}
             {tank.element}
             {gun.element}
+            {sentry.element}
+            {halos.element}
         </group>
     );
 }

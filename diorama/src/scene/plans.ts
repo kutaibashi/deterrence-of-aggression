@@ -2,11 +2,14 @@
 // when they change hands, where columns halt, and which events bring a jet. No three.js or React here, so it is tested
 // in node.
 
-import type { ControlFile, GeoDay, GeoEvent, TerrainMeta } from '../data/types';
-import { toWorld } from '../geo/world';
+import type { Actor, ControlFile, GeoDay, GeoEvent, Snapshot, TerrainMeta } from '../data/types';
+import { HILLS, hillAt, hillLift, summitLift } from '../geo/hills';
+import { fromWorld, toWorld } from '../geo/world';
 import type { Action } from '../story/choreograph';
-import { positionState, positionTimeline, snapshotHolder } from '../story/positions';
+import { abandonedAt, townPiecesAt, townsLeft, type AbandonedPiece } from '../story/collapse';
+import { positionState, positionTimeline, snapshotHolder, type HolderAt, type Position } from '../story/positions';
 import type { JetPlan } from './Aircraft';
+import { fitPad, footprint, gridded, guarded, nearestOn, PAD_SCALES, padInside, penetration, placeGuard, separate, yawFacing, yawOf, type Guard, type Lines, type Placed } from './layout';
 import type { PositionSlot } from './Positions';
 
 /** Every action of a step is finished by then (choreograph keeps them inside the 6000 ms hold). */
@@ -80,8 +83,6 @@ export function impactCues(actions: Action[]): ImpactCue[] {
 
 const SAME_KM = 3;
 const DEFAULT_SWITCH = { at: 3600, dur: 1200 };
-/** Footprint radii for keeping neighbouring positions apart (an airbase is long; this keeps its pad clear). */
-const KEEP_APART: Record<PositionSlot['kind'], number> = { base: 0.95, airport: 1.3 };
 /** A column ending at a position halts at its berm, this far from its centre, instead of driving into it. */
 const HALT_AT_POSITION = 1.15;
 
@@ -90,33 +91,10 @@ const km = (a: [number, number], b: [number, number]) => {
     return Math.hypot(dx, (a[1] - b[1]) * 111.32);
 };
 
-/**
- * The miniatures are larger than the map scale (a base pad is 12 km across), so positions a few km apart (the bases
- * south of Aleppo beside Nayrab) would overlap: push overlapping pairs apart along the line between them.
- */
-function spread(slots: PositionSlot[]): PositionSlot[] {
-    const out = slots.map((s) => ({ ...s }));
-    for (let pass = 0; pass < 8; pass++) {
-        let moved = false;
-        for (let i = 0; i < out.length; i++)
-            for (let j = i + 1; j < out.length; j++) {
-                const a = out[i];
-                const b = out[j];
-                const dx = b.x - a.x;
-                const dz = b.z - a.z;
-                const d = Math.hypot(dx, dz) || 1e-6;
-                const need = KEEP_APART[a.kind] + KEEP_APART[b.kind];
-                if (d >= need) continue;
-                const push = (need - d) / 2;
-                a.x -= (dx / d) * push;
-                a.z -= (dz / d) * push;
-                b.x += (dx / d) * push;
-                b.z += (dz / d) * push;
-                moved = true;
-            }
-        if (!moved) break;
-    }
-    return out;
+/** Clock time (ms) a place changes hands this step: its lights-out or burn-out cue, else the default switch. */
+export function switchAt(actions: Action[], lonlat: [number, number]): number {
+    const cue = actions.find((a) => (a.type === 'lightsOut' || a.type === 'burnout') && km(a.at_, lonlat) < SAME_KM) as Extract<Action, { at_: [number, number] }> | undefined;
+    return (cue ?? DEFAULT_SWITCH).at;
 }
 
 export interface SlotInput {
@@ -128,29 +106,251 @@ export interface SlotInput {
     reduced: boolean;
     /** False on the memorial: nothing changes hands, everything shows its final state. */
     live: boolean;
+    /** Footprints no pad may stand on (the landmarks, landmarks.landmarkPlaced). */
+    keepOff?: Placed[];
 }
+
+/**
+ * What becomes of a captured position (owner, 2026-12-03, design 6.1 item 10): it stands in full until and on the step
+ * it falls (lights out, flags swapped, equipment left), fades away at the start of the next step, and is only its new
+ * flag after that. On the memorial and with reduced motion nothing fades: a captured position is simply its flag.
+ */
+export type Retire = 'standing' | 'fading' | 'gone';
+/** When a fading position starts to go and how long it takes (clock ms from the step's start). */
+export const FADE_AT = 150;
+export const FADE_DUR = 900;
+
+/** How much of a fading position is left at clock t: 1, easing to 0 over the fade. */
+export function fadeLeft(t: number): number {
+    const k = Math.min(Math.max((t - FADE_AT) / FADE_DUR, 0), 1);
+    return 1 - k * k * (3 - 2 * k);
+}
+
+export function retirement(takenAt: number | null, index: number, { live, reduced }: { live: boolean; reduced: boolean }): Retire {
+    if (takenAt === null) return 'standing';
+    if (!live) return 'gone';
+    if (index <= takenAt) return 'standing';
+    return index === takenAt + 1 && !reduced ? 'fading' : 'gone';
+}
+
+/** Rounds of placing the guards and separating the footprints (a guard moved by the separation can change its spot). */
+const LAYOUT_ROUNDS = 10;
 
 /**
  * The positions standing at a step, each with its state before and after the step and when it changes (the
  * lightsOut / burnout cue at its place). Follows positionsAt's rules (first holder from the first snapshot, implicit
- * captures from the snapshots, never idf, never Saydnaya prison). Placement is the same at every step.
+ * captures from the snapshots, never idf, never Saydnaya prison).
+ *
+ * Layout (spec 5.2, the owner's 3 Dec review): each pad turns its front side toward the hostile front nearest its
+ * holder, in whole 15-degree steps; a guarded position puts its gun behind the pad aiming at that front and its tank
+ * in front of it, both on the holder's own ground. The miniatures are larger than the map scale (a base pad is 12 km
+ * across), so neighbours would overlap: their real footprints (pad and guard) are pushed apart until none do. All of
+ * it depends only on the step's data, so it is the same on every frame of a step and changes when the front moves.
  */
-export function positionSlots({ days, index, actions, meta, control, reduced, live }: SlotInput): PositionSlot[] {
+export function positionSlots({ days, index, actions, meta, control, reduced, live, keepOff = [] }: SlotInput): PositionSlot[] {
     const holderAt = firstHolder(days, control);
+    const steps = days.flatMap((d) => d.steps);
+    const here = control[(steps[index] ?? steps[steps.length - 1])?.control ?? ''];
+    const before = control[(steps[index - 1] ?? steps[index] ?? steps[steps.length - 1])?.control ?? ''];
     const cues = actions.filter((a) => a.type === 'lightsOut' || a.type === 'burnout') as Extract<Action, { at_: [number, number] }>[];
-    const placed = spread(
-        positionTimeline(days, { holderAt, control }).map((e) => {
-            const [x, z] = toWorld(e.lon, e.lat, meta);
-            const before = positionState(e, index - 1);
-            const after = positionState(e, index);
-            const changing = live && e.taken?.index === index;
-            const cue = changing ? cues.find((c) => km(c.at_, [e.lon, e.lat]) < SAME_KM) : undefined;
-            const sw = cue ?? DEFAULT_SWITCH;
-            return { id: e.id, lon: e.lon, lat: e.lat, x, z, kind: e.kind, before: changing ? before : after, after, switchAt: sw.at, switchDur: reduced ? 0 : sw.dur };
-        }),
-    );
-    // A position taken by Israel is never drawn (spec 5.3.1).
-    return placed.filter((s) => s.after !== null);
+    const slots = positionTimeline(days, { holderAt, control }).flatMap((e) => {
+        const prior = positionState(e, index - 1);
+        const after = positionState(e, index);
+        // A position taken by Israel is never drawn (spec 5.3.1).
+        if (after === null) return [];
+        // A camp on a named hill (geo/hills.ts) stands on its summit, at the size that fits there, and stays put.
+        const hill = hillAt(e.lon, e.lat);
+        const [x, z] = hill ? toWorld(hill.lon, hill.lat, meta) : toWorld(e.lon, e.lat, meta);
+        const retire = retirement(e.taken?.index ?? null, index, { live, reduced });
+        const changing = live && e.taken?.index === index;
+        const cue = changing ? cues.find((c) => km(c.at_, [e.lon, e.lat]) < SAME_KM) : undefined;
+        const sw = cue ?? DEFAULT_SWITCH;
+        const from = changing ? prior : after;
+        // The guard stands for the state before a capture, until the switch: on the ground held before this step.
+        const guardedBefore = changing && guarded(from);
+        const state = (guardedBefore ? from : after) as Position;
+        const snapshot = guardedBefore ? before : here;
+        // The holder's ground at the step's end, where the pad must stand wholly; remembered on a grid for quick looks.
+        // A named hill belongs to the camp on its summit: any other pad keeps to the plain, off its flanks.
+        const held = insideOf(here, after.actor, meta);
+        const flank = hill ? Infinity : HILL_FLANK * Math.max(...HILLS.map((h) => summitLift(h, meta)));
+        const home = hill ? held : (hx: number, hz: number) => held(hx, hz) && hillLift(hx, hz, meta) <= flank;
+        const ctx = {
+            actor: state.actor,
+            front: hostileFront(snapshot, state.actor, meta),
+            inside: insideOf(snapshot, state.actor, meta),
+            home,
+            quickHome: gridded(home, x, z, MAX_PAD_SHIFT + 2, 0.1),
+            origin: [x, z] as [number, number],
+            guarded: retire === 'standing' && (guarded(from) || guarded(after)),
+            pinned: hill !== null,
+        };
+        const toward = nearestOn(ctx.front, x, z);
+        const yaw = toward && Math.hypot(toward[0] - x, toward[1] - z) > 1e-6 ? yawFacing(e.kind, toward[0] - x, toward[1] - z) : yawOf(e.id);
+        const abandoned = retire === 'gone' ? [] : abandonedAt(e, index).map((p) => (live ? p : { ...p, fromSwitch: false }));
+        const slot: PositionSlot = { id: e.id, lon: e.lon, lat: e.lat, x, z, kind: e.kind, before: from, after, switchAt: sw.at, switchDur: reduced ? 0 : sw.dur, yaw, scale: hill?.padScale ?? 1, guard: null, abandoned, retire };
+        return [{ slot, ctx }];
+    });
+    // A position that is only its flag stands at its true place and pushes no pad.
+    layOut(slots.filter((s) => s.slot.retire !== 'gone'), keepOff);
+    return slots.map((s) => s.slot);
+}
+
+/** Equipment the regime left in a city (not a drawn position), as the Director draws it: in world units around the city. */
+export interface TownLeftover {
+    id: string;
+    x: number;
+    z: number;
+    /** Clock time the pieces appear on the step the city falls: with its lights-out cue, else the default switch. */
+    switchAt: number;
+    pieces: AbandonedPiece[];
+    /** Fading on the step after the city fell (with the bases, design 6.1 item 10); gone after that. */
+    retire: Retire;
+}
+
+/** The cities where the data says equipment was abandoned, once the step at flat `index` has played. */
+export function townLeftovers({ days, index, actions, meta, live, reduced }: Omit<SlotInput, 'control'>): TownLeftover[] {
+    const cues = actions.filter((a) => a.type === 'lightsOut' || a.type === 'burnout') as Extract<Action, { at_: [number, number] }>[];
+    return townsLeft(days).flatMap((t) => {
+        const retire = retirement(t.index, index, { live, reduced });
+        if (retire === 'gone') return [];
+        const pieces = townPiecesAt(t, index).map((p) => (live ? p : { ...p, fromSwitch: false }));
+        if (!pieces.length) return [];
+        const [x, z] = toWorld(t.lon, t.lat, meta);
+        const cue = cues.find((c) => km(c.at_, [t.lon, t.lat]) < SAME_KM);
+        return [{ id: t.id, x, z, switchAt: (cue ?? DEFAULT_SWITCH).at, pieces, retire }];
+    });
+}
+
+type Laid = {
+    slot: PositionSlot;
+    ctx: {
+        front: Lines;
+        inside: (x: number, z: number) => boolean;
+        home: (x: number, z: number) => boolean;
+        quickHome: (x: number, z: number) => boolean;
+        origin: [number, number];
+        guarded: boolean;
+        /** On a hill's summit: never pushed aside; it only turns or shrinks there (others make way). */
+        pinned: boolean;
+    };
+};
+
+/** How far up a named hill (a share of its summit's rise) a pad other than its summit camp may stand. */
+const HILL_FLANK = 0.05;
+
+/** Farthest a pad is drawn from its true place (scene units; 1 unit is about 8 km). */
+const MAX_PAD_SHIFT = 1.75;
+
+/**
+ * Places the guards, pushes the footprints apart and moves any pad that straddles the front wholly onto its holder's
+ * ground at the step's end (spec 6.1.1), a few rounds, until the guards stay put, nothing overlaps and every pad is
+ * home.
+ */
+function layOut(items: Laid[], keepOff: Placed[]) {
+    const guardAt = ({ slot, ctx }: Laid): Guard | null =>
+        ctx.guarded ? placeGuard({ kind: slot.kind, x: slot.x, z: slot.z, yaw: slot.yaw, front: ctx.front, inside: ctx.inside, scale: slot.scale, keepOff }) : null;
+    const boxes = () => items.map(({ slot }) => footprint(slot.kind, slot.x, slot.z, slot.yaw, slot.guard, slot.scale));
+    const home = ({ slot, ctx }: Laid) => padInside(slot.kind, slot.x, slot.z, slot.yaw, ctx.home, slot.scale);
+    for (let round = 0; round < LAYOUT_ROUNDS; round++) {
+        for (const it of items) it.slot.guard = guardAt(it);
+        let b = boxes();
+        const overlap = b.some((p, i) => b.some((q, j) => j > i && penetration(p, q)) || keepOff.some((k) => penetration(k, p)));
+        if (!overlap && items.every(home)) return;
+        // A push that would carry a pad off its own ground, or too far from its true place, goes to its neighbour instead,
+        // where the neighbour can take it.
+        if (overlap)
+            separate(
+                b,
+                items.map(
+                    ({ slot, ctx }) =>
+                        (x: number, z: number) =>
+                            ctx.inside(x, z) && Math.hypot(x - ctx.origin[0], z - ctx.origin[1]) <= MAX_PAD_SHIFT && padInside(slot.kind, x, z, slot.yaw, ctx.quickHome, slot.scale),
+                ),
+                keepOff,
+                items.map(({ ctx }) => ctx.pinned),
+            ).forEach(([x, z], i) => {
+                items[i].slot.x = x;
+                items[i].slot.z = z;
+            });
+        b = boxes();
+        // Early rounds may set a pad home on a neighbour (the next separation pushes the neighbour); the last ones may
+        // not, and also move a pad that separation could not free (both it and its neighbour hemmed in).
+        const crowd = round < LAYOUT_ROUNDS - 3;
+        items.forEach((it, i) => {
+            const { slot, ctx } = it;
+            const maxShift = ctx.pinned ? 0 : MAX_PAD_SHIFT;
+            const settled = home(it) && Math.hypot(slot.x - ctx.origin[0], slot.z - ctx.origin[1]) <= maxShift + 1e-9;
+            const offLandmarks = keepOff.every((k) => !penetration(k, b[i]));
+            if (settled && offLandmarks && (crowd || b.every((q, j) => j === i || !penetration(q, b[i])))) return;
+            const clear = (pad: { x: number; z: number; yaw: number }, scale: number) => {
+                const bare = footprint(slot.kind, pad.x, pad.z, pad.yaw, null, scale);
+                if (!keepOff.every((k) => !penetration(k, bare))) return false;
+                if (!b.every((q, j) => j === i || !penetration(q, bare))) return false;
+                // Placing the guard is the dearest test: only in the last rounds, and only on the holder's ground.
+                if (!ctx.guarded || crowd) return true;
+                if (!padInside(slot.kind, pad.x, pad.z, pad.yaw, ctx.home, scale)) return false;
+                const g = placeGuard({ kind: slot.kind, ...pad, front: ctx.front, inside: ctx.inside, scale, keepOff });
+                const full = footprint(slot.kind, pad.x, pad.z, pad.yaw, g, scale);
+                return keepOff.every((k) => !penetration(k, full)) && b.every((q, j) => j === i || !penetration(q, full));
+            };
+            const at = { kind: slot.kind, x: slot.x, z: slot.z, yaw: slot.yaw, inside: ctx.home, quick: ctx.quickHome, maxShift, origin: ctx.origin };
+            // Full size first, clear of the neighbours, then (early) on them; smaller only when its ground has no room.
+            const small = PAD_SCALES.filter((s) => s < slot.scale);
+            const fit =
+                fitPad({ ...at, scales: [slot.scale], clear }) ??
+                (crowd ? fitPad({ ...at, scales: [slot.scale] }) : null) ??
+                fitPad({ ...at, scales: small, clear }) ??
+                (crowd ? fitPad({ ...at, scales: small }) : null) ??
+                // A hill's camp leaves its summit only when the front cuts across the summit itself (never astride it).
+                (ctx.pinned && !padInside(slot.kind, ctx.origin[0], ctx.origin[1], slot.yaw, ctx.home, PAD_SCALES[PAD_SCALES.length - 1])
+                    ? (fitPad({ ...at, maxShift: MAX_PAD_SHIFT, scales: [slot.scale, ...small], clear }) ?? fitPad({ ...at, maxShift: MAX_PAD_SHIFT, scales: [slot.scale, ...small] }))
+                    : null);
+            if (!fit) return;
+            slot.x = fit.x;
+            slot.z = fit.z;
+            slot.yaw = fit.yaw;
+            slot.scale = fit.scale;
+            slot.guard = guardAt(it);
+            b[i] = footprint(slot.kind, slot.x, slot.z, slot.yaw, slot.guard, slot.scale);
+        });
+    }
+    for (const it of items) it.slot.guard = guardAt(it);
+}
+
+/** Who the holder fights: the liberating forces and the regime face each other; anyone else faces both. */
+const HOSTILE: Partial<Record<Actor, Actor[]>> = { regime: ['liberated'], liberated: ['regime'] };
+
+const fronts = new WeakMap<TerrainMeta, WeakMap<Snapshot, Map<Actor, Lines>>>();
+/**
+ * The holder's front against its enemies, as world polylines: the snapshot's front line (liberated against regime)
+ * for those two, else the edges of its enemies' ground. Empty when it has no enemy on the board.
+ */
+export function hostileFront(snapshot: Snapshot | undefined, actor: Actor, meta: TerrainMeta): Lines {
+    if (!snapshot) return [];
+    let byMeta = fronts.get(meta);
+    if (!byMeta) fronts.set(meta, (byMeta = new WeakMap()));
+    let byActor = byMeta.get(snapshot);
+    if (!byActor) byMeta.set(snapshot, (byActor = new Map()));
+    const hit = byActor.get(actor);
+    if (hit) return hit;
+    const w = (line: [number, number][]) => line.map(([lon, lat]) => toWorld(lon, lat, meta));
+    const enemies = HOSTILE[actor] ?? (['liberated', 'regime'] as Actor[]).filter((a) => a !== actor);
+    let lines: Lines;
+    if (HOSTILE[actor] && snapshot.front?.length) lines = snapshot.front.map(w);
+    else lines = enemies.flatMap((a) => (snapshot[a] ?? []).flatMap((poly) => poly.map(w)));
+    byActor.set(actor, lines);
+    return lines;
+}
+
+const holdersOf = new WeakMap<Snapshot, HolderAt>();
+/** Whether world (x, z) is the actor's own ground in the snapshot. */
+function insideOf(snapshot: Snapshot | undefined, actor: Actor, meta: TerrainMeta): (x: number, z: number) => boolean {
+    if (!snapshot) return () => true;
+    let h = holdersOf.get(snapshot);
+    if (!h) holdersOf.set(snapshot, (h = snapshotHolder(snapshot)));
+    const holder = h;
+    return (x, z) => holder(...fromWorld(x, z, meta)) === actor;
 }
 
 /** Holder before the battle, from the first step's snapshot; one function per control file, as positionTimeline
@@ -162,8 +362,8 @@ function firstHolder(days: GeoDay[], control: ControlFile) {
     return h;
 }
 
-/** Shortens a world path whose end falls inside a position, so the leader parks outside it. */
-export function haltOutside(pts: [number, number][], slots: PositionSlot[]): [number, number][] {
+/** Shortens a world path whose end falls inside a position (or a landmark), so the leader parks outside it. */
+export function haltOutside(pts: [number, number][], slots: { x: number; z: number }[]): [number, number][] {
     if (pts.length < 2) return pts;
     const end = pts[pts.length - 1];
     const start = pts[pts.length - 2];
@@ -184,4 +384,13 @@ export function haltOutside(pts: [number, number][], slots: PositionSlot[]): [nu
  */
 export function paintKey(hex: number, light: number): number {
     return hex * 1001 + Math.round(Math.min(Math.max(light, 0), 1) * 1000);
+}
+
+/**
+ * Whether a position's guard (its tank, gun and defenders at the gate) stands at clock `t`: while the regime holds
+ * it with its lamps on, until the capture's switch. They simply go when it falls; nothing is left lying there.
+ */
+export function defended(slot: Pick<PositionSlot, 'before' | 'after' | 'switchAt'>, t: number): boolean {
+    const standing = slot.before !== slot.after && t < slot.switchAt ? slot.before : slot.after;
+    return guarded(standing);
 }

@@ -4,16 +4,24 @@
 /**
  * Faction washes. sdf and idf are also drawn hatched. idf is the spec's dark neutral grey (OKLab L 0.39), always
  * hatched; it is the documented exception to the validator's chroma floor (see palette.test.ts).
+ * Owner's review, 3 Dec (spec 6.1.4): liberated was an olive-green that read olive-yellow on the sand and the SFA's
+ * slate blue all but vanished; both moved (a clearer military green, a stronger blue), the rest kept.
  */
 export const FACTIONS = {
-    liberated: '#568749',
+    liberated: '#2d955a',
     regime: '#a23313',
     sdf: '#c5960f',
-    sfa: '#4c91c1',
+    sfa: '#4a8fe6',
     idf: '#454545',
 } as const;
 
 export type Faction = keyof typeof FACTIONS;
+
+/**
+ * Opacity of each faction's coat over the terrain (wash.ts). Sand is close to blue's complement and mutes it, so the
+ * SFA's coat is laid thicker; the others keep the coat they had.
+ */
+export const COAT_ALPHA: Record<Faction, number> = { liberated: 0.55, regime: 0.55, sdf: 0.55, sfa: 0.82, idf: 0.55 };
 
 export const PALETTE = {
     // Scene: military, not brand.

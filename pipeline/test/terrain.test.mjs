@@ -1,6 +1,20 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { toGrey } from '../lib/terrain.mjs';
+import { toGrey, toMetreGrey } from '../lib/terrain.mjs';
+
+test('toMetreGrey stores one grey step per whole metre and decodes to that metre + 0.5', () => {
+    const heights = Float64Array.from([-2190.2, -1, -0.4, 0.3, 1, 3572.6]);
+    const { grey, minM, maxM } = toMetreGrey(heights, -2190.2, 3572.6);
+    assert.deepEqual([...grey], [1, 2190, 2191, 2191, 2192, 5764]);
+    assert.equal(maxM - minM, 65535);
+    // Decoded the page's way (diorama src/geo/world.ts decodeHeight): the sign of every height kept, 0 m above 0.
+    const metres = [...grey].map((g) => minM + (g / 65535) * (maxM - minM));
+    assert.deepEqual(metres, [-2189.5, -0.5, 0.5, 0.5, 1.5, 3573.5]);
+});
+
+test('toMetreGrey refuses a span wider than 16 bits', () => {
+    assert.throws(() => toMetreGrey(Float64Array.from([0, 70000]), 0, 70000), /16 bits/);
+});
 
 test('toGrey maps metres to 16-bit grey, minM -> 0 and maxM -> 65535', () => {
     const g = toGrey(Float64Array.from([-100, 0, 100]), -100, 100);

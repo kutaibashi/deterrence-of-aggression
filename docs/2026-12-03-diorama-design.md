@@ -40,7 +40,8 @@ designed so that a screen recording of it makes a good video.
 - Not tied to Syrian Zone: no SZ tokens, logo or repo conventions. Its own palette and type.
 
 **Anti-goals (failure even if it works)**
-- People shown: no soldiers, civilians, bodies, blood. War machines, fire and smoke only.
+- People shown: miniature figures are allowed (riders, crews, fighters on foot; owner, 2026-12-03). Still no bodies,
+  blood or casualties shown, no killcam.
 - Explosions celebrated: no slow-motion kills, no killcam, no "kill" counters, no camera shake for spectacle.
 - Inventing facts to feed the spectacle: every strike, shelling or air strike drawn on the table must be a sourced event.
 - A page that takes more than ~10 s on a slow connection to show something, or stutters on an average laptop.
@@ -88,12 +89,13 @@ holographic screen (science fiction, not "real stuff"). The owner chose the **mi
 
 | Side | Miniatures |
 |---|---|
-| Opposition (liberating forces) | pickup technical with heavy machine gun; BMP-1; captured T-55/T-62 (from Hama onwards captured tanks join columns); small fixed-wing loitering drone (Shaheen units); pickup with rocket launcher |
+| Opposition (liberating forces) | dual-sport motorcycles with their riders at the head of each column, then a few fighters on foot (not the SNA's column); pickup technical with heavy machine gun and its gunner; BMP-1; captured T-55/T-62 (from Hama onwards captured tanks join columns); small fixed-wing loitering drone (Shaheen units); pickup with rocket launcher |
 | Regime and allies | fortified base (berms, bunkers, tower) for positions such as the 46th Regiment; airbase set (runway, hardened shelters, parked jets) for Nayrab, Kuweires, Hama, Mennagh; T-72 at positions; artillery battery; Su-24/Su-34 jets for the air strikes (Russian markings omitted) |
 | SDF / SFA | generic pickup and armoured-car miniatures in their colour, used only where the data has them (see 5.3.1) |
 | Israel | no miniatures (see 5.3.1) |
 
 Miniatures carry their side's colour as paint (not flags): faction colours are part of the military palette (5.4).
+Exception (owner, 3 Dec): each base and airbase flies its holder's flag on a mast in a corner of its pad (the regime the pre-2024 flag, the liberating forces including the SNA and SFA the independence flag, the SDF a plain yellow field with a thin green border; no flag for Israel or ISIS). At a capture the old flag comes down and the new one goes up on the lights-out / burn-out cue; reduced motion swaps at once. Each pad also has a small name tab under its near corner, below the city tabs in the declutter.
 Each model has two levels of detail; total model weight ≤ 3 MB.
 
 ### 5.3 What happens in a step
@@ -186,9 +188,36 @@ not in scope (it needs its own camera rules).
 
 ## 6. Decided by the owner
 
-Miniature diorama; web page, desktop first, phones supported; fighting shown fully but no people; may look like a
+Miniature diorama; web page, desktop first, phones supported; fighting shown fully (people allowed since 2026-12-03, see 6.1); may look like a
 game, must not be one; military colours; real shapes; full freedom in layout. Option A (R3F), recommended for the
 best result.
+
+### 6.1 Owner decisions, 2026-12-03 (after the first full build)
+
+"No people" was Claude's proposal, never the owner's; the owner lifted it: "add people and motorcycles". All of
+these were accepted ("all of them are good"):
+
+1. Accuracy first: research how each of the 72 unmarked captures fell (fought / withdrawal / entered, with sources
+   and the source rules); add the SDF pocket at Tal Rifaat and Menagh for the diorama; no base pad may straddle
+   the front.
+2. Show the regime's collapse: regime columns pulling back along the roads on withdrawals, and abandoned tanks and
+   guns left at bases that fell without a fight.
+3. Light follows the plate's clock: dawn, day, dusk and night, with base lights glowing in the dark.
+4. Readability: names clear of the models, a closer default wide view, palette (liberated less olive, SFA readable),
+   Arabic publisher names on the cards, the share line on the phone plate.
+5. Models: a jet that reads as a Su-24; people as painted miniature figures (riders on the dual-sport motorcycles,
+   crews on technicals, fighters on foot with the columns); no bodies or casualties.
+6. Real-world: lighter load on phones; hosting is the owner's call.
+7. Better Arabic fonts (the owner rejected Reem Kufi / Noto Naskh / Saira Stencil).
+8. The room around the table is a military operations room, not a frame in a void: walls, maps and boards,
+   lamps, equipment, all cheap to draw (baked light, few draw calls, no real-time shadows from it), so it loads
+   fast and runs on ordinary PCs and phones.
+9. Columns never set off from regime ground and never drive across it as if it were safe: a column starts inside
+   its own side's ground at the step's start and only enters enemy ground on its attack leg to the target.
+10. Captured bases make way (owner, 2026-12-03: "hide the bases after they get captured … its more clean"; agreed
+    in its middle form): on the step a base falls it plays in full (lights out, old flag down, new flag up, any
+    abandoned equipment); from the next step on its pad, buildings and equipment fade away and only a small new flag
+    stays on the spot, with a quiet name or none. The last day's whole-table view becomes a field of liberation flags.
 
 ## 7. Left to the builder
 

@@ -4,6 +4,7 @@
 import type { Actor } from '../data/types';
 
 export type ModelName =
+    | 'motorcycle'
     | 'technical'
     | 'bmp1'
     | 'rocket-pickup'
@@ -14,7 +15,9 @@ export type ModelName =
     | 'shaheen'
     | 'jet'
     | 'base'
-    | 'airbase';
+    | 'airbase'
+    | 'walker'
+    | 'guard';
 
 export const modelUrl = (name: ModelName) => `./models/${name}.glb`;
 
@@ -23,8 +26,23 @@ export const UNIT_SPACING = 0.8;
 /** Captured tanks join the liberating columns from Hama (day 8) on. */
 const TANKS_FROM_DAY = 8;
 
-/** The models of a column, leader first (spec 5.2, 5.3.1). Israel never gets miniatures. */
-export function columnModels(actor: Actor, units: number, day: number): ModelName[] {
+/** Dual-sport motorcycles riding at the head of each liberating column, ahead of its vehicles. */
+const BIKES_AHEAD = 2;
+/**
+ * Steps whose liberated-coloured column is the SNA's ("Dawn of Freedom", Tal Rifaat and Menagh on 1 Dec), not the
+ * operation's. The data has no SNA actor, so they are listed here; the SNA gets the vehicles but no motorcycles.
+ */
+export const SNA_STEPS: ReadonlySet<string> = new Set(['d5s5']);
+
+/**
+ * The models of a column, leader first (spec 5.2, 5.3.1, 6.1 item 5): `units` vehicles, and for the liberating forces
+ * (not the SNA) BIKES_AHEAD motorcycles in front of them (each with its rider, part of the model) and one group of
+ * fighters on foot (a 'walker' slot, footFormation) between the motorcycles and the vehicles. Israel never gets
+ * miniatures.
+ */
+export function columnModels(actor: Actor, units: number, day: number, { sna = false, retreat = false }: { sna?: boolean; retreat?: boolean } = {}): ModelName[] {
+    // The regime pulling back (spec 6.1 item 2): tanks with pickups between them.
+    if (retreat) return Array.from({ length: units }, (_, i) => (i % 2 ? 'technical' : 't72'));
     let order: ModelName[];
     switch (actor) {
         case 'liberated':
@@ -43,7 +61,26 @@ export function columnModels(actor: Actor, units: number, day: number): ModelNam
         case 'idf':
             return [];
     }
-    return Array.from({ length: units }, (_, i) => order[i % order.length]);
+    const vehicles = Array.from({ length: units }, (_, i) => order[i % order.length]);
+    return actor === 'liberated' && !sna ? [...Array<ModelName>(BIKES_AHEAD).fill('motorcycle'), 'walker', ...vehicles] : vehicles;
+}
+
+/** At most this many fighters walk with one column (the owner: "a few per column"). */
+export const FOOT_MAX = 6;
+const FOOT_ROW = 0.13;
+const FOOT_SIDE = 0.075;
+/**
+ * Where the fighters of a column's group on foot walk, around their slot: [along the path, to the side] in scene
+ * units. Two abreast, a little staggered; four in a column, six in one that takes a city.
+ */
+export function footFormation(units: number): [number, number][] {
+    const n = units >= 5 ? FOOT_MAX : 4;
+    const rows = Math.ceil(n / 2);
+    return Array.from({ length: n }, (_, i) => {
+        const row = Math.floor(i / 2);
+        const side = i % 2 ? 1 : -1;
+        return [((rows - 1) / 2 - row) * FOOT_ROW + (i % 2 ? -0.02 : 0.02), side * FOOT_SIDE + (row % 2 ? 0.012 : -0.012)] as [number, number];
+    });
 }
 
 export interface Path2 {
@@ -89,9 +126,14 @@ export function alongInto(path: Path2, s: number, out: Pose2): Pose2 {
     return out;
 }
 
-/** Distance along the path of unit `i` when the leader has covered `progress` (0..1) of it. */
-export function unitDistance(path: Path2, i: number, progress: number): number {
-    return progress * path.length - i * UNIT_SPACING;
+/**
+ * Distance along the path of unit `i` when the leader has covered `progress` (0..1) of its drive. The leader sets
+ * off at `start` (the path before it is the tail where the units behind it wait); with a tail the units never run
+ * back past the path's first point.
+ */
+export function unitDistance(path: Path2, i: number, progress: number, start = 0, spacing = UNIT_SPACING): number {
+    const d = start + progress * (path.length - start) - i * spacing;
+    return start > 0 ? Math.max(d, 0) : d;
 }
 
 /** Leader progress 0..1: waits at the start until `at`, eases in and out over `dur`, then parks. dur 0 = arrived. */

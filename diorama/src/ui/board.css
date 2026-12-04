@@ -1,0 +1,637 @@
+/* The board's newer pieces (hour strip, place slip, search, the camera stops' caption). Same tokens as ui.css
+   (parchment, ink, brass, the dark field panels); kept in their own file so ui.css stays as it is. */
+
+/* ---------- the hour strip under the day buttons ---------- */
+
+.hud__time {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+.hours {
+    position: relative;
+    height: 32px;
+    margin-inline: 11px;
+}
+.hours__line {
+    position: absolute;
+    top: 10px;
+    inset-inline: 0;
+    height: 1px;
+    background: rgb(233 223 196 / 0.28);
+}
+.hours__mark {
+    position: absolute;
+    top: 21px;
+    width: 22px;
+    margin-inline-start: -11px;
+    font-size: 10px;
+    line-height: 1;
+    text-align: center;
+    color: var(--field-muted);
+    opacity: 0.85;
+}
+.hours__mark::before {
+    content: '';
+    position: absolute;
+    top: -9px;
+    inset-inline-start: 50%;
+    width: 1px;
+    height: 5px;
+    background: rgb(233 223 196 / 0.28);
+}
+.hours__ticks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.hours__ticks li {
+    position: absolute;
+    top: 0;
+    width: 22px;
+    height: 22px;
+    margin-inline-start: -11px;
+}
+.hours__tick {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 3px;
+    cursor: pointer;
+}
+.hours__tick::before {
+    content: '';
+    width: 2px;
+    height: 12px;
+    border-radius: 1px;
+    background: var(--brass-hi);
+    opacity: 0.75;
+}
+.hours__tick--untimed::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1.5px dotted var(--brass-hi);
+}
+.hours__tick:hover::before {
+    opacity: 1;
+}
+.hours__tick.is-current::before {
+    width: 4px;
+    height: 18px;
+    opacity: 1;
+    background: var(--brass-hi);
+    box-shadow: 0 0 6px rgb(226 197 127 / 0.8);
+}
+.hours__tick--untimed.is-current::before {
+    width: 10px;
+    height: 10px;
+    background: rgb(226 197 127 / 0.35);
+    border: 2px dotted var(--brass-hi);
+}
+
+@media (max-width: 640px) {
+    .hud__time {
+        gap: 10px;
+    }
+    .hours {
+        height: 28px;
+    }
+    .hours__mark {
+        top: 19px;
+        font-size: 9px;
+    }
+}
+
+/* ---------- the dated front lines' date tabs (FrontHistory.tsx) ---------- */
+
+.city-tab--front {
+    padding: 0 4px 1px;
+    font-size: 10px;
+    font-weight: 400;
+    color: #f3ead2;
+    background: rgb(28 22 14 / 0.62);
+    box-shadow: none;
+}
+.city-tab--age2 {
+    opacity: 0.78;
+}
+.city-tab--age3 {
+    opacity: 0.58;
+}
+
+/* ---------- the place slip ---------- */
+
+/* The name tabs on the table open their place's slip (TabLayer.tsx). */
+.tab-layer .city-tab:not(.city-tab--off) {
+    pointer-events: auto;
+    cursor: pointer;
+}
+.tab-layer .city-tab.city-tab--front {
+    pointer-events: none;
+    cursor: default;
+}
+
+.slip {
+    position: fixed;
+    z-index: 25;
+    left: var(--slip-x, 50%);
+    top: var(--slip-y, 22%);
+    box-sizing: border-box;
+    width: 300px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    padding: 10px 14px 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 20% 10%, rgb(255 255 255 / 0.35), transparent 60%),
+        radial-gradient(ellipse at 85% 90%, rgb(150 120 70 / 0.16), transparent 55%),
+        var(--parchment);
+    border: 1px solid var(--parchment-edge);
+    border-top: 3px solid var(--brass-lo);
+    border-radius: 2px;
+    box-shadow:
+        inset 0 0 22px rgb(120 90 40 / 0.18),
+        0 8px 20px rgb(0 0 0 / 0.55);
+}
+/* Not yet beside its place (or no table): centred near the top. */
+.slip:not([data-placed]) {
+    transform: translateX(-50%);
+}
+.slip:focus {
+    outline: none;
+}
+.slip:focus-visible {
+    outline: 2px solid var(--brass-lo);
+    outline-offset: 2px;
+}
+.slip__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+.slip__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 21px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+.slip__close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    margin: -2px 0 0 -6px;
+    padding: 0;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    cursor: pointer;
+}
+.slip__close:hover {
+    border-color: rgb(60 40 20 / 0.35);
+}
+.slip__close svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+}
+.slip__label {
+    margin: 2px 0 6px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+.slip__facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1px 10px;
+    margin: 0;
+    padding-top: 6px;
+    border-top: 1px dashed rgb(60 40 20 / 0.35);
+}
+.slip__facts div {
+    display: contents;
+}
+.slip__facts dt {
+    color: var(--ink-soft);
+}
+.slip__facts dd {
+    margin: 0;
+}
+.slip__disputed {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--rust);
+}
+.slip .sources {
+    margin-top: 6px;
+}
+.slip a {
+    color: var(--ink-soft);
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+}
+.slip a:hover {
+    color: var(--ink);
+}
+.slip__text {
+    margin: 6px 0 0;
+    font-size: 13px;
+}
+
+@media (max-width: 640px) {
+    /* A bottom sheet over the bar. */
+    .slip,
+    .slip:not([data-placed]) {
+        left: 0;
+        right: 0;
+        top: auto;
+        bottom: 0;
+        width: auto;
+        max-height: 62vh;
+        transform: none;
+        padding: 10px 14px calc(14px + env(safe-area-inset-bottom));
+        border-radius: 8px 8px 0 0;
+        border-inline: 0;
+        border-bottom: 0;
+    }
+}
+
+/* ---------- a camera stop's caption (the fall of a big city) ---------- */
+
+.stop-caption {
+    position: fixed;
+    z-index: 12;
+    left: 50%;
+    top: 57%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    max-width: min(720px, calc(100vw - 32px));
+    padding: 12px 48px 16px;
+    text-align: center;
+    background: radial-gradient(ellipse at center, rgb(10 8 5 / 0.62), rgb(10 8 5 / 0.3) 55%, transparent 72%);
+    animation: stop-caption-in 900ms ease-out 1000ms both;
+}
+.stop-caption p {
+    margin: 0;
+}
+.stop-caption__city {
+    font-family: var(--font-display);
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #f3ead2;
+    text-shadow: 0 2px 14px rgb(0 0 0 / 0.75);
+}
+.stop-caption__label {
+    margin-top: 4px !important;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--field-text);
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.8);
+}
+.stop-caption--out {
+    animation: stop-caption-out 600ms ease-in both;
+}
+@keyframes stop-caption-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%);
+    }
+}
+@keyframes stop-caption-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+@media (max-width: 640px) {
+    .stop-caption {
+        top: 25%;
+        padding: 8px 24px 12px;
+    }
+    .stop-caption__city {
+        font-size: 42px;
+    }
+    .stop-caption__label {
+        font-size: 15px;
+    }
+}
+
+/* ---------- the finale (story/finale.ts) ---------- */
+
+/* Its captions come sooner than a stop's: each landmark is on screen about two seconds. */
+.stop-caption--finale {
+    animation-duration: 600ms;
+    animation-delay: 350ms;
+}
+/* While it plays the story card and the controls step back, so the table has the screen; the skip stays. */
+/* On a phone the landmark stands mid-screen in the finale, so its caption goes below it, where the table is quiet. */
+@media (max-width: 640px) {
+    .stop-caption--finale {
+        top: 68%;
+    }
+}
+.page--finale .hud {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 600ms ease,
+        visibility 0s linear 600ms;
+}
+.page--live .hud {
+    transition: opacity 900ms ease;
+}
+.finale-skip {
+    position: fixed;
+    z-index: 13;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+    .page--finale .hud,
+    .page--live .hud {
+        transition: none;
+    }
+}
+
+/* ---------- the closing card (Memorial.tsx) ---------- */
+
+/* Its top edge is the independence flag printed as a band: the one place the card carries colour beyond ink and
+   the deep green of its title. The flag's colours are the scene's (scene/flags.ts). */
+.memorial {
+    --flag-green: #007a3d;
+    --flag-white: #fbf8ee;
+    --flag-black: #14110c;
+    --flag-red: #ce1126;
+    --memorial-green: #2e4a26;
+    max-width: 460px;
+    overflow: hidden;
+}
+.memorial__band {
+    position: relative;
+    align-self: stretch;
+    height: 24px;
+    margin: -18px -20px 6px;
+    background: linear-gradient(var(--flag-green) 0 33.4%, var(--flag-white) 33.4% 66.6%, var(--flag-black) 66.6%);
+}
+.memorial__star {
+    position: absolute;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    margin-inline-start: -4px;
+    fill: var(--flag-red);
+}
+.memorial__title {
+    text-wrap: balance;
+    color: var(--memorial-green);
+}
+.memorial__lead,
+.memorial__dedication {
+    text-wrap: pretty;
+}
+.memorial__lead {
+    font-size: 18px;
+    line-height: 1.7;
+}
+.memorial__dedication {
+    padding-top: 8px;
+    border-top: 1px dashed rgb(60 40 20 / 0.35);
+    font-size: 16px;
+    color: var(--ink-soft);
+}
+.memorial__share--end dd {
+    color: var(--memorial-green);
+}
+.memorial__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+.btn--green {
+    padding: 6px 16px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #f6f0dc;
+    background: var(--memorial-green);
+    border: 1px solid var(--memorial-green);
+}
+@media (hover: hover) and (pointer: fine) {
+    .btn--green:hover {
+        background: #3b5f31;
+    }
+}
+.btn--green:active,
+.memorial .btn--paper:active {
+    transform: translateY(1px);
+}
+/* After the finale the card rises into place; with reduced motion it is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+    .memorial {
+        animation: memorial-in 800ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    }
+}
+@keyframes memorial-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@media (max-width: 640px) {
+    .memorial__band {
+        height: 15px;
+        margin: -12px -14px 4px;
+    }
+    .memorial__star {
+        top: 5px;
+        width: 5px;
+        height: 5px;
+        margin-inline-start: -2.5px;
+    }
+    .page--memorial .memorial__band {
+        margin: -8px -12px 2px;
+    }
+    .page--memorial .memorial__lead {
+        font-size: 13px;
+        line-height: 1.55;
+    }
+    .page--memorial .memorial__dedication {
+        padding-top: 4px;
+        font-size: 12px;
+    }
+    .page--memorial .memorial__shares figcaption {
+        display: none;
+    }
+    .page--memorial .memorial__actions {
+        gap: 6px;
+        margin-top: 2px;
+    }
+    .page--memorial .memorial .btn--green {
+        padding: 3px 12px;
+        font-size: 14px;
+    }
+}
+
+/* ---------- the search («ابحث عن بلدة») ---------- */
+
+.search-wrap {
+    position: relative;
+}
+.btn--search {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 38px;
+    height: 35px;
+    padding: 0 9px;
+}
+.btn--search svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+.btn--search__text {
+    display: none;
+}
+.search {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 6px);
+    inset-inline-end: 0;
+    box-sizing: border-box;
+    width: 300px;
+    padding: 10px;
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 20% 10%, rgb(255 255 255 / 0.35), transparent 60%),
+        var(--parchment);
+    border: 1px solid var(--parchment-edge);
+    border-top: 3px solid var(--brass-lo);
+    border-radius: 2px;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.55);
+}
+.search__field {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 6px 10px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: rgb(255 250 235 / 0.75);
+    border: 1px solid var(--ink-soft);
+    border-radius: 3px;
+}
+.search__field::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+.search__field::placeholder {
+    color: rgb(61 47 27 / 0.7);
+}
+.search__list {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+}
+.search__list[hidden] {
+    display: none;
+}
+.search__list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 5px 8px;
+    font-size: 15px;
+    border-radius: 2px;
+    cursor: pointer;
+}
+.search__list li.is-active {
+    background: rgb(168 133 63 / 0.28);
+    box-shadow: inset 3px 0 0 var(--brass-lo);
+}
+.search__name {
+    font-weight: 700;
+}
+.search__day {
+    flex: none;
+    font-size: 13px;
+    color: var(--ink-soft);
+}
+.search__status {
+    margin: 4px 2px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+}
+.search__status:empty {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .btn--search__text {
+        display: inline;
+    }
+    .btn--search {
+        width: 100%;
+        height: auto;
+        padding: 4px 10px;
+    }
+    .search {
+        position: fixed;
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        width: auto;
+    }
+}
+
+/* «الصوت»: the optional sound (SoundToggle.tsx). On, its frame turns brass. */
+.btn--sound {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+.btn--sound svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2.2;
+}
+.btn--sound[aria-pressed='true'] {
+    border-color: var(--brass-lo);
+    color: var(--brass-hi);
+}

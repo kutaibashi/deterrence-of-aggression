@@ -1,13 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { createCanvas } from '@napi-rs/canvas';
 import { describe, expect, it } from 'vitest';
-import type { ControlFile, GeoDay, Snapshot, TerrainMeta } from '../data/types';
+import type { GeoDay, Snapshot, TerrainMeta } from '../data/types';
 import type { CreateCanvas } from './basePaint';
-import { FACTIONS } from './palette';
+import { COAT_ALPHA, FACTIONS } from './palette';
 import { FRONT_COLOUR, paintGlow, paintWash, WASH_ALPHA } from './wash';
+import { unpackControl, type PackedControl } from '../data/controlPack';
 
 const meta = JSON.parse(readFileSync('public/terrain/terrain.json', 'utf8')) as TerrainMeta;
-const control = JSON.parse(readFileSync('public/data/control.json', 'utf8')) as ControlFile;
+const control = unpackControl(JSON.parse(readFileSync('public/data/control.json', 'utf8')) as PackedControl);
 const days = JSON.parse(readFileSync('public/data/days.json', 'utf8')) as GeoDay[];
 const factory = createCanvas as unknown as CreateCanvas;
 
@@ -85,6 +86,13 @@ describe('paintWash', () => {
         // at least four changes between stripe and tint in 60 px
         const changes = s.split('').filter((c, i) => i > 0 && c !== s[i - 1]).length;
         expect(changes).toBeGreaterThanOrEqual(4);
+    });
+
+    it('lays the SFA coat thicker than the others, so the blue survives the sand (palette.COAT_ALPHA)', () => {
+        const p = pixel(d1s1, 38.85, 33.7);
+        expect(dist(p, rgb(FACTIONS.sfa))).toBeLessThan(6);
+        expect(Math.abs(p[3] - Math.round(COAT_ALPHA.sfa * 255))).toBeLessThanOrEqual(2);
+        expect(COAT_ALPHA.sfa).toBeGreaterThan(WASH_ALPHA);
     });
 
     it('does not hatch the liberated area', () => {

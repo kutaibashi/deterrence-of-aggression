@@ -122,3 +122,52 @@ export function smokeWeight(age: number, t: number): number {
     const k = Math.min(Math.max(t / STEP_END_MS, 0), 1);
     return Math.min(Math.max(1 - (age - 1 + k) / SMOKE_FADE_STEPS, 0), 1);
 }
+
+// ---------- the night glow of burning places ----------
+
+/** A place that glows after dark: a fire of this step (age 0) or a place burnt in an earlier step, still smoking. */
+export interface GlowSite {
+    x: number;
+    z: number;
+    /** Clock window (ms) of its fire (age 0); the whole step for embers. */
+    at: number;
+    end: number;
+    /** Steps since it burnt. */
+    age: number;
+}
+
+/** What is left of a fire's glow once its flames are down (and an ember's glow at its first full step). */
+const EMBER = 0.45;
+const smooth = (a: number, b: number, x: number) => {
+    const k = Math.min(Math.max((x - a) / (b - a), 0), 1);
+    return k * k * (3 - 2 * k);
+};
+
+/** The places that glow at a step: its fires, and the earlier steps' burnt places whose smoke still stands. */
+export function glowSites(fires: { x: number; z: number; at: number; end: number }[], smokes: { x: number; z: number; age: number }[]): GlowSite[] {
+    return [...fires.map((f) => ({ x: f.x, z: f.z, at: f.at, end: f.end, age: 0 })), ...smokes.filter((s) => s.age >= 1).map((s) => ({ x: s.x, z: s.z, at: 0, end: STEP_END_MS, age: s.age }))];
+}
+
+/** A fire's unsteady light, 0.64..1, at wall time `time` (s); each place (`seed`) out of step. Steady (1) with reduced motion. */
+export function burnFlicker(time: number, seed: number, reduced: boolean): number {
+    if (reduced) return 1;
+    const f = 0.6 * Math.sin(time * 7.3 + seed * 2.1) + 0.4 * Math.sin(time * 12.7 + seed * 5.3);
+    return 0.82 + 0.18 * f;
+}
+
+/**
+ * How bright a site's glow on the ground is (0..1): nothing by day (`night` from sky.night), and after dark a fire's
+ * glow rises with its flames from the burn-out cue and sinks to embers as they die at the step's end; a burnt place
+ * keeps that ember glow through the next steps, thinning with its smoke (smokeWeight). Times its flicker.
+ */
+export function glowLevel(site: GlowSite, t: number, night: number, time: number, reduced: boolean, seed = 0): number {
+    if (night <= 0) return 0;
+    let env: number;
+    if (site.age === 0) {
+        const local = t - site.at;
+        if (local < 0) return 0;
+        const span = site.end - site.at;
+        env = smooth(0, 450, local) * (1 - (1 - EMBER) * smooth(span - 900, span, local));
+    } else env = EMBER * smokeWeight(site.age, t);
+    return env <= 0 ? 0 : night * env * burnFlicker(time, seed, reduced);
+}

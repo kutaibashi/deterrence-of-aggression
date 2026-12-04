@@ -1,17 +1,81 @@
 import { describe, expect, it } from 'vitest';
-import { along, alongInto, columnModels, dustPuffs, leaderProgress, makePath, puffRange, UNIT_SPACING, unitDistance } from './fleet';
+import daysJson from '../../public/data/days.json';
+import type { GeoDay } from '../data/types';
+import { along, alongInto, columnModels, dustPuffs, footFormation, FOOT_MAX, SNA_STEPS, leaderProgress, makePath, puffRange, UNIT_SPACING, unitDistance } from './fleet';
 
 describe('columnModels', () => {
     it('liberated columns: technical, BMP-1, rocket pickup; T-55 joins from day 8 (Hama)', () => {
-        expect(columnModels('liberated', 3, 1)).toEqual(['technical', 'bmp1', 'rocket-pickup']);
+        expect(columnModels('liberated', 3, 1).filter((m) => m !== 'motorcycle' && m !== 'walker')).toEqual(['technical', 'bmp1', 'rocket-pickup']);
         expect(columnModels('liberated', 5, 7)).not.toContain('t55');
         expect(columnModels('liberated', 3, 8)).toContain('t55');
-        expect(columnModels('liberated', 5, 12)).toHaveLength(5);
+        expect(columnModels('liberated', 5, 12).filter((m) => m !== 'motorcycle' && m !== 'walker')).toHaveLength(5);
+    });
+    it('liberated columns are led by two dual-sport motorcycles, ahead of the technicals, on every day', () => {
+        for (const day of [1, 7, 8, 12])
+            for (const units of [2, 3, 5]) {
+                const c = columnModels('liberated', units, day);
+                expect(c.slice(0, 2)).toEqual(['motorcycle', 'motorcycle']);
+                expect(c.slice(2)).not.toContain('motorcycle');
+                expect(c).toHaveLength(units + 3);
+            }
+        expect(columnModels('liberated', 3, 1).indexOf('motorcycle')).toBeLessThan(columnModels('liberated', 3, 1).indexOf('technical'));
+    });
+    it('only the liberating forces ride motorcycles: not the SDF, SNA, SFA, regime or anyone else', () => {
+        for (const actor of ['sdf', 'sfa', 'regime', 'isis', 'idf'] as const)
+            for (const day of [1, 8, 12]) expect(columnModels(actor, 5, day)).not.toContain('motorcycle');
+        // The SNA's column is drawn in the liberated colour; it gets the vehicles but no motorcycles.
+        const sna = columnModels('liberated', 3, 5, { sna: true });
+        expect(sna).not.toContain('motorcycle');
+        expect(sna).toEqual(['technical', 'bmp1', 'rocket-pickup']);
+    });
+    it('every step whose card names the SNA (الجيش الوطني) is marked as an SNA step', () => {
+        const named = (daysJson as unknown as GeoDay[]).flatMap((d) => d.steps).filter((s) => s.labelAr.includes('الجيش الوطني'));
+        expect(named.length).toBeGreaterThan(0);
+        for (const s of named) expect(SNA_STEPS.has(s.id), s.id).toBe(true);
     });
     it('sdf and sfa drive armoured cars; idf gets nothing (spec 5.3.1)', () => {
         expect(columnModels('sdf', 3, 4)).toEqual(['armoured-car', 'armoured-car', 'armoured-car']);
         expect(columnModels('sfa', 5, 11).every((m) => m === 'armoured-car')).toBe(true);
         expect(columnModels('idf', 5, 12)).toEqual([]);
+    });
+});
+
+describe('fighters on foot (spec 6.1 item 5)', () => {
+    it('a liberating column carries one group on foot, right behind its motorcycles, ahead of its vehicles', () => {
+        for (const day of [1, 8, 12]) {
+            const c = columnModels('liberated', 3, day);
+            expect(c.filter((m) => m === 'walker')).toHaveLength(1);
+            expect(c[2]).toBe('walker');
+        }
+    });
+    it('nobody else walks: not the SNA, SDF, SFA, regime or anyone else', () => {
+        for (const actor of ['sdf', 'sfa', 'regime', 'isis', 'idf'] as const) expect(columnModels(actor, 5, 8)).not.toContain('walker');
+        expect(columnModels('liberated', 3, 5, { sna: true })).not.toContain('walker');
+    });
+    it(`a group is a few fighters, never more than ${FOOT_MAX}, in a small block around its slot`, () => {
+        expect(FOOT_MAX).toBeLessThanOrEqual(6);
+        for (const units of [2, 3, 5]) {
+            const f = footFormation(units);
+            expect(f.length).toBeGreaterThanOrEqual(3);
+            expect(f.length).toBeLessThanOrEqual(FOOT_MAX);
+            for (const [along, side] of f) {
+                expect(Math.abs(along)).toBeLessThan(UNIT_SPACING / 2);
+                expect(Math.abs(side)).toBeLessThan(0.15);
+            }
+            // nobody stands on anybody
+            for (let i = 0; i < f.length; i++) for (let j = i + 1; j < f.length; j++) expect(Math.hypot(f[i][0] - f[j][0], f[i][1] - f[j][1])).toBeGreaterThan(0.07);
+        }
+    });
+});
+
+describe('retreat columns', () => {
+    it('the regime pulls back in tanks and pickups, no motorcycles, nobody on foot', () => {
+        const c = columnModels('regime', 3, 9, { retreat: true });
+        expect(c).toHaveLength(3);
+        expect(c).toContain('t72');
+        expect(c).toContain('technical');
+        expect(c).not.toContain('motorcycle');
+        expect(c).not.toContain('walker');
     });
 });
 

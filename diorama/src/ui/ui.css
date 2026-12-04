@@ -1,4 +1,4 @@
-/* The Arabic interface over the table (spec 5.4, 5.5): parchment card, brass plate, stencil numerals, dark field
+/* The Arabic interface over the table (spec 5.4, 5.5): parchment card, brass plate, Kufi numerals, dark field
    panels. Right to left, Western digits, no letter-spacing on Arabic, text-align: start. Text contrast >= 4.5:1:
    the brass gradient never goes darker than #a8853f under text (engraved ink #1c1307 gives 5.3:1 at its darkest). */
 
@@ -16,9 +16,9 @@
     --brass-hi: #e2c57f;
     --focus-in: #1c1307;
     --focus-out: #f4d58d;
-    --font-text: 'Diorama Naskh', 'Noto Naskh Arabic', serif;
-    --font-display: 'Diorama Kufi', 'Diorama Naskh', sans-serif;
-    --font-num: 'Diorama Stencil', 'Diorama Naskh', sans-serif;
+    --font-text: 'Diorama Text', 'Almarai', 'Noto Sans Arabic', sans-serif;
+    --font-display: 'Diorama Display', 'Noto Kufi Arabic', 'Diorama Text', sans-serif;
+    --font-num: 'Diorama Display', 'Noto Kufi Arabic', 'Diorama Text', sans-serif;
 }
 
 .page {
@@ -107,6 +107,29 @@
     border: 1px solid var(--field-line);
     border-radius: 4px;
     box-shadow: 0 6px 18px rgb(0 0 0 / 0.45);
+}
+/* The loading picture: the table as the opening shot first frames it, over the canvas (and its name tabs) and under
+   the interface, until the scene is ready; then it fades into the live table (rigPlan STILL_FADE_MS). */
+.loading-still {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: #070605;
+    transition: opacity 700ms ease-out;
+}
+.loading-still img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.loading-still--out {
+    opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+    .loading-still {
+        transition: none;
+    }
 }
 .page--bare .hud,
 .page--bare .record {
@@ -662,37 +685,57 @@
     .page--live .legend {
         grid-area: legend;
     }
+    /* Day and hour on one line, then the date and the share each on one line: the share fits in the height the date
+       took when it wrapped beside the hour. */
     .plate {
         display: grid;
         grid-template-columns: 1fr auto;
+        grid-template-areas:
+            'day hour'
+            'date date'
+            'share share';
         column-gap: 10px;
-        padding: 6px 12px 6px;
+        padding: 5px 12px 6px;
     }
     .plate::before,
     .plate::after {
         display: none;
     }
+    .plate p {
+        line-height: 1.45;
+    }
     .plate__day {
+        grid-area: day;
+        align-self: center;
         font-size: 14px;
     }
     .plate__of {
         display: none;
     }
     .plate__date {
-        font-size: 14px;
-        grid-column: 1;
+        grid-area: date;
+        font-size: 13px;
+        white-space: nowrap;
     }
     .plate__hour {
-        grid-column: 2;
-        grid-row: 1 / span 2;
-        font-size: 30px;
+        grid-area: hour;
+        font-size: 26px;
+        line-height: 1.1 !important;
+        margin-block: 0 !important;
         align-self: center;
     }
     .plate__hour--text {
-        font-size: 18px;
+        font-size: 16px;
     }
     .plate__share {
-        display: none;
+        grid-area: share;
+        font-size: 12px;
+        white-space: nowrap;
+        margin-top: 3px !important;
+        padding-top: 2px;
+    }
+    .plate__share .num {
+        font-size: 14px;
     }
     .card {
         padding: 8px 12px 8px;
@@ -773,10 +816,10 @@
     }
 }
 
-/* On the plate the words around the numerals stay in the display face. */
+/* On the plate and the memorial the numerals use the display face's own digits. */
 .plate .num,
 .memorial .num {
-    font-family: 'Diorama Stencil', var(--font-display);
+    font-family: var(--font-num);
 }
 
 .plate__hour--text {

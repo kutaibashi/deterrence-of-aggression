@@ -2,13 +2,13 @@
 // Tiles are cached in raw/terrain/ and only ever decoded as PNG data with pngjs. The mosaic (Web Mercator) is resampled
 // bilinearly to an equirectangular grid over DIORAMA_BBOX, one sample per pixel centre, and written to
 // diorama/public/terrain/ as 16-bit grey PNGs: grey 0 = minM, 65535 = maxM (metres, recorded in terrain.json), heights
-// rounded to whole metres (lib/terrain.mjs).
+// rounded to whole metres, one grey step per metre (lib/terrain.mjs toMetreGrey).
 import { readFile, writeFile, mkdir, access, stat } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { PNG } from 'pngjs';
-import { toGrey } from './lib/terrain.mjs';
+import { toMetreGrey } from './lib/terrain.mjs';
 import { DIORAMA_BBOX } from './lib/basemap.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -20,6 +20,8 @@ const TILE = 256;
 const SIZES = [
     { file: 'height-2k.png', width: 2048, height: 1593 },
     { file: 'height-1k.png', width: 1024, height: 797 },
+    // The first frame's field on every tier (the page swaps in 1k or 2k once the table is drawn): a quarter of the 1k.
+    { file: 'height-512.png', width: 512, height: 399 },
 ];
 
 const { west, south, east, north } = DIORAMA_BBOX;
@@ -106,28 +108,28 @@ for (const { heights } of grids) {
         if (h > hi) hi = h;
     }
 }
-const minM = Math.floor(lo);
-const maxM = Math.ceil(hi);
+let meta = null;
 
 await mkdir(OUT_DIR, { recursive: true });
 for (const { file, width, height, heights } of grids) {
-    const grey = toGrey(heights, minM, maxM);
+    const { grey, minM, maxM } = toMetreGrey(heights, lo, hi);
+    meta = { bbox: [west, south, east, north], minM, maxM };
     const bytes = PNG.sync.write(
         { width, height, data: Buffer.from(grey.buffer) },
         { colorType: 0, inputColorType: 0, bitDepth: 16, inputHasAlpha: false },
     );
     const out = join(OUT_DIR, file);
     await writeFile(out, bytes);
-    // pngjs deflates poorly; oxipng (when installed) re-packs the same pixels about 25% smaller. Lossless.
+    // pngjs deflates poorly; oxipng (when installed) re-packs the same pixels about 25% smaller. Lossless. Row filters
+    // 0-3 only: the page's decoder (fast-png 8) misreads 16-bit rows under the Paeth filter (4), and oxipng picks it.
     let packed = '';
     try {
-        execFileSync('oxipng', ['-o', '2', '--strip', 'safe', '-q', out]);
+        execFileSync('oxipng', ['-o', '2', '-f', '0,1,2,3', '--strip', 'safe', '-q', out]);
         packed = `, ${((await stat(out)).size / 1024).toFixed(0)} KB after oxipng`;
     } catch {
         packed = ' (oxipng not found: left as pngjs wrote it)';
     }
     console.log(`${file} ${width}×${height}, ${(bytes.length / 1024).toFixed(0)} KB${packed}`);
 }
-const meta = { bbox: [west, south, east, north], minM, maxM };
 await writeFile(join(OUT_DIR, 'terrain.json'), `${JSON.stringify(meta)}\n`);
 console.log(`terrain.json ${JSON.stringify(meta)} (tiles z${Z} x ${x0}–${x1}, y ${y0}–${y1})`);
