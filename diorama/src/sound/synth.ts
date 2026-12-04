@@ -275,6 +275,11 @@ export function impact(k: Kit, bus: Bus, t: number, kind: 'drone' | 'airstrike' 
 export interface Buzz {
     set(gain: number, count: number, t: number): void;
     ear(near: number, pan: number, t: number): void;
+    /**
+     * Swaps the synthesised engines for a recorded buzz loop (`play` starts it into the given node at a playback rate
+     * and returns its level control): one loop, a second a little higher for two or more drones.
+     */
+    adopt(play: (into: AudioNode, rate: number) => (level: number, t: number) => void, t: number): void;
 }
 
 export function buzz(k: Kit, bus: Bus): Buzz {
@@ -288,6 +293,9 @@ export function buzz(k: Kit, bus: Bus): Buzz {
     master.connect(tone).connect(pan);
     pan.connect(bus.dry);
     pan.connect(wet).connect(bus.wet);
+    // The synthesised engines pass `synth`, faded out once a recording is adopted.
+    const synth = ctx.createGain();
+    synth.connect(master);
     const engines = [148, 157, 171].map((hz, i) => {
         const o = ctx.createOscillator();
         o.type = 'sawtooth';
@@ -311,7 +319,7 @@ export function buzz(k: Kit, bus: Bus): Buzz {
         flutter.connect(fg).connect(am.gain);
         const g = ctx.createGain();
         g.gain.value = 0;
-        o.connect(hp).connect(whine).connect(am).connect(g).connect(master);
+        o.connect(hp).connect(whine).connect(am).connect(g).connect(synth);
         o.start();
         wob.start();
         flutter.start();
@@ -319,15 +327,28 @@ export function buzz(k: Kit, bus: Bus): Buzz {
     });
     let near = 0.5;
     let level = 0;
+    let drones = 0;
+    let loops: ((level: number, t: number) => void)[] = [];
     const apply = (t: number) => {
         master.gain.setTargetAtTime(level * (0.35 + 0.65 * near), t, 0.25);
         tone.frequency.setTargetAtTime(1400 + 4200 * near, t, 0.25);
     };
+    const voices = (t: number) => {
+        engines.forEach((g, i) => g.gain.setTargetAtTime(drones > i ? (i === 0 ? 1 : 0.7) : 0, t, 0.3));
+        loops.forEach((set, i) => set(drones > i ? (i === 0 ? 1 : 0.7) : 0, t));
+    };
     return {
         set(gain, count, t) {
             level = gain;
-            engines.forEach((g, i) => g.gain.setTargetAtTime(count > i ? (i === 0 ? 1 : 0.7) : 0, t, 0.3));
+            drones = count;
+            voices(t);
             apply(t);
+        },
+        adopt(play, t) {
+            if (loops.length) return;
+            loops = [play(master, 1), play(master, 1.07)];
+            synth.gain.setTargetAtTime(0, t, 0.3);
+            voices(t);
         },
         ear(n, p, t) {
             near = n;

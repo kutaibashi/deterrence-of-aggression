@@ -1,10 +1,15 @@
 // The sound's mixing desk, on any BaseAudioContext: the live page's (engine.ts) or an OfflineAudioContext (renders
-// for listening). It owns the beds (room tone, the columns' rumble, the drones' buzz), the shared reverb, the
+// for listening). It owns the beds (room tone, the columns' rumble, the bikes, the drones' buzz), the shared reverb, the
 // small-arms scheduler and the celebration scenes, and turns bus events into voices. Things that run on (bursts,
 // a scene's voices) are scheduled a little ahead by tick(), so a long scene never builds all its nodes at once.
+// A voice plays its recording (real.ts) once the clip library has it, else its synthesised self (synth.ts); a bed
+// crossfades to its recording when the clip arrives (checked on each tick).
 
 import type { SoundEvent } from './bus';
-import { GAIN, rumbleGain } from './cues';
+import { bikeGain, GAIN, rumbleGain } from './cues';
+import type { Library } from './library';
+import * as real from './real';
+import { boomVariant, CLIPS, rumbleMix, TRIM, type ClipName } from './samples';
 import { burstsBetween, celebrationPlan, DIVE_S, droneGain, finalePlan, limiter, seeded, type PlanItem } from './plan';
 import { APPROACH_MS } from '../scene/plans';
 import {
@@ -48,8 +53,12 @@ const hashText = (s: string) => {
     return h >>> 0;
 };
 
-export function createCore(ctx: BaseAudioContext, out: AudioNode): Core {
+const NO_CLIPS: Pick<Library, 'get'> = { get: () => null };
+
+export function createCore(ctx: BaseAudioContext, out: AudioNode, lib: Pick<Library, 'get'> = NO_CLIPS): Core {
     const k = makeKit(ctx);
+    const clip = (name: ClipName) => lib.get(name);
+    const hitRand = seeded(777);
     const verb = valleyVerb(ctx);
     const verbIn = ctx.createGain();
     verbIn.gain.value = 0.7;
@@ -80,7 +89,8 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode): Core {
     const roomGain = ctx.createGain();
     roomGain.gain.value = GAIN.room;
     const room = loop(k.brown);
-    room.connect(roomFilter).connect(roomGain).connect(out);
+    const roomSynth = ctx.createGain();
+    room.connect(roomFilter).connect(roomSynth).connect(roomGain).connect(out);
     lfo(0.045, 90, roomFilter.frequency);
     lfo(0.07, GAIN.room * 0.35, roomGain.gain);
     room.start();
@@ -97,9 +107,63 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode): Core {
     rumble.connect(rumbleFilter).connect(rumbleGainNode).connect(out);
     lfo(0.35, 18, rumbleFilter.frequency);
     rumble.start();
+    let movingNow = 0;
+    let bikesNow = 0;
 
     const drones = buzz(k, bus);
     let ear = { near: 0.5, pan: 0 };
+
+    // The recorded beds, each started once its clip has decoded: the columns (an APC and a tank, far off, darkened),
+    // the bikes riding ahead of them, the wind as room tone (into the room's breathing level), the drones' buzz.
+    const far = (hz: number) => {
+        const f = ctx.createBiquadFilter();
+        f.type = 'lowpass';
+        f.frequency.value = hz;
+        f.Q.value = 0.5;
+        const wet = ctx.createGain();
+        wet.gain.value = 0.35;
+        f.connect(out);
+        f.connect(wet).connect(verbIn);
+        return f;
+    };
+    const beds: { apc?: real.Bed; tank?: real.Bed; moto?: real.Bed; wind?: boolean; buzz?: boolean } = {};
+    const setRumble = (t: number) => {
+        const m = rumbleMix(movingNow);
+        beds.apc?.set(m.apc * TRIM.rumble, t);
+        beds.tank?.set(m.tank * TRIM.rumble, t);
+        // The synthesised rumble only while the APC loop (which carries a single column) has not arrived.
+        rumbleGainNode.gain.setTargetAtTime(beds.apc ? 0 : rumbleGain(movingNow), t, 0.5);
+    };
+    const adopt = (t: number) => {
+        const apc = !beds.apc && clip('rumble-apc');
+        if (apc) beds.apc = real.bed(k, apc, far(1400), CLIPS['rumble-apc'].seconds);
+        const tank = !beds.tank && clip('rumble-tank');
+        if (tank) beds.tank = real.bed(k, tank, far(900), CLIPS['rumble-tank'].seconds);
+        if (apc || tank) setRumble(t);
+        const moto = !beds.moto && clip('moto');
+        if (moto) {
+            beds.moto = real.bed(k, moto, far(2600), CLIPS.moto.seconds);
+            beds.moto.set(bikeGain(bikesNow) * TRIM.moto, t);
+        }
+        const wind = !beds.wind && clip('wind');
+        if (wind) {
+            beds.wind = true;
+            const f = ctx.createBiquadFilter();
+            f.type = 'lowpass';
+            f.frequency.value = 1200;
+            f.connect(roomGain);
+            real.bed(k, wind, f, CLIPS.wind.seconds).set(TRIM.room, t, 2);
+            roomSynth.gain.setTargetAtTime(0, t, 2);
+        }
+        const buzzClip = !beds.buzz && clip('buzz');
+        if (buzzClip) {
+            beds.buzz = true;
+            drones.adopt((into, rate) => {
+                const b = real.bed(k, buzzClip, into, CLIPS.buzz.seconds, rate);
+                return (level, at) => b.set(level * TRIM.buzz, at, 0.3);
+            }, t);
+        }
+    };
 
     // A soft paper-and-brass tick: a breath of filtered noise and a small high ring.
     const click = (t: number) => {
@@ -173,6 +237,14 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode): Core {
         switch (i.voice) {
             case 'crowd': {
                 const dur = i.dur ?? 10;
+                // A recorded crowd already cheers, whistles and claps: the synthesised voices rising out of it are
+                // only for the synthesised crowd.
+                const name: ClipName = (i.v ?? 1) % 2 ? 'crowd-a' : 'crowd-b';
+                const recorded = clip(name);
+                if (recorded) {
+                    sc.stops.push(real.crowd(k, sbus, recorded, CLIPS[name].seconds, name === 'crowd-a' ? TRIM.crowdA : TRIM.crowdB, at, i.level, dur, i.pan, !!i.hold));
+                    break;
+                }
                 sc.stops.push(crowd(k, sbus, at, i.level, dur, i.pan, !!i.hold));
                 // Voices rising out of it: shouts, whistles; claps in the finale's main crowd at its height.
                 const span = i.hold ? 600 : dur - 2.5;
@@ -193,9 +265,25 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode): Core {
             case 'ulul':
                 ululation(k, sbus, at, GAIN.ulul * i.level, i.dur ?? 2.4, i.pan);
                 break;
-            case 'horn':
-                horn(k, sbus, at, GAIN.horn * i.level, i.pan, i.v ?? 0);
+            case 'horn': {
+                const convoy = clip('convoy');
+                if (convoy) real.horns(k, sbus, convoy, at, i.level, i.pan, i.v ?? 0);
+                else horn(k, sbus, at, GAIN.horn * i.level, i.pan, i.v ?? 0);
                 break;
+            }
+            case 'fireworks': {
+                // The capital's (and the finale's) big spells from the barrage, a city's from the distant fireworks.
+                const big = i.level >= 0.9 ? clip('barrage') : null;
+                const b = big ?? clip('fireworks');
+                if (b) real.fireworks(k, sbus, b, big ? TRIM.barrage : TRIM.fireworks, at, i.level, i.pan, i.dur ?? 5, i.v ?? 0);
+                break;
+            }
+            case 'clock': {
+                const b = clip('bell');
+                if (b) real.single(k, sbus, b, at, GAIN.clock * TRIM.clock * i.level, i.pan, 0.72);
+                else strike(k, sbus, bell(TOWERS[0][0]), at, GAIN.bell * i.level, i.pan, 0.72);
+                break;
+            }
             case 'shots':
                 festive(k, sbus, at, i.level, i.pan, i.v ?? 0);
                 break;
@@ -235,6 +323,14 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode): Core {
         }
     };
 
+    // A strike: a recorded explosion varied per hit once the booms have decoded, else synthesised.
+    const strikeLands = (at: number, kind: 'drone' | 'airstrike' | 'shelling', weight: number) => {
+        const hit = boomVariant(kind, hitRand);
+        const b = clip(hit.clip);
+        if (b) real.impact(k, bus, b, at, kind, weight, hit);
+        else impact(k, bus, at, kind, weight);
+    };
+
     return {
         handle(e, t) {
             switch (e.type) {
@@ -243,22 +339,39 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode): Core {
                     endScenes(t);
                     break;
                 case 'thud':
-                    impact(k, bus, t + 0.02 + Math.random() * 0.12, 'shelling', e.weight);
+                    strikeLands(t + 0.02 + Math.random() * 0.12, 'shelling', e.weight);
                     break;
                 case 'impact':
-                    if (impactRoom[e.kind](t)) impact(k, bus, t + 0.01 + Math.random() * 0.1, e.kind, e.weight);
+                    if (impactRoom[e.kind](t)) strikeLands(t + 0.01 + Math.random() * 0.1, e.kind, e.weight);
                     break;
-                case 'launch':
-                    launch(k, bus, t + 0.02, e.rocket);
+                case 'launch': {
+                    const b = e.rocket ? null : clip('boom-b');
+                    if (b) real.launch(k, bus, b, t + 0.02);
+                    else launch(k, bus, t + 0.02, e.rocket);
                     break;
+                }
                 case 'jet':
-                    if (jetRoom(t)) jet(k, bus, t + 0.02, APPROACH_MS / 1000);
+                    if (jetRoom(t)) {
+                        const b = clip('jet');
+                        if (b) real.jet(k, bus, b, t + 0.02, APPROACH_MS / 1000);
+                        else jet(k, bus, t + 0.02, APPROACH_MS / 1000);
+                    }
+                    break;
+                case 'door': {
+                    const b = clip('door');
+                    if (b) real.single(k, bus, b, t + 0.02, GAIN.door * TRIM.door, -0.1, 0.6);
+                    break;
+                }
+                case 'bikes':
+                    bikesNow = e.count;
+                    beds.moto?.set(bikeGain(e.count) * TRIM.moto, t);
                     break;
                 case 'chime':
                     chime(t + 0.03);
                     break;
                 case 'moving':
-                    rumbleGainNode.gain.setTargetAtTime(rumbleGain(e.count), t, 0.5);
+                    movingNow = e.count;
+                    setRumble(t);
                     break;
                 case 'drones':
                     drones.set(droneGain(e.count), e.count, t);
@@ -268,7 +381,11 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode): Core {
                     drones.ear(e.near, e.pan, t);
                     break;
                 case 'dive':
-                    if (diveRoom(t)) dive(k, bus, t + 0.01, DIVE_S, ear.near, ear.pan);
+                    if (diveRoom(t)) {
+                        const b = clip(hitRand() < 0.6 ? 'dive-a' : 'dive-b');
+                        if (b) real.dive(k, bus, b, t + 0.01, DIVE_S, ear.near, ear.pan);
+                        else dive(k, bus, t + 0.01, DIVE_S, ear.near, ear.pan);
+                    }
                     break;
                 case 'firefight':
                     lanes = e.count;
@@ -278,12 +395,17 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode): Core {
                 case 'celebrate':
                     startScene(celebrationPlan(e.size, hashText(e.city)), t + 0.6);
                     break;
-                case 'finale':
-                    startScene(finalePlan(1), t + 0.2);
+                case 'finale': {
+                    const plan = finalePlan(1);
+                    // Idlib's clock tower strikes once as the camera reaches it (synth.strike until the bell decodes).
+                    if (e.bellAt !== undefined) plan.push({ at: Math.max(0, e.bellAt - 0.2), voice: 'clock', level: 1, pan: 0.15 });
+                    startScene(plan, t + 0.2);
                     break;
+                }
             }
         },
         tick(until) {
+            adopt(ctx.currentTime);
             if (lanes > 0 && until > fire.until) {
                 for (const b of burstsBetween(lanes, fire.until, until, fireRand, fire)) burst(k, bus, b.at, b);
                 fire.until = until;
@@ -296,7 +418,12 @@ export function createCore(ctx: BaseAudioContext, out: AudioNode): Core {
             }
         },
         hush(t) {
+            movingNow = 0;
+            bikesNow = 0;
             rumbleGainNode.gain.setTargetAtTime(0, t, 0.1);
+            beds.apc?.set(0, t, 0.1);
+            beds.tank?.set(0, t, 0.1);
+            beds.moto?.set(0, t, 0.1);
             drones.set(0, 0, t);
             lanes = 0;
             fire.next = 0;

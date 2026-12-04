@@ -9,7 +9,7 @@ import type { Tier } from './scene/Room';
 import type { CloseUp } from './scene/CameraRig';
 import type { Playback, Warmer } from './scene/TableScene';
 import { cameraStops, STOP, stopPlays } from './story/stops';
-import { finalePlays, finaleSchedule, finaleShot, nextFinaleChange, type FinalePhase } from './story/finale';
+import { finalePlays, finaleSchedule, finaleShot, idlibBellAt, nextFinaleChange, type FinalePhase } from './story/finale';
 import { STILL_FADE_MS } from './scene/rigPlan';
 import { WARM_MAX } from './scene/washPainter';
 import { detectTier } from './scene/tier';
@@ -275,7 +275,9 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
         (again: boolean) => {
             const plays = finalePlays({ live: tableLive, reduced: motion.reduced, seen: finaleSeen.current && !again });
             finaleSeen.current = true;
-            soundBus.emit({ type: 'finale' });
+            // The bell of Idlib's clock tower strikes as the tour's camera reaches it (only when the tour plays).
+            const bellAt = plays ? idlibBellAt(scenePort.tour?.stops.map((s) => s.place) ?? []) : null;
+            soundBus.emit(bellAt === null ? { type: 'finale' } : { type: 'finale', bellAt });
             setFinaleT(0);
             setFinale(plays ? { phase: 'playing', startedAt: performance.now() } : { phase: 'done', startedAt: 0 });
         },
