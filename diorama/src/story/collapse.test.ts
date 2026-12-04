@@ -157,7 +157,7 @@ describe('the data fields, read defensively', () => {
 });
 
 describe('equipment left behind where the data says it was abandoned', () => {
-    // The real data: Nayrab airbase (d4s1, taken after the regime withdrew) and Aleppo (d3s7) are marked abandoned.
+    // The real data: Nayrab airbase (d4s1, taken after the regime withdrew) and Aleppo (d4s1, on the episode's day-4 map) are marked abandoned.
     const flat = days.flatMap((d) => d.steps);
     const at = flat.findIndex((s) => s.id === 'd4s1');
     const nayrab = flat[at].places.find((p) => p.kind === 'airport')!;
@@ -171,11 +171,11 @@ describe('equipment left behind where the data says it was abandoned', () => {
         const withPieces = entries.filter((e) => abandonedAt(e, flat.length - 1).length > 0).map((e) => e.id);
         expect(withPieces).toEqual([entry.id]);
         for (let i = 0; i < entry.taken!.index; i++) expect(abandonedAt(entry, i)).toEqual([]);
-        // towns and cities: only Aleppo, left beside the city from the step it fell (d3s7)
+        // towns and cities: only Aleppo, left beside the city from the step it fell (d4s1)
         const towns = townsLeft(days);
         expect(towns.map((t) => t.nameAr)).toEqual(['حلب']);
         const aleppo = towns[0];
-        expect(aleppo.index).toBe(flat.findIndex((s) => s.id === 'd3s7'));
+        expect(aleppo.index).toBe(flat.findIndex((s) => s.id === 'd4s1'));
         expect(townPiecesAt(aleppo, aleppo.index - 1)).toEqual([]);
         const pieces = townPiecesAt(aleppo, aleppo.index);
         expect(pieces.length).toBeGreaterThanOrEqual(1);

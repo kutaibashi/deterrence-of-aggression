@@ -2,15 +2,19 @@
 // when they change hands, where columns halt, and which events bring a jet. No three.js or React here, so it is tested
 // in node.
 
-import type { Actor, ControlFile, GeoDay, GeoEvent, Snapshot, TerrainMeta } from '../data/types';
+import type { Actor, ControlFile, GeoDay, GeoEvent, GeoStep, Snapshot, TerrainMeta } from '../data/types';
 import { HILLS, hillAt, hillLift, summitLift } from '../geo/hills';
 import { fromWorld, toWorld } from '../geo/world';
-import type { Action } from '../story/choreograph';
+import { APPEAR_AT, type Action } from '../story/choreograph';
 import { abandonedAt, townPiecesAt, townsLeft, type AbandonedPiece } from '../story/collapse';
 import { positionState, positionTimeline, snapshotHolder, type HolderAt, type Position } from '../story/positions';
+import { groundOf, startGround } from '../story/routes';
 import type { JetPlan } from './Aircraft';
 import { fitPad, footprint, gridded, guarded, nearestOn, PAD_SCALES, padInside, penetration, placeGuard, separate, yawFacing, yawOf, type Guard, type Lines, type Placed } from './layout';
 import type { PositionSlot } from './Positions';
+import type { ColumnPlan } from './Columns';
+import { along, footFormation, makePath, unitDistance, UNIT_SPACING } from './fleet';
+import { clearOfLandmarks, routeAroundLandmarks, type LandmarkSite } from './landmarks';
 
 /** Every action of a step is finished by then (choreograph keeps them inside the 6000 ms hold). */
 export const STEP_END_MS = 6000;
@@ -222,6 +226,32 @@ export function townLeftovers({ days, index, actions, meta, live, reduced }: Omi
     });
 }
 
+/**
+ * Where a city's left equipment stands (its pieces reach `reach` round the spot): at the city, or the nearest spot
+ * clear of every landmark and every position's pad. Pushed the short way off Aleppo's citadel it landed on Nayrab
+ * airbase, on the step that frees the base (d4s1), and hid it.
+ */
+export function leftoverSpot(x: number, z: number, sites: LandmarkSite[], slots: Pick<PositionSlot, 'kind' | 'x' | 'z' | 'yaw' | 'guard' | 'scale' | 'retire'>[], reach: number): [number, number] {
+    const pads = slots.filter((s) => s.retire !== 'gone').map((s) => footprint(s.kind, s.x, s.z, s.yaw, s.guard, s.scale));
+    const free = (px: number, pz: number) => {
+        const [cx, cz] = clearOfLandmarks(px, pz, sites, reach);
+        if (cx !== px || cz !== pz) return false;
+        const spot = { x: px, z: pz, yaw: 0, rect: { minX: -reach, maxX: reach, minZ: -reach, maxZ: reach } };
+        return pads.every((p) => !penetration(p, spot));
+    };
+    if (free(x, z)) return [x, z];
+    for (let r = 0.1; r <= LEFT_SEARCH + 1e-9; r += 0.1)
+        for (let k = 0; k < 24; k++) {
+            const a = (k * Math.PI) / 12;
+            const px = x + r * Math.cos(a);
+            const pz = z + r * Math.sin(a);
+            if (free(px, pz)) return [px, pz];
+        }
+    return clearOfLandmarks(x, z, sites, reach);
+}
+/** Farthest a city's left equipment is set from the city (scene units). */
+const LEFT_SEARCH = 4;
+
 type Laid = {
     slot: PositionSlot;
     ctx: {
@@ -241,17 +271,36 @@ const HILL_FLANK = 0.05;
 
 /** Farthest a pad is drawn from its true place (scene units; 1 unit is about 8 km). */
 const MAX_PAD_SHIFT = 1.75;
+/** How far a pad that stands astride the front (no room on its own ground) may move off its true place: about 8 km. */
+const ASTRIDE_SHIFT = 1.0;
+const anywhere = () => true;
 
 /**
  * Places the guards, pushes the footprints apart and moves any pad that straddles the front wholly onto its holder's
  * ground at the step's end (spec 6.1.1), a few rounds, until the guards stay put, nothing overlaps and every pad is
  * home.
  */
+/** Whether the straight way from a pad's true place to `to` runs over a landmark's footprint (one its true place is on aside). */
+function acrossLandmark(from: [number, number], to: [number, number], keepOff: Placed[]): boolean {
+    const dot = { minX: -0.01, maxX: 0.01, minZ: -0.01, maxZ: 0.01 };
+    const on = (o: Placed, x: number, z: number) => !!penetration(o, { x, z, yaw: 0, rect: dot });
+    const crossed = keepOff.filter((o) => !on(o, from[0], from[1]));
+    if (!crossed.length) return false;
+    const n = Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / 0.08);
+    for (let k = 1; k < n; k++) {
+        const x = from[0] + ((to[0] - from[0]) * k) / n;
+        const z = from[1] + ((to[1] - from[1]) * k) / n;
+        if (crossed.some((o) => on(o, x, z))) return true;
+    }
+    return false;
+}
+
 function layOut(items: Laid[], keepOff: Placed[]) {
     const guardAt = ({ slot, ctx }: Laid): Guard | null =>
         ctx.guarded ? placeGuard({ kind: slot.kind, x: slot.x, z: slot.z, yaw: slot.yaw, front: ctx.front, inside: ctx.inside, scale: slot.scale, keepOff }) : null;
     const boxes = () => items.map(({ slot }) => footprint(slot.kind, slot.x, slot.z, slot.yaw, slot.guard, slot.scale));
-    const home = ({ slot, ctx }: Laid) => padInside(slot.kind, slot.x, slot.z, slot.yaw, ctx.home, slot.scale);
+    const astride = new Set<string>();
+    const home = ({ slot, ctx }: Laid) => astride.has(slot.id) || padInside(slot.kind, slot.x, slot.z, slot.yaw, ctx.home, slot.scale);
     for (let round = 0; round < LAYOUT_ROUNDS; round++) {
         for (const it of items) it.slot.guard = guardAt(it);
         let b = boxes();
@@ -294,18 +343,43 @@ function layOut(items: Laid[], keepOff: Placed[]) {
                 const full = footprint(slot.kind, pad.x, pad.z, pad.yaw, g, scale);
                 return keepOff.every((k) => !penetration(k, full)) && b.every((q, j) => j === i || !penetration(q, full));
             };
+            const bareClear = (pad: { x: number; z: number; yaw: number }, scale: number) => {
+                const bare = footprint(slot.kind, pad.x, pad.z, pad.yaw, null, scale);
+                return keepOff.every((k) => !penetration(k, bare)) && b.every((q, j) => j === i || !penetration(q, bare));
+            };
             const at = { kind: slot.kind, x: slot.x, z: slot.z, yaw: slot.yaw, inside: ctx.home, quick: ctx.quickHome, maxShift, origin: ctx.origin };
             // Full size first, clear of the neighbours, then (early) on them; smaller only when its ground has no room.
+            // Never past a landmark: a pad is not carried across a city to wider ground on the far side.
             const small = PAD_SCALES.filter((s) => s < slot.scale);
+            const near = (pad: { x: number; z: number }) => !acrossLandmark(ctx.origin, [pad.x, pad.z], keepOff);
+            const nearClear = (pad: { x: number; z: number; yaw: number }, scale: number) => near(pad) && clear(pad, scale);
             const fit =
-                fitPad({ ...at, scales: [slot.scale], clear }) ??
-                (crowd ? fitPad({ ...at, scales: [slot.scale] }) : null) ??
-                fitPad({ ...at, scales: small, clear }) ??
-                (crowd ? fitPad({ ...at, scales: small }) : null) ??
+                fitPad({ ...at, scales: [slot.scale], clear: nearClear }) ??
+                (crowd ? fitPad({ ...at, scales: [slot.scale], clear: near }) : null) ??
+                fitPad({ ...at, scales: small, clear: nearClear }) ??
+                (crowd ? fitPad({ ...at, scales: small, clear: near }) : null) ??
                 // A hill's camp leaves its summit only when the front cuts across the summit itself (never astride it).
                 (ctx.pinned && !padInside(slot.kind, ctx.origin[0], ctx.origin[1], slot.yaw, ctx.home, PAD_SCALES[PAD_SCALES.length - 1])
                     ? (fitPad({ ...at, maxShift: MAX_PAD_SHIFT, scales: [slot.scale, ...small], clear }) ?? fitPad({ ...at, maxShift: MAX_PAD_SHIFT, scales: [slot.scale, ...small] }))
                     : null);
+            // Its own ground has room only across a landmark (Nayrab airbase at its capture, east of Aleppo): it stands by
+            // its true place, astride the front, as large as its neighbours and the landmarks leave room for (they give
+            // way to it: separation never moves it off its place), so the step that names it shows it.
+            const astrideAt = !fit && !ctx.pinned && fitPad({ ...at, scales: [slot.scale, ...small] })
+                ? (fitPad({ ...at, x: ctx.origin[0], z: ctx.origin[1], maxShift: ASTRIDE_SHIFT, inside: anywhere, quick: anywhere, scales: PAD_SCALES, clear: (pad, scale) => near(pad) && bareClear(pad, scale) }) ??
+                  { x: ctx.origin[0], z: ctx.origin[1], yaw: slot.yaw, scale: PAD_SCALES[PAD_SCALES.length - 1] })
+                : null;
+            if (astrideAt) {
+                slot.x = astrideAt.x;
+                slot.z = astrideAt.z;
+                slot.yaw = astrideAt.yaw;
+                slot.scale = astrideAt.scale;
+                slot.astride = true;
+                astride.add(slot.id);
+                slot.guard = guardAt(it);
+                b[i] = footprint(slot.kind, slot.x, slot.z, slot.yaw, slot.guard, slot.scale);
+                return;
+            }
             if (!fit) return;
             slot.x = fit.x;
             slot.z = fit.z;
@@ -393,4 +467,106 @@ export function paintKey(hex: number, light: number): number {
 export function defended(slot: Pick<PositionSlot, 'before' | 'after' | 'switchAt'>, t: number): boolean {
     const standing = slot.before !== slot.after && t < slot.switchAt ? slot.before : slot.after;
     return guarded(standing);
+}
+
+/** A local rising stands parked closer together than a column on the move. */
+const LOCAL_SPACING = 0.55;
+
+/** A unit this close (scene units, about 2.4 km) to its own side's ground counts as on it: the front is drawn soft. */
+export const SIDE_REACH = 0.3;
+const ENEMIES: Partial<Record<Actor, Actor[]>> = { liberated: ['regime', 'isis'], regime: ['liberated'] };
+
+/**
+ * Whether a unit of `actor` may stand at world (x, z) on the ground `holder` gives: anywhere but deep in its enemies'
+ * ground (on it and more than SIDE_REACH from its own).
+ */
+export function standsFor(holder: (lon: number, lat: number) => Actor | string | null, actor: Actor, meta: TerrainMeta): (x: number, z: number) => boolean {
+    const enemies = ENEMIES[actor];
+    if (!enemies) return () => true;
+    const at = (x: number, z: number) => holder(...fromWorld(x, z, meta));
+    return (x, z) => {
+        const h = at(x, z);
+        if (!h || !enemies.includes(h as Actor)) return true;
+        for (let k = 0; k < 8; k++) if (at(x + SIDE_REACH * Math.cos((k * Math.PI) / 4), z + SIDE_REACH * Math.sin((k * Math.PI) / 4)) === actor) return true;
+        return false;
+    };
+}
+
+/** Where a column may wait (the step's starting ground) and park (its ground at the end). */
+export interface ColumnSides {
+    before: (x: number, z: number) => boolean;
+    after: (x: number, z: number) => boolean;
+}
+
+/** Where a column of `actor` may wait and park at the step at flat `index`: its starting ground, and its ground at the end. */
+export function columnSides(steps: GeoStep[], index: number, control: ControlFile, actor: Actor, meta: TerrainMeta): ColumnSides | undefined {
+    const step = steps[index];
+    if (!step) return undefined;
+    return { before: standsFor(startGround(steps, index, control), actor, meta), after: standsFor(groundOf(control[step.control]), actor, meta) };
+}
+
+/** A column action as the scene draws it: its tail (where the rest wait) joined before its drive, in world units. */
+export function columnPlan(
+    a: Extract<Action, { type: 'column' }>,
+    models: ColumnPlan['models'],
+    meta: TerrainMeta,
+    slots: { x: number; z: number }[],
+    sites: LandmarkSite[],
+    sides?: ColumnSides,
+): ColumnPlan {
+    const w = (p: [number, number]) => toWorld(p[0], p[1], meta);
+    // Every leg keeps off the landmarks: round one it would drive through, short of one it would end on.
+    const tail = routeAroundLandmarks((a.tail ?? []).slice(1).reverse().map(w), sites);
+    const drive = routeAroundLandmarks(haltOutside(a.path.map(w), slots), sites, { queue: !tail.length });
+    // A retreat sets off from inside the place it gives up: its last unit there, the rest already on the way.
+    const foot = models.includes('walker') ? footFormation(a.units) : undefined;
+    const end = drive[drive.length - 1];
+    // A local rising stands parked in a ring round the place it takes, not strung out down its lead-in (a line of six
+    // reached some 20 km back, into the regime's ground, d10s2).
+    if (a.local) return onOwnSide({ actor: a.actor, models, at: a.at, dur: a.dur, ...localRing(end, models.length, sites), start: 0, foot, appearAt: a.appearAt, spacing: LOCAL_SPACING }, sides);
+    const path = makePath(a.retreat ? routeAroundLandmarks(a.path.map(w), sites) : [...tail, ...drive]);
+    const start = a.retreat ? Math.min((models.length - 1) * UNIT_SPACING, path.length * 0.4) : tail.length ? makePath([...tail, drive[0]]).length : 0;
+    const plan: ColumnPlan = { actor: a.actor, models, at: a.at, dur: a.dur, path, start, foot };
+    if (!sides || a.retreat) return plan;
+    const kept = onOwnSide(plan, sides);
+    // Most of it would stand in the other side's ground (a place its side reaches only across ground the regime still
+    // holds, al-Qusayr at d12s1): it is a local rising, shown parked round the place once it changes hands.
+    if (kept.models.length * 2 >= models.length) return kept;
+    return onOwnSide({ actor: a.actor, models, at: a.at, dur: 0, ...localRing(end, models.length, sites), start: 0, foot, appearAt: APPEAR_AT, spacing: LOCAL_SPACING }, sides);
+}
+
+/** A ring path round a place (kept off the landmarks) that `n` units parked LOCAL_SPACING apart fill. */
+function localRing(at: [number, number], n: number, sites: LandmarkSite[]): { path: ColumnPlan['path'] } {
+    const r = Math.max(RING_MIN, ((n - 1) * LOCAL_SPACING) / (2 * Math.PI * RING_ARC));
+    const [cx, cz] = clearOfLandmarks(at[0], at[1], sites, r);
+    const pts: [number, number][] = [];
+    for (let k = 0; k <= RING_SEGMENTS; k++) {
+        const a = Math.PI / 2 + (k / RING_SEGMENTS) * 2 * Math.PI * RING_ARC;
+        pts.push([cx + r * Math.cos(a), cz + r * Math.sin(a)]);
+    }
+    return { path: makePath(pts) };
+}
+/** Smallest ring a local rising parks in, the share of the circle it fills, and its segments. */
+const RING_MIN = 0.3;
+const RING_ARC = 0.85;
+const RING_SEGMENTS = 24;
+
+/**
+ * The plan without the units whose place in the queue would have them wait or park deep in the other side's ground
+ * (owner, 2026-12-05: units stay on their own side of the front); the rest keep their places.
+ */
+function onOwnSide(plan: ColumnPlan, sides: ColumnSides | undefined): ColumnPlan {
+    if (!sides) return plan;
+    const { path, start = 0 } = plan;
+    const kept = plan.models
+        .map((_, i) => i)
+        .filter((i) => {
+            const on = (progress: number, ok: (x: number, z: number) => boolean) => {
+                const p = along(path, unitDistance(path, i, progress, start, plan.spacing));
+                return ok(p.x, p.z);
+            };
+            return (plan.appearAt !== undefined || on(0, sides.before)) && on(1, sides.after);
+        });
+    if (kept.length === plan.models.length) return plan;
+    return { ...plan, models: kept.map((i) => plan.models[i]), order: kept };
 }

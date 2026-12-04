@@ -24,7 +24,7 @@ export interface TabSpec {
     id: string;
     text: string;
     className: string;
-    /** Declutter rank: lower is placed first and never moved by a later one (cities 1-3, bases 10, quiet bases 20). */
+    /** Declutter rank: lower is placed first and never moved by a later one (cities 1-3, the step's own base 5, bases 10, quiet bases 20). */
     rank: number;
     /** The way it may be pushed: -1 up (a city's, standing on its pin), +1 down (a base's, hanging under its pad). */
     push: 1 | -1;

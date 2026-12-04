@@ -51,6 +51,8 @@ export interface PositionSlot {
     abandoned: AbandonedPiece[];
     /** Standing, fading away at this step's start, or gone (only its flag): plans.retirement. */
     retire: Retire;
+    /** Its holder's ground has no room for it near its true place even at its smallest: it stands there, astride the front. */
+    astride?: true;
 }
 
 const CAPACITY = 48;

@@ -21,14 +21,19 @@ export interface CameraStop {
     label: string;
 }
 
-/** The stops by flat step index: each city's first step with it as a captured city. */
+/** The stops by flat step index: the step that celebrates each city, else its first step with it as a captured city. */
 export function cameraStops(days: GeoDay[]): Map<number, CameraStop> {
     const out = new Map<number, CameraStop>();
     const seen = new Set<string>();
+    // A step's `celebrate` (the announcement) is where its city's stop plays, wherever the city's ground flips.
+    const announced = new Set(days.flatMap((d) => d.steps.flatMap((s) => (s.celebrate ? [s.celebrate.trim()] : []))));
     let index = 0;
     for (const d of days)
         for (const step of d.steps) {
-            const city = step.places.find((p) => p.kind === 'city' && p.capture !== false && STOP_CITIES.includes(p.nameAr.trim()) && !seen.has(p.nameAr.trim()));
+            const named = step.celebrate?.trim();
+            const city =
+                (named && STOP_CITIES.includes(named) && !seen.has(named) ? step.places.find((p) => p.nameAr.trim() === named) : undefined) ??
+                step.places.find((p) => p.kind === 'city' && p.capture !== false && STOP_CITIES.includes(p.nameAr.trim()) && !seen.has(p.nameAr.trim()) && !announced.has(p.nameAr.trim()));
             if (city) {
                 seen.add(city.nameAr.trim());
                 out.set(index, { stepId: step.id, nameAr: city.nameAr.trim(), lon: city.lon, lat: city.lat, label: step.labelAr });

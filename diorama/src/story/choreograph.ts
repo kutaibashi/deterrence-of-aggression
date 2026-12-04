@@ -50,7 +50,7 @@ const MAX_SYNTHESISED = 4;
 /** Slots a column fills behind its leader at most: vehicles, motorcycles and a group on foot. */
 const TAIL_SLOTS = 9;
 /** A local rising shows up when its place changes hands. */
-const APPEAR_AT = 3600;
+export const APPEAR_AT = 3600;
 
 /** A retreat sets off early and is gone before the attackers' columns arrive and the lights go out. */
 const RETREAT_AT = 300;
@@ -159,6 +159,8 @@ export function choreograph(step: GeoStep, prev: GeoStep | null, opts: Choreogra
         if (p.capture === false || p.actor === 'idf') continue;
         const at: LonLat = [p.lon, p.lat];
         if (step.arrows.some((a) => a.kind !== 'strike' && km(a.to, at) <= ARROW_REACH_KM)) continue;
+        // A place its side already holds on the map when the step starts needs no column driving in (Jubb Kas, d3s2).
+        if (opts.ground && opts.ground(...at) === p.actor) continue;
         synthesised++;
         const i = actions.filter((a) => a.type === 'column').length;
         const stagger = Math.min(i, MAX_STAGGER) * COLUMN_STAGGER;

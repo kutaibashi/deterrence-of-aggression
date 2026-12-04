@@ -157,7 +157,9 @@ describe('paintGlow', () => {
     it('lights the edge of the ground taken, not ground far from it', () => {
         const snap = control.d1s2;
         const c = paintGlow(snap, meta, 512, factory)!;
-        const v = snap.gain![0][0][0];
+        // A vertex of the largest piece taken: a thin sliver at the edge of a traced area can be under a pixel wide.
+        const span = (ring: number[][]) => Math.max(...ring.map((p) => p[0])) - Math.min(...ring.map((p) => p[0])) + Math.max(...ring.map((p) => p[1])) - Math.min(...ring.map((p) => p[1]));
+        const v = [...snap.gain!].sort((a, b) => span(b[0]) - span(a[0]))[0][0][0];
         const [x, y] = xy(c, v[0], v[1]);
         const d = c.getContext('2d')!.getImageData(x - 2, y - 2, 5, 5).data;
         let max = 0;

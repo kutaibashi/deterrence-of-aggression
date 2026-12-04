@@ -56,7 +56,7 @@ export function litIndex(days: GeoDay[], place: string): number | null {
     let index = 0;
     for (const d of days)
         for (const step of d.steps) {
-            if (step.places.some((p) => p.nameAr.trim() === place && p.capture !== false && p.actor === 'liberated')) return index;
+            if (step.celebrate?.trim() === place || step.places.some((p) => p.nameAr.trim() === place && p.capture !== false && p.actor === 'liberated')) return index;
             index++;
         }
     return null;
@@ -139,10 +139,11 @@ const CLEAR = 0.12;
  * World (x, z) moved, if it falls on a landmark, just clear of the footprint (by CLEAR, plus `reach` for something
  * that wide around the point, such as a group of left vehicles or a smoke column), along the shortest way out.
  * `front` (for a smoke column) also keeps it that far off the landmark's viewer side (+Z: the camera leans over the
- * table from the south, so a column there would stand in front of it) and never lets it out that way. Unmoved when
- * clear.
+ * table from the south, so a column there would stand in front of it) and never lets it out that way. `facing` (for
+ * an impact) leaves instead on the side the point lies from the landmark's own spot, so a hit stays on its target's
+ * side of the city. Unmoved when clear.
  */
-export function clearOfLandmarks(x: number, z: number, sites: LandmarkSite[], reach = 0, front = 0): [number, number] {
+export function clearOfLandmarks(x: number, z: number, sites: LandmarkSite[], reach = 0, front = 0, facing = false): [number, number] {
     let px = x;
     let pz = z;
     for (const s of sites) {
@@ -158,7 +159,9 @@ export function clearOfLandmarks(x: number, z: number, sites: LandmarkSite[], re
         ];
         if (front <= 0) ways.push([r.maxZ + m - lz, 0, 1]);
         ways.sort((a, b) => a[0] - b[0]);
-        const [d, ux, uz] = ways[0];
+        const out: [number, number] = Math.abs(lx) >= Math.abs(lz) ? [lx < 0 ? -1 : 1, 0] : [0, lz < 0 ? -1 : 1];
+        const facingWay = facing ? ways.find((w) => w[1] === out[0] && w[2] === out[1]) : undefined;
+        const [d, ux, uz] = facingWay ?? ways[0];
         px += ux * (d + 1e-6);
         pz += uz * (d + 1e-6);
     }
@@ -339,10 +342,11 @@ function queueClear(pts: Pt[], sites: LandmarkSite[]): Pt[] {
  * footprint (COLUMN_REACH clear); ending on one, it stops short; setting off from one, it starts outside. The same
  * array when it already keeps clear.
  */
-export function routeAroundLandmarks(pts: Pt[], sites: LandmarkSite[]): Pt[] {
+export function routeAroundLandmarks(pts: Pt[], sites: LandmarkSite[], { queue = true }: { queue?: boolean } = {}): Pt[] {
     let out = pts;
     for (const s of sites) out = aroundOne(out, s);
-    out = queueClear(out, sites);
+    // A column with a tail waits along it, not on its first leg: no waiting place is put in front.
+    if (queue) out = queueClear(out, sites);
     return out;
 }
 

@@ -49,6 +49,7 @@ const THUDS: Record<EventKind, { n: number; gap: number; weight: number }> = {
     drone: { n: 1, gap: 0, weight: 0.55 },
     airstrike: { n: 2, gap: 180, weight: 0.9 },
     shelling: { n: 3, gap: 260, weight: 0.7 },
+    raid: { n: 1, gap: 0, weight: 0.4 },
 };
 
 export function thudsOf(kind: EventKind, at: number): { at: number; weight: number }[] {
@@ -66,7 +67,8 @@ const km = (a: [number, number], b: [number, number]) => {
 };
 
 /** A step's sound cues, in time order. */
-export function stepCues({ actions, step }: { actions: Action[]; step: GeoStep | null }): SoundCue[] {
+/** `announced`: cities a step celebrates (`celebrate`); their freeing chimes there, not where their ground flips. */
+export function stepCues({ actions, step, announced }: { actions: Action[]; step: GeoStep | null; announced?: ReadonlySet<string> }): SoundCue[] {
     const out: SoundCue[] = [];
     for (const c of impactCues(actions)) {
         for (const t of thudsOf(c.kind, c.at)) out.push({ kind: 'thud', ...t, strike: c.kind });
@@ -74,7 +76,10 @@ export function stepCues({ actions, step }: { actions: Action[]; step: GeoStep |
         // The jet is over its target at the strike, or at the end of its approach if the strike comes sooner.
         if (c.kind === 'airstrike') out.push({ kind: 'jet', at: Math.max(c.at, APPROACH_MS) - APPROACH_MS });
     }
-    const city = step?.places.find((p) => p.kind === 'city' && p.actor === 'liberated' && p.capture !== false);
+    const named = step?.celebrate?.trim();
+    const city =
+        (named ? (step?.places.find((p) => p.nameAr.trim() === named) ?? { nameAr: named, lon: NaN, lat: NaN }) : undefined) ??
+        step?.places.find((p) => p.kind === 'city' && p.actor === 'liberated' && p.capture !== false && !announced?.has(p.nameAr.trim()));
     if (city) {
         const cue = actions.find(
             (a): a is Extract<Action, { at_: [number, number] }> => (a.type === 'lightsOut' || a.type === 'burnout') && km(a.at_, [city.lon, city.lat]) < CITY_CUE_KM,
@@ -109,7 +114,7 @@ export function cueSounds(cues: SoundCue[], from: number, to: number, fired: Set
 function cueEvent(c: SoundCue): SoundEvent {
     switch (c.kind) {
         case 'thud':
-            return c.strike ? { type: 'impact', kind: c.strike, weight: c.weight } : { type: 'thud', weight: c.weight };
+            return c.strike ? { type: 'impact', kind: c.strike === 'raid' ? 'drone' : c.strike, weight: c.weight } : { type: 'thud', weight: c.weight };
         case 'chime':
             return { type: 'chime' };
         case 'launch':

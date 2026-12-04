@@ -29,7 +29,8 @@ export interface GeoPlace {
     sources?: string[];
 }
 
-export type EventKind = 'airstrike' | 'shelling' | 'drone';
+/** raid: an operation behind the lines (fighters storming a building), drawn as one small blast at it. */
+export type EventKind = 'airstrike' | 'shelling' | 'drone' | 'raid';
 
 export interface GeoEvent {
     kind: EventKind;
@@ -54,6 +55,8 @@ export interface GeoStep {
     places: GeoPlace[];
     arrows: GeoArrow[];
     events?: GeoEvent[];
+    /** The city this step celebrates (its announcement), when that is not the step its ground flips on. */
+    celebrate?: string;
     /** Key into the control snapshots. */
     control: string;
     share: number;

@@ -116,6 +116,7 @@ for (const day of days) {
             share: snap.share,
             sources: step.sources,
             ...(step.disputed ? { disputed: step.disputed } : {}),
+            ...(step.celebrate ? { celebrate: step.celebrate } : {}),
         };
     });
     const { steps: _authored, ...meta } = day;

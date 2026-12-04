@@ -41,7 +41,9 @@ export function inGeometry(lon, lat, geometry) {
  *    `from` (default: the holder of the point nearest the place) take the actor, and an anchor point carrying the stamp is
  *    added. controlAreas paints the stamp exactly, in the anchor's actor, so later flips that move the anchor move the stamp.
  *    With `quorum` (0–1), the stamp applies only if that share of the towns inside the subdistrict already hold the actor
- *    (a subdistrict falls when most of its towns have, not when one village on its edge does)
+ *    (a subdistrict falls when most of its towns have, not when one village on its edge does).
+ *    With `paint: true` (ground traced off a map) no point changes hands and the anchor claims no Voronoi cell: the stamp
+ *    paints its own area and nothing else.
  */
 export function applyFlips(points, flips = []) {
     const out = points.map((p) => ({ ...p }));
@@ -62,9 +64,11 @@ export function applyFlips(points, flips = []) {
                 const towns = out.filter((p) => !p.stamp && inGeometry(p.lon, p.lat, f.stamp));
                 if (!towns.length || towns.filter((p) => p.actor === f.actor).length / towns.length < f.quorum) continue;
             }
-            const holder = f.from ?? out.reduce((best, p) => (distanceKm(p, f) < distanceKm(best, f) ? p : best), out[0])?.actor;
-            for (const p of out) if (p.actor === holder && inGeometry(p.lon, p.lat, f.stamp)) p.actor = f.actor;
-            out.push({ lat: f.lat, lon: f.lon, actor: f.actor, name: f.name ?? '', stamp: f.stamp });
+            if (!f.paint) {
+                const holder = f.from ?? out.reduce((best, p) => (distanceKm(p, f) < distanceKm(best, f) ? p : best), out[0])?.actor;
+                for (const p of out) if (p.actor === holder && inGeometry(p.lon, p.lat, f.stamp)) p.actor = f.actor;
+            }
+            out.push({ lat: f.lat, lon: f.lon, actor: f.actor, name: f.name ?? '', stamp: f.stamp, ...(f.paint ? { paint: true } : {}) });
         } else if (f.region) {
             for (const p of out) {
                 if ((!f.from || p.actor === f.from) && inGeometry(p.lon, p.lat, f.region)) p.actor = f.actor;
@@ -113,7 +117,8 @@ const adm0Coords = (adm0) => {
  * @returns {Record<string, import('polygon-clipping').MultiPolygon|null>} one MultiPolygon (lon/lat) per actor, null when absent
  */
 export function controlAreas(points, adm0, flips) {
-    const pts = applyFlips(points, flips).filter((p) => ACTORS.includes(p.actor));
+    const all = applyFlips(points, flips).filter((p) => ACTORS.includes(p.actor));
+    const pts = all.filter((p) => !p.paint);
     const country = adm0Coords(adm0);
     const lons = pts.map((p) => p.lon);
     const lats = pts.map((p) => p.lat);
@@ -137,7 +142,7 @@ export function controlAreas(points, adm0, flips) {
         result[actor] = clipped.length ? clipped : null;
     }
     // Stamps, oldest first: each paints its subdistrict in its anchor's current actor, over the Voronoi cells.
-    for (const p of pts) {
+    for (const p of all) {
         if (!p.stamp) continue;
         const shape = snap(polygonClipping.intersection(snap(p.stamp.type === 'Polygon' ? [p.stamp.coordinates] : p.stamp.coordinates), country));
         if (!shape.length) continue;

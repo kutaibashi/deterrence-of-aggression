@@ -24,6 +24,7 @@ const HITS: Record<EventKind, { n: number; spread: number; gap: number }> = {
     drone: { n: 1, spread: 0, gap: 0 },
     airstrike: { n: 2, spread: 0.35, gap: 180 },
     shelling: { n: 3, spread: 0.6, gap: 260 },
+    raid: { n: 1, spread: 0, gap: 0 },
 };
 const FLASH = 2;
 const DUST = 34;

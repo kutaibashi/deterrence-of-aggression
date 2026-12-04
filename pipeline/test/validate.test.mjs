@@ -117,6 +117,18 @@ test('rejects quiet other than true', () => {
     for (const quiet of [false, 'true', 1]) assert.match(validate(withPlace({ quiet }), sources).join('\n'), /d1s1.*quiet/);
 });
 
+test('accepts a step that celebrates a city by its Arabic name, rejects one that is not', () => {
+    const d = days();
+    d[0].steps[0].celebrate = 'حلب';
+    assert.deepEqual(validate(d, sources), []);
+    d[0].steps[0].celebrate = 'Aleppo';
+    assert.match(validate(d, sources).join('\n'), /step d1s1 celebrate/);
+});
+
+test('accepts a raid, an operation behind the lines', () => {
+    assert.deepEqual(validate(withEvents([event({ kind: 'raid', by: 'liberated' })]), sources), []);
+});
+
 test('accepts a well-formed event', () => {
     assert.deepEqual(validate(withEvents([event(), event({ kind: 'drone', by: 'liberated' })]), sources), []);
 });
@@ -205,6 +217,41 @@ test('rejects a strike arrow whose drone event has no source', () => {
     const d = withEvents([event({ kind: 'drone', by: 'liberated', sources: [] })]);
     d[0].steps[0].arrows = [strike];
     assert.match(validate(d, sources).join('\n'), /step d1s1 arrow 1: strike arrow without a sourced drone event in its step/);
+});
+
+// Holds (lib/snapshots.mjs): ground the episode maps still show in the regime's hands, kept off the liberated side
+// from the declaring step up to step `until`.
+const sq = [[[[36.9, 36.1], [37.0, 36.1], [37.0, 36.2], [36.9, 36.2], [36.9, 36.1]]]];
+const withHold = (hold) => {
+    const d = days();
+    d[0].steps[0].holds = [hold];
+    return d;
+};
+
+test('accepts a hold that ends at a later step', () => {
+    assert.deepEqual(validate(withHold({ area: sq, until: 'd2s1' }), sources), []);
+    assert.deepEqual(validate(withHold({ area: sq, actor: 'regime', until: 'd2s1' }), sources), []);
+});
+
+test('rejects a hold whose until is unknown or not later than its own step', () => {
+    assert.match(validate(withHold({ area: sq, until: 'd9s9' }), sources).join('\n'), /step d1s1 hold 1: until "d9s9" is not a later step/);
+    assert.match(validate(withHold({ area: sq, until: 'd1s1' }), sources).join('\n'), /step d1s1 hold 1: until "d1s1" is not a later step/);
+});
+
+test('rejects a hold that paints liberated ground or has a bad area', () => {
+    assert.match(validate(withHold({ area: sq, actor: 'liberated', until: 'd2s1' }), sources).join('\n'), /hold 1: actor "liberated"/);
+    assert.match(validate(withHold({ area: [[[[36.9, 36.1], [37, 36.1], [36.9, 36.1]]]], until: 'd2s1' }), sources).join('\n'), /hold 1: a ring needs at least 4 points/);
+    assert.match(validate(withHold({ area: [[[[36.9, 36.1], [37, 36.1], [37, 36.2], [36.9, 36.2]]]], until: 'd2s1' }), sources).join('\n'), /hold 1: ring not closed/);
+    assert.match(validate(withHold({ area: [[[[30, 36.1], [37, 36.1], [37, 36.2], [30, 36.1]]]], until: 'd2s1' }), sources).join('\n'), /hold 1: point outside Syria/);
+});
+
+// A traced capture is a stamp flip on the step: its anchor must lie inside the ground it paints.
+test('accepts a stamp flip whose anchor lies inside it, rejects one whose anchor does not', () => {
+    const d = days();
+    d[0].steps[0].flips = [{ stamp: { type: 'MultiPolygon', coordinates: sq }, lat: 36.15, lon: 36.95, actor: 'liberated', from: 'regime' }];
+    assert.deepEqual(validate(d, sources), []);
+    d[0].steps[0].flips[0].lat = 36.5;
+    assert.match(validate(d, sources).join('\n'), /step d1s1 flip 1: stamp anchor outside its area/);
 });
 
 // Regime collapse (spec 6.1 item 2): retreatTo [lon, lat] and abandoned: true on a capture, each with the place's sources.

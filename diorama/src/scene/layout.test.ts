@@ -325,7 +325,8 @@ describe('the camp on the hill beside the norias of Hama', () => {
         }
         expect(seen).toBeGreaterThan(0);
         expect(bad).toEqual([]);
-    });
+        // Every step is laid out afresh: 56 steps over the traced ground of days 1-7 take near 5 s on their own.
+    }, 20_000);
 });
 
 describe('the hill keeps to its own camp', () => {
@@ -348,7 +349,7 @@ describe('the hill keeps to its own camp', () => {
             }
         }
         expect(bad).toEqual([]);
-    });
+    }, 20_000);
 });
 
 describe('placeGuard: kept off the landmarks', () => {

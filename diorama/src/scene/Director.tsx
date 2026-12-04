@@ -15,9 +15,9 @@ import { choreograph, type Action } from '../story/choreograph';
 import { startGround } from '../story/routes';
 import type { DronePlan } from './Aircraft';
 import type { ColumnPlan } from './Columns';
-import { along, columnModels, footFormation, makePath, SNA_STEPS, UNIT_SPACING } from './fleet';
+import { along, columnModels, makePath, SNA_STEPS } from './fleet';
 import { groundHeight, type Ground } from './ground';
-import { displayedKey, haltOutside, impactCues, jetPlans, positionSlots, STEP_END_MS, stepStartClock, switchAt, townLeftovers } from './plans';
+import { columnPlan, columnSides, displayedKey, impactCues, jetPlans, leftoverSpot, positionSlots, STEP_END_MS, stepStartClock, switchAt, townLeftovers } from './plans';
 import { aimAt, glowSites, smokeColumns, tracerLanes } from '../fx/fxPlans';
 import { Fire, type FirePlan } from '../fx/Fire';
 import { FireGlow } from '../fx/FireGlow';
@@ -25,7 +25,7 @@ import { share } from '../fx/gpu';
 import { Impact, type ImpactPlan } from '../fx/Impact';
 import { Smoke, type SmokePlan } from '../fx/Smoke';
 import { Tracers, type TracerPlan } from '../fx/Tracers';
-import { clearOfLandmarks, landmarkPlaced, routeAroundLandmarks, tracerClear, type LandmarkSite } from './landmarks';
+import { clearOfLandmarks, landmarkPlaced, tracerClear } from './landmarks';
 import type { LandmarkStand } from './Landmarks';
 import type { Tier } from './Room';
 import { terrainSegments } from './Terrain';
@@ -89,18 +89,6 @@ export interface DirectorProps {
     finale?: { clock: PartyClock; tour: FinaleTour; playing: boolean } | null;
 }
 
-/** A column action as the scene draws it: its tail (where the rest wait) joined before its drive, in world units. */
-function columnPlan(a: Extract<Action, { type: 'column' }>, models: ColumnPlan['models'], meta: TerrainMeta, slots: { x: number; z: number }[], sites: LandmarkSite[]): ColumnPlan {
-    const w = (p: [number, number]) => toWorld(p[0], p[1], meta);
-    // Every leg keeps off the landmarks: round one it would drive through, short of one it would end on.
-    const drive = routeAroundLandmarks(haltOutside(a.path.map(w), slots), sites);
-    const tail = routeAroundLandmarks((a.tail ?? []).slice(1).reverse().map(w), sites);
-    // A retreat sets off from inside the place it gives up: its last unit there, the rest already on the way.
-    const path = makePath(a.retreat ? routeAroundLandmarks(a.path.map(w), sites) : [...tail, ...drive]);
-    const start = a.retreat ? Math.min((models.length - 1) * UNIT_SPACING, path.length * 0.4) : tail.length ? makePath([...tail, drive[0]]).length : 0;
-    const foot = models.includes('walker') ? footFormation(a.units) : undefined;
-    return { actor: a.actor, models, at: a.at, dur: a.dur, path, start, foot, ...(a.local ? { appearAt: a.appearAt, spacing: LOCAL_SPACING } : {}) };
-}
 /** How far round its spot a city's left equipment reaches (collapse.ts TOWN_SPOTS), kept clear of a landmark. */
 const LEFT_REACH = 0.85;
 const BURN_REACH = 0.7;
@@ -110,8 +98,6 @@ const IMPACT_REACH = 0.35;
 const SOUND_LANES = 24;
 /** How often (step-clock ms) the nearest drone's place is told to the sound. */
 const EAR_MS = 120;
-/** A local rising stands parked closer together than a column on the move. */
-const LOCAL_SPACING = 0.55;
 
 const NO_LANDMARKS: LandmarkStand[] = [];
 const NO_CITIES = new Set<string>();
@@ -184,24 +170,24 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
     const sites = useMemo(() => landmarks.map((l) => l.site), [landmarks]);
     const keepOff = useMemo(() => sites.map(landmarkPlaced), [sites]);
     const slots = useMemo(() => positionSlots({ days, index, actions, meta, control, reduced, live: step !== null, keepOff }), [days, index, actions, meta, control, reduced, step, keepOff]);
-    // Equipment left in a city with a landmark stands beside it, not on it (the pieces reach about LEFT_REACH round).
+    // Equipment left in a city with a landmark stands beside it, not on it nor on a pad (the pieces reach about LEFT_REACH round).
     const leftovers = useMemo(
         () =>
             townLeftovers({ days, index, actions, meta, reduced, live: step !== null }).map((t) => {
-                const [x, z] = clearOfLandmarks(t.x, t.z, sites, LEFT_REACH);
+                const [x, z] = leftoverSpot(t.x, t.z, sites, slots, LEFT_REACH);
                 return x === t.x && z === t.z ? t : { ...t, x, z };
             }),
-        [days, index, actions, meta, reduced, step, sites],
+        [days, index, actions, meta, reduced, step, sites, slots],
     );
     // Columns halt short of a position or a landmark rather than drive into it.
     const halts = useMemo(() => [...slots, ...sites], [slots, sites]);
     // Where an effect lands: the position there (aimAt), never on a landmark: a burning place and its smoke column
     // (which spreads as it rises) are kept BURN_REACH clear of it, and BURN_FRONT off its viewer side, where a column
-    // would stand in front of it; an impact's flash is kept IMPACT_REACH clear.
+    // would stand in front of it; an impact's flash is kept IMPACT_REACH clear, on its target's side of the landmark.
     const aim = useMemo(
         () =>
             (lonlat: [number, number], reach = BURN_REACH) =>
-                clearOfLandmarks(...aimAt(lonlat, slots, meta), sites, reach, reach === BURN_REACH ? BURN_FRONT : 0),
+                clearOfLandmarks(...aimAt(lonlat, slots, meta), sites, reach, reach === BURN_REACH ? BURN_FRONT : 0, reach === IMPACT_REACH),
         [slots, meta, sites],
     );
 
@@ -211,9 +197,9 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
                 if (a.type !== 'column') return [];
                 const models = columnModels(a.actor, a.units, day, { sna: !!step && SNA_STEPS.has(step.id), retreat: !!a.retreat });
                 if (!models.length) return [];
-                return [columnPlan(a, models, meta, halts, sites)];
+                return [columnPlan(a, models, meta, halts, sites, step ? columnSides(days.flatMap((d) => d.steps), index, control, a.actor, meta) : undefined)];
             }),
-        [actions, day, meta, halts, sites, step],
+        [actions, day, meta, halts, sites, step, days, index, control],
     );
     const drones = useMemo<DronePlan[]>(
         () => actions.flatMap((a) => (a.type === 'drone' ? [{ at: a.at, dur: a.dur, path: makePath(a.path.map(([lon, lat]) => toWorld(lon, lat, meta))) }] : [])),
@@ -273,13 +259,14 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
     // Strikes, a freed city, the columns on the move, the drones in the air (their dives, and where the nearest is from
     // the camera) and the tracer lanes firing, said to the sound bus on the step clock. Sound is separate from motion:
     // with reduced motion the strikes, drones and small arms are still heard (from the step's full plan), not drawn.
+    const announced = useMemo(() => new Set(days.flatMap((d) => d.steps.flatMap((s) => (s.celebrate ? [s.celebrate.trim()] : [])))), [days]);
     const sound = useMemo(() => {
         const full = reduced && step ? choreograph(step, prev, { reduced: false, meta, snapshot: control[step.control], ground: startGround(days.flatMap((d) => d.steps), index, control) }) : actions;
         const flights = full.flatMap((a) => (a.type === 'drone' ? [{ at: a.at, dur: a.dur, path: makePath(a.path.map(([lon, lat]) => toWorld(lon, lat, meta))) }] : []));
         // Drawn tracers count their lanes; undrawn (reduced motion) a front counts as a typical one.
         const fights = reduced ? full.flatMap((a) => (a.type === 'tracers' ? [{ at: a.at, dur: a.dur, lanes: SOUND_LANES }] : [])) : fx.tracers.map((t) => ({ at: t.at, dur: t.dur, lanes: t.lanes.length }));
-        return { cues: stepCues({ actions: full, step }), flights, fights };
-    }, [actions, reduced, step, prev, meta, control, days, index, fx]);
+        return { cues: stepCues({ actions: full, step, announced }), flights, fights };
+    }, [actions, reduced, step, prev, meta, control, days, index, fx, announced]);
     const heard = useRef({ index, fired: new Set<number>(), last: clock.current, moving: -1, drones: -1, lanes: -1, ear: { near: -1, pan: 0 }, earAt: 0 });
     useFrame(({ camera }) => {
         const h = heard.current;

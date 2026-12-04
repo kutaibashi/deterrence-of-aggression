@@ -166,8 +166,8 @@ afterEach(() => {
 });
 
 describe('the data', () => {
-    it('has 53 steps: Nubl and al-Zahraa split out of d4s8, the SOHR-only Kafraa step taken off', () => {
-        expect(STEPS.length).toBe(53);
+    it('has 60 steps: the episode series adds the 06:00 strike and the Kafr Jum assault on day 2, 19:00 on day 3 and 17:00 on day 7, drops 21:56 on day 6, and day 8 runs 06:00, 09:00, 15:00, 16:00 and 18:00', () => {
+        expect(STEPS.length).toBe(60);
     });
 });
 
@@ -227,9 +227,9 @@ describe('PaperCard', () => {
 });
 
 describe('TextRecord', () => {
-    it('lists every one of the 53 steps', () => {
+    it('lists every one of the 60 steps', () => {
         render(<TextRecord days={DAYS} sources={SOURCES} visible />);
-        expect(screen.getByTestId('text-record').querySelectorAll('[data-step-id]').length).toBe(53);
+        expect(screen.getByTestId('text-record').querySelectorAll('[data-step-id]').length).toBe(60);
     });
 });
 
@@ -325,7 +325,7 @@ describe('App', () => {
     });
 
     it('«مشاركة» opens a modal panel: two picture sizes and an embed snippet for the current step', async () => {
-        await mount('?day=7&step=1');
+        await mount('?day=7&step=2');
         const button = screen.getByRole('button', { name: 'مشاركة' });
         fireEvent.click(button);
         const panel = screen.getByRole('dialog', { name: /مشاركة اليوم 7/ });
@@ -333,7 +333,7 @@ describe('App', () => {
         expect(within(panel).getByRole('button', { name: 'صورة طولية للهاتف' })).toBeTruthy();
         expect(within(panel).getByRole('button', { name: 'صورة عريضة للشاشة' })).toBeTruthy();
         const code = within(panel).getByRole('textbox', { name: 'رمز التضمين' }) as HTMLTextAreaElement;
-        expect(code.value).toMatch(/^<iframe src="[^"]*\?day=7&amp;step=1&amp;embed=1" title="ردع العدوان: مجسّم المعركة" loading="lazy"/);
+        expect(code.value).toMatch(/^<iframe src="[^"]*\?day=7&amp;step=2&amp;embed=1" title="ردع العدوان: مجسّم المعركة" loading="lazy"/);
         // Page keys wait while it is open; Escape closes it.
         fireEvent.keyDown(panel, { key: 'ArrowLeft' });
         expect(day()).toBe('7');
@@ -355,7 +355,7 @@ describe('App', () => {
     });
 
     it('?embed=1 keeps the card and the controls, drops the panels and links to the full page', async () => {
-        await mount('?embed=1&day=7&step=1');
+        await mount('?embed=1&day=7&step=2');
         expect(document.querySelector('.page--embed')).not.toBeNull();
         expect(screen.getByTestId('card')).toBeTruthy();
         expect(screen.getByRole('button', { name: 'تشغيل' })).toBeTruthy();
@@ -363,7 +363,7 @@ describe('App', () => {
         expect(screen.queryByRole('button', { name: 'مشاركة' })).toBeNull();
         expect(screen.queryByRole('link', { name: 'النص الكامل' })).toBeNull();
         const full = screen.getByRole('link', { name: 'افتح الصفحة كاملة' });
-        expect(full.getAttribute('href')).toBe('./?day=7&step=1');
+        expect(full.getAttribute('href')).toBe('./?day=7&step=2');
         expect(full.getAttribute('target')).toBe('_blank');
         fireEvent.keyDown(window, { key: 'ArrowLeft' });
         expect(screen.getByRole('link', { name: 'افتح الصفحة كاملة' }).getAttribute('href')).toBe('./?day=8&step=1');
@@ -439,7 +439,7 @@ describe('App', () => {
     it('lists all steps as text, visually hidden while the table runs', async () => {
         await mount('?day=1&step=1');
         const record = screen.getByTestId('text-record');
-        expect(record.querySelectorAll('[data-step-id]').length).toBe(53);
+        expect(record.querySelectorAll('[data-step-id]').length).toBe(60);
         expect(record.classList.contains('sr-only')).toBe(true);
     });
 

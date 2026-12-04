@@ -69,6 +69,8 @@ describe('litIndex: the step each place is liberated, found in the data', () => 
     });
     it('not a step where the place is only named again (Aleppo, 30 November), and null for an unknown place', () => {
         expect(FLAT[litIndex(days, 'حلب')!].id).not.toBe('d6s2');
+        // The citadel lights with the announcement (d3s7 celebrates Aleppo), not with the ground at d4s1.
+        expect(FLAT[litIndex(days, 'حلب')!].id).toBe('d3s7');
         expect(litIndex(days, 'لا مكان')).toBeNull();
     });
 });
@@ -152,6 +154,19 @@ describe('keeping the fighting off the landmarks', () => {
         expect(penetration(landmarkPlaced(aleppo), { x, z, yaw: 0, rect: { minX: -0.01, maxX: 0.01, minZ: -0.01, maxZ: 0.01 } })).toBeNull();
         expect(Math.hypot(x - aleppo.x, z - aleppo.z)).toBeLessThan(1.6);
         expect(clearOfLandmarks(aleppo.x + 5, aleppo.z, sites)).toEqual([aleppo.x + 5, aleppo.z]);
+    });
+    // Owner, 2026-12-05: the raid on the security committee (west of Aleppo's centre) came out north of the citadel.
+    it('facing: a hit on a landmark leaves it on the side its target lies from the landmark, not by the shortest way', () => {
+        const r = aleppo.def.rect;
+        // The committee building as placed (37.12 E, 36.205 N): a little west and a hair north of the citadel's spot,
+        // where the shortest way out is north.
+        const px = aleppo.x - 0.156;
+        const pz = aleppo.z - 0.04;
+        expect(clearOfLandmarks(px, pz, sites, 0.35)[1]).toBeLessThan(aleppo.z + r.minZ);
+        const [x, z] = clearOfLandmarks(px, pz, sites, 0.35, 0, true);
+        expect(x).toBeLessThan(aleppo.x + r.minX - 0.35);
+        expect(z).toBeCloseTo(pz, 9);
+        expect(clearOfLandmarks(aleppo.x + 5, aleppo.z, sites, 0.35, 0, true)).toEqual([aleppo.x + 5, aleppo.z]);
     });
     it('a group of pieces `reach` wide is moved so all of it is clear', () => {
         const [x, z] = clearOfLandmarks(aleppo.x, aleppo.z, sites, 0.85);
