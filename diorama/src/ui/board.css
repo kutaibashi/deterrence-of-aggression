@@ -348,6 +348,12 @@
     animation-delay: 350ms;
 }
 /* While it plays the story card and the controls step back, so the table has the screen; the skip stays. */
+/* On a phone the landmark stands mid-screen in the finale, so its caption goes below it, where the table is quiet. */
+@media (max-width: 640px) {
+    .stop-caption--finale {
+        top: 68%;
+    }
+}
 .page--finale .hud {
     opacity: 0;
     visibility: hidden;
@@ -370,6 +376,129 @@
     .page--finale .hud,
     .page--live .hud {
         transition: none;
+    }
+}
+
+/* ---------- the closing card (Memorial.tsx) ---------- */
+
+/* Its top edge is the independence flag printed as a band: the one place the card carries colour beyond ink and
+   the deep green of its title. The flag's colours are the scene's (scene/flags.ts). */
+.memorial {
+    --flag-green: #007a3d;
+    --flag-white: #fbf8ee;
+    --flag-black: #14110c;
+    --flag-red: #ce1126;
+    --memorial-green: #2e4a26;
+    max-width: 460px;
+    overflow: hidden;
+}
+.memorial__band {
+    position: relative;
+    align-self: stretch;
+    height: 24px;
+    margin: -18px -20px 6px;
+    background: linear-gradient(var(--flag-green) 0 33.4%, var(--flag-white) 33.4% 66.6%, var(--flag-black) 66.6%);
+}
+.memorial__star {
+    position: absolute;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    margin-inline-start: -4px;
+    fill: var(--flag-red);
+}
+.memorial__title {
+    text-wrap: balance;
+    color: var(--memorial-green);
+}
+.memorial__lead,
+.memorial__dedication {
+    text-wrap: pretty;
+}
+.memorial__lead {
+    font-size: 18px;
+    line-height: 1.7;
+}
+.memorial__dedication {
+    padding-top: 8px;
+    border-top: 1px dashed rgb(60 40 20 / 0.35);
+    font-size: 16px;
+    color: var(--ink-soft);
+}
+.memorial__share--end dd {
+    color: var(--memorial-green);
+}
+.memorial__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+.btn--green {
+    padding: 6px 16px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #f6f0dc;
+    background: var(--memorial-green);
+    border: 1px solid var(--memorial-green);
+}
+@media (hover: hover) and (pointer: fine) {
+    .btn--green:hover {
+        background: #3b5f31;
+    }
+}
+.btn--green:active,
+.memorial .btn--paper:active {
+    transform: translateY(1px);
+}
+/* After the finale the card rises into place; with reduced motion it is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+    .memorial {
+        animation: memorial-in 800ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    }
+}
+@keyframes memorial-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@media (max-width: 640px) {
+    .memorial__band {
+        height: 15px;
+        margin: -12px -14px 4px;
+    }
+    .memorial__star {
+        top: 5px;
+        width: 5px;
+        height: 5px;
+        margin-inline-start: -2.5px;
+    }
+    .page--memorial .memorial__band {
+        margin: -8px -12px 2px;
+    }
+    .page--memorial .memorial__lead {
+        font-size: 13px;
+        line-height: 1.55;
+    }
+    .page--memorial .memorial__dedication {
+        padding-top: 4px;
+        font-size: 12px;
+    }
+    .page--memorial .memorial__shares figcaption {
+        display: none;
+    }
+    .page--memorial .memorial__actions {
+        gap: 6px;
+        margin-top: 2px;
+    }
+    .page--memorial .memorial .btn--green {
+        padding: 3px 12px;
+        font-size: 14px;
     }
 }
 

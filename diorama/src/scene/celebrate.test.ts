@@ -215,6 +215,7 @@ describe('flagSpot and fireworkShells', () => {
             expect(s.at).toBeLessThanOrEqual(6000);
             expect(Math.hypot(s.x - 5, s.z - 6 - SHELL_FORWARD)).toBeLessThanOrEqual(1.2);
             expect(s.h).toBeGreaterThan(1.5);
+            expect(s.h).toBeLessThan(2.4);
         }
         const warm = shells.filter((s) => s.hue <= 1).length;
         expect(warm / shells.length).toBeGreaterThanOrEqual(0.6);

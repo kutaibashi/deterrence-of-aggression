@@ -326,7 +326,9 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
             window.removeEventListener('wheel', onDown, true);
         };
     }, [finalePlaying, motion.frozen, skipFinale]);
-    const cardShown = finale.phase !== 'playing' || finaleT >= finaleSchedule(tourStops).cardAt;
+    // The closing card waits for the finale while the table is still landing (no flash of it before the climax);
+    // without a table (no WebGL, or it failed) it is there at once.
+    const cardShown = !webgl || finale.phase === 'done' || (finale.phase === 'playing' && finaleT >= finaleSchedule(tourStops).cardAt);
     const finaleCaption = useMemo(() => {
         if (!finalePlaying) return null;
         const tour = scenePort.tour;
@@ -380,7 +382,7 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
 
     const progress = p.memorial ? 1 : (p.day - 1 + (p.step - 1) / day.steps.length) / Math.max(days.length - 1, 1);
     // Deliberately silent while playing: announcing every step every 6 s would talk over the reader.
-    const live = state.playing ? '' : p.memorial ? 'دمشق حرّة' : `اليوم ${day.day}، ${hourOf(step.time)}: ${step.labelAr}`;
+    const live = state.playing ? '' : p.memorial ? 'سوريا حرّة' : `اليوم ${day.day}، ${hourOf(step.time)}: ${step.labelAr}`;
 
     return (
         <div className={`page ${webgl ? 'page--live' : 'page--fallback'}${present ? ' page--present' : ''}${hud ? '' : ' page--bare'}${p.memorial ? ' page--memorial' : ''}${finalePlaying && !cardShown ? ' page--finale' : ''}${embed ? ' page--embed' : ''}`}>
@@ -443,6 +445,8 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
                                     dispatch({ type: 'play' });
                                     requestAnimationFrame(() => playRef.current?.focus());
                                 }}
+                                onShare={embed || present ? undefined : () => (setAboutOpen(false), setSearchOpen(false), setShareOpen(true))}
+                                onReplayFinale={tableLive && !motion.reduced && !motion.frozen ? () => startFinale(true) : undefined}
                             />
                         ) : (
                             <>

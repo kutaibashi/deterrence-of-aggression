@@ -286,7 +286,7 @@ export function flagSpot(x: number, z: number, sites: LandmarkSite[], avoid: Avo
 }
 
 /** How far toward the viewer (+z) the shells burst from the city's centre. */
-export const SHELL_FORWARD = 0.7;
+export const SHELL_FORWARD = 1.0;
 
 export interface Shell {
     /** Launch time (ms from the party's start). */
@@ -313,6 +313,6 @@ export function fireworkShells({ x, z, count, from, to, seed, spread }: { x: num
         const u = hash3(seed, i, 14);
         const hue = (u < 0.45 ? 0 : u < 0.72 ? 1 : u < 0.86 ? 2 : 3) as Shell['hue'];
         // Bursting a little toward the viewer (+z), so they open over the city on screen rather than over what lies behind.
-        return { at, x: x + Math.cos(a) * r, z: z + Math.sin(a) * r * 0.6 + SHELL_FORWARD, h: 1.9 + hash3(seed, i, 15) * 1.1, r: 0.7 + hash3(seed, i, 16) * 0.5, hue };
+        return { at, x: x + Math.cos(a) * r, z: z + Math.sin(a) * r * 0.6 + SHELL_FORWARD, h: 1.6 + hash3(seed, i, 15) * 0.7, r: 0.7 + hash3(seed, i, 16) * 0.5, hue };
     });
 }
