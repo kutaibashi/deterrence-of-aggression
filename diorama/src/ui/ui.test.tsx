@@ -1038,3 +1038,27 @@ describe('the sound toggle', () => {
         expect(sound.starts).toBe(1);
     });
 });
+
+describe('the link home (a build for a host site)', () => {
+    afterEach(() => vi.unstubAllEnvs());
+
+    it('shows no link home in a plain build', async () => {
+        await mount('?day=1&step=1');
+        expect(screen.queryByRole('link', { name: /محمد قتيبة شيخاني/ })).toBeNull();
+    });
+
+    it('a build with VITE_HOME_URL and VITE_HOME_LABEL links back to the host site', async () => {
+        vi.stubEnv('VITE_HOME_URL', 'https://kutaibashikhani.com/');
+        vi.stubEnv('VITE_HOME_LABEL', 'محمد قتيبة شيخاني');
+        await mount('?day=1&step=1');
+        const home = screen.getByRole('link', { name: /محمد قتيبة شيخاني/ });
+        expect(home.getAttribute('href')).toBe('https://kutaibashikhani.com/');
+    });
+
+    it('the embed keeps only its own link', async () => {
+        vi.stubEnv('VITE_HOME_URL', 'https://kutaibashikhani.com/');
+        vi.stubEnv('VITE_HOME_LABEL', 'محمد قتيبة شيخاني');
+        await mount('?embed=1&day=1&step=1');
+        expect(screen.queryByRole('link', { name: /محمد قتيبة شيخاني/ })).toBeNull();
+    });
+});

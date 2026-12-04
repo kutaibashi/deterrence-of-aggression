@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { loadText } from './data/load';
+import { HomeLink } from './ui/HomeLink';
 import type { Loaded } from './data/loadScene';
 import type { GeoDay, Source } from './data/types';
 import { indexOf, positionOf } from './playback/playback';
@@ -485,6 +486,7 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
                                 مشاركة
                             </button>
                             <SoundToggle />
+                            <HomeLink />
                             </>
                             )}
                             {webgl && !scene && <p className="hud__loading">جارٍ تحميل الطاولة…</p>}
