@@ -234,13 +234,31 @@ describe('TextRecord', () => {
 });
 
 describe('Memorial', () => {
-    it('shows «دمشق حرّة», the dedication and the shares 6% → 63% from the data', () => {
+    it('shows «سوريا حرّة», the dedication and the shares 6% → 63% from the data', () => {
         render(<Memorial shareStart={DAYS[0].shareStart} shareEnd={STEPS[STEPS.length - 1].share} onReplay={() => {}} />);
         const m = screen.getByTestId('memorial');
-        expect(m.textContent).toContain('دمشق حرّة');
+        expect(m.textContent).toContain('سوريا حرّة');
+        expect(m.textContent).toContain('8 كانون الأول 2024');
+        expect(m.textContent).toContain('النظام السابق');
+        expect(m.textContent).not.toContain('—');
         expect(m.textContent).toContain('إلى من قاتلوا واستشهدوا في هذه الأيام الاثني عشر');
         expect(m.textContent).toContain('6%');
         expect(m.textContent).toContain('63%');
+    });
+
+    it('offers sharing and the finale again only when given them', () => {
+        const share = vi.fn();
+        const again = vi.fn();
+        const { unmount } = render(<Memorial shareStart={0.06} shareEnd={0.63} onReplay={() => {}} onShare={share} onReplayFinale={again} />);
+        fireEvent.click(screen.getByRole('button', { name: 'شارك هذه الصفحة' }));
+        fireEvent.click(screen.getByRole('button', { name: 'شاهد المشهد الختامي مرة أخرى' }));
+        expect(share).toHaveBeenCalledTimes(1);
+        expect(again).toHaveBeenCalledTimes(1);
+        unmount();
+        render(<Memorial shareStart={0.06} shareEnd={0.63} onReplay={() => {}} />);
+        expect(screen.queryByRole('button', { name: 'شارك هذه الصفحة' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'شاهد المشهد الختامي مرة أخرى' })).toBeNull();
+        expect(screen.getByRole('button', { name: 'أعد المشاهدة من اليوم الأول' })).toBeTruthy();
     });
 });
 
@@ -448,13 +466,29 @@ describe('App', () => {
         expect(screen.getByTestId('text-record').classList.contains('sr-only')).toBe(false);
     });
 
-    it('the memorial after the last step shows «دمشق حرّة» and the shares', async () => {
+    it('the memorial after the last step shows «سوريا حرّة» and the shares, after the finale', async () => {
         await mount(`?day=${DAYS.length + 1}&step=1`);
+        // While the table lands and the finale plays, the closing card waits; Escape skips to it.
+        expect(screen.queryByTestId('memorial')).toBeNull();
+        sceneDrawn();
+        expect(screen.queryByTestId('memorial')).toBeNull();
+        expect(screen.getByTestId('finale-skip')).toBeTruthy();
+        fireEvent.keyDown(window, { key: 'Escape' });
         const m = screen.getByTestId('memorial');
-        expect(m.textContent).toContain('دمشق حرّة');
+        expect(screen.getByRole('button', { name: 'شارك هذه الصفحة' })).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'شاهد المشهد الختامي مرة أخرى' })).toBeTruthy();
+        expect(m.textContent).toContain('سوريا حرّة');
         expect(m.textContent).toContain('6%');
         expect(m.textContent).toContain('63%');
         expect(screen.queryByTestId('card')).toBeNull();
+    });
+
+    it('with reduced motion the memorial gives the closing card as soon as the table is down, with no finale', async () => {
+        await mount(`?day=${DAYS.length + 1}&step=1&motion=reduce`);
+        sceneDrawn();
+        expect(screen.getByTestId('memorial')).toBeTruthy();
+        expect(screen.queryByTestId('finale-skip')).toBeNull();
+        expect(screen.queryByRole('button', { name: 'شاهد المشهد الختامي مرة أخرى' })).toBeNull();
     });
 
     it('a timeline jump paints the target wash ahead: warm holds it before the index switches', async () => {
@@ -705,6 +739,9 @@ describe('App', () => {
         });
         fireEvent.click(screen.getByRole('button', { name: 'إيقاف مؤقت' }));
         for (let i = 0; i < STEPS.length; i++) fireEvent.keyDown(window, { key: 'ArrowLeft' });
+        // The finale plays on arriving; Escape skips it to the closing card.
+        expect(screen.queryByTestId('memorial')).toBeNull();
+        fireEvent.keyDown(window, { key: 'Escape' });
         expect(screen.getByTestId('memorial')).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'أعد المشاهدة من اليوم الأول' }));
         expect(day()).toBe('1');
@@ -742,8 +779,8 @@ describe('camera stops on the big moments', () => {
         expect(step()).toBe('3');
         expect(latest().closeUp?.key).toBe(`stop:${DAYS.slice(0, 8).reduce((n, d) => n + d.steps.length, 0) + 2}`);
         expect(screen.getByTestId('stop-caption').textContent).toContain('حماة');
-        // Playback waits for the hold: no step moves while the camera is close.
-        advance(4200);
+        // Playback waits for the hold (through the city's celebration): no step moves while the camera is close.
+        advance(7700);
         expect(step()).toBe('3');
         advance(200);
         expect(latest().closeUp ?? null).toBeNull();

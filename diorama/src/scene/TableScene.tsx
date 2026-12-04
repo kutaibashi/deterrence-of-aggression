@@ -23,6 +23,9 @@ import { BLOCK_BASE, boardDepth, CityPins, Terrain, terrainSegments, useTerrainA
 import { FrontHistory } from './FrontHistory';
 import { useTierDowngrade } from './tier';
 import { useWashPainter } from './Wash';
+import { celebrations as findCelebrations, finaleTour } from './celebrate';
+import { finaleClock, useFinaleCamera, type FinaleState } from './Celebrations';
+import { scenePort } from '../ui/scenePort';
 
 /** The high tier's post effects (postprocessing and N8AO, about a quarter of the scene code) are their own chunk:
  * the low tier never downloads them, and the high tier draws its first frames while they arrive. */
@@ -101,6 +104,8 @@ export interface Playback {
     openingHold?: boolean;
     /** A close framing over the step's: a camera stop on a big moment, or a place found by the search. */
     closeUp?: CloseUp | null;
+    /** On the memorial: the finale's phase (story/finale.ts) and when it started. */
+    finale?: FinaleState | null;
 }
 
 /** Filled by the scene once its wash painter exists; prewarm resolves when the key's wash is painted. */
@@ -130,6 +135,19 @@ function Scene({ data, tier, assetTier, playback, onReady, onShown, onOpened }: 
         [data.days, basemap, meta, ground],
     );
     const cityNames = useMemo(() => new Set(basemap.cities.map((c) => c.nameAr.trim())), [basemap]);
+    // The cities that celebrate when freed, and the finale's tour of the lit landmarks (its captions are the page's).
+    const parties = useMemo(() => findCelebrations(data.days, basemap.cities, LANDMARKS.map((l) => l.place)), [data.days, basemap]);
+    const tour = useMemo(() => finaleTour(landmarks.map((l) => l.site), data.days), [landmarks, data.days]);
+    useEffect(() => {
+        scenePort.tour = tour;
+        return () => {
+            scenePort.tour = null;
+        };
+    }, [tour]);
+    const freeze = playback.freezeAt ?? null;
+    const finaleState = playback.finale ?? null;
+    const finale = useMemo(() => ({ clock: finaleClock(finaleState, freeze), tour, playing: finaleState?.phase === 'playing' }), [finaleState, freeze, tour]);
+    const finaleCloseUp = useFinaleCamera(finaleState, tour, freeze);
     const board = useMemo(() => ({ width: WORLD_WIDTH, depth: boardDepth(meta), base: BLOCK_BASE }), [meta]);
     const prefersReduced = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
     const reducedMotion = playback.reduced ?? prefersReduced;
@@ -217,7 +235,7 @@ function Scene({ data, tier, assetTier, playback, onReady, onShown, onOpened }: 
                 freezeAt={playback.freezeAt ?? null}
                 opening={!opens ? 'off' : go ? 'go' : 'hold'}
                 onOpened={landed}
-                closeUp={playback.closeUp ?? null}
+                closeUp={finaleCloseUp ?? playback.closeUp ?? null}
             />
             <Room
                 board={board}
@@ -253,6 +271,8 @@ function Scene({ data, tier, assetTier, playback, onReady, onShown, onOpened }: 
                     focus={focus}
                     landmarks={landmarks}
                     cities={cityNames}
+                    celebrations={parties}
+                    finale={where.step ? null : finale}
                 />
             </Terrain>
             <FrontHistory days={data.days} index={index} control={data.control} ground={ground} />

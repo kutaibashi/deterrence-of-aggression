@@ -43,8 +43,25 @@ Anniversary: from 27 November to 8 December an address without `?day=` opens on 
 - **Dated front lines** (`src/scene/FrontHistory.tsx`, `fronts.ts`): the last three days' front lines stay on the
   plate, faint and dashed with their date, newest strongest; none on day 1 or the memorial.
 - **Camera stops** (`src/story/stops.ts`): during playback the camera eases close to Aleppo, Hama, Daraa, Homs and
-  Damascus as each falls, holds 2.5 s under the city's name, then returns; playback waits for it. Not when stepping
-  by hand, with reduced motion or on a frozen `?t=` clock.
+  Damascus as each falls, holds 6 s under the city's name (through the city's celebration), then returns; playback
+  waits for it. Not when stepping by hand, with reduced motion or on a frozen `?t=` clock.
+- **City celebrations** (`src/scene/celebrate.ts` plans them, `Celebrations.tsx` draws them): when a governorate
+  centre falls to the liberating forces (basemap rank 1 or 2, a captured city step, first time only), 800 ms after
+  that step's switch cue a crowd walks in clear of the landmark footprints, waving the independence flag, a big
+  flag rises on a mast beside the city, a few small fireworks in warm gold and white (a few in the flag's green and
+  red) open over it, and a warm glow swells then settles; after a few seconds the crowd stands calm and the flag
+  stays for the rest of the battle. Aleppo, Hama, Daraa, Homs and Damascus (the biggest), plus Suwayda, Quneitra,
+  Latakia and Tartus. Not Deir ez-Zor (taken by the SDF, not by the liberating forces), not Idlib (free before the
+  battle). Each emits `celebrate` on the sound bus. Reduced motion: no fireworks or movement, the flags and the
+  standing crowds only. The low tier draws a third of the people and stars.
+- **The finale** (`src/story/finale.ts` the timeline, `App.tsx` and `Celebrations.tsx`): arriving on the memorial
+  (`?day=13`) with the table down, the map washes back to 27 November and forward to 8 December while the flags rise
+  over every freed city, the camera passes each lit landmark in the order it was freed (Idlib's first when it has
+  one; Aleppo, Hama, Daraa, Homs, Saydnaya) with its name and date, ends over the Umayyad Mosque with fireworks,
+  returns to the whole country, and the closing card «سوريا حرّة» rises (`src/ui/Memorial.tsx`: the flag band, the
+  shares 6% to 63%, the dedication, share, the finale again, replay from day one). About 23 s, once a visit;
+  Escape, a click or wheel on the table, or «تخطَّ المشهد الختامي» skips to the end. Emits `finale` on the sound
+  bus. Reduced motion: the final view and the card at once. `?day=13&t=<ms>` freezes it at that moment for shots.
 - **Landmarks** (`src/scene/Landmarks.tsx`, `landmarks.ts`; models from `blender/build_landmarks.py`): the Citadel of
   Aleppo, the norias of Hama, the new clock tower of Homs, the Umayyad Mosque, the Omari Mosque of Daraa and Saydnaya
   prison stand in place of their pins, draped on the relief. Muted until the step their place is liberated (found in
