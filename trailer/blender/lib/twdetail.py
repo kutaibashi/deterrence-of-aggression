@@ -957,7 +957,7 @@ def build_person2(pose, clothes_i, beard):
         if pose == 'film':                     # the phone held up between the hands
             b.box((0.075, 0.012, 0.14), (0, 0.33, 1.66), mat='glass')
             b.box((0.06, 0.004, 0.12), (0, 0.338, 1.66), mat='light')
-        if clothes_i % 3 == 1:                 # a keffiyeh's tail down the back
+        if clothes_i % 3 == 1 and not HEADS2['on']:   # a keffiyeh's tail down the back (HEADS2 draws real ones)
             b.box((0.16, 0.03, 0.2), (0, -0.07, 1.5), mat='cloth', tint=(0.85, 0.83, 0.78))
     return fn
 
@@ -1002,7 +1002,7 @@ def enable_crowd2():
             J = tw.POSES[pose]
             if 'robe' in tags:          # the long garment from the chest to the ankles, flared at the hem
                 b.tbox((0.4, 0.28, 0.95), (0, 0.01, 0.55), top=(0.9, 0.86), mat='cloth', tint=sh, bev=0.03)
-            if 'hijab' in tags:         # head cover over the crown and down to the shoulders
+            if 'hijab' in tags and not HEADS2['on']:   # head cover over the crown and down to the shoulders
                 hd = Vector(J.get('head', (0, 0.05, 1.64)))
                 hc = tw.CLOTHES[clothes_i % len(tw.CLOTHES)][2]
                 b.dome(0.16, 0.165, 0.17, hd + Vector((0, -0.02, 0.0)), seg=14, mat='cloth', tint=hc)
@@ -1039,11 +1039,127 @@ def enable_crowd2():
     tw.crowd = crowd2
 
 
+# ---- heads (2026-12-04, coordinator: every head wore the same dome cap, so the crowd read as helmeted soldiers) ----
+# Most men bareheaded with dark hair, some keffiyehs draped to the shoulders, a few white skullcaps; women's
+# hijabs wrap the whole head, open at the face, and fall past the chin over the shoulders. Head joint: the skull
+# is a ball of r 0.135 (z 0.149) at hd, the face toward +Y.
+HEADS2 = {'on': False}
+HAIR = [(0.035, 0.026, 0.02), (0.05, 0.036, 0.026), (0.022, 0.018, 0.016), (0.09, 0.07, 0.05), (0.16, 0.15, 0.14)]
+KEFF = [(0.82, 0.8, 0.74), (0.62, 0.3, 0.27), (0.78, 0.76, 0.7)]
+AGAL = (0.03, 0.028, 0.026)
+_HIJAB_EXTRA = [  # more women: beige, dusty rose, grey, each in a long coat
+    (((0.48, 0.40, 0.30), (0.48, 0.40, 0.30), (0.70, 0.64, 0.56), None), ('robe', 'hijab')),
+    (((0.30, 0.22, 0.22), (0.30, 0.22, 0.22), (0.46, 0.30, 0.30), None), ('robe', 'hijab')),
+    (((0.22, 0.22, 0.23), (0.22, 0.22, 0.23), (0.40, 0.40, 0.42), None), ('robe', 'hijab')),
+]
+_MEN_EXTRA = [
+    (((0.36, 0.32, 0.26), (0.12, 0.12, 0.13), (0.1, 0.08, 0.07), (0.20, 0.18, 0.15)), ()),
+    (((0.62, 0.60, 0.55), (0.18, 0.16, 0.14), (0.1, 0.08, 0.07), None), ()),
+]
+
+
+def head_hair(col, skullcap=None):
+    def fn(b, hd, J):
+        # a hair cap tilted back 30 degrees: the hairline high on the forehead, low at the nape, ears and face bare
+        b.dome(0.147, 0.152, 0.158, hd + Vector((0, -0.012, 0.032)), seg=14, rot=(-30, 0, 0), mat='cloth', tint=col)
+        if skullcap:
+            b.dome(0.112, 0.118, 0.07, hd + Vector((0, -0.02, 0.112)), seg=14, rot=(-12, 0, 0), mat='cloth',
+                   tint=skullcap)
+    return fn
+
+
+def head_keffiyeh(col):
+    def fn(b, hd, J):
+        # the cloth over the crown and forehead, the agal ring on top, the folds draped to the shoulders behind the
+        # face, wider at the hem
+        b.dome(0.158, 0.166, 0.172, hd + Vector((0, -0.012, 0.0)), seg=14, mat='cloth', tint=col)
+        torus(b, 0.128, 0.017, hd + Vector((0, -0.016, 0.075)), rot=(-10, 0, 0), mat='cloth', tint=AGAL, u=14, v=5)
+        b.tbox((0.46, 0.27, 0.32), (hd.x, hd.y - 0.055, hd.z - 0.16), top=(0.72, 0.85), mat='cloth', tint=col,
+               bev=0.03)
+    return fn
+
+
+def head_hijab(col):
+    def fn(b, hd, J):
+        # the scarf wraps the whole head (a ball set back so only the face oval shows), then falls past the chin
+        # in one piece over the shoulders and the top of the chest: no neck, no brim, so it cannot read as a helmet
+        b.dome(0.158, 0.16, 0.172, hd + Vector((0, -0.028, 0.0)), seg=14, mat='cloth', tint=col)
+        b.dome(0.158, 0.16, 0.14, hd + Vector((0, -0.028, 0.0)), seg=14, rot=(180, 0, 0), mat='cloth', tint=col)
+        b.dome(0.07, 0.095, 0.035, hd + Vector((0, 0.118, -0.012)), seg=10, rot=(-90, 0, 0), mat='cloth',
+               tint=tw.SKIN)
+        b.tbox((0.5, 0.33, 0.3), (hd.x, hd.y - 0.012, hd.z - 0.27), top=(0.6, 0.72), mat='cloth', tint=col,
+               bev=0.03)
+    return fn
+
+
+def enable_heads2(flag_amp=1.9, flag_drop=0.28):
+    """Varied heads and livelier flags for crowd2 (call after enable_crowd2). flag_amp scales the flags' wave;
+    flag_drop lowers each flag on its pole (figure units) so the pole's tip stands clear above it."""
+    if HEADS2['on']:
+        return
+    HEADS2.update(on=True, flag_amp=flag_amp, flag_drop=flag_drop)
+    base = len(tw.CLOTHES)
+    for i, (c, tags) in enumerate(_MEN_EXTRA + _HIJAB_EXTRA):
+        tw.CLOTHES.append(c)
+        _TAGS[base + i] = tags
+    men = [i for i in range(len(tw.CLOTHES)) if 'hijab' not in _TAGS.get(i, ())]
+    k = 0
+    for j, i in enumerate(men):     # of every 16 men: 11 bareheaded, 3 keffiyehs, 2 skullcaps
+        slot = j % 16
+        if slot in (2, 7, 12):
+            tw.HEAD_FN[i] = head_keffiyeh(KEFF[k % len(KEFF)])
+            k += 1
+        elif slot in (5, 14):
+            tw.HEAD_FN[i] = head_hair(HAIR[j % 3], skullcap=(0.85, 0.84, 0.8))
+        else:
+            tw.HEAD_FN[i] = head_hair(HAIR[j % len(HAIR)])
+    for i in range(len(tw.CLOTHES)):
+        if 'hijab' in _TAGS.get(i, ()):
+            tw.HEAD_FN[i] = head_hijab(tw.CLOTHES[i][2])
+    _crowd2 = tw.crowd
+
+    def crowd3(ctx, name, *a, **kw):
+        out = _crowd2(ctx, name, *a, **kw)
+        top, d = tw.pole_top('flag')
+        for ob in out:
+            for c in ob.children:
+                if c.name.startswith(name + '_flag'):
+                    c.location = (Vector(top) - d * flag_drop) * (tw.FIG * tw.S)
+                    c.rotation_euler.z += math.radians(random.Random(zlib.crc32(c.name.encode())).uniform(-25, 25))
+        return out
+    tw.crowd = crowd3
+
+
+def strip_near_flags(prefix, cam_xy, quantile, coll_objs):
+    """Take the flags off the crowd figures nearest the lens (they blur into rigid slabs in front of the focus):
+    those closer than `quantile` of the crowd's distances get the cheering pose instead."""
+    figs = [o for o in coll_objs if o.name.startswith(prefix + '_') and '_flag' not in o.name
+            and '_fc' not in o.name and o.type == 'MESH']
+    if not figs:
+        return 0
+    dist = sorted(math.hypot(o.location.x - cam_xy[0], o.location.y - cam_xy[1]) for o in figs)
+    lim = dist[int(quantile * (len(dist) - 1))]
+    n = 0
+    for o in figs:
+        if math.hypot(o.location.x - cam_xy[0], o.location.y - cam_xy[1]) > lim:
+            continue
+        flags = [c for c in o.children if '_flag' in c.name]
+        if not flags:
+            continue
+        for c in flags:
+            bpy.data.objects.remove(c, do_unlink=True)
+        _, pose, ci, beard = o.data.name.split('.')[:4]
+        o.data = tw.person_mesh('cheer', int(ci), bool(int(beard)))
+        n += 1
+    return n
+
+
 CROWD_POSES = ('cheer', 'wave', 'stand', 'flag', 'walk', 'point', 'vsign', 'film', 'cheer')
 
 
 def flag_mesh2(ctx, length, phase=0.0, amp=0.12, waves=1.6, name='FlagCloth', nx=24, ny=12):
     """The flag with two wave trains and a sag, so it reads as cloth (twlib.flag_mesh had one sine)."""
+    amp *= HEADS2.get('flag_amp', 1.0)
     h = length * 2 / 3
     nx, ny = max(nx, 22), max(ny, 10)
     me = bpy.data.meshes.new(name)

@@ -53,7 +53,9 @@ def build(spec, ctx):
     tw.scatter('Scrub', (sx_ - 0.03, sx_ + 0.03, sy_ - 0.035, sy_ + 0.03), 1600, 2200, seed=49,
                exclude=lambda x, y: abs(x - sx_) < 0.0098 and abs(y - sy_) < 0.0093, coll=minis, dust=False)
     # r11: the lawn before the gate flocked with static grass (owner: a flat green plastic carpet)
-    tw.static_grass('Lawn', (sx_ - 0.013, sx_ + 0.013, sy_ - 0.017, sy_ - 0.0081), 9000, seed=51, coll=minis)
+    # r15 (critics: a speckled noise smear hiding the board's coat): sparse short tufts, so the painted coat reads
+    tw.static_grass('Lawn', (sx_ - 0.013, sx_ + 0.013, sy_ - 0.017, sy_ - 0.0081), 2200, seed=51, coll=minis,
+                    h=(0.00007, 0.00018))
     # r06: haze 1.2 -> 0.35 (at 1.2 it turned the prison into a glowing mass)
     tw.atmosphere('Haze', (0.06, 0.06, 0.03), (sx_, sy_ - 0.004, 0.02), density=0.35, colour=(0.85, 0.85, 0.9))
     # a focus marker between the gate and the prison's hub (for a camera round: focus there, gate and prison

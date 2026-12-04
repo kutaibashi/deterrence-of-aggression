@@ -1,0 +1,319 @@
+{
+  "version": 2,
+  "round": "r15",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "e0abd5ddb6cf3d61f26f12e10855708b7e552d782f7efec8cb85111ac0a02dad"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t33c0e3caa4ee",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "what": "the same shallow sharp band and heavy foreground and background blur, so the scene reads as a miniature",
+      "why": "the depth of field does not fit the scale of the buildings",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tb8af724b6c3e",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 0.27,
+      "h": 0.33,
+      "what": "the sky behind the hills ends in a vertical edge near x 0.25, with near-black on the left",
+      "why": "the sky is a flat backdrop that stops partway across the frame; the real sky has no vertical seam",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t4ba6e10144e7",
+      "image": "plate",
+      "x": 0.23,
+      "y": 0,
+      "w": 0.73,
+      "h": 0.17,
+      "what": "the same flat brown backdrop with hard vertical edges and black void outside it",
+      "why": "a real night sky cannot end in a straight vertical edge",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t00ea8ca503e7",
+      "image": "plate",
+      "x": 0.5,
+      "y": 0.13,
+      "w": 0.08,
+      "h": 0.08,
+      "what": "a soft grey disc with a faint pattern hangs in the sky",
+      "why": "it is neither a moon (too dim, wrong edge) nor a believable lens artefact; it looks like a blurred decal floating in the backdrop",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tbd6ea0c9dbce",
+      "image": "plate",
+      "x": 0.37,
+      "y": 0.22,
+      "w": 0.48,
+      "h": 0.15,
+      "what": "a broad orange glow on the hillside behind the complex has no light source in view",
+      "why": "the warm wash is smooth and even, with no lamps, fires or windows that could produce it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "td0d364423f44",
+      "image": "plate",
+      "x": 0.2,
+      "y": 0.29,
+      "w": 0.72,
+      "h": 0.32,
+      "what": "every building and wall edge is knife-sharp, with no bevel catching light, and the window recesses are identical notches",
+      "why": "real masonry corners are rounded or chipped and pick up a thin highlight; here every edge is a perfect crease",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tb9577a3c4c62",
+      "image": "plate",
+      "x": 0.15,
+      "y": 0.33,
+      "w": 0.06,
+      "h": 0.25,
+      "what": "the lamp head on the left post glows white but there is no light pool on the ground or wall below it",
+      "why": "a working street lamp lights what is under it; this one is a glowing dot with no effect on its surroundings",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t9689a8fd3d2b",
+      "image": "plate",
+      "x": 0.35,
+      "y": 0.34,
+      "w": 0.56,
+      "h": 0.13,
+      "what": "the same identical clipped window rectangles",
+      "why": "uniform glowing squares with no interior variation",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t8b5761b82888",
+      "image": "plate",
+      "x": 0.6,
+      "y": 0.4,
+      "w": 0.4,
+      "h": 0.12,
+      "what": "the inner yard is a perfectly even cream plane with a hard-edged oval light pool on it",
+      "why": "a real yard surface shows cracks, stains, tyre marks and grain; this one has none, and the pool of light has no visible fixture placed to cast it",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tef38d2ab629f",
+      "image": "plate",
+      "x": 0.49,
+      "y": 0.44,
+      "w": 0.06,
+      "h": 0.05,
+      "what": "the same solid black blob on the gatehouse",
+      "why": "it takes no shading from the light",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tb6011021822d",
+      "image": "plate",
+      "x": 0,
+      "y": 0.45,
+      "w": 1,
+      "h": 0.17,
+      "what": "the perimeter wall repeats the same grimy panel and identical posts at even spacing, and its base runs as a dead-straight pale curb",
+      "why": "the stain pattern repeats from panel to panel and the line where wall meets ground has no debris, weeds or unevenness",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t74c3b8655b28",
+      "image": "plate",
+      "x": 0.33,
+      "y": 0.45,
+      "w": 0.2,
+      "h": 0.1,
+      "what": "a dark wedge-shaped shadow lies on the inner ramp, with a separate dark blob beside the right gatepost",
+      "why": "both shadows have soft blob shapes that do not match the gate geometry around them, as if cast by something outside the scene",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tff4f0fe551e2",
+      "image": "plate",
+      "x": 0.08,
+      "y": 0.56,
+      "w": 0.36,
+      "h": 0.23,
+      "what": "the same straight-edged slab, which sits on the flat lawn with only a thin dark line along one side",
+      "why": "nothing settles it into the ground: the grass has no compression and the slab shows no wear or soiling at its end",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t15d78225e3b9",
+      "image": "plate",
+      "x": 0,
+      "y": 0.6,
+      "w": 1,
+      "h": 0.4,
+      "what": "the foreground lawn is a flat, evenly saturated green sheet sprinkled with same-size soft round blobs, with no blades, tufts or height",
+      "why": "real grass even out of focus breaks into blade-shaped streaks and clumps with varied tone; here it is one smooth green tone with regularly spaced circular dabs, like a painted texture on a plane",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.6,
+      "w": 1,
+      "h": 0.4,
+      "what": "the lawn is one even felt-green with round pale blobs scattered across it",
+      "why": "real grass shifts in tone, density and blade direction; this is a single flat colour with stamped spots and no blade structure",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t285f2eddb62c",
+      "image": "plate",
+      "x": 0.66,
+      "y": 0.62,
+      "w": 0.34,
+      "h": 0.24,
+      "what": "a pale grey area meets the green in a smooth curved edge on the right",
+      "why": "the transition looks like a mask boundary, not worn ground or a path edge; there is no trampled grass, gravel or edge debris",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tecc8952dd2a5",
+      "image": "plate",
+      "x": 0.02,
+      "y": 0.86,
+      "w": 0.11,
+      "h": 0.08,
+      "what": "dark blotches punched into the flat lawn in the lower left",
+      "why": "they look like holes or decal artefacts, not patches of soil or shadow, and they have no surrounding variation",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 22,
+  "biggest": {
+    "blind-AB-plate": "A and B: the sky is a flat brown backdrop card whose hard vertical edges and the black void beyond them are visible at the top of the frame.",
+    "blind-BA-plate": "A: the foreground lawn is a flat green plane dotted with evenly spaced round blobs and has no blades at all, which the clay view confirms is bare geometry with nothing on it."
+  }
+}

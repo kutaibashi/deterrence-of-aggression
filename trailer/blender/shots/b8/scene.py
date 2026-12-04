@@ -20,6 +20,7 @@ TEXTURED = True
 def build(spec, ctx):
     td.enable(detail=True, textures=TEXTURED, terrain=TEXTURED)
     td.enable_crowd2()   # r11 geometry: crowd variety
+    td.enable_heads2()   # r12 geometry: varied heads (hair, keffiyehs, skullcaps, draped hijabs), livelier flags
     # r10 materials (owner: no flat satin plastic): the painted-miniature finish (wash, edge wear, matte)
     tw.PAINT['on'] = True
     tw.DUST.update(amount=0.0, cut=None)
@@ -33,7 +34,20 @@ def build(spec, ctx):
     tw.room(ctx)
     tw.brass_trim()
     minis = tw.collection('Minis')
-    tw.place(tw.landmark_mesh('clock', light=0.45), 'ClockTower', cx, cy, 180, coll=minis)
+    tower = tw.place(tw.landmark_mesh('clock', light=0.45), 'ClockTower', cx, cy, 180, coll=minis)
+    # r13 materials (critics: the faces were flat glowing white discs that clipped, no glass): a dimmer warm
+    # cream dial under a glossy clear coat, so it reads as backlit glass that catches the room's lamp
+    tower.data = tower.data.copy()
+    for i, m in enumerate(tower.data.materials):
+        if m and m.name.startswith('tw_light_on'):
+            m2 = m.copy()
+            tower.data.materials[i] = m2
+            bs = next(nd for nd in m2.node_tree.nodes if nd.type == 'BSDF_PRINCIPLED')
+            bs.inputs['Emission Color'].default_value = (1.0, 0.84, 0.6, 1.0)
+            bs.inputs['Emission Strength'].default_value = 5.0
+            bs.inputs['Roughness'].default_value = 0.25
+            bs.inputs['Coat Weight'].default_value = 1.0
+            bs.inputs['Coat Roughness'].default_value = 0.03
     # r03 materials: the square's lit windows and shopfronts get their own emission, strong enough to read as
     # warm points through the depth of field
     sq = tw.glow_windows(td.lm_mesh('homs_square', td.build_homs_square, 'homs_square', light=0.6), 60.0)  # r07: 220 -> 60 (clipped flat white)
@@ -41,7 +55,9 @@ def build(spec, ctx):
     # of the lens (the white blur bottom-left in r04/r05)
     tw.place(sq, 'HomsSquare', cx, cy, away, coll=minis).visible_glossy = False
     plaza = 0.43 * tw.S
-    tw.crowd(ctx, 'Crowd', cx, cy, plaza * 0.55, plaza * 2.6, 170, seed=8, flag_share=0.4,
+    tw.crowd(ctx, 'Crowd', cx, cy, plaza * 0.55, plaza * 2.6, 170, seed=8, flag_share=0.6,   # r12: 0.4 -> 0.6
              exclude=lambda x, y: abs(x - cx) < plaza * 0.42 and abs(y - cy) < plaza * 0.42, coll=minis,
              poses=td.CROWD_POSES)
+    # r12: no flags on the third of the crowd nearest the lens (critics: a thick rigid slab over the crowd)
+    td.strip_near_flags('Crowd', cam, 0.33, list(minis.objects))
     tw.atmosphere('Haze', (0.08, 0.08, 0.04), (cx, cy, 0.02), density=0.6, colour=(0.85, 0.8, 0.75))

@@ -303,7 +303,8 @@ def grid_mesh(name, xs, ys, zgrid, uv=True):
     return me
 
 
-BOARD_PAINT = {'crisp': 0.0, 'sat': 1.0, 'val': 1.0}   # crisp: alpha band width (0 = off)
+BOARD_PAINT = {'crisp': 0.0, 'sat': 1.0, 'val': 1.0,   # crisp: alpha band width (0 = off)
+               'ghue': 0.5, 'gsat': 1.0, 'gval': 1.0}   # g*: hue/sat/value on the green coat alone
 
 
 def board_material(ctx, wash_id, base_id='local:board_base', gloss_id='local:board_gloss',
@@ -344,6 +345,37 @@ def board_material(ctx, wash_id, base_id='local:board_base', gloss_id='local:boa
             hs.inputs['Value'].default_value = BOARD_PAINT['val']
             nt.links.new(col, hs.inputs['Color'])
             col = hs.outputs['Color']
+        if (BOARD_PAINT['ghue'], BOARD_PAINT['gsat'], BOARD_PAINT['gval']) != (0.5, 1.0, 1.0):
+            # the freed-green coat only: a mask on hue (green 0.2-0.45) drives a second hue/sat/value step
+            sep = n.new('ShaderNodeSeparateColor')
+            sep.mode = 'HSV'
+            nt.links.new(col, sep.inputs['Color'])
+            d = n.new('ShaderNodeMath')
+            d.operation = 'ABSOLUTE'
+            sub = n.new('ShaderNodeMath')
+            sub.operation = 'SUBTRACT'
+            nt.links.new(sep.outputs['Red'], sub.inputs[0])
+            sub.inputs[1].default_value = 0.31
+            nt.links.new(sub.outputs['Value'], d.inputs[0])
+            mk = n.new('ShaderNodeMapRange')
+            mk.inputs['From Min'].default_value = 0.16
+            mk.inputs['From Max'].default_value = 0.07
+            nt.links.new(d.outputs['Value'], mk.inputs['Value'])
+            mk2 = n.new('ShaderNodeMath')      # and only where the coat is saturated (not grey dust or cream)
+            mk2.operation = 'MULTIPLY'
+            nt.links.new(mk.outputs['Result'], mk2.inputs[0])
+            sm = n.new('ShaderNodeMapRange')
+            sm.inputs['From Min'].default_value = 0.12
+            sm.inputs['From Max'].default_value = 0.3
+            nt.links.new(sep.outputs['Green'], sm.inputs['Value'])
+            nt.links.new(sm.outputs['Result'], mk2.inputs[1])
+            gh = n.new('ShaderNodeHueSaturation')
+            gh.inputs['Hue'].default_value = BOARD_PAINT['ghue']
+            gh.inputs['Saturation'].default_value = BOARD_PAINT['gsat']
+            gh.inputs['Value'].default_value = BOARD_PAINT['gval']
+            nt.links.new(mk2.outputs['Value'], gh.inputs['Fac'])
+            nt.links.new(col, gh.inputs['Color'])
+            col = gh.outputs['Color']
     gl = n.new('ShaderNodeTexImage')
     gl.image = load_image(ledger_path(ctx, gloss_id, 'roughness'), non_color=True)
     nt.links.new(uv.outputs['UV'], gl.inputs['Vector'])
@@ -771,7 +803,8 @@ SKIN = bmod.SKIN
 BOOT = bmod.BOOT
 
 
-def person(b, J, shirt, trousers, head=(0.13, 0.12, 0.11), beard=False, wrap=False, jacket=None):
+def person(b, J, shirt, trousers, head=(0.13, 0.12, 0.11), beard=False, wrap=False, jacket=None,
+           head_fn=None):
     """A civilian miniature from joint positions (metres, 1.8 m tall): heroic proportions, no face detail."""
     v = {k: Vector(p) for k, p in J.items() if not k.startswith('_')}
     seg = 10
@@ -794,7 +827,10 @@ def person(b, J, shirt, trousers, head=(0.13, 0.12, 0.11), beard=False, wrap=Fal
     hd = v['head']
     limb(b, chest, hd, 0.06, 0.055, mat='cloth', tint=SKIN, seg=8)
     ball(b, 0.135, hd, mat='cloth', tint=SKIN, seg=14, squash=1.1)
-    b.dome(0.142, 0.148, 0.11 if not wrap else 0.14, hd + Vector((0, -0.015, 0.035)), seg=14, mat='cloth', tint=head)
+    if head_fn:     # hair or headwear drawn by the caller (twdetail.HEADS2); None keeps the plain cap
+        head_fn(b, hd, J)
+    else:
+        b.dome(0.142, 0.148, 0.11 if not wrap else 0.14, hd + Vector((0, -0.015, 0.035)), seg=14, mat='cloth', tint=head)
     if beard:
         look = Vector(J.get('look', (0, 1, 0))).normalized()
         chin = hd + look * 0.07 + Vector((0, 0, -0.075))
@@ -847,11 +883,15 @@ CLOTHES = [  # shirt, trousers, head, jacket (linear-ish tints)
 ]
 
 
+HEAD_FN = {}   # clothes index -> head_fn(b, hd, J): set by twdetail.enable_heads2(); empty = plain caps
+
+
 def build_person(pose, clothes_i, beard):
     def fn(b):
         sh, tr, hd, jk = CLOTHES[clothes_i % len(CLOTHES)]
         J = POSES[pose]
-        person(b, J, sh, tr, hd, beard=beard, jacket=jk, wrap=hd[0] > 0.5)
+        person(b, J, sh, tr, hd, beard=beard, jacket=jk, wrap=hd[0] > 0.5,
+               head_fn=HEAD_FN.get(clothes_i % len(CLOTHES)))
         if '_pole' in J:
             lo, hi = Vector(J['_pole'][0]), Vector(J['_pole'][1])
             d = (hi - lo).normalized()

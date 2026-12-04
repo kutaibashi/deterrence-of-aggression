@@ -1,0 +1,234 @@
+{
+  "version": 2,
+  "round": "r12",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "a45a81a476730acf844a6b9b9a45808f33a296c413a45b94d6117034ce3e091a"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t2401021cce62",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.45,
+      "what": "the dark back wall has fine, even speckle grain across a flat featureless surface, and the picture frames on it are blank grey",
+      "why": "the grain is uniform rather than following the lighting, and empty frames on an empty wall look like placeholder set dressing",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t9087bded5b0f",
+      "image": "plate",
+      "x": 0.3,
+      "y": 0.1,
+      "w": 0.4,
+      "h": 0.6,
+      "what": "the tower is centred exactly, with matching flag banks and buildings either side",
+      "why": "the symmetric layout looks placed",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tb38985fef890",
+      "image": "plate",
+      "x": 0.43,
+      "y": 0.1,
+      "w": 0.12,
+      "h": 0.5,
+      "what": "the tower silhouette, cornices and spire are perfectly straight with crisp corners and no edge highlights",
+      "why": "real edges have a slight bevel that catches light",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "te563784d9c14",
+      "image": "plate",
+      "x": 0.43,
+      "y": 0.19,
+      "w": 0.1,
+      "h": 0.08,
+      "what": "both clock faces blow out to flat pure white with an even glow and no visible lamp or falloff",
+      "why": "a backlit dial in a real model has hot spots and gradient from its bulb; a uniformly clipped disc reads as an emissive material",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tf89cb3f3423f",
+      "image": "plate",
+      "x": 0.435,
+      "y": 0.29,
+      "w": 0.1,
+      "h": 0.31,
+      "what": "the tower's stone texture repeats the same panel pattern stacked up each face, with even weathering top to bottom",
+      "why": "real masonry or painted model stone changes from one panel to the next; an identical pattern down a column suggests a tiled texture",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tca44ba6b1e71",
+      "image": "plate",
+      "x": 0.475,
+      "y": 0.31,
+      "w": 0.045,
+      "h": 0.17,
+      "what": "the tower faces have hard stepped notches and slots cut into the panels in blocky shapes",
+      "why": "these geometric cutouts follow no architectural logic and look like modelling artefacts on the mesh",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t7f242a1c3f4f",
+      "image": "plate",
+      "x": 0.12,
+      "y": 0.465,
+      "w": 0.62,
+      "h": 0.045,
+      "what": "lit windows on the background buildings are hard white rectangles that clip without any spill on the walls around them",
+      "why": "light from a window lights its frame and the facade next to it; clean clipped rectangles with no spill are emissive patches",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t3c5fc44d7651",
+      "image": "plate",
+      "x": 0,
+      "y": 0.5,
+      "w": 1,
+      "h": 0.09,
+      "what": "the flags stand in neat rows across the whole frame and every one is the same flat rectangle at the same height and angle, with identical stars",
+      "why": "real cloth or paper flags held by a crowd sag, twist and sit at different heights; a cloned card repeated in rows is the signature of instancing",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t586cac2aaf61",
+      "image": "plate",
+      "x": 0.39,
+      "y": 0.55,
+      "w": 0.08,
+      "h": 0.04,
+      "what": "bright clipped points of light at the tower base, behind the flags, with no visible fixture",
+      "why": "this light has no plausible source in the scene",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tada2bafc26aa",
+      "image": "plate",
+      "x": 0,
+      "y": 0.56,
+      "w": 1,
+      "h": 0.44,
+      "what": "the crowd figures repeat the same few silhouettes and poses, with the same smooth domed heads and matching proportions",
+      "why": "hand-made or cast miniatures vary in paint, pose and casting flaws; copies of one pose spread through a crowd point to duplicated geometry",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.62,
+      "w": 1,
+      "h": 0.38,
+      "what": "the green ground is an even colour with no dust, flocking, brush marks or edges between the figures",
+      "why": "a real diorama base shows texture, glue, scatter and wear; a smooth uniform green floor reads as a flat shader",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t3577262f42d9",
+      "image": "plate",
+      "x": 0,
+      "y": 0.78,
+      "w": 1,
+      "h": 0.22,
+      "what": "every figure throws a hard-edged shadow of the same direction and length onto the floor",
+      "why": "one small key light with no fill gives shadows that match exactly; real room light shows softer, overlapping shadows",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 28,
+  "biggest": {
+    "blind-AB-plate": "B: the crowd is made of bare box-sphere-cylinder primitives with knob-ended capsule arms and no hands or faces.",
+    "blind-BA-plate": "A: the sharp foreground crowd is one primitive mannequin (sphere head, box torso, cylinder arms) cloned dozens of times in the same pose."
+  }
+}

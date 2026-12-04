@@ -1,0 +1,319 @@
+{
+  "version": 2,
+  "round": "r14",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "3d6fc537d843c4b10d824936f8c9df58f6c37934f9c36bf1eb228f4a7aa3fb0b"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t8de79d9f5de1",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.2,
+      "what": "behind the terrain the clay view is a pure black void; the room, wall and framed picture seen in A are not there",
+      "why": "the room in A has no geometry; it sits on a flat backdrop behind the model",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t7243d97b1127",
+      "image": "plate",
+      "x": 0.47,
+      "y": 0.04,
+      "w": 0.24,
+      "h": 0.19,
+      "what": "the framed picture on the back wall is an empty grey rectangle with no content",
+      "why": "set-dressing placeholder rather than a real object in a real room",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t8b9a7fc3794b",
+      "image": "plate",
+      "x": 0.32,
+      "y": 0.08,
+      "w": 0.37,
+      "h": 0.3,
+      "what": "the bursts throw no light onto the terrain in clay",
+      "why": "an emissive firework this close would light the hills and minarets below it",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t8b9a7fc3794b-2",
+      "image": "plate",
+      "x": 0.32,
+      "y": 0.08,
+      "w": 0.37,
+      "h": 0.3,
+      "what": "the same three frozen, symmetric, sharp firework bursts floating indoors in front of a blurred wall",
+      "why": "pasted sprite-like bursts with no smoke, no motion and focus that contradicts the surrounding blur",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t3fd007772d24",
+      "image": "plate",
+      "x": 0.3,
+      "y": 0.25,
+      "w": 0.45,
+      "h": 0.25,
+      "what": "the bright bursts throw no light on the terrain or wall below and around them",
+      "why": "white bursts this bright would tint and lift the nearby mountain faces; the ground under them is unchanged",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t1d4fa21af492",
+      "image": "plate",
+      "x": 0,
+      "y": 0.35,
+      "w": 0.65,
+      "h": 0.22,
+      "what": "pebbles are scattered evenly over the terrain, all about the same size and spacing",
+      "why": "procedural scatter rather than clumped real debris",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tbc781ec8f01a",
+      "image": "plate",
+      "x": 0.65,
+      "y": 0.42,
+      "w": 0.35,
+      "h": 0.25,
+      "what": "parallel striated texture on the right plain",
+      "why": "directional procedural pattern rather than a physical surface finish",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t50cb81ca93e1",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.44,
+      "w": 0.09,
+      "h": 0.19,
+      "what": "dome rim and facade windows clip to flat pure white with no detail",
+      "why": "a light source with no visible fixture; blown highlights with hard edges",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t005113036c29",
+      "image": "plate",
+      "x": 0,
+      "y": 0.49,
+      "w": 0.13,
+      "h": 0.26,
+      "what": "the left crowd carries a stack of identical flags at the same angle",
+      "why": "the same flag instance repeated with no variation",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "ta9eaab9d4413",
+      "image": "plate",
+      "x": 0.21,
+      "y": 0.49,
+      "w": 0.48,
+      "h": 0.12,
+      "what": "the roofs are identical flat grey strips with evenly spaced ridges and knife-straight eaves",
+      "why": "no weathering, paint variation or bevel highlight on the edges of a hand-built model",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t1390f95a53bf",
+      "image": "plate",
+      "x": 0.21,
+      "y": 0.58,
+      "w": 0.59,
+      "h": 0.23,
+      "what": "the outer walls are perfectly straight ruled boxes with dead-straight silhouettes and corners",
+      "why": "edges with no bevel, no glue line, no warp",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t57ca14043db7",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.58,
+      "w": 0.46,
+      "h": 0.14,
+      "what": "the courtyard floor is a flat, perfectly even near-white slab with no seams, dirt or tonal falloff",
+      "why": "a large surface with uniform colour and no micro-variation is a default material",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t754d0a2ae785",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.58,
+      "w": 0.46,
+      "h": 0.14,
+      "what": "the courtyard is the same flat, featureless near-white plane",
+      "why": "perfectly even colour over a large surface with no texture or wear",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t213518d1496b",
+      "image": "plate",
+      "x": 0.57,
+      "y": 0.58,
+      "w": 0.43,
+      "h": 0.42,
+      "what": "the right-hand crowd is a dense wall of identical green-white-black flags, all the same size, same angle and all square to camera",
+      "why": "obvious clone repetition; real flags in a crowd vary in tilt, drape and spacing and occlude each other irregularly",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t4b05b674bb63",
+      "image": "plate",
+      "x": 0.57,
+      "y": 0.58,
+      "w": 0.43,
+      "h": 0.42,
+      "what": "in clay the right crowd merges into a block of flat card-like flag shapes with no readable figures or feet on the ground",
+      "why": "no contact or occlusion where figures stand; the mass reads as a stamped layer rather than standing people",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "te7e5bf9fdd1b",
+      "image": "plate",
+      "x": 0,
+      "y": 0.74,
+      "w": 0.62,
+      "h": 0.22,
+      "what": "long parallel diagonal light and shadow bars run across the foreground ground",
+      "why": "light cut by off-screen geometry that does not exist in the frame",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t96b9e1ba1ba3",
+      "image": "plate",
+      "x": 0,
+      "y": 0.78,
+      "w": 0.58,
+      "h": 0.22,
+      "what": "the foreground blur is perfectly smooth and noise-free, with faint parallel light bands across it",
+      "why": "real out-of-focus shadows carry sensor noise; the bands match long streak shadows in the clay view with no visible cause",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "before",
+  "preferredByAspect": {
+    "plate": "before"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 23,
+  "biggest": {
+    "blind-AB-plate": "A (and identically B): the firework bursts hang frozen and razor-sharp inside a room while the hills and wall at the same depth are blurred, and they light nothing below them.",
+    "blind-BA-plate": "A: the right-hand crowd is one flag-bearer copied into near-regular rows, every figure and flag identical, which shows at a glance."
+  }
+}

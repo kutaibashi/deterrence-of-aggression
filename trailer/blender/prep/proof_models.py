@@ -1,6 +1,6 @@
 """Model proof sheets (not plates): the T-55 before/after its second detail pass, and the crowd wardrobe variants,
 built with the shots' own builders and painted-miniature finish, lit by one warm key. Run headless:
-    blender -b --factory-startup --python prep/proof_models.py -- t55|crowd OUT.png"""
+    blender -b --factory-startup --python prep/proof_models.py -- t55|crowd|heads OUT.png"""
 import math
 import os
 import sys
@@ -43,6 +43,8 @@ if what == 't55':
     cam_loc, tgt, lens = (0.0, -0.024, 0.0095), (0.0, 0.0, 0.001), 50
 else:
     td.enable_crowd2()
+    if what == 'heads':      # the varied heads round (td.enable_heads2)
+        td.enable_heads2()
     n = len(tw.CLOTHES)
     poses = list(tw.POSES)
     k = 0
@@ -59,7 +61,7 @@ gm = bpy.data.materials.new('ground')
 gm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.06, 0.05, 0.04, 1)
 gm.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.9
 g.data.materials.append(gm)
-for name, loc, power, size, temp in (('Key', (-0.02, -0.02, 0.03), 0.06, 0.012, (1.0, 0.85, 0.7)),
+for name, loc, power, size, temp in (('Key', (-0.02, -0.02, 0.03), 0.03, 0.012, (1.0, 0.85, 0.7)),
                                      ('Fill', (0.03, -0.01, 0.015), 0.015, 0.03, (0.75, 0.82, 1.0))):
     ld = bpy.data.lights.new(name, 'AREA')
     ld.energy, ld.size, ld.color = power, size, temp

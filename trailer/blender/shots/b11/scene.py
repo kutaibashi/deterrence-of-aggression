@@ -29,6 +29,7 @@ BURSTS = [((-0.30756, -0.15621, 0.02302), 0.0031, (0.35, 1.0, 0.45)),
 def build(spec, ctx):
     td.enable(detail=True, textures=TEXTURED, terrain=TEXTURED)
     td.enable_crowd2()   # r11 geometry: crowd variety
+    td.enable_heads2()   # r14 geometry: varied heads (hair, keffiyehs, skullcaps, draped hijabs), livelier flags
     # r10 materials (owner: no flat satin plastic): the painted-miniature finish (wash, edge wear, matte)
     tw.PAINT['on'] = True
     # r03 materials (owner: "warm stone for the Umayyad"): the honey-ochre grade of the limestone set
@@ -42,7 +43,7 @@ def build(spec, ctx):
     tw.room(ctx)
     tw.brass_trim()
     minis = tw.collection('Minis')
-    tw.place(tw.glow_windows(tw.landmark_mesh('umayyad', light=0.4), 3.0), 'Umayyad', ux, uy, 180, coll=minis)
+    tw.place(tw.glow_windows(tw.landmark_mesh('umayyad', light=0.4), 1.8), 'Umayyad', ux, uy, 180, coll=minis)
     # r11 geometry: warm light from the windows onto the masonry (emitters the camera never sees)
     gz = tw.ground_z(ux, uy)
     cyd = (-0.46 - 0.1) / 2 + 0.03
@@ -50,15 +51,15 @@ def build(spec, ctx):
             for i in range(8)] + [(x, -0.05, 0.205) for x in (-0.045, 0.0, 0.045)]
     for k, (lx, ly, lz) in enumerate(wpts):
         td.light_proxy('WinLight_%d' % k, (ux - lx * tw.S, uy - ly * tw.S, gz + lz * tw.S), 0.012 * tw.S,
-                       (1.0, 0.66, 0.36), 450.0, coll=minis)
+                       (1.0, 0.66, 0.36), 160.0 if k < 8 else 280.0, coll=minis)   # r15: 450 (dome ran hot)
     hw, hd = 0.80 * tw.S, 0.52 * tw.S
 
     def on_mosque(x, y, m=0.0006):
         return abs(x - ux) < hw + m and abs(y - uy) < hd + m
 
-    tw.crowd(ctx, 'Crowd', ux + 0.004, uy - hd - 0.0045, 0.0, 0.0055, 130, seed=11, flag_share=0.4, face=(ux, uy),
+    tw.crowd(ctx, 'Crowd', ux + 0.004, uy - hd - 0.0045, 0.0, 0.0055, 130, seed=11, flag_share=0.55, face=(ux, uy),
              exclude=on_mosque, coll=minis, poses=td.CROWD_POSES)
-    tw.crowd(ctx, 'CrowdW', ux - hw - 0.005, uy - 0.002, 0.0, 0.004, 50, seed=12, flag_share=0.3,
+    tw.crowd(ctx, 'CrowdW', ux - hw - 0.005, uy - 0.002, 0.0, 0.004, 50, seed=12, flag_share=0.45,
              face=(ux, uy), exclude=on_mosque, coll=minis, poses=td.CROWD_POSES)
     crowd_c = [(ux + 0.004, uy - hd - 0.0045, 0.0062), (ux - hw - 0.005, uy - 0.002, 0.0047)]
     tw.scatter('Scrub', (ux - 0.04, ux + 0.04, uy - 0.03, uy + 0.04), 1400, 2600, seed=31,
@@ -67,5 +68,5 @@ def build(spec, ctx):
                coll=minis, dust=False)
     fw = tw.collection('Fireworks')
     for k, (c, r, col) in enumerate(BURSTS):
-        td.firework2('Burst_%d' % k, c, r, 110, col, strength=30.0, seed=20 + k, coll=fw, light=220.0)  # r11, r12/r13 tuned
+        td.firework2('Burst_%d' % k, c, r, 110, col, strength=30.0, seed=20 + k, coll=fw, light=70.0)  # r11, r12/r13 tuned; r15: burst light 220 -> 70 (the scene went green and bright)
     tw.atmosphere('Haze', (0.12, 0.12, 0.07), (ux, uy + 0.02, 0.03), density=0.25, colour=(0.95, 0.85, 0.8))

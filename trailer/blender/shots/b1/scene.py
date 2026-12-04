@@ -38,6 +38,8 @@ def build(spec, ctx):
     # muddy), so the regime paint on the armour stands off the ground
     tw.DUST['board'] = 0.06   # r18/r19: less dust veil (0.3 lifted the red-brown to salmon)
     tw.BOARD_PAINT.update(crisp=0.3, sat=1.85, val=0.9)   # r18/r19: richer, cleaner red-brown (B2's hue)
+    # r20 materials (coordinator: the freed green louder than B2's): the green coat alone warmer, calmer, darker
+    tw.BOARD_PAINT.update(ghue=0.465, gsat=1.0, gval=0.7)   # r21: r20 (0.47, 0.72, 0.8) went grey-mint
     ix, iy = tw.ll(36.633, 35.931)
     tw.seat('idlib', ix, iy, 120, margin=0.004)
     frame = ctx.material('Walnut')
