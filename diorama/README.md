@@ -83,12 +83,20 @@ The data pipeline has its own tests: `cd ../pipeline && npm test`.
 1. The page shell (React and the interface, about 90 KB gzipped), the fonts and `data/days.json` + `sources.json`:
    the brass plate, the paper card and the controls show from these alone, over the loading picture (about 30 KB,
    one for wide screens and one for portrait), which fades into the live table once it is ready to be seen.
-2. Only then the scene chunks (three; R3F and the scene) and its data: `terrain/height-512.png`, `data/control.json`
-   (packed: shared vertices and rings, decoded by `src/data/controlPack.ts`), `data/basemap.json` and the table's wood
-   (the 512 maps on the low tier; requested as soon as the scene code is in). The first frame is drawn from these.
-3. After the first frame: the tier's own heightmap, which replaces the 512 field (`height-2k.png` on the high tier,
-   `height-1k.png` on the low tier), the operations room (`room/`, 2048 or 1024 atlases by tier), the miniatures
-   (`models/*.glb`) and, on the high tier, the post-effects chunk.
+   three (190 KB gzipped, the largest file the first frame needs) is asked for from the start, beside the shell
+   (a `modulepreload` the build writes into `index.html`; not on `?text=1`).
+2. As soon as the shell runs (not waiting for the text): the scene chunks (R3F; the scene) and its data
+   (`src/data/loadScene.ts`, its own chunk with the PNG decoder): `terrain/height-256.png` (55 KB, every tier),
+   `data/control.json` (packed: shared vertices and rings, decoded by `src/data/controlPack.ts`) and
+   `data/basemap.json`. The first frame is drawn from these; the table stands in its stained colours until its wood
+   (the 512 maps on the low tier) arrives.
+3. After the first frame: the tier's own heightmap, which replaces the 256 field (`height-2k.png` on the high tier,
+   `height-1k.png` on the low tier), the operations room (`room/` and its chunk, 2048 or 1024 atlases by tier), the
+   miniatures (`models/*.glb`, drawn by the `Miniatures` chunk with the glTF loader) and, on the high tier, the
+   post-effects chunk.
+
+`height-256.png` is a 4 x 4 box average of `height-1k.png` in the same encoding: `node scripts/height-256.mjs` after
+`npm run terrain` in `../pipeline`.
 
 The tier is probed once from the GPU, memory and device. A frame-rate drop to the low tier later turns off the post
 effects, thins the particles and swaps to low-detail models, but keeps the terrain mesh, its textures and the wash

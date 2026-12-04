@@ -7,17 +7,16 @@
 // CameraRig (TableScene). With reduced motion none of the effects, dust or aircraft are drawn.
 
 import { useFrame } from '@react-three/fiber';
-import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Vector3 } from 'three';
 import type { ControlFile, GeoDay, GeoStep, HeightField, TerrainMeta } from '../data/types';
 import { toWorld } from '../geo/world';
 import { choreograph, type Action } from '../story/choreograph';
 import { startGround } from '../story/routes';
-import { Aircraft, type DronePlan } from './Aircraft';
-import { Columns, type ColumnPlan } from './Columns';
-import { Dust } from './Dust';
+import type { DronePlan } from './Aircraft';
+import type { ColumnPlan } from './Columns';
 import { columnModels, footFormation, makePath, SNA_STEPS, UNIT_SPACING } from './fleet';
-import { groundHeight, type Ground } from './models';
+import { groundHeight, type Ground } from './ground';
 import { displayedKey, haltOutside, impactCues, jetPlans, positionSlots, STEP_END_MS, stepStartClock, townLeftovers } from './plans';
 import { aimAt, glowSites, smokeColumns, tracerLanes } from '../fx/fxPlans';
 import { Fire, type FirePlan } from '../fx/Fire';
@@ -26,11 +25,12 @@ import { share } from '../fx/gpu';
 import { Impact, type ImpactPlan } from '../fx/Impact';
 import { Smoke, type SmokePlan } from '../fx/Smoke';
 import { Tracers, type TracerPlan } from '../fx/Tracers';
-import { Flags } from './Flags';
-import { Positions } from './Positions';
 import type { Tier } from './Room';
 import { terrainSegments } from './Terrain';
 import { GLOW_MS, glowEnvelope, Wash, type WashPainter } from './Wash';
+
+/** The miniatures (models, flags, columns, aircraft): their own chunk, fetched once the first frame is drawn. */
+const Miniatures = lazy(() => import('./Miniatures'));
 
 /** Wash timing when the shown wash differs from the step's but the choreographer gave no wash action (a jump). */
 const JUMP_WASH = { at: 3800, dur: 1400 };
@@ -245,11 +245,7 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
             )}
             {models && (
                 <Suspense fallback={null}>
-                    <Positions slots={slots} leftovers={leftovers} ground={ground} lod={lod} clock={clock} />
-                    <Flags slots={slots} ground={ground} clock={clock} focus={focus} reduced={reduced} />
-                    <Columns columns={columns} ground={ground} lod={lod} clock={clock} />
-                    {!reduced && <Dust columns={columns} ground={ground} tier={tier} clock={clock} />}
-                    {!reduced && <Aircraft drones={drones} jets={jets} ground={ground} lod={lod} clock={clock} />}
+                    <Miniatures slots={slots} leftovers={leftovers} columns={columns} drones={drones} jets={jets} ground={ground} lod={lod} tier={tier} clock={clock} focus={focus} reduced={reduced} />
                 </Suspense>
             )}
         </>

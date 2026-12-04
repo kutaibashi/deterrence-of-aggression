@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { loadAll, loadField, loadText, type Loaded } from './data/load';
+import { loadText } from './data/load';
+import type { Loaded } from './data/loadScene';
 import type { GeoDay, Source } from './data/types';
 import { indexOf, positionOf } from './playback/playback';
 import { useUrlStep } from './playback/useUrlStep';
@@ -51,6 +52,8 @@ const query = () => new URLSearchParams(window.location.search);
 /** three, R3F and the scene are a separate chunk, fetched after the text so the card shows first on a slow line. */
 const loadSceneCode = () => import('./scene/TableScene');
 const TableScene = lazy(() => loadSceneCode().then((m) => ({ default: m.TableScene })));
+/** The scene's data loaders (with the heightmaps' PNG decoder): out of the page shell, fetched beside the scene code. */
+const loadSceneData = () => import('./data/loadScene');
 
 /**
  * Catches a scene that cannot be built: its code chunk, a miniature (useGLTF) or a texture (useTexture) failing to
@@ -70,9 +73,10 @@ class SceneBoundary extends Component<{ onFail: () => void; children: ReactNode 
     }
 }
 
-/** Every tier draws its first frame from the 512 heightmap (240 KB, a quarter of the 1k), then swaps in its own field
- * once that frame is up: 2k on the high tier, 1k on the low tier. */
-export const FIRST_HEIGHTMAP = 'height-512.png';
+/** Every tier draws its first frame from the 256 heightmap (55 KB, a quarter of the 512 one; on slow 4G three seconds
+ * sooner), then swaps in its own field once that frame is up: 2k on the high tier, 1k on the low tier. The low tier's
+ * terrain mesh is 256 quads a side, so its first frame loses nothing to it. */
+export const FIRST_HEIGHTMAP: Record<Tier, string> = { high: 'height-256.png', low: 'height-256.png' };
 export const SHARP_HEIGHTMAP: Record<Tier, string> = { high: 'height-2k.png', low: 'height-1k.png' };
 /** How close the camera comes to a place found by the search (world units; the step views stand 25 to 120 away). */
 const FOUND_DISTANCE = 20;
@@ -428,24 +432,25 @@ function Board({ tier: forced }: { tier?: Tier }) {
     const [scene, setScene] = useState<Loaded | null>(null);
     const [error, setError] = useState<string | null>(null);
 
+    // Asked for once; the scene shares its days (no second download of days.json on the way to the first frame).
+    const [textLoad] = useState(() => loadText());
     useEffect(() => {
-        loadText().then(setText, (e: Error) => setError(e.message));
-    }, []);
-    // The scene's code and data load only once the text is in, so the card never queues behind the heightmap.
-    const textIn = text !== null;
-    // The scene reuses the days the text layer already has (no second download on the way to the first frame).
-    const textDays = useRef<GeoDay[] | null>(null);
-    textDays.current = text?.days ?? null;
+        textLoad.then(setText, (e: Error) => setError(e.message));
+    }, [textLoad]);
+    // The scene's code and data start at once, beside the text: the text is small and asked for first, so the card
+    // still comes first, and the slow line is never left idle between the two.
     useEffect(() => {
         // Fallback: drop the scene data (the heightmap and control snapshots are large).
         if (!webgl) {
             setScene(null);
             return;
         }
-        if (!textIn) return;
         let live = true;
-        loadSceneCode().then((m) => m.preloadWood(tier), () => undefined);
-        loadAll(FIRST_HEIGHTMAP, textDays.current ?? undefined).then(
+        // The scene's code downloads beside its data (the table's wood waits for the first frame: Room's Table).
+        loadSceneCode().catch(() => undefined);
+        loadSceneData()
+            .then((m) => m.loadAll(FIRST_HEIGHTMAP[tier], textLoad.then((t) => t.days)))
+            .then(
             (d) => live && setScene(d),
             // The table could not be built: the text page still works.
             () => live && setWebgl(false),
@@ -453,7 +458,7 @@ function Board({ tier: forced }: { tier?: Tier }) {
         return () => {
             live = false;
         };
-    }, [webgl, textIn, tier]);
+    }, [webgl, textLoad, tier]);
     // The tier's own heightmap, fetched after the first frame. Its size is fixed by the first probe: a later drop to
     // low keeps whatever field is loaded (no second rebuild of the terrain).
     const [drawn, setDrawn] = useState(false);
@@ -462,7 +467,9 @@ function Board({ tier: forced }: { tier?: Tier }) {
     useEffect(() => {
         if (!sharpen) return;
         let live = true;
-        loadField(SHARP_HEIGHTMAP[tier]).then(
+        loadSceneData()
+            .then((m) => m.loadField(SHARP_HEIGHTMAP[tier]))
+            .then(
             (field) => {
                 if (!live) return;
                 setScene((s) => (s ? { ...s, terrain: { ...s.terrain, field } } : s));
