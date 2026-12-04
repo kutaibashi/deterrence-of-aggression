@@ -159,3 +159,32 @@ describe('the night glow of burning places', () => {
         expect(glowLevel(fire, 3000, 1, 0.9, false, 4)).toBeCloseTo(burnFlicker(0.9, 4, false), 6);
     });
 });
+
+// Owner, 2026-12-05: the 06:00 operation on day 2 was fighters storming the security committee's meeting deep behind
+// the regime's line in western Aleppo (episode label «اللجنة الأمنية والعسكرية», location box «حي الفرقان»), not a strike
+// from the air: no arrow, no drone, no column; one raid at the building, inside ground the regime still holds.
+describe('the Aleppo raid, d2s8', () => {
+    const inRing = (r: number[][], x: number, y: number) => {
+        let inside = false;
+        for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+            if (r[i][1] > y !== r[j][1] > y && x < ((r[j][0] - r[i][0]) * (y - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) inside = !inside;
+        }
+        return inside;
+    };
+    const held = (mp: number[][][][] | undefined, x: number, y: number) => (mp ?? []).some((poly) => inRing(poly[0], x, y) && !poly.slice(1).some((h) => inRing(h, x, y)));
+    it('is a raid at the committee building in regime-held western Aleppo, with no arrow, drone or column', () => {
+        const i = indexOf('d2s8');
+        const step = flat[i];
+        expect(step.arrows).toEqual([]);
+        const actions = actionsAt(i);
+        expect(actions.some((a) => a.type === 'drone' || a.type === 'column')).toBe(false);
+        const cues = impactCues(actions);
+        expect(cues).toHaveLength(1);
+        expect(cues[0].kind).toBe('raid');
+        expect(Math.abs(cues[0].lon - 37.12)).toBeLessThan(0.01);
+        expect(Math.abs(cues[0].lat - 36.205)).toBeLessThan(0.01);
+        const snap = control[step.control];
+        expect(held(snap.liberated as unknown as number[][][][], cues[0].lon, cues[0].lat)).toBe(false);
+        expect(held(snap.regime as unknown as number[][][][], cues[0].lon, cues[0].lat)).toBe(true);
+    });
+});
