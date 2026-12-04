@@ -40,10 +40,10 @@ describe('placeIndex: one entry per place, at the step where it changed hands', 
         const qubtan = findPlace(ENTRIES, 'قبتان الجبل')!;
         expect(qubtan.step.id).toBe('d1s2');
     });
-    it('keeps the first capture when a place is mentioned again later (Aleppo, 30 November)', () => {
+    it('keeps the first capture when a place is mentioned again later (Aleppo, 2 December)', () => {
         const aleppo = findPlace(ENTRIES, 'حلب')!;
-        expect(aleppo.step.id).toBe('d3s7');
-        expect(aleppo.day).toBe(3);
+        expect(aleppo.step.id).toBe('d4s1');
+        expect(aleppo.day).toBe(4);
     });
     it('knows the flat step index and the step number in its day', () => {
         const hama = findPlace(ENTRIES, 'حماه')!;

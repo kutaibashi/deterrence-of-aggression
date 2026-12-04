@@ -73,7 +73,7 @@ describe('positionSlots', () => {
     });
     it('leaves the equipment abandoned in Aleppo beside the city on the step it fell, fading on the next and gone after', () => {
         const flat = days.flatMap((d) => d.steps);
-        const at = flat.findIndex((st) => st.id === 'd3s7');
+        const at = flat.findIndex((st) => st.id === 'd4s1');
         const left = (i: number, live = true) => townLeftovers({ days, index: i, actions: [], meta, reduced: false, live });
         expect(left(at - 1)).toEqual([]);
         const now = left(at);
