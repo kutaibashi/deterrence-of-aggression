@@ -1,0 +1,285 @@
+{
+  "version": 2,
+  "round": "r03",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "fbfb4883c6e167f54cf7217a2f881426c82a4d6ca314a7d664a63fd60e510adb"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t835cfae05ba6",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.36,
+      "what": "the background is a flat, noise-free black void with only two or three faint motes in it",
+      "why": "no room, no table edge, no spill and no grain; the board floats in empty black",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tddb7045e79c2",
+      "image": "plate",
+      "x": 0.57,
+      "y": 0,
+      "w": 0.41,
+      "h": 0.23,
+      "what": "a large, shapeless, out-of-focus mass floats in the upper-right background",
+      "why": "it has no base or support and no clear form; it hangs in the void above the map",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t93af2ddb0662",
+      "image": "plate",
+      "x": 0.4,
+      "y": 0.27,
+      "w": 0.22,
+      "h": 0.1,
+      "what": "extra drones above the far edge are present in clay but completely black and invisible in B",
+      "why": "geometry that receives no light at all in the beauty frame",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t768dff65e72d",
+      "image": "plate",
+      "x": 0,
+      "y": 0.34,
+      "w": 0.46,
+      "h": 0.66,
+      "what": "the grey region is uniform with no grain, tone change or wear across its whole area",
+      "why": "a large physical surface always shows some micro-variation under raking light",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t69cb3dc2df5c",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.38,
+      "w": 0.11,
+      "h": 0.06,
+      "what": "the drone's rotors are crisp and frozen, with no motion blur",
+      "why": "in light this dim the shutter would be slow enough to smear spinning props; here they read as still, solid arms",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t69cb3dc2df5c-2",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.38,
+      "w": 0.11,
+      "h": 0.06,
+      "what": "the miniature drone hangs in mid-air above the map with no rod, wire or stand holding it",
+      "why": "a tabletop model has to be held up by something; here nothing visible supports it, so it simply floats",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t50215ebcf35d",
+      "image": "plate",
+      "x": 0.43,
+      "y": 0.41,
+      "w": 0.07,
+      "h": 0.16,
+      "what": "a thin dark smoke streak rises straight up from the ground and stops exactly at the drone",
+      "why": "real smoke billows, thins and drifts; this is a narrow, even column that ends neatly at the object above it, and it gets no light or translucency anywhere along its length",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t1c15c79c397d",
+      "image": "plate",
+      "x": 0,
+      "y": 0.42,
+      "w": 1,
+      "h": 0.15,
+      "what": "the white border line keeps the same width and the same clean edge along its whole length",
+      "why": "a hand-made or printed raised strip shows wobble, chips and uneven thickness; this one is mechanically uniform",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t9f0b2ae8ba66",
+      "image": "plate",
+      "x": 0,
+      "y": 0.42,
+      "w": 1,
+      "h": 0.58,
+      "what": "the grey and orange fields are each one even colour with no paint texture, dust or wear",
+      "why": "uniform flat albedo across large surfaces is not how painted model boards look",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t5ca6e2fe37ae",
+      "image": "plate",
+      "x": 0.52,
+      "y": 0.48,
+      "w": 0.2,
+      "h": 0.07,
+      "what": "the brown tank's shadow falls to its left, while the drone's shadow falls straight down the frame",
+      "why": "two nearby objects lit by the same key light should cast shadows in roughly the same direction",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t98a2c8fcd2b9",
+      "image": "plate",
+      "x": 0.4,
+      "y": 0.52,
+      "w": 0.1,
+      "h": 0.46,
+      "what": "same dead-straight vertical seam between the grey and orange fields, with the dark smudge along it",
+      "why": "a screen-straight colour boundary on a supposedly hand-made board",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t0d703f6d3deb",
+      "image": "plate",
+      "x": 0.45,
+      "y": 0.53,
+      "w": 0.53,
+      "h": 0.17,
+      "what": "the evenly scattered same-size white and black specks on the orange field cast no shadows",
+      "why": "a uniform random scatter with no contact, unlike real debris",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tf6ca09defe92",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.55,
+      "w": 0.12,
+      "h": 0.07,
+      "what": "the drone casts no visible shadow on the map, while B-clay shows a sharp cross shadow here",
+      "why": "the shadow is missing in the coloured frame",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t586cac2aaf61",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.56,
+      "w": 0.12,
+      "h": 0.06,
+      "what": "the drone's shadow is a clean, sharp X-shaped silhouette on the ground well below the drone",
+      "why": "for something this high above the surface the shadow should be soft and spread out unless the light is a tiny point source; this one keeps every arm and rotor sharp",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t920aeb6b98ef",
+      "image": "plate",
+      "x": 0,
+      "y": 0.7,
+      "w": 1,
+      "h": 0.3,
+      "what": "the defocused foreground blur is perfectly smooth and grain-free",
+      "why": "a low-light macro shot would show noise in these soft gradients",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "before",
+  "preferredByAspect": {
+    "plate": "before"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 24,
+  "biggest": {
+    "blind-AB-plate": "A: the grey and orange land fields are flat, untextured colour that meets in a ruler-straight vertical seam running down the frame, on a board floating in a pure black void.",
+    "blind-BA-plate": "A and B: the model drone floats over the map with nothing holding it up, joined to the ground only by a neat, even smoke stalk that ends exactly at it."
+  }
+}

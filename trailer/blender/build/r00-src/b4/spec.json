@@ -1,0 +1,136 @@
+{
+  "name": "b4-aleppo",
+  "description": "B4 Aleppo (f 480-660): night column of technicals and motorcycles on the M5 with headlights and fire light; Aleppo's citadel at first light with the flag rising (d3s7).",
+  "units": "m",
+  "subject": "Lead",
+  "objects": [
+    {
+      "name": "Lead",
+      "expectedSizeM": 0.0045,
+      "restsOn": "Relief"
+    },
+    {
+      "name": "Citadel",
+      "expectedSizeM": 0.022
+    },
+    {
+      "name": "Relief",
+      "expectedSizeM": 1.25
+    }
+  ],
+  "look": {
+    "engine": "CYCLES",
+    "view": "AgX",
+    "agxLook": "Base Contrast",
+    "exposure": 0.0,
+    "gamma": 1.0
+  },
+  "world": {
+    "color": [
+      0.0007,
+      0.0009,
+      0.0016
+    ],
+    "strength": 1.0
+  },
+  "lights": [
+    {
+      "name": "FirstLight",
+      "type": "AREA",
+      "shape": "RECTANGLE",
+      "sizeM": [
+        0.6,
+        0.12
+      ],
+      "powerW": 1.2,
+      "temperatureK": 3600,
+      "location": [
+        0.0,
+        0.62,
+        0.04
+      ],
+      "target": [
+        -0.19,
+        0.286,
+        0.006
+      ]
+    },
+    {
+      "name": "Moon",
+      "type": "SUN",
+      "strength": 0.015,
+      "angleDeg": 1.0,
+      "temperatureK": 8000,
+      "location": [
+        0,
+        0,
+        1
+      ],
+      "target": [
+        0.3,
+        -0.4,
+        0.0
+      ]
+    }
+  ],
+  "cameras": {
+    "plate": {
+      "widthPx": 2160,
+      "heightPx": 2160,
+      "lensMm": 35,
+      "fStop": 32,
+      "focusObject": "Lead",
+      "sensorFit": "HORIZONTAL",
+      "location": [
+        -0.23,
+        0.248,
+        0.0115
+      ],
+      "target": [
+        -0.193,
+        0.283,
+        0.006
+      ],
+      "clipStartM": 0.0003,
+      "clipEndM": 5.0
+    }
+  },
+  "materials": {
+    "Walnut": {
+      "kind": "scanned",
+      "asset": "polyhaven:black_walnut_veneer_01",
+      "roughness": 0.55
+    }
+  },
+  "axes": {
+    "lighting": {
+      "key": "low warm area behind the citadel (first light)",
+      "fill": "cool moon sun 0.04",
+      "practicals": "headlights, fires"
+    },
+    "materials": {
+      "set": "board paint d3s7, walnut frame"
+    },
+    "camera": {
+      "lens": 30,
+      "fStop": 16,
+      "height": "6.5 mm, beside the M5"
+    },
+    "geometry": {
+      "rev": 1
+    },
+    "look": {
+      "view": "AgX",
+      "agxLook": "Base Contrast"
+    },
+    "quality": {
+      "preset": "lookdev"
+    }
+  },
+  "video": {
+    "widthPx": 2160,
+    "heightPx": 2160,
+    "fps": 30,
+    "camera": "plate"
+  }
+}

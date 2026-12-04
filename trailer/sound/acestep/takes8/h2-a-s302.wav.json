@@ -1,0 +1,24 @@
+{
+  "engine": "acestep (project-local wrapper trailer/sound/acestep/choir_gen.py)",
+  "licence": "MIT",
+  "models": {
+    "core": "ACE-Step/Ace-Step1.5@19671f406d603126926c1b7e2adc169acbcade22",
+    "planner": "ACE-Step/acestep-5Hz-lm-0.6B@148d8ea0225bdab342ee1ae3a354275ccd60ca80"
+  },
+  "synthesised": true,
+  "label": "AI-generated a cappella male choir (ACE-Step 1.5), wordless vocables",
+  "take": {
+    "id": "h2-a-s302",
+    "caption": "low men's choir humming softly, mouth closed, long held drone chords, basses and baritones, solemn, no percussion, cinematic hall reverb, a cappella",
+    "lyrics": "[Intro]\nMmm\n[Verse]\nMmm mmm\nMmm mmm\n[Chorus]\nMmm mmm mmm\n[Bridge]\nMmm\n[Outro]\nMmm",
+    "seed": 302,
+    "duration": 70,
+    "bpm": 60,
+    "key": "F minor"
+  },
+  "planner": "acestep-5Hz-lm-0.6B",
+  "seconds": 6.0,
+  "peakVramMb": 9082,
+  "sampleRate": 48000,
+  "sha256": "70df50045620f2ad37ce9de4dd2ba39787ed5a87e6cc5ea5d8ccb5e6baed43e2"
+}

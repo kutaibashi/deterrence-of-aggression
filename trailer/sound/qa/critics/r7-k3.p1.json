@@ -1,0 +1,21 @@
+{
+  "id": "k3",
+  "pass": 1,
+  "items": {
+    "R1": {"verdict": "pass", "at": [0.0], "note": "First-50 ms crop rises from zero to a peak of only -56 dBFS; the waveform opens quietly, not mid-sound."},
+    "R2": {"verdict": "pass", "at": [69.95], "note": "Last-50 ms peak is -109 dBFS (digital silence). Rows 1 and 3 show a smooth fade from about 64 s to 70 s, like the reference."},
+    "R3": {"verdict": "pass", "at": [8.8, 47.6], "note": "The black stripes in 2b are at about 8.6-9.2 s (the scripted silence, grey span) and a thin one at about 47.6 s just before the big entry (the hush-to-entry break). The reference has similar stripes at about 9, 22 and 46 s. No hole sits inside sustained material that the brief does not account for."},
+    "R4": {"verdict": "pass", "at": [], "note": "No thin full-height lines in 2b, no lone spikes in row 1, no red over-ticks (peak -7.4 dBFS)."},
+    "R5": {"verdict": "pass", "at": [], "note": "In 2a both columns reach about 16-17 kHz in loud passages; the candidate is fainter there than the reference. The 1/3-octave curve runs about 3-5 dB under the reference from about 3 to 15 kHz and rolls off at 20 kHz just as the reference does. Slightly darker, but not band-limited."},
+    "R6": {"verdict": "pass", "at": [29.3, 46.5], "note": "There are no steps inside sustained passages. The momentary dips at about 29 s (to about -47) and 46.5 s fall on phrase or block boundaries; the second is the brief's hush before the entry. Note that the peak at about 48-60 s is an almost flat plateau at about -18 LUFS (see R11)."},
+    "R7": {"verdict": "cannot_judge", "at": [], "note": "Neither column draws an F0 line (polyphonic, wordless choir). Pitch movement is for the listener."},
+    "R8": {"verdict": "cannot_judge", "at": [], "note": "Wordless cue: row 6 is empty in both columns."},
+    "R9": {"verdict": "cannot_judge", "at": [], "note": "Wordless cue: no word boxes, so no red pause spans can be drawn in either column."},
+    "R10": {"verdict": "pass", "at": [8.6], "note": "The only real pause (about 8.6-9.2 s) is greyed. The candidate's hush at about 38-45 s sits near -35 LUFS rather than dropping to silence (the reference greys about 46 s), but this is quiet singing rather than visible haze. There is no broadband floor between phrases beyond what the reference shows."},
+    "R11": {"verdict": "fail", "at": [18.0, 29.5, 48.0, 60.0, 62.5], "note": "Advisory. (a) The 48-60 s peak is a dense, almost unmoving wall in rows 1 and 3 (momentary loudness flat at about -18 LUFS), with a uniform haze across the upper mel bands. The reference's peak breathes, with clear swells and dips in rows 1, 2b and 3. This looks like heavier compression or a wash, and reads less like a phrased score climax. (b) Sharp vertical seams in 2b at about 18, 29.5, 48 and 62.5 s suggest the cue was assembled from blocks. (c) The arc is mostly as briefed (quiet open, silence at about 8.6-9.2 s, build, hush from about 38 s), but the big entry lands at about 47.5-48 s rather than 46 s, and the hush is not a true drop. Preference: REFERENCE. It is as clean (higher peak headroom use, true silences, more dynamic contour at the peak), and the candidate is clean but flatter at the climax."}
+  },
+  "changes": [],
+  "conflicts": [],
+  "overall": "defects_seen",
+  "disclaimer": "Judged from images and numbers only; not listened."
+}

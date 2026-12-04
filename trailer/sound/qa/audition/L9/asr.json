@@ -1,0 +1,117 @@
+{
+ "engine": "asr",
+ "model": "IFM/Jais-ASR-FP8",
+ "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+ "licence": "Apache-2.0",
+ "lang": "msa",
+ "seconds": 6.45,
+ "peakVramMb": 11470,
+ "results": [
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/owner-1/L9-s1.wav",
+   "text": "سُورِيَا حُرَّةٌ",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "سوريا",
+     "start": 0.16,
+     "end": 0.58,
+     "score": -0.0,
+     "gapDb": -6.3
+    },
+    {
+     "w": "حرّة.",
+     "start": 0.76,
+     "end": 1.1,
+     "score": -0.159
+    }
+   ],
+   "seconds": 2.24,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/owner-1/L9-s2.wav",
+   "text": "سُورِيَا حُرَّةٌ",
+   "language": "SY",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "سوريا",
+     "start": 2.92,
+     "end": 3.32,
+     "score": -0.0,
+     "gapDb": -12.5
+    },
+    {
+     "w": "حرّة.",
+     "start": 3.98,
+     "end": 4.28,
+     "score": -0.002
+    }
+   ],
+   "seconds": 4.8,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/ds-arvoice-male-asc/L9-s1.wav",
+   "text": "سُورِيَا حُرَّةٌ",
+   "language": "EG",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "سوريا",
+     "start": 0.16,
+     "end": 0.5,
+     "score": -0.007
+    },
+    {
+     "w": "حرّة.",
+     "start": 0.58,
+     "end": 0.88,
+     "score": -0.0
+    }
+   ],
+   "seconds": 1.12,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/ds-arvoice-male-asc/L9-s2.wav",
+   "text": "سُورِيَا حُرَّةٌ",
+   "language": "SD",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "سوريا",
+     "start": 0.38,
+     "end": 0.74,
+     "score": -0.081
+    },
+    {
+     "w": "حرّة.",
+     "start": 0.84,
+     "end": 1.14,
+     "score": -0.017
+    }
+   ],
+   "seconds": 1.28,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  }
+ ]
+}

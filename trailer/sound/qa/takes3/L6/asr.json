@@ -1,0 +1,877 @@
+{
+ "engine": "asr",
+ "model": "IFM/Jais-ASR-FP8",
+ "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+ "licence": "Apache-2.0",
+ "lang": "msa",
+ "seconds": 34.31,
+ "peakVramMb": 11536,
+ "results": [
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-d20-s1.wav",
+   "text": "وَفِي صَيْدْنَايا انْفَتَحَتْ أَبْوَابٌ ظَنَّ السُّورِيُّونَ أَنَّهَا لَنْ تَفْتَحَ أَبَدًا",
+   "language": "SY",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.02,
+     "end": 0.24,
+     "score": -0.013,
+     "gapDb": -1.5
+    },
+    {
+     "w": "صيدنايا،",
+     "start": 0.34,
+     "end": 1.0,
+     "score": -0.003,
+     "gapDb": -18.0
+    },
+    {
+     "w": "انفتحت",
+     "start": 2.04,
+     "end": 2.66,
+     "score": -0.003
+    },
+    {
+     "w": "أبوابٌ",
+     "start": 2.72,
+     "end": 3.08,
+     "score": -0.0,
+     "gapDb": 1.4
+    },
+    {
+     "w": "ظنّ",
+     "start": 3.28,
+     "end": 3.48,
+     "score": -0.001,
+     "gapDb": 1.1
+    },
+    {
+     "w": "السوريّون",
+     "start": 3.6,
+     "end": 4.24,
+     "score": -0.024,
+     "gapDb": -11.5
+    },
+    {
+     "w": "أنّها",
+     "start": 4.54,
+     "end": 4.96,
+     "score": -0.002
+    },
+    {
+     "w": "لن",
+     "start": 5.02,
+     "end": 5.14,
+     "score": -0.013
+    },
+    {
+     "w": "تُفتح",
+     "start": 5.22,
+     "end": 5.6,
+     "score": -0.0,
+     "gapDb": -3.2
+    },
+    {
+     "w": "أبدًا.",
+     "start": 5.76,
+     "end": 6.08,
+     "score": -0.0
+    }
+   ],
+   "seconds": 6.36,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-d20-s2.wav",
+   "text": "وَفِي سَيِّدِنَا نِيَّا انْفَتَحَتْ أَبْوَابٌ ظَنَّ السُّورِيُّونَ أَنَّهَا لَنْ تَفْتَحَ أَبَدًا",
+   "language": "EG",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 1.04,
+     "end": 1.28,
+     "score": -0.217
+    },
+    {
+     "w": "صيدنايا،",
+     "start": 1.38,
+     "end": 1.96,
+     "score": -0.008,
+     "gapDb": -19.0
+    },
+    {
+     "w": "انفتحت",
+     "start": 2.9,
+     "end": 3.52,
+     "score": -0.038
+    },
+    {
+     "w": "أبوابٌ",
+     "start": 3.56,
+     "end": 3.96,
+     "score": -0.0,
+     "gapDb": -1.6
+    },
+    {
+     "w": "ظنّ",
+     "start": 4.32,
+     "end": 4.54,
+     "score": -0.073,
+     "gapDb": 1.0
+    },
+    {
+     "w": "السوريّون",
+     "start": 4.68,
+     "end": 5.34,
+     "score": -0.106,
+     "gapDb": -8.3
+    },
+    {
+     "w": "أنّها",
+     "start": 5.54,
+     "end": 5.94,
+     "score": -0.0
+    },
+    {
+     "w": "لن",
+     "start": 6.04,
+     "end": 6.16,
+     "score": -0.189,
+     "gapDb": -4.4
+    },
+    {
+     "w": "تُفتح",
+     "start": 6.28,
+     "end": 6.62,
+     "score": -0.0,
+     "gapDb": -3.2
+    },
+    {
+     "w": "أبدًا.",
+     "start": 6.74,
+     "end": 7.1,
+     "score": -0.022
+    }
+   ],
+   "seconds": 7.48,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-m20-s1.wav",
+   "text": "وَفِي صَيْدَنَايَا انْفَتَحَتْ أَبْوَابٌ ظَنَّ السُّورِيُّونَ أَنَّهَا لَنْ تَفْتَحَ أَبَدًا",
+   "language": "SY",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.72,
+     "end": 0.92,
+     "score": -0.0
+    },
+    {
+     "w": "صيدنايا،",
+     "start": 1.0,
+     "end": 1.62,
+     "score": -0.0,
+     "gapDb": -12.9
+    },
+    {
+     "w": "انفتحت",
+     "start": 2.36,
+     "end": 2.98,
+     "score": -0.033
+    },
+    {
+     "w": "أبوابٌ",
+     "start": 3.04,
+     "end": 3.42,
+     "score": -0.043,
+     "gapDb": -6.9
+    },
+    {
+     "w": "ظنّ",
+     "start": 4.32,
+     "end": 4.54,
+     "score": -0.01,
+     "gapDb": 1.3
+    },
+    {
+     "w": "السوريّون",
+     "start": 4.66,
+     "end": 5.3,
+     "score": -0.01,
+     "gapDb": -1.4
+    },
+    {
+     "w": "أنّها",
+     "start": 5.46,
+     "end": 5.84,
+     "score": -0.0,
+     "gapDb": -2.5
+    },
+    {
+     "w": "لن",
+     "start": 5.96,
+     "end": 6.06,
+     "score": -0.0
+    },
+    {
+     "w": "تُفتح",
+     "start": 6.14,
+     "end": 6.5,
+     "score": -0.0,
+     "gapDb": -5.0
+    },
+    {
+     "w": "أبدًا.",
+     "start": 6.62,
+     "end": 6.82,
+     "score": -0.257
+    }
+   ],
+   "seconds": 6.84,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-m20-s2.wav",
+   "text": "وَفِي سَيِّدِنَا نَايَا، إِذْ انْفَتَحَتْ أَبْوَابٌ ظَنَّ السُّورِيُّونَ أَنَّهَا لَنْ تَفْتَحَ أَبَدًا.",
+   "language": "SY",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 1.06,
+     "end": 1.28,
+     "score": -0.003
+    },
+    {
+     "w": "صيدنايا،",
+     "start": 1.38,
+     "end": 2.02,
+     "score": -0.046,
+     "gapDb": -18.1
+    },
+    {
+     "w": "انفتحت",
+     "start": 3.0,
+     "end": 3.68,
+     "score": -0.0
+    },
+    {
+     "w": "أبوابٌ",
+     "start": 3.74,
+     "end": 4.08,
+     "score": -0.006,
+     "gapDb": -1.9
+    },
+    {
+     "w": "ظنّ",
+     "start": 4.28,
+     "end": 4.48,
+     "score": -0.055
+    },
+    {
+     "w": "السوريّون",
+     "start": 4.58,
+     "end": 5.16,
+     "score": -0.066
+    },
+    {
+     "w": "أنّها",
+     "start": 5.24,
+     "end": 5.56,
+     "score": -0.0
+    },
+    {
+     "w": "لن",
+     "start": 5.64,
+     "end": 5.74,
+     "score": -0.0
+    },
+    {
+     "w": "تُفتح",
+     "start": 5.84,
+     "end": 6.18,
+     "score": -0.03,
+     "gapDb": -4.4
+    },
+    {
+     "w": "أبدًا.",
+     "start": 6.32,
+     "end": 6.5,
+     "score": -0.036
+    }
+   ],
+   "seconds": 6.52,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-m20-s3.wav",
+   "text": "وَفِي صَيْدْنَايا انْفَتَحَتْ أَبْوَابٌ ظَنَّ السُّورِيُّونَ أَنَّهَا لَنْ تَفْتَحَ أَبَدًا",
+   "language": "SY",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.48,
+     "end": 0.74,
+     "score": -0.091
+    },
+    {
+     "w": "صيدنايا،",
+     "start": 0.82,
+     "end": 1.42,
+     "score": -0.009,
+     "gapDb": -17.9
+    },
+    {
+     "w": "انفتحت",
+     "start": 2.36,
+     "end": 3.0,
+     "score": -0.0
+    },
+    {
+     "w": "أبوابٌ",
+     "start": 3.06,
+     "end": 3.44,
+     "score": -0.0,
+     "gapDb": -1.5
+    },
+    {
+     "w": "ظنّ",
+     "start": 3.62,
+     "end": 3.8,
+     "score": -0.037
+    },
+    {
+     "w": "السوريّون",
+     "start": 3.84,
+     "end": 4.46,
+     "score": -0.061,
+     "gapDb": -9.7
+    },
+    {
+     "w": "أنّها",
+     "start": 5.04,
+     "end": 5.4,
+     "score": -0.003
+    },
+    {
+     "w": "لن",
+     "start": 5.48,
+     "end": 5.58,
+     "score": -0.002
+    },
+    {
+     "w": "تُفتح",
+     "start": 5.64,
+     "end": 5.96,
+     "score": -0.002
+    },
+    {
+     "w": "أبدًا.",
+     "start": 6.06,
+     "end": 6.34,
+     "score": -0.188
+    }
+   ],
+   "seconds": 6.36,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-m26-s1.wav",
+   "text": "وَفِي صَيْدِ نَايَا انْفَتَحَتْ أَبْوَابٌ ظَنَّ السُّورِيُّونَ أَنَّهَا لَنْ تَفْتَحَ أَبَدًا",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.72,
+     "end": 0.92,
+     "score": -0.0
+    },
+    {
+     "w": "صيدنايا،",
+     "start": 1.0,
+     "end": 1.6,
+     "score": -0.003,
+     "gapDb": -22.0
+    },
+    {
+     "w": "انفتحت",
+     "start": 2.36,
+     "end": 2.98,
+     "score": -0.0
+    },
+    {
+     "w": "أبوابٌ",
+     "start": 3.04,
+     "end": 3.42,
+     "score": -0.019,
+     "gapDb": -2.2
+    },
+    {
+     "w": "ظنّ",
+     "start": 3.66,
+     "end": 3.84,
+     "score": -0.127,
+     "gapDb": -2.7
+    },
+    {
+     "w": "السوريّون",
+     "start": 3.94,
+     "end": 4.56,
+     "score": -0.118,
+     "gapDb": -19.3
+    },
+    {
+     "w": "أنّها",
+     "start": 5.14,
+     "end": 5.52,
+     "score": -0.0,
+     "gapDb": -0.8
+    },
+    {
+     "w": "لن",
+     "start": 5.62,
+     "end": 5.72,
+     "score": -0.0
+    },
+    {
+     "w": "تُفتح",
+     "start": 5.8,
+     "end": 6.14,
+     "score": -0.101,
+     "gapDb": -1.8
+    },
+    {
+     "w": "أبدًا.",
+     "start": 6.28,
+     "end": 6.5,
+     "score": -0.099
+    }
+   ],
+   "seconds": 6.52,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-m26-s2.wav",
+   "text": "وَفِي صَيْدْنَايا انْفَتَحَتْ أَبْوَابٌ ظَنَّ السُّورِيُّونَ أَنَّهَا لَنْ تَفْتَحَ أَبَدًا",
+   "language": "SY",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.74,
+     "end": 1.0,
+     "score": -0.119,
+     "gapDb": -2.0
+    },
+    {
+     "w": "صيدنايا،",
+     "start": 1.14,
+     "end": 1.74,
+     "score": -0.005,
+     "gapDb": -16.4
+    },
+    {
+     "w": "انفتحت",
+     "start": 2.7,
+     "end": 3.36,
+     "score": -0.0
+    },
+    {
+     "w": "أبوابٌ",
+     "start": 3.42,
+     "end": 3.8,
+     "score": -0.009,
+     "gapDb": -0.9
+    },
+    {
+     "w": "ظنّ",
+     "start": 4.0,
+     "end": 4.18,
+     "score": -0.004,
+     "gapDb": -1.8
+    },
+    {
+     "w": "السوريّون",
+     "start": 4.28,
+     "end": 4.82,
+     "score": -0.017
+    },
+    {
+     "w": "أنّها",
+     "start": 4.9,
+     "end": 5.24,
+     "score": -0.086
+    },
+    {
+     "w": "لن",
+     "start": 5.32,
+     "end": 5.42,
+     "score": -0.0
+    },
+    {
+     "w": "تُفتح",
+     "start": 5.52,
+     "end": 5.86,
+     "score": -0.0,
+     "gapDb": -2.0
+    },
+    {
+     "w": "أبدًا.",
+     "start": 5.98,
+     "end": 6.18,
+     "score": -0.162
+    }
+   ],
+   "seconds": 6.2,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-p20-s1.wav",
+   "text": "وَفِي صَيْدَايَا انْفَتَحَتْ أَبْوَابٌ ظَنَّ السُّورِيُّونَ أَنَّهَا لَنْ تَفْتَحَ أَبَدًا",
+   "language": "SY",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.72,
+     "end": 0.92,
+     "score": -0.005
+    },
+    {
+     "w": "صيدنايا،",
+     "start": 0.98,
+     "end": 1.46,
+     "score": -0.001,
+     "gapDb": -28.7
+    },
+    {
+     "w": "انفتحت",
+     "start": 2.86,
+     "end": 3.44,
+     "score": -0.0
+    },
+    {
+     "w": "أبوابٌ",
+     "start": 3.52,
+     "end": 3.94,
+     "score": -0.0,
+     "gapDb": -11.7
+    },
+    {
+     "w": "ظنّ",
+     "start": 5.26,
+     "end": 5.58,
+     "score": -0.138,
+     "gapDb": 0.2
+    },
+    {
+     "w": "السوريّون",
+     "start": 5.7,
+     "end": 6.26,
+     "score": -0.017,
+     "gapDb": -13.8
+    },
+    {
+     "w": "أنّها",
+     "start": 6.38,
+     "end": 6.7,
+     "score": -0.0
+    },
+    {
+     "w": "لن",
+     "start": 6.78,
+     "end": 6.94,
+     "score": -0.0,
+     "gapDb": -5.8
+    },
+    {
+     "w": "تُفتح",
+     "start": 7.26,
+     "end": 7.6,
+     "score": -0.036,
+     "gapDb": -9.7
+    },
+    {
+     "w": "أبدًا.",
+     "start": 7.72,
+     "end": 8.0,
+     "score": -0.032
+    }
+   ],
+   "seconds": 8.28,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-p20-s2.wav",
+   "text": "وَفِي سَيْدْنَايا انْفَتَحَتْ أَبْوَابٌ ظَنَّ السُّورِيُّونَ أَنَّهَا لَنْ تَفْتَحَ أَبَدًا",
+   "language": "SY",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.92,
+     "end": 1.08,
+     "score": -0.004
+    },
+    {
+     "w": "صيدنايا،",
+     "start": 1.14,
+     "end": 1.6,
+     "score": -0.015,
+     "gapDb": -29.6
+    },
+    {
+     "w": "انفتحت",
+     "start": 2.84,
+     "end": 3.32,
+     "score": -0.0
+    },
+    {
+     "w": "أبوابٌ",
+     "start": 3.38,
+     "end": 3.72,
+     "score": -0.0,
+     "gapDb": -7.6
+    },
+    {
+     "w": "ظنّ",
+     "start": 4.24,
+     "end": 4.48,
+     "score": -0.0
+    },
+    {
+     "w": "السوريّون",
+     "start": 4.58,
+     "end": 5.16,
+     "score": -0.013,
+     "gapDb": -12.2
+    },
+    {
+     "w": "أنّها",
+     "start": 5.3,
+     "end": 5.7,
+     "score": -0.11
+    },
+    {
+     "w": "لن",
+     "start": 5.76,
+     "end": 5.86,
+     "score": -0.0
+    },
+    {
+     "w": "تُفتح",
+     "start": 5.96,
+     "end": 6.26,
+     "score": -0.0
+    },
+    {
+     "w": "أبدًا.",
+     "start": 6.34,
+     "end": 6.82,
+     "score": -0.0
+    }
+   ],
+   "seconds": 6.84,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-p26-s1.wav",
+   "text": "وَفِي صَيْدْنَايا انْفَتَحَتْ أَبْوَابٌ ظَنَّ السُّورِيُّونَ أَنَّهَا لَنْ تَفْتَحَ أَبَدًا",
+   "language": "SY",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.7,
+     "end": 0.92,
+     "score": -0.049
+    },
+    {
+     "w": "صيدنايا،",
+     "start": 1.0,
+     "end": 1.56,
+     "score": -0.073,
+     "gapDb": -29.3
+    },
+    {
+     "w": "انفتحت",
+     "start": 2.82,
+     "end": 3.36,
+     "score": -0.05
+    },
+    {
+     "w": "أبوابٌ",
+     "start": 3.4,
+     "end": 3.74,
+     "score": -0.007,
+     "gapDb": -11.6
+    },
+    {
+     "w": "ظنّ",
+     "start": 4.32,
+     "end": 4.48,
+     "score": -0.0
+    },
+    {
+     "w": "السوريّون",
+     "start": 4.58,
+     "end": 5.08,
+     "score": -0.062
+    },
+    {
+     "w": "أنّها",
+     "start": 5.16,
+     "end": 5.5,
+     "score": -0.0
+    },
+    {
+     "w": "لن",
+     "start": 5.56,
+     "end": 5.68,
+     "score": -0.001
+    },
+    {
+     "w": "تُفتح",
+     "start": 5.76,
+     "end": 6.06,
+     "score": -0.0
+    },
+    {
+     "w": "أبدًا.",
+     "start": 6.14,
+     "end": 6.4,
+     "score": -0.065
+    }
+   ],
+   "seconds": 6.68,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-p26-s2.wav",
+   "text": "وَفِي صَيْدْنَايا انْفَتَحَتْ أَبْوَابٌ ظَنَّ السُّورِيُّونَ أَنَّهَا لَنْ تَفْتَحَ أَبَدًا",
+   "language": "SY",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.92,
+     "end": 1.18,
+     "score": -0.109,
+     "gapDb": 1.9
+    },
+    {
+     "w": "صيدنايا،",
+     "start": 1.52,
+     "end": 2.12,
+     "score": -0.001,
+     "gapDb": -14.7
+    },
+    {
+     "w": "انفتحت",
+     "start": 3.34,
+     "end": 3.94,
+     "score": -0.003,
+     "gapDb": -10.8
+    },
+    {
+     "w": "أبوابٌ",
+     "start": 4.04,
+     "end": 4.46,
+     "score": -0.001,
+     "gapDb": -5.6
+    },
+    {
+     "w": "ظنّ",
+     "start": 4.66,
+     "end": 4.92,
+     "score": -0.011,
+     "gapDb": -3.7
+    },
+    {
+     "w": "السوريّون",
+     "start": 5.04,
+     "end": 5.64,
+     "score": -0.002,
+     "gapDb": -7.6
+    },
+    {
+     "w": "أنّها",
+     "start": 5.78,
+     "end": 6.16,
+     "score": -0.0
+    },
+    {
+     "w": "لن",
+     "start": 6.26,
+     "end": 6.36,
+     "score": -0.0
+    },
+    {
+     "w": "تُفتح",
+     "start": 6.44,
+     "end": 6.74,
+     "score": -0.026
+    },
+    {
+     "w": "أبدًا.",
+     "start": 6.82,
+     "end": 7.08,
+     "score": -0.045
+    }
+   ],
+   "seconds": 7.32,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  }
+ ]
+}

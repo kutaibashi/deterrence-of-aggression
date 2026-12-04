@@ -1,0 +1,15 @@
+[
+  { "name": "r3a-d1s2", "query": "day=1&step=2", "t0": 0, "t1": 2600, "frames": 40, "w": 2160, "h": 2160 },
+  { "name": "r3b-d2s5", "query": "day=2&step=5", "t0": 0, "t1": 2600, "frames": 40, "w": 2160, "h": 2160 },
+  { "name": "r3c-d3s7", "query": "day=3&step=7", "t0": 0, "t1": 2600, "frames": 40, "w": 2160, "h": 2160 },
+  { "name": "r5a-d4s3", "query": "day=4&step=3", "t0": 0, "t1": 2600, "frames": 40, "w": 2160, "h": 2160 },
+  { "name": "r5b-d6s1", "query": "day=6&step=1", "t0": 0, "t1": 2600, "frames": 40, "w": 2160, "h": 2160 },
+  { "name": "r5c-d9s1", "query": "day=9&step=1", "t0": 0, "t1": 2600, "frames": 40, "w": 2160, "h": 2160 },
+  { "name": "r7a-d9s3", "query": "day=9&step=3", "t0": 0, "t1": 2600, "frames": 40, "w": 2160, "h": 2160 },
+  { "name": "r7b-d10s1", "query": "day=10&step=1", "t0": 0, "t1": 2600, "frames": 40, "w": 2160, "h": 2160 },
+  { "name": "r7c-d11s4", "query": "day=11&step=4", "t0": 0, "t1": 2600, "frames": 40, "w": 2160, "h": 2160 },
+  { "name": "r10a-d12s1", "query": "day=12&step=1", "t0": 0, "t1": 3900, "frames": 60, "w": 2160, "h": 2160 },
+  { "name": "r10b-d12s2", "query": "day=12&step=2", "t0": 0, "t1": 3900, "frames": 60, "w": 2160, "h": 2160 },
+  { "name": "r10c-d12s3", "query": "day=12&step=3", "t0": 0, "t1": 3900, "frames": 60, "w": 2160, "h": 2160 },
+  { "name": "r12-finale", "query": "day=13", "t0": 22600, "t1": 25600, "frames": 90, "w": 2160, "h": 2160 }
+]

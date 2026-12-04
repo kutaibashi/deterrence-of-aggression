@@ -1,0 +1,55 @@
+{
+  "asset_id": "march8",
+  "targetLufs": -23.0,
+  "labels": {
+    "A": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/fit/M1-final-70s.wav",
+      "sha256": "17ad067b76e4ab17a8a940fa5ad462b6442b3f6aab6e8d8be502c4d863270a8d",
+      "gainDb": -3.23,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "B": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/fit/M3b-final-70s.wav",
+      "sha256": "cda48c1a890a2973ce09ad8eee3cbce7519b72ffdee448165e438ff3e13c7279",
+      "gainDb": -3.91,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "C": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/preview/epic-over-M3-70s.wav",
+      "sha256": "248fc00412c48f919e368c97d9ac8dd3a8bd167afd7d584299473821b0634712",
+      "gainDb": -3.62,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "D": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/fit/MI-final-70s.wav",
+      "sha256": "adaae7330b830281414c10f5df92328cdb8f1d6f8321ff1122d90c52f72df046",
+      "gainDb": -2.55,
+      "measuredLufs": -22.987,
+      "duplicateOf": null
+    },
+    "E": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/preview/epic-over-M3b-70s.wav",
+      "sha256": "4030054f79d7bf1e25a3a8e7b91c75bcc0ec9df1e06a6301b53478d97664157f",
+      "gainDb": -3.62,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "F": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/fit/M3-final-70s.wav",
+      "sha256": "7e98acab2b56ed9ffc58bf1b9ef41d4c105e0c78bd418b1cb41fb7987236db31",
+      "gainDb": -4.0,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "G": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/preview/epic-over-M3b-70s.wav",
+      "sha256": "4030054f79d7bf1e25a3a8e7b91c75bcc0ec9df1e06a6301b53478d97664157f",
+      "gainDb": -3.62,
+      "measuredLufs": -23.0,
+      "duplicateOf": "E"
+    }
+  }
+}

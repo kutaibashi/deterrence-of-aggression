@@ -1,0 +1,501 @@
+{
+  "version": 1,
+  "gate": "G3",
+  "round": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/blender/shots/b8/rounds/r04",
+  "before": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/blender/shots/b8/rounds/r03",
+  "inputs": {
+    "plate": "4e9f02d3db9997f7c72e1f67be85fb924ac1ea458235470a56cd26ef01195777"
+  },
+  "status": "OK",
+  "exitCode": 0,
+  "calibrated": false,
+  "thresholds": "/home/kutaibashi/Desktop/Projects/Blender - Skill/blender/core/presets/thresholds.json",
+  "blender": {
+    "version": "5.2.3",
+    "hash": "e13b728c6880",
+    "path": "/home/kutaibashi/.local/opt/blender-5.2.3-linux-x64/blender"
+  },
+  "timings": {
+    "wallS": 0.959
+  },
+  "checks": [
+    {
+      "id": "plate.files",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0,
+      "message": "4 files present, sha256 as rendered"
+    },
+    {
+      "id": "plate.size",
+      "gate": "G3",
+      "level": "PASS",
+      "value": {
+        "beauty.exr": [
+          960,
+          960
+        ],
+        "beauty.png": [
+          960,
+          960
+        ],
+        "effects-off.png": [
+          960,
+          960
+        ],
+        "grey.png": [
+          960,
+          960
+        ]
+      },
+      "threshold": [
+        960,
+        960
+      ],
+      "message": "all files 960x960"
+    },
+    {
+      "id": "plate.blank",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 36.275907515658695,
+      "threshold": 0.5,
+      "message": "luma std 36.28/255"
+    },
+    {
+      "id": "plate.nan_inf",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0,
+      "message": "no NaN/Inf in the EXR Combined pass"
+    },
+    {
+      "id": "plate.magenta",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0.001,
+      "message": "0.0000 % of the frame is missing-texture magenta (linear EXR max(R,B)>0.02, min/max(R,B)>0.7, G<0.2*min(R,B))"
+    },
+    {
+      "id": "plate.clip_display",
+      "gate": "G3",
+      "level": "WARN",
+      "value": 0.006476779513888889,
+      "threshold": 0.005,
+      "message": "0.648 % of pixels clip a display channel"
+    },
+    {
+      "id": "plate.headroom",
+      "gate": "G3",
+      "level": "WARN",
+      "value": 10.297846137291643,
+      "threshold": 10,
+      "message": "p99.9/median = 55.6/0.0442 = 10.30 stops over 309202 px"
+    },
+    {
+      "id": "plate.crushed",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0.02,
+      "message": "0.000 % of pixels at Y' <= 3/255"
+    },
+    {
+      "id": "plate.fireflies",
+      "gate": "G3",
+      "level": "WARN",
+      "value": 63,
+      "threshold": 0,
+      "message": "63 pixel(s) > 8x their 5x5 median and > 1",
+      "regions": [
+        {
+          "x": 0.751,
+          "y": 0.599,
+          "w": 0.0521,
+          "h": 0.0219,
+          "count": 21
+        },
+        {
+          "x": 0.449,
+          "y": 0.5927,
+          "w": 0.0063,
+          "h": 0.0125,
+          "count": 10
+        },
+        {
+          "x": 0.8854,
+          "y": 0.6042,
+          "w": 0.0031,
+          "h": 0.0073,
+          "count": 7
+        },
+        {
+          "x": 0.1583,
+          "y": 0.6083,
+          "w": 0.0042,
+          "h": 0.0167,
+          "count": 5
+        },
+        {
+          "x": 0.1594,
+          "y": 0.625,
+          "w": 0.0042,
+          "h": 0.0031,
+          "count": 5
+        },
+        {
+          "x": 0.0635,
+          "y": 0.5729,
+          "w": 0.0594,
+          "h": 0.0135,
+          "count": 4
+        },
+        {
+          "x": 0.0531,
+          "y": 0.6094,
+          "w": 0.0021,
+          "h": 0.0125,
+          "count": 3
+        },
+        {
+          "x": 0.3563,
+          "y": 0.5885,
+          "w": 0.0021,
+          "h": 0.001,
+          "count": 2
+        },
+        {
+          "x": 0.3396,
+          "y": 0.6438,
+          "w": 0.0031,
+          "h": 0.001,
+          "count": 2
+        },
+        {
+          "x": 0.4531,
+          "y": 0.5156,
+          "w": 0.001,
+          "h": 0.001,
+          "count": 1
+        },
+        {
+          "x": 0.6865,
+          "y": 0.5552,
+          "w": 0.001,
+          "h": 0.001,
+          "count": 1
+        },
+        {
+          "x": 0.3083,
+          "y": 0.5729,
+          "w": 0.001,
+          "h": 0.001,
+          "count": 1
+        },
+        {
+          "x": 0.8083,
+          "y": 0.6292,
+          "w": 0.001,
+          "h": 0.001,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "plate.noise_sigma",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0.013867228691710833,
+      "threshold": null,
+      "message": "Laplacian sigma (linear) centre/left/right = 0.01084/0.01387/0.00648; no baseline set, logged only"
+    },
+    {
+      "id": "plate.banding",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0,
+      "message": "0 run(s) > 32 px in smooth gradients: dithered 8-bit (1 LSB TPDF) rows 0 columns 0, master 16-bit rows 0 columns 0; undithered 3699 (rows 1938, columns 1761, reference only)"
+    },
+    {
+      "id": "plate.value_structure",
+      "gate": "G3",
+      "level": "WARN",
+      "value": 4,
+      "threshold": 2,
+      "message": "subject cell (row 1, col 1) ranks 4 of 9 by local contrast (luma std 0.1480)",
+      "regions": [
+        {
+          "x": 0.245,
+          "y": 0,
+          "w": 0.5691,
+          "h": 0.906
+        }
+      ]
+    },
+    {
+      "id": "plate.safe_area",
+      "gate": "G3",
+      "level": "WARN",
+      "value": null,
+      "threshold": 0,
+      "message": "no safe area defined for this aspect"
+    },
+    {
+      "id": "plate.round_diff",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0.7930693737136595,
+      "threshold": [
+        0.6,
+        0.995
+      ],
+      "message": "SSIM 0.7931 vs before round"
+    }
+  ],
+  "aspects": {
+    "plate": {
+      "files": {
+        "id": "plate.files",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0,
+        "message": "4 files present, sha256 as rendered"
+      },
+      "size": {
+        "id": "plate.size",
+        "gate": "G3",
+        "level": "PASS",
+        "value": {
+          "beauty.exr": [
+            960,
+            960
+          ],
+          "beauty.png": [
+            960,
+            960
+          ],
+          "effects-off.png": [
+            960,
+            960
+          ],
+          "grey.png": [
+            960,
+            960
+          ]
+        },
+        "threshold": [
+          960,
+          960
+        ],
+        "message": "all files 960x960"
+      },
+      "blank": {
+        "id": "plate.blank",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 36.275907515658695,
+        "threshold": 0.5,
+        "message": "luma std 36.28/255"
+      },
+      "nan_inf": {
+        "id": "plate.nan_inf",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0,
+        "message": "no NaN/Inf in the EXR Combined pass"
+      },
+      "magenta": {
+        "id": "plate.magenta",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0.001,
+        "message": "0.0000 % of the frame is missing-texture magenta (linear EXR max(R,B)>0.02, min/max(R,B)>0.7, G<0.2*min(R,B))"
+      },
+      "clip_display": {
+        "id": "plate.clip_display",
+        "gate": "G3",
+        "level": "WARN",
+        "value": 0.006476779513888889,
+        "threshold": 0.005,
+        "message": "0.648 % of pixels clip a display channel"
+      },
+      "headroom": {
+        "id": "plate.headroom",
+        "gate": "G3",
+        "level": "WARN",
+        "value": 10.297846137291643,
+        "threshold": 10,
+        "message": "p99.9/median = 55.6/0.0442 = 10.30 stops over 309202 px"
+      },
+      "crushed": {
+        "id": "plate.crushed",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0.02,
+        "message": "0.000 % of pixels at Y' <= 3/255"
+      },
+      "fireflies": {
+        "id": "plate.fireflies",
+        "gate": "G3",
+        "level": "WARN",
+        "value": 63,
+        "threshold": 0,
+        "message": "63 pixel(s) > 8x their 5x5 median and > 1",
+        "regions": [
+          {
+            "x": 0.751,
+            "y": 0.599,
+            "w": 0.0521,
+            "h": 0.0219,
+            "count": 21
+          },
+          {
+            "x": 0.449,
+            "y": 0.5927,
+            "w": 0.0063,
+            "h": 0.0125,
+            "count": 10
+          },
+          {
+            "x": 0.8854,
+            "y": 0.6042,
+            "w": 0.0031,
+            "h": 0.0073,
+            "count": 7
+          },
+          {
+            "x": 0.1583,
+            "y": 0.6083,
+            "w": 0.0042,
+            "h": 0.0167,
+            "count": 5
+          },
+          {
+            "x": 0.1594,
+            "y": 0.625,
+            "w": 0.0042,
+            "h": 0.0031,
+            "count": 5
+          },
+          {
+            "x": 0.0635,
+            "y": 0.5729,
+            "w": 0.0594,
+            "h": 0.0135,
+            "count": 4
+          },
+          {
+            "x": 0.0531,
+            "y": 0.6094,
+            "w": 0.0021,
+            "h": 0.0125,
+            "count": 3
+          },
+          {
+            "x": 0.3563,
+            "y": 0.5885,
+            "w": 0.0021,
+            "h": 0.001,
+            "count": 2
+          },
+          {
+            "x": 0.3396,
+            "y": 0.6438,
+            "w": 0.0031,
+            "h": 0.001,
+            "count": 2
+          },
+          {
+            "x": 0.4531,
+            "y": 0.5156,
+            "w": 0.001,
+            "h": 0.001,
+            "count": 1
+          },
+          {
+            "x": 0.6865,
+            "y": 0.5552,
+            "w": 0.001,
+            "h": 0.001,
+            "count": 1
+          },
+          {
+            "x": 0.3083,
+            "y": 0.5729,
+            "w": 0.001,
+            "h": 0.001,
+            "count": 1
+          },
+          {
+            "x": 0.8083,
+            "y": 0.6292,
+            "w": 0.001,
+            "h": 0.001,
+            "count": 1
+          }
+        ]
+      },
+      "noise_sigma": {
+        "id": "plate.noise_sigma",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0.013867228691710833,
+        "threshold": null,
+        "message": "Laplacian sigma (linear) centre/left/right = 0.01084/0.01387/0.00648; no baseline set, logged only"
+      },
+      "banding": {
+        "id": "plate.banding",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0,
+        "message": "0 run(s) > 32 px in smooth gradients: dithered 8-bit (1 LSB TPDF) rows 0 columns 0, master 16-bit rows 0 columns 0; undithered 3699 (rows 1938, columns 1761, reference only)"
+      },
+      "value_structure": {
+        "id": "plate.value_structure",
+        "gate": "G3",
+        "level": "WARN",
+        "value": 4,
+        "threshold": 2,
+        "message": "subject cell (row 1, col 1) ranks 4 of 9 by local contrast (luma std 0.1480)",
+        "regions": [
+          {
+            "x": 0.245,
+            "y": 0,
+            "w": 0.5691,
+            "h": 0.906
+          }
+        ]
+      },
+      "safe_area": {
+        "id": "plate.safe_area",
+        "gate": "G3",
+        "level": "WARN",
+        "value": null,
+        "threshold": 0,
+        "message": "no safe area defined for this aspect"
+      },
+      "round_diff": {
+        "id": "plate.round_diff",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0.7930693737136595,
+        "threshold": [
+          0.6,
+          0.995
+        ],
+        "message": "SSIM 0.7931 vs before round"
+      }
+    }
+  },
+  "warnings": [],
+  "errors": []
+}

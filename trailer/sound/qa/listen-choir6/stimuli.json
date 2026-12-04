@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "choir6-acestep-owner",
+  "type": "music",
+  "lang": "ar",
+  "mode": "pick",
+  "targetLufs": -24.06,
+  "checklist": [
+    "It fits the brief's emotion",
+    "Nothing is harsh, clicky or broken",
+    "The ending (or loop seam) works",
+    "No unwanted voice or vocal-like sound",
+    "It sits under speech without fighting it"
+  ],
+  "stimuli": [
+    {
+      "label": "A",
+      "src": "stim/a.wav",
+      "origSha256": "44a5b939d9cae24dc788437069f554a3868da95418e52af497e51dac75d241d1"
+    },
+    {
+      "label": "B",
+      "src": "stim/b.wav",
+      "origSha256": "dc02d5035fbfa0be0ac2df3c045dd01b254b95ea863637aaa121c44629a40d17"
+    },
+    {
+      "label": "C",
+      "src": "stim/c.wav",
+      "origSha256": "ce7ca865be7dfb38ab11db8c13a69821bb8123ca9afd179e2c05891c292a4db9"
+    },
+    {
+      "label": "D",
+      "src": "stim/d.wav",
+      "origSha256": "c56503de44548694eb21b54fca1c9ba2258046bbbed01fe497fa984fe64c2d1b"
+    },
+    {
+      "label": "E",
+      "src": "stim/e.wav",
+      "origSha256": "3471c387d56ea1e944439c26284483104e27197fb713187125bb0ac3ebbf7a85"
+    },
+    {
+      "label": "F",
+      "src": "stim/f.wav",
+      "origSha256": "abb9b22a771d71aa3754fc9ab9306b0b77f9779856e63ca77a325bd078b8e89c"
+    },
+    {
+      "label": "G",
+      "src": "stim/g.wav",
+      "origSha256": "6810e58d670a0c35d76b0b7b17ca26658165e659da7d254c7bf610cde6d751e2"
+    },
+    {
+      "label": "H",
+      "src": "stim/h.wav",
+      "origSha256": "dc02d5035fbfa0be0ac2df3c045dd01b254b95ea863637aaa121c44629a40d17"
+    },
+    {
+      "label": "I",
+      "src": "stim/i.wav",
+      "origSha256": "c7766c31e8b0111591c346b3023d4692089e9db22db6168e490e93a892440136"
+    }
+  ]
+}

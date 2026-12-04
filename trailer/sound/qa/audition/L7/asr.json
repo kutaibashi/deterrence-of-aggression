@@ -1,0 +1,276 @@
+{
+ "engine": "asr",
+ "model": "IFM/Jais-ASR-FP8",
+ "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+ "licence": "Apache-2.0",
+ "lang": "msa",
+ "seconds": 10.0,
+ "peakVramMb": 11474,
+ "results": [
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/owner-1/L7-s1.wav",
+   "text": "أربعة وخمسون عاما انتهت في اثني عشر يوما",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "أربعةٌ",
+     "start": 0.76,
+     "end": 1.22,
+     "score": -0.0,
+     "gapDb": 3.5
+    },
+    {
+     "w": "وخمسون",
+     "start": 1.4,
+     "end": 1.86,
+     "score": -0.0,
+     "gapDb": 1.9
+    },
+    {
+     "w": "عامًا...",
+     "start": 1.98,
+     "end": 2.26,
+     "score": -0.001,
+     "gapDb": -15.5
+    },
+    {
+     "w": "انتهت",
+     "start": 2.66,
+     "end": 3.1,
+     "score": -0.021
+    },
+    {
+     "w": "في",
+     "start": 3.14,
+     "end": 3.24,
+     "score": -0.111
+    },
+    {
+     "w": "اثني",
+     "start": 3.3,
+     "end": 3.56,
+     "score": -0.031,
+     "gapDb": -2.7
+    },
+    {
+     "w": "عشرَ",
+     "start": 3.66,
+     "end": 3.92,
+     "score": -0.0,
+     "gapDb": 2.0
+    },
+    {
+     "w": "يومًا.",
+     "start": 4.04,
+     "end": 4.32,
+     "score": -0.0
+    }
+   ],
+   "seconds": 4.96,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/owner-1/L7-s2.wav",
+   "text": "أَرْبَعَةٌ وَخَمْسُونَ عَامًا انْتَهَتْ فِي اثْنَيْ عَشَرَ يَوْمٍ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "أربعةٌ",
+     "start": 1.04,
+     "end": 1.52,
+     "score": -0.095,
+     "gapDb": 2.7
+    },
+    {
+     "w": "وخمسون",
+     "start": 1.68,
+     "end": 2.2,
+     "score": -0.003
+    },
+    {
+     "w": "عامًا...",
+     "start": 2.3,
+     "end": 2.6,
+     "score": -0.002,
+     "gapDb": -11.1
+    },
+    {
+     "w": "انتهت",
+     "start": 3.24,
+     "end": 3.74,
+     "score": -0.035
+    },
+    {
+     "w": "في",
+     "start": 3.82,
+     "end": 3.94,
+     "score": -0.0
+    },
+    {
+     "w": "اثني",
+     "start": 4.02,
+     "end": 4.4,
+     "score": -0.152
+    },
+    {
+     "w": "عشرَ",
+     "start": 4.5,
+     "end": 4.8,
+     "score": -0.0,
+     "gapDb": 2.2
+    },
+    {
+     "w": "يومًا.",
+     "start": 4.92,
+     "end": 5.1,
+     "score": -0.0
+    }
+   ],
+   "seconds": 5.12,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/ds-arvoice-male-asc/L7-s1.wav",
+   "text": "أَرْبَعَةٌ وَخَمْسُونَ عَامًا انْتَهَتْ فِي اثْنَيْ عَشَرَ يَوْمًا",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "أربعةٌ",
+     "start": 0.04,
+     "end": 0.58,
+     "score": -0.0,
+     "gapDb": 1.4
+    },
+    {
+     "w": "وخمسون",
+     "start": 0.8,
+     "end": 1.46,
+     "score": -0.1,
+     "gapDb": 1.7
+    },
+    {
+     "w": "عامًا...",
+     "start": 1.6,
+     "end": 1.96,
+     "score": -0.009,
+     "gapDb": -10.6
+    },
+    {
+     "w": "انتهت",
+     "start": 2.68,
+     "end": 3.16,
+     "score": -0.024
+    },
+    {
+     "w": "في",
+     "start": 3.24,
+     "end": 3.3,
+     "score": -0.0
+    },
+    {
+     "w": "اثني",
+     "start": 3.32,
+     "end": 3.6,
+     "score": -0.005,
+     "gapDb": 1.1
+    },
+    {
+     "w": "عشرَ",
+     "start": 3.7,
+     "end": 4.0,
+     "score": -0.0,
+     "gapDb": 2.6
+    },
+    {
+     "w": "يومًا.",
+     "start": 4.12,
+     "end": 4.44,
+     "score": -0.008
+    }
+   ],
+   "seconds": 4.64,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/ds-arvoice-male-asc/L7-s2.wav",
+   "text": "أَرْبَعَةٌ وَخَمْسُونَ عَامًا انْتَهَتْ فِي اثْنَيْ عَشَرَ يَوْمًا.",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "أربعةٌ",
+     "start": 0.24,
+     "end": 0.78,
+     "score": -0.017,
+     "gapDb": 1.9
+    },
+    {
+     "w": "وخمسون",
+     "start": 1.02,
+     "end": 1.66,
+     "score": -0.065,
+     "gapDb": 1.1
+    },
+    {
+     "w": "عامًا...",
+     "start": 1.78,
+     "end": 2.08,
+     "score": -0.002,
+     "gapDb": -12.1
+    },
+    {
+     "w": "انتهت",
+     "start": 2.94,
+     "end": 3.48,
+     "score": -0.04
+    },
+    {
+     "w": "في",
+     "start": 3.56,
+     "end": 3.62,
+     "score": -0.214
+    },
+    {
+     "w": "اثني",
+     "start": 3.64,
+     "end": 3.94,
+     "score": -0.108,
+     "gapDb": 1.8
+    },
+    {
+     "w": "عشرَ",
+     "start": 4.06,
+     "end": 4.36,
+     "score": -0.0
+    },
+    {
+     "w": "يومًا.",
+     "start": 4.46,
+     "end": 4.74,
+     "score": -0.002
+    }
+   ],
+   "seconds": 4.96,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  }
+ ]
+}

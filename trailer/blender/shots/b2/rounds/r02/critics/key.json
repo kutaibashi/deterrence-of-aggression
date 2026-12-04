@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "round": "r02",
+  "includeControl": true,
+  "before": null,
+  "after": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/blender/shots/b2/rounds/r02",
+  "control": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/blender/shots/b2/rounds/r02/control",
+  "orders": {
+    "AB": {
+      "A": "after",
+      "B": "control"
+    },
+    "BA": {
+      "A": "control",
+      "B": "after"
+    }
+  },
+  "inputs": {
+    "plate": "53ad3c77a208fc048cfb114b44f82aa513618d5db6038f8d67f1952e2f6d9dc0"
+  },
+  "hero": false,
+  "aspects": [
+    "plate"
+  ],
+  "clay": {
+    "plate": true
+  }
+}

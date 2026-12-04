@@ -1,0 +1,28 @@
+{
+  "voiceId": "owner-1",
+  "engine": "tts-voxcpm",
+  "model": "openbmb/VoxCPM2",
+  "revision": "32279effe8c19989596f05d353d1447f51d9e915",
+  "licence": "Apache-2.0",
+  "text": "وفي فجرِ الثامنِ من كانون الأوّل،[pause:400] أشرقت دمشق!",
+  "said": "وفي فجرِ الثامنِ من كانون الأوّل،[pause:400] أشرقت دمشق!",
+  "lexicon": [],
+  "voice": "",
+  "seed": 1,
+  "cfg": 2.6,
+  "steps": 30,
+  "reference": {
+    "mode": "ultimate",
+    "file": "/home/kutaibashi/.local/share/crafting-sound/voices/owner-1/dfn2/ref-msa-performed.wav",
+    "sha256": "f01c8d56d6e888ec98ad58b60bc68282c776250c99089a8b607d5b96f0e77f26",
+    "transcript": "تعاني غزة هذا الشتاء من برد قارس بالإضافة إلى الحرب والمشاكل التي تعاني منها غزة تعاني من هذا البرد الذي يقصم العظام ويدمر الخيام أخي المتبرع أنت سند الآن لأهل غزة"
+  },
+  "sampleRate": 48000,
+  "seconds": 5.04,
+  "loadSeconds": 18.16,
+  "generateSeconds": 2.75,
+  "peakVramMb": 7970,
+  "sha256": "3da1c9fcb5da0a3e31645f6ebd2fe569224b7f9368b4f04820581fe93d5cd92f",
+  "variant": "p26",
+  "contractText": "وفي فجرِ الثامنِ من كانون الأوّل، أشرقت دمشق."
+}

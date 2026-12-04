@@ -1,0 +1,234 @@
+{
+  "version": 2,
+  "round": "r08",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "929992a81c8fc9c3f797379a7c331bb7a1e5e52395df8e998b21533182959a0b"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t86e43decfc28",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.48,
+      "what": "the sky is flat pure black with no glow, gradient, haze or skyline beyond the three box buildings",
+      "why": "a real night sky over a lit square picks up glow and shows distant structures; this is an empty void",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "te563784d9c14",
+      "image": "plate",
+      "x": 0.43,
+      "y": 0.19,
+      "w": 0.11,
+      "h": 0.08,
+      "what": "both clock faces clip to flat white with a soft halo and no detail on the dial",
+      "why": "an even, clipped white disc with no visible light source or dial texture behind it looks like an emissive surface",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tb46f1f7000a2",
+      "image": "plate",
+      "x": 0.43,
+      "y": 0.27,
+      "w": 0.12,
+      "h": 0.36,
+      "what": "the tower's stonework is an even texture with the same weathering all the way up, and its edges are sharp corners with no chipping",
+      "why": "real masonry varies in staining, joints and edge wear; here the texture is uniform and the corners are perfect",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t8414a662a624",
+      "image": "plate",
+      "x": 0.1,
+      "y": 0.45,
+      "w": 0.67,
+      "h": 0.06,
+      "what": "the background buildings are plain boxes, each with the same pair of clipped white windows",
+      "why": "real buildings show frames, curtains, and different window colours and levels; these are repeated blocks with glowing rectangles",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t383cea1ad372",
+      "image": "plate",
+      "x": 0,
+      "y": 0.46,
+      "w": 1,
+      "h": 0.06,
+      "what": "the ground plane stops at a hard horizon line with a thin blue band and black void behind it",
+      "why": "this shows a finite floor in empty space, with no world past the square",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tc58ffff7f56f",
+      "image": "plate",
+      "x": 0,
+      "y": 0.49,
+      "w": 1,
+      "h": 0.15,
+      "what": "every flag is the same size and proportion and shows the same wave, set out in near-even rows at one height",
+      "why": "hand-held flags differ in size, sag, angle and height; these look like copies of one flag placed again and again",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "te06a11864893",
+      "image": "plate",
+      "x": 0.52,
+      "y": 0.54,
+      "w": 0.12,
+      "h": 0.08,
+      "what": "the large flag beside the tower is heavily blurred while figures and the tower base just behind and below it are sharp, with an even, smeared edge",
+      "why": "the blur does not change smoothly with distance the way a real lens's focus does",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tbb589ae1b974",
+      "image": "plate",
+      "x": 0,
+      "y": 0.56,
+      "w": 1,
+      "h": 0.44,
+      "what": "the crowd is made of identical faceless mannequins: same body, same round featureless head, tube limbs",
+      "why": "a real crowd varies in height, build, clothing and pose; here every figure is one repeated blocky body with only a colour change",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.6,
+      "w": 1,
+      "h": 0.4,
+      "what": "very strong blur in the foreground and the flag rows while a thin band at the tower stays sharp",
+      "why": "the focus falloff is much steeper than a lens at this framing would give, which makes the scene read as a miniature, and the blur is smooth and has no grain",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t6dd559f98414-2",
+      "image": "plate",
+      "x": 0,
+      "y": 0.62,
+      "w": 1,
+      "h": 0.38,
+      "what": "the green ground is one even colour with a painted dark streak and no pavement, kerbs, litter or wear under the crowd",
+      "why": "a public square is never this uniform; it looks like a flat textured plane",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t37063d0f503b",
+      "image": "plate",
+      "x": 0,
+      "y": 0.72,
+      "w": 0.97,
+      "h": 0.28,
+      "what": "all the figure shadows fall the same way as dark, crisp-edged shapes, as if from one small key light",
+      "why": "a real square at night has several street sources that throw overlapping, softer shadows in different directions",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "ta787630ce6e8",
+      "image": "plate",
+      "x": 0.1,
+      "y": 0.82,
+      "w": 0.26,
+      "h": 0.07,
+      "what": "the green ground has a dark teal streak running across it that looks like a texture seam or a painted strip, not a feature of the ground",
+      "why": "it has no edges, wear or relief that would make it a path or a puddle",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 26,
+  "biggest": {
+    "blind-AB-plate": "B: the sharp foreground shows a crowd of identical faceless mannequins with dome heads, box torsos and handless tube arms, which no real crowd looks like.",
+    "blind-BA-plate": "A: the crowd is the same blocky figure with a hemisphere head cloned dozens of times in the same pose, holding one identical flag panel copied across the frame."
+  }
+}

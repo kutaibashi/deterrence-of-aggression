@@ -1,0 +1,545 @@
+{
+ "outDir": "takes5",
+ "takes": [
+  {
+   "id": "txt-c5-s40",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 40,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s41",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 41,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s42",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 42,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s43",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 43,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s44",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 44,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s45",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 45,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s46",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 46,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s47",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 47,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s48",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 48,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s49",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 49,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s50",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 50,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s51",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 51,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s52",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 52,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s53",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 53,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s54",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 54,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s55",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 55,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s56",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 56,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s57",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 57,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s58",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 58,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s59",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 59,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s60",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 60,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s61",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 61,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s62",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 62,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5-s63",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 63,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5b-s40",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall, dark and noble",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 40,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5b-s41",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall, dark and noble",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 41,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5b-s42",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall, dark and noble",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 42,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5b-s43",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall, dark and noble",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 43,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5b-s44",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall, dark and noble",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 44,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5b-s45",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall, dark and noble",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 45,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5b-s46",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall, dark and noble",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 46,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5b-s47",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall, dark and noble",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 47,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5b-s48",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall, dark and noble",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 48,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5b-s49",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall, dark and noble",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 49,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5b-s50",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall, dark and noble",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 50,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c5b-s51",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall, dark and noble",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 51,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s40",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 40,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s41",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 41,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s42",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 42,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s43",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 43,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s44",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 44,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s45",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 45,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s46",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 46,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s47",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 47,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s48",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 48,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s49",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 49,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s50",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 50,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s51",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 51,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s52",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 52,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s53",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 53,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s54",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 54,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s55",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 55,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s56",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 56,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s57",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 57,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s58",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 58,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s59",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 59,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s60",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 60,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s61",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 61,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s62",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 62,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "arc-c5-s63",
+   "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+   "lyrics": "[Intro - humming drone]\nMmm\nMmm\nMmm\n[Break]\n[Verse - building]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus - rising]\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\nOoh ooh aah aah\n[Chorus - strong]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Bridge - whispered humming]\nMmm\nMmm\n[Final Chorus - full power]\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\nAah aah aah aah\n[Outro - fading]\nOoh ooh\nOoh ooh\nMmm",
+   "seed": 63,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  }
+ ]
+}

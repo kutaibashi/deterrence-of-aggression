@@ -1,0 +1,9 @@
+{
+ "martianSteps": 26,
+ "bsbSteps": 12,
+ "variant": "C",
+ "humOffsetDb": -6,
+ "humExtra": [],
+ "humVsBoots46to52Db": -5.5,
+ "humVsBoots20to38Db": -5.0
+}

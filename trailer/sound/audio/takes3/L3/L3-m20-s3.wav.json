@@ -1,0 +1,28 @@
+{
+  "voiceId": "owner-1",
+  "engine": "tts-voxcpm",
+  "model": "openbmb/VoxCPM2",
+  "revision": "32279effe8c19989596f05d353d1447f51d9e915",
+  "licence": "Apache-2.0",
+  "text": "في ثلاثةِ أيّامٍ،[pause:400] عادت حلب.",
+  "said": "في ثلاثةِ أيّامٍ،[pause:400] عادت حلب.",
+  "lexicon": [],
+  "voice": "",
+  "seed": 3,
+  "cfg": 2.0,
+  "steps": 30,
+  "reference": {
+    "mode": "ultimate",
+    "file": "/home/kutaibashi/.local/share/crafting-sound/voices/owner-1/dfn3/rec6-16.wav",
+    "sha256": "f223de492aa54b1e300fe56e5550ec06e4669e1b171029669cfa7f5d3e36b3c3",
+    "transcript": "عائلات كثيرة يواجهها الموت في غزة. أخي المتبرع، تبرعك هذا سيكون طوق نجاة لأهلنا في غزة. تبرعك مهما كان ضئيلا هو طوق نجاة لهم. فلا تبخل على أهلك في غزة وتبرع ومهما كان التبرع صغيرا."
+  },
+  "sampleRate": 48000,
+  "seconds": 2.48,
+  "loadSeconds": 18.16,
+  "generateSeconds": 1.26,
+  "peakVramMb": 7970,
+  "sha256": "2abbfe4b37ed29a54645cd44b79b7d7b048d46cf78642be91312874e51165e60",
+  "variant": "m20",
+  "contractText": "في ثلاثةِ أيّامٍ، عادت حلب."
+}

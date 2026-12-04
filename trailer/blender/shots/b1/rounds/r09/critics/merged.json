@@ -1,0 +1,302 @@
+{
+  "version": 2,
+  "round": "r09",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "2bc067888650839021b1391054d4cb0eaca8d08a860800ca84e5098a48536f4c"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t835cfae05ba6",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.36,
+      "what": "the top third is a pure black void filled with evenly scattered dots and soft out-of-focus discs, with no sky gradient, no horizon glow and no atmosphere",
+      "why": "a real night sky over a landscape has glow, haze and gradation; this is a black backdrop sprinkled with particles, some drawn as bokeh discs at random depths",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t9f91a8ff6edb",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.4,
+      "what": "in the clay view the stars and bokeh discs keep their warm colour and stay unchanged while every surface turns grey",
+      "why": "the sky dots behave as an overlay floating in front of the scene rather than as part of it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t3568f2079450",
+      "image": "plate",
+      "x": 0,
+      "y": 0.3,
+      "w": 1,
+      "h": 0.7,
+      "what": "the scene is brightly and evenly lit under a black sky, with no visible lamp, moon or sun",
+      "why": "the fill has no plausible source and the shadows are faint and soft, as if from an invisible overhead light",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t50f8a1f3dbe1",
+      "image": "plate",
+      "x": 0.6,
+      "y": 0.3,
+      "w": 0.4,
+      "h": 0.11,
+      "what": "the right horizon dissolves into a dark smoky smudge against the black sky, with no outline",
+      "why": "the land fades into a void with no sky glow or horizon light, so the scene seems to sit in empty space",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t3e2401b64b94",
+      "image": "plate",
+      "x": 0,
+      "y": 0.32,
+      "w": 1,
+      "h": 0.18,
+      "what": "strong tilt-shift blur: the background ridge, figure and green band are smeared while a narrow strip through the vehicles is sharp and the foreground blurs again",
+      "why": "the focus falls off in a perfectly even horizontal band across the whole frame, the textbook look of a synthetic miniature",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6a1bb7a4ee71",
+      "image": "plate",
+      "x": 0,
+      "y": 0.33,
+      "w": 1,
+      "h": 0.67,
+      "what": "the green vegetation is small identical cubes sprinkled at a uniform density over the whole plain",
+      "why": "random scatter with no clustering along slopes, tracks or water; every clump is the same shape and size",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tb09778600627",
+      "image": "plate",
+      "x": 0,
+      "y": 0.33,
+      "w": 1,
+      "h": 0.67,
+      "what": "the board is lit evenly to the horizon with neutral light: no lamp pool or falloff, no warm cast, and no brass accent anywhere",
+      "why": "contract: dark warm room, one lamp; brass is the one accent",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "informed"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tfac723bf1dae",
+      "image": "plate",
+      "x": 0,
+      "y": 0.41,
+      "w": 1,
+      "h": 0.12,
+      "what": "the boundary between the red plain and the green band is a smooth pale stripe of constant width",
+      "why": "a real shoreline or terrain transition varies in width and texture; this is an even outline band",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "ta082b45f187d",
+      "image": "plate",
+      "x": 0,
+      "y": 0.44,
+      "w": 1,
+      "h": 0.56,
+      "what": "the ground and the vehicles share one even terracotta tone and roughness, so the tanks barely stand out from the terrain",
+      "why": "one material spread across ground and hardware, with no wear, staining or variation in sheen",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t58c4480a546f",
+      "image": "plate",
+      "x": 0.78,
+      "y": 0.462,
+      "w": 0.22,
+      "h": 0.028,
+      "what": "the helicopter rotor blade is a perfectly straight, constant-width line with no droop",
+      "why": "real blades sag and taper; this is a rigid stick with no thickness change",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t32a8766bd05d",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.58,
+      "w": 0.28,
+      "h": 0.19,
+      "what": "in clay, every edge of the tank hulls, guards and hatches is a knife-sharp right angle with no bevel highlight",
+      "why": "real or moulded objects catch a thin highlight on rounded edges; here the faces meet with no rounding at all",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t566a5e2fa0a7",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.58,
+      "w": 0.28,
+      "h": 0.19,
+      "what": "the two tanks are stacks of plain boxes and cylinders: block hulls, slab track guards, a dome turret, no road wheels or track links",
+      "why": "they are built from primitive solids with no fasteners, seams or moulding detail, not real vehicles or real scale models",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tb92fe0cd79b7",
+      "image": "plate",
+      "x": 0.52,
+      "y": 0.61,
+      "w": 0.22,
+      "h": 0.11,
+      "what": "the small blocks around the field gun form a neat, symmetric pair of arcs",
+      "why": "positions placed too neatly, like a programmatic ring, with no irregularity",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t9c26bb6342c9",
+      "image": "plate",
+      "x": 0,
+      "y": 0.68,
+      "w": 0.07,
+      "h": 0.13,
+      "what": "a vehicle at the left edge is cut by the frame, its hull edges ruler-straight even though it is out of focus",
+      "why": "a geometric slab silhouette that stays crisp-edged through the blur looks like a primitive mesh",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t07f9f1749083",
+      "image": "plate",
+      "x": 0.91,
+      "y": 0.69,
+      "w": 0.09,
+      "h": 0.07,
+      "what": "a dark blurred streak, apparently the rotor's shadow, hangs over empty ground with nothing visible connecting it to the aircraft",
+      "why": "it reads as a stray dark smear more than a shadow belonging to an object in the frame",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t685cbbeb6e3c",
+      "image": "plate",
+      "x": 0.7,
+      "y": 0.86,
+      "w": 0.3,
+      "h": 0.14,
+      "what": "faint, regularly spaced circular dimples are stamped into the foreground ground",
+      "why": "a repeating pattern of identical depressions reads as a tiled or procedural surface texture",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 32,
+  "biggest": {
+    "blind-AB-plate": "B: at the left horizon the ground plane ends in a flat, ruler-straight edge with black void directly above it, plainly showing the scene is a board floating in nothing.",
+    "blind-BA-plate": "A: the sky is pure black filled with faceted cube 'stars', and the terrain ends at a ruler-straight edge against that void, so the scene reads as a modelled board floating in empty space."
+  }
+}

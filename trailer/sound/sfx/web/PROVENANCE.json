@@ -1,0 +1,365 @@
+{
+ "note": "Gunfire clips for the board (BURST_CLIPS / SINGLE_CLIPS, plus distant beds), cut by trailer/sound/sfx/web_export.py from the library cuts (sfx/cuts-guns.json). Sources: CC0 recordings from Freesound (licence read on each page, 2026-12-04), screened for speech in sfx/PROVENANCE.json and sfx/screen/SAFETY-guns.json. in/out: seconds of the original file. No speech, chant, takbir or announcement found in any clip; gunbed-c awaits one listen by the owner.",
+ "clips": {
+  "burst-a": {
+   "files": [
+    "burst-a.webm",
+    "burst-a.m4a"
+   ],
+   "kind": "shot",
+   "set": "BURST",
+   "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
+   "in": 5.05,
+   "out": 6.24,
+   "title": "AK-47",
+   "author": "qubodup",
+   "url": "https://freesound.org/people/qubodup/sounds/184750/",
+   "licence": "CC0 1.0",
+   "screen": "clean",
+   "seconds": 1.19
+  },
+  "burst-b": {
+   "files": [
+    "burst-b.webm",
+    "burst-b.m4a"
+   ],
+   "kind": "shot",
+   "set": "BURST",
+   "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
+   "in": 2.32,
+   "out": 3.7,
+   "title": "AK-47",
+   "author": "qubodup",
+   "url": "https://freesound.org/people/qubodup/sounds/184750/",
+   "licence": "CC0 1.0",
+   "screen": "clean",
+   "seconds": 1.38
+  },
+  "burst-c": {
+   "files": [
+    "burst-c.webm",
+    "burst-c.m4a"
+   ],
+   "kind": "shot",
+   "set": "BURST",
+   "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
+   "in": 9.71,
+   "out": 12.31,
+   "title": "AK-47",
+   "author": "qubodup",
+   "url": "https://freesound.org/people/qubodup/sounds/184750/",
+   "licence": "CC0 1.0",
+   "screen": "clean",
+   "seconds": 2.6
+  },
+  "burst-d": {
+   "files": [
+    "burst-d.webm",
+    "burst-d.m4a"
+   ],
+   "kind": "shot",
+   "set": "BURST",
+   "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
+   "in": 41.94,
+   "out": 43.95,
+   "title": "AK-47",
+   "author": "qubodup",
+   "url": "https://freesound.org/people/qubodup/sounds/184750/",
+   "licence": "CC0 1.0",
+   "screen": "clean",
+   "seconds": 2.01
+  },
+  "burst-e": {
+   "files": [
+    "burst-e.webm",
+    "burst-e.m4a"
+   ],
+   "kind": "shot",
+   "set": "BURST",
+   "source": "trailer/sound/refs/sfx/520935__ninebilly__ak-47-burst.mp3",
+   "in": 0.12,
+   "out": 1.99,
+   "title": "ak 47 - burst.mp3",
+   "author": "ninebilly",
+   "url": "https://freesound.org/people/ninebilly/sounds/520935/",
+   "licence": "CC0 1.0",
+   "screen": "clean",
+   "seconds": 1.87
+  },
+  "burst-f": {
+   "files": [
+    "burst-f.webm",
+    "burst-f.m4a"
+   ],
+   "kind": "shot",
+   "set": "BURST",
+   "source": "trailer/sound/refs/sfx/205588__qubodup__gunfire.flac",
+   "in": 46.17,
+   "out": 48.18,
+   "title": "Gunfire",
+   "author": "qubodup",
+   "url": "https://freesound.org/people/qubodup/sounds/205588/",
+   "licence": "CC0 1.0",
+   "screen": "clean",
+   "seconds": 2.01
+  },
+  "burst-g": {
+   "files": [
+    "burst-g.webm",
+    "burst-g.m4a"
+   ],
+   "kind": "shot",
+   "set": "BURST",
+   "source": "trailer/sound/refs/sfx/855244__qubodup__distant-gunfire-3.flac",
+   "in": 1.01,
+   "out": 2.3,
+   "title": "Distant Gunfire 3",
+   "author": "qubodup",
+   "url": "https://freesound.org/people/qubodup/sounds/855244/",
+   "licence": "CC0 1.0",
+   "screen": "clean",
+   "seconds": 1.29
+  },
+  "burst-h": {
+   "files": [
+    "burst-h.webm",
+    "burst-h.m4a"
+   ],
+   "kind": "shot",
+   "set": "BURST",
+   "source": "trailer/sound/refs/sfx/702225__areniporgen__fn-scar-h.wav",
+   "in": 1.51,
+   "out": 3.03,
+   "title": "FN SCAR-H",
+   "author": "areniporgen",
+   "url": "https://freesound.org/people/areniporgen/sounds/702225/",
+   "licence": "CC0 1.0",
+   "screen": "clean",
+   "seconds": 1.5157
+  },
+  "burst-far-echo": {
+   "files": [
+    "burst-far-echo.webm",
+    "burst-far-echo.m4a"
+   ],
+   "kind": "shot",
+   "set": "BURST",
+   "source": "trailer/sound/refs/sfx/706145__felixblume__gock-gun-cal-40-shooting-in-marines-military-range-with-resonance-in-the-mountain-and-motorcycle-far-away.wav",
+   "in": 33.48,
+   "out": 38.8,
+   "title": "Gock gun cal 40 shooting in marines military range with resonance in the mountain and motorcycle far away",
+   "author": "felix.blume",
+   "url": "https://freesound.org/people/felix.blume/sounds/706145/",
+   "licence": "CC0 1.0",
+   "screen": "clean",
+   "seconds": 5.32
+  },
+  "single-a": {
+   "files": [
+    "single-a.webm",
+    "single-a.m4a"
+   ],
+   "kind": "shot",
+   "set": "SINGLE",
+   "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
+   "in": 26.08,
+   "out": 26.56,
+   "title": "AK-47",
+   "author": "qubodup",
+   "url": "https://freesound.org/people/qubodup/sounds/184750/",
+   "licence": "CC0 1.0",
+   "screen": "clean",
+   "seconds": 0.48
+  },
+  "single-b": {
+   "files": [
+    "single-b.webm",
+    "single-b.m4a"
+   ],
+   "kind": "shot",
+   "set": "SINGLE",
+   "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
+   "in": 18.99,
+   "out": 19.9,
+   "title": "AK-47",
+   "author": "qubodup",
+   "url": "https://freesound.org/people/qubodup/sounds/184750/",
+   "licence": "CC0 1.0",
+   "screen": "clean",
+   "seconds": 0.91
+  },
+  "single-c": {
+   "files": [
+    "single-c.webm",
+    "single-c.m4a"
+   ],
+   "kind": "shot",
+   "set": "SINGLE",
+   "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
+   "in": 46.19,
+   "out": 46.79,
+   "title": "AK-47",
+   "author": "qubodup",
+   "url": "https://freesound.org/people/qubodup/sounds/184750/",
+   "licence": "CC0 1.0",
+   "screen": "clean",
+   "seconds": 0.6
+  },
+  "single-d": {
+   "files": [
+    "single-d.webm",
+    "single-d.m4a"
+   ],
+   "kind": "shot",
+   "set": "SINGLE",
+   "source": "trailer/sound/refs/sfx/184750__qubodup__ak-47.flac",
+   "in": 60.2,
+   "out": 60.94,
+   "title": "AK-47",
+   "author": "qubodup",
+   "url": "https://freesound.org/people/qubodup/sounds/184750/",
+   "licence": "CC0 1.0",
+   "screen": "clean",
+   "seconds": 0.74
+  },
+  "single-e": {
+   "files": [
+    "single-e.webm",
+    "single-e.m4a"
+   ],
+   "kind": "shot",
+   "set": "SINGLE",
+   "source": "trailer/sound/refs/sfx/702225__areniporgen__fn-scar-h.wav",
+   "in": 0.69,
+   "out": 1.53,
+   "title": "FN SCAR-H",
+   "author": "areniporgen",
+   "url": "https://freesound.org/people/areniporgen/sounds/702225/",
+   "licence": "CC0 1.0",
+   "screen": "clean",
+   "seconds": 0.84
+  },
+  "single-f": {
+   "files": [
+    "single-f.webm",
+    "single-f.m4a"
+   ],
+   "kind": "shot",
+   "set": "SINGLE",
+   "source": "trailer/sound/refs/sfx/702225__areniporgen__fn-scar-h.wav",
+   "in": 0.0,
+   "out": 0.71,
+   "title": "FN SCAR-H",
+   "author": "areniporgen",
+   "url": "https://freesound.org/people/areniporgen/sounds/702225/",
+   "licence": "CC0 1.0",
+   "screen": "clean",
+   "seconds": 0.71
+  },
+  "single-h": {
+   "files": [
+    "single-h.webm",
+    "single-h.m4a"
+   ],
+   "kind": "shot",
+   "set": "SINGLE",
+   "source": "trailer/sound/refs/sfx/706145__felixblume__gock-gun-cal-40-shooting-in-marines-military-range-with-resonance-in-the-mountain-and-motorcycle-far-away.wav",
+   "in": 25.59,
+   "out": 30.4,
+   "title": "Gock gun cal 40 shooting in marines military range with resonance in the mountain and motorcycle far away",
+   "author": "felix.blume",
+   "url": "https://freesound.org/people/felix.blume/sounds/706145/",
+   "licence": "CC0 1.0",
+   "screen": "clean",
+   "seconds": 4.81
+  },
+  "single-i": {
+   "files": [
+    "single-i.webm",
+    "single-i.m4a"
+   ],
+   "kind": "shot",
+   "set": "SINGLE",
+   "source": "trailer/sound/refs/sfx/706145__felixblume__gock-gun-cal-40-shooting-in-marines-military-range-with-resonance-in-the-mountain-and-motorcycle-far-away.wav",
+   "in": 217.18,
+   "out": 222.0,
+   "title": "Gock gun cal 40 shooting in marines military range with resonance in the mountain and motorcycle far away",
+   "author": "felix.blume",
+   "url": "https://freesound.org/people/felix.blume/sounds/706145/",
+   "licence": "CC0 1.0",
+   "screen": "clean",
+   "seconds": 4.82
+  },
+  "single-j": {
+   "files": [
+    "single-j.webm",
+    "single-j.m4a"
+   ],
+   "kind": "shot",
+   "set": "SINGLE",
+   "source": "trailer/sound/refs/sfx/706145__felixblume__gock-gun-cal-40-shooting-in-marines-military-range-with-resonance-in-the-mountain-and-motorcycle-far-away.wav",
+   "in": 390.98,
+   "out": 395.8,
+   "title": "Gock gun cal 40 shooting in marines military range with resonance in the mountain and motorcycle far away",
+   "author": "felix.blume",
+   "url": "https://freesound.org/people/felix.blume/sounds/706145/",
+   "licence": "CC0 1.0",
+   "screen": "clean",
+   "seconds": 4.82
+  },
+  "gunbed-a": {
+   "files": [
+    "gunbed-a.webm",
+    "gunbed-a.m4a"
+   ],
+   "kind": "loop",
+   "set": "BED",
+   "source": "trailer/sound/refs/sfx/205588__qubodup__gunfire.flac",
+   "in": 27.1,
+   "out": 38.2,
+   "loopCrossfade": 1.0,
+   "title": "Gunfire",
+   "author": "qubodup",
+   "url": "https://freesound.org/people/qubodup/sounds/205588/",
+   "licence": "CC0 1.0",
+   "screen": "clean",
+   "seconds": 11.1
+  },
+  "gunbed-b": {
+   "files": [
+    "gunbed-b.webm",
+    "gunbed-b.m4a"
+   ],
+   "kind": "loop",
+   "set": "BED",
+   "source": "trailer/sound/refs/sfx/205588__qubodup__gunfire.flac",
+   "in": 7.3,
+   "out": 16.6,
+   "loopCrossfade": 1.0,
+   "title": "Gunfire",
+   "author": "qubodup",
+   "url": "https://freesound.org/people/qubodup/sounds/205588/",
+   "licence": "CC0 1.0",
+   "screen": "clean",
+   "seconds": 9.3
+  },
+  "gunbed-c": {
+   "files": [
+    "gunbed-c.webm",
+    "gunbed-c.m4a"
+   ],
+   "kind": "loop",
+   "set": "BED",
+   "source": "trailer/sound/refs/sfx/469895__marcelorabago__distant-gunshots-in-mexico-city.wav",
+   "in": 60.8,
+   "out": 72.8,
+   "loopCrossfade": 1.0,
+   "title": "Distant Gunshots in Mexico City",
+   "author": "marcelorabago",
+   "url": "https://freesound.org/people/marcelorabago/sounds/469895/",
+   "licence": "CC0 1.0",
+   "screen": "owner-check",
+   "seconds": 12.0
+  }
+ }
+}

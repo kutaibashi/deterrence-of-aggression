@@ -1,0 +1,28 @@
+{
+  "voiceId": "owner-1",
+  "engine": "tts-voxcpm",
+  "model": "openbmb/VoxCPM2",
+  "revision": "32279effe8c19989596f05d353d1447f51d9e915",
+  "licence": "Apache-2.0",
+  "text": "وفي صيدنايا،[pause:600] انفتحت أبوابٌ ظنّ السوريّون أنّها لن تُفتح أبدًا.",
+  "said": "وفي صيدنايا،[pause:600] انفتحت أبوابٌ ظنّ السوريّون أنّها لن تُفتح أبدًا.",
+  "lexicon": [],
+  "voice": "",
+  "seed": 1,
+  "cfg": 2.0,
+  "steps": 30,
+  "reference": {
+    "mode": "ultimate",
+    "file": "/home/kutaibashi/.local/share/crafting-sound/voices/owner-1/dfn2/ref-msa-performed.wav",
+    "sha256": "f01c8d56d6e888ec98ad58b60bc68282c776250c99089a8b607d5b96f0e77f26",
+    "transcript": "تعاني غزة هذا الشتاء من برد قارس بالإضافة إلى الحرب والمشاكل التي تعاني منها غزة تعاني من هذا البرد الذي يقصم العظام ويدمر الخيام أخي المتبرع أنت سند الآن لأهل غزة"
+  },
+  "sampleRate": 48000,
+  "seconds": 8.28,
+  "loadSeconds": 18.16,
+  "generateSeconds": 4.5,
+  "peakVramMb": 7970,
+  "sha256": "1eeff72f80a0fa919d0c937c2df23cc27514ced844c9922f9e7966a23b7ad005",
+  "variant": "p20",
+  "contractText": "وفي صيدنايا، انفتحت أبوابٌ ظنّ السوريّون أنّها لن تُفتح أبدًا."
+}

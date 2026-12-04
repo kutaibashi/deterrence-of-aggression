@@ -1,0 +1,130 @@
+{
+  "createdAt": "2026-12-04T09:13:39.985Z",
+  "composition": "Styleframes",
+  "names": [
+    "الخريطة الجامدة",
+    "أربعة وخمسون عاماً",
+    "دوائر المدن"
+  ],
+  "stills": [
+    {
+      "concept": 1,
+      "name": "الخريطة الجامدة",
+      "frame": 1,
+      "label": "الخريطة الجامدة · opening",
+      "still": "qa/concept/sf-1-1.png",
+      "verdicts": []
+    },
+    {
+      "concept": 1,
+      "name": "الخريطة الجامدة",
+      "frame": 2,
+      "label": "الخريطة الجامدة · signature",
+      "still": "qa/concept/sf-1-2.png",
+      "verdicts": [
+        {
+          "code": "OFF_FRAME",
+          "id": "sf1-trail",
+          "message": "\"sf1-trail\" (primary graphic) runs past the frame edge while settled: fine for a concept object that bleeds off on purpose (waive with data-qa-allow=\"offframe\"); otherwise pull it in"
+        }
+      ]
+    },
+    {
+      "concept": 1,
+      "name": "الخريطة الجامدة",
+      "frame": 3,
+      "label": "الخريطة الجامدة · end card",
+      "still": "qa/concept/sf-1-3.png",
+      "verdicts": [
+        {
+          "code": "TEXT_TOO_SMALL",
+          "id": "sf1-dates",
+          "message": "\"sf1-dates\" is 44px; floor is 48px at this canvas (phone legibility after recompression)"
+        },
+        {
+          "code": "SMALL_FOCAL",
+          "id": "sf1-end",
+          "message": "nothing commands the screen (the largest element under 6 % of the frame, or the largest text under 100 px while no primary graphic of ≥6 % carries the beat; element \"sf1-end\"): give this beat a hero line or word fitted to its column, or a primary graphic of ≥6 % with its text at the role's size floor (kinetic-type.md#scale-and-composition)"
+        }
+      ]
+    },
+    {
+      "concept": 2,
+      "name": "أربعة وخمسون عاماً",
+      "frame": 1,
+      "label": "أربعة وخمسون عاماً · opening",
+      "still": "qa/concept/sf-2-1.png",
+      "verdicts": [
+        {
+          "code": "TOP_HEAVY",
+          "message": "content is centred above 35 % of the height with the frame empty below: centre the beat's block at 35–50 %, or bring a short hero word or the CTA into the lower band (kinetic-type.md#scale-and-composition)"
+        }
+      ]
+    },
+    {
+      "concept": 2,
+      "name": "أربعة وخمسون عاماً",
+      "frame": 2,
+      "label": "أربعة وخمسون عاماً · signature",
+      "still": "qa/concept/sf-2-2.png",
+      "verdicts": [
+        {
+          "code": "OVERFLOW",
+          "id": "sf2-1970",
+          "message": "\"sf2-1970\" overflows its box (scroll > client) while settled"
+        },
+        {
+          "code": "TEXT_COLLISION",
+          "message": "\"sf2-1970\" and \"sf2-line\" overlap"
+        },
+        {
+          "code": "TOP_HEAVY",
+          "message": "content is centred above 35 % of the height with the frame empty below: centre the beat's block at 35–50 %, or bring a short hero word or the CTA into the lower band (kinetic-type.md#scale-and-composition)"
+        }
+      ]
+    },
+    {
+      "concept": 2,
+      "name": "أربعة وخمسون عاماً",
+      "frame": 3,
+      "label": "أربعة وخمسون عاماً · end card",
+      "still": "qa/concept/sf-2-3.png",
+      "verdicts": [
+        {
+          "code": "SMALL_FOCAL",
+          "id": "sf2-end",
+          "message": "nothing commands the screen (the largest element under 6 % of the frame, or the largest text under 100 px while no primary graphic of ≥6 % carries the beat; element \"sf2-end\"): give this beat a hero line or word fitted to its column, or a primary graphic of ≥6 % with its text at the role's size floor (kinetic-type.md#scale-and-composition)"
+        }
+      ]
+    },
+    {
+      "concept": 3,
+      "name": "دوائر المدن",
+      "frame": 1,
+      "label": "دوائر المدن · opening",
+      "still": "qa/concept/sf-3-1.png",
+      "verdicts": [
+        {
+          "code": "TOP_HEAVY",
+          "message": "content is centred above 35 % of the height with the frame empty below: centre the beat's block at 35–50 %, or bring a short hero word or the CTA into the lower band (kinetic-type.md#scale-and-composition)"
+        }
+      ]
+    },
+    {
+      "concept": 3,
+      "name": "دوائر المدن",
+      "frame": 2,
+      "label": "دوائر المدن · signature",
+      "still": "qa/concept/sf-3-2.png",
+      "verdicts": []
+    },
+    {
+      "concept": 3,
+      "name": "دوائر المدن",
+      "frame": 3,
+      "label": "دوائر المدن · end card",
+      "still": "qa/concept/sf-3-3.png",
+      "verdicts": []
+    }
+  ]
+}

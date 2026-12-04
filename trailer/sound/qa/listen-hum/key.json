@@ -1,0 +1,13 @@
+{
+  "asset_id": "hum-bed-1",
+  "targetLufs": -23.0,
+  "labels": {
+    "A": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/hum/bed/hum-bed-70s.wav",
+      "sha256": "90de55a059ed6d9a4be6a94b8eb8fd395dd3d7ea1a492d6b248f203590acc000",
+      "gainDb": -10.11,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    }
+  }
+}

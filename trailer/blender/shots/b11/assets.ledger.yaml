@@ -1,0 +1,751 @@
+- id: local:board_base
+  source: local
+  url: null
+  author: owner
+  licence: LicenseRef-OwnWork
+  sha256: 5b1eea5b0c3bde22a09f22f49681d88d3d1a3d19d3f7c72aabcf174ffc5464be
+  upstreamVersion: 86d9ba677ac7583e
+  fetchedAt: 2026-12-04T09:43:24.452Z
+  files:
+    - map: basecolor
+      sha256: 5b1eea5b0c3bde22a09f22f49681d88d3d1a3d19d3f7c72aabcf174ffc5464be
+      path: /home/kutaibashi/.cache/blender-assets/blobs/5b/5b1eea5b0c3bde22a09f22f49681d88d3d1a3d19d3f7c72aabcf174ffc5464be.png
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: unchecked
+  realSizeM:
+    - 1.25
+    - 0.9724
+  credit: board_base — generated locally with a local tool (own work)
+  generator:
+    tool: other
+    version: null
+    graph: null
+    normal: gl
+    sourceDir: /home/kutaibashi/Desktop/Projects/Operation deterrence
+      aggression/trailer/blender/build/textures/board_base
+- id: local:board_gloss
+  source: local
+  url: null
+  author: owner
+  licence: LicenseRef-OwnWork
+  sha256: 3df7c5ac0a74d894807a533e02958895f6d6a61c0885c7dbca1510c80f36511d
+  upstreamVersion: bc5a30672dd0d622
+  fetchedAt: 2026-12-04T09:43:24.503Z
+  files:
+    - map: roughness
+      sha256: 3df7c5ac0a74d894807a533e02958895f6d6a61c0885c7dbca1510c80f36511d
+      path: /home/kutaibashi/.cache/blender-assets/blobs/3d/3df7c5ac0a74d894807a533e02958895f6d6a61c0885c7dbca1510c80f36511d.png
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: unchecked
+  realSizeM:
+    - 1.25
+    - 0.9724
+  credit: board_gloss — generated locally with a local tool (own work)
+  generator:
+    tool: other
+    version: null
+    graph: null
+    normal: gl
+    sourceDir: /home/kutaibashi/Desktop/Projects/Operation deterrence
+      aggression/trailer/blender/build/textures/board_gloss
+- id: local:wash_d12s3
+  source: local
+  url: null
+  author: owner
+  licence: LicenseRef-OwnWork
+  sha256: 291ec2be2b7a184f652f857ae40102e43b27500347d39f88d57dca2052d2f82e
+  upstreamVersion: 3daae02a20ce8ad9
+  fetchedAt: 2026-12-04T09:43:24.546Z
+  files:
+    - map: basecolor
+      sha256: 291ec2be2b7a184f652f857ae40102e43b27500347d39f88d57dca2052d2f82e
+      path: /home/kutaibashi/.cache/blender-assets/blobs/29/291ec2be2b7a184f652f857ae40102e43b27500347d39f88d57dca2052d2f82e.png
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: unchecked
+  realSizeM:
+    - 1.25
+    - 0.9724
+  credit: wash_d12s3 — generated locally with a local tool (own work)
+  generator:
+    tool: other
+    version: null
+    graph: null
+    normal: gl
+    sourceDir: /home/kutaibashi/Desktop/Projects/Operation deterrence
+      aggression/trailer/blender/build/textures/wash_d12s3
+- id: local:flag
+  source: local
+  url: null
+  author: owner
+  licence: LicenseRef-OwnWork
+  sha256: b84be86ef83bb90e7b3b3b1c6c0580343ffffbcace334795de5e3b8ec4f58cc3
+  upstreamVersion: 92319b1047d47737
+  fetchedAt: 2026-12-04T09:43:24.597Z
+  files:
+    - map: basecolor
+      sha256: b84be86ef83bb90e7b3b3b1c6c0580343ffffbcace334795de5e3b8ec4f58cc3
+      path: /home/kutaibashi/.cache/blender-assets/blobs/b8/b84be86ef83bb90e7b3b3b1c6c0580343ffffbcace334795de5e3b8ec4f58cc3.png
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: unchecked
+  realSizeM:
+    - 0.03
+    - 0.02
+  credit: flag — generated locally with a local tool (own work)
+  generator:
+    tool: other
+    version: null
+    graph: null
+    normal: gl
+    sourceDir: /home/kutaibashi/Desktop/Projects/Operation deterrence
+      aggression/trailer/blender/build/textures/flag
+- id: polyhaven:white_rough_plaster
+  source: polyhaven
+  url: https://polyhaven.com/a/white_rough_plaster
+  author: Rob Tuytel
+  licence: CC0-1.0
+  sha256: 4fb1f54ac26b28b23c8f8efa708d3062684fe6122e3f001b18bcd268027fcb17
+  upstreamVersion: 160b7fd720a094bae0ce72222c9bbc8101fdbcdd
+  fetchedAt: 2026-11-13T19:51:32.218Z
+  files:
+    - map: Diffuse
+      sha256: 4fb1f54ac26b28b23c8f8efa708d3062684fe6122e3f001b18bcd268027fcb17
+      path: /home/kutaibashi/.cache/blender-assets/blobs/4f/4fb1f54ac26b28b23c8f8efa708d3062684fe6122e3f001b18bcd268027fcb17.jpg
+    - map: Rough
+      sha256: eb3983e5c8688efe58f311446e681fd27624fdd1bc5d0e60b617b408d6488125
+      path: /home/kutaibashi/.cache/blender-assets/blobs/eb/eb3983e5c8688efe58f311446e681fd27624fdd1bc5d0e60b617b408d6488125.jpg
+    - map: nor_gl
+      sha256: 75668cb16a244c3647e78fd3dd4601616a15bf59e90bb090655b19a8095da71c
+      path: /home/kutaibashi/.cache/blender-assets/blobs/75/75668cb16a244c3647e78fd3dd4601616a15bf59e90bb090655b19a8095da71c.jpg
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: not-sensitive
+  realSizeM:
+    - 1
+    - 1
+  credit: White Rough Plaster by Rob Tuytel — Poly Haven, CC0
+- id: polyhaven:black_walnut_veneer_01
+  source: polyhaven
+  url: https://polyhaven.com/a/black_walnut_veneer_01
+  author: Jenelle van Heerden
+  licence: CC0-1.0
+  sha256: 131a5322d045f86dcf6fa413cdf34f230f8f7f96d820221a1637647108bf2304
+  upstreamVersion: e33dd7fe9accc9b2dd18fd02647689a3a9b0358c
+  fetchedAt: 2026-11-07T20:59:43.597Z
+  files:
+    - map: Diffuse
+      sha256: 131a5322d045f86dcf6fa413cdf34f230f8f7f96d820221a1637647108bf2304
+      path: /home/kutaibashi/.cache/blender-assets/blobs/13/131a5322d045f86dcf6fa413cdf34f230f8f7f96d820221a1637647108bf2304.jpg
+    - map: Rough
+      sha256: 8c2ab9b1ab0681c93e777906e2bd98eedb0a4c37db5a7b3ad28a734a0de88814
+      path: /home/kutaibashi/.cache/blender-assets/blobs/8c/8c2ab9b1ab0681c93e777906e2bd98eedb0a4c37db5a7b3ad28a734a0de88814.jpg
+    - map: nor_gl
+      sha256: 8970308650c9e8b44b3fad5f14459239869a8dc74db40d00b6a095b38e7e24e9
+      path: /home/kutaibashi/.cache/blender-assets/blobs/89/8970308650c9e8b44b3fad5f14459239869a8dc74db40d00b6a095b38e7e24e9.jpg
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: not-sensitive
+  realSizeM:
+    - 1
+    - 1
+  credit: Black Walnut Veneer 01 by Jenelle van Heerden — Poly Haven, CC0
+- id: local:gemini_ai_ablaq
+  source: local
+  url: null
+  author: owner
+  licence: LicenseRef-OwnWork
+  sha256: 3233aa3b27e19f01b57a614f242fc8657c037d7d06faf6863534d7eeadc544a4
+  upstreamVersion: 16b82e161be61bb5
+  fetchedAt: 2026-12-04T10:32:29.098Z
+  files:
+    - map: basecolor
+      sha256: 3233aa3b27e19f01b57a614f242fc8657c037d7d06faf6863534d7eeadc544a4
+      path: /home/kutaibashi/.cache/blender-assets/blobs/32/3233aa3b27e19f01b57a614f242fc8657c037d7d06faf6863534d7eeadc544a4.png
+    - map: height
+      sha256: bbeb2af8c1b22d6452b585c07ddba9e6a6357757ee2b6b3c4eb0f869fd9f5718
+      path: /home/kutaibashi/.cache/blender-assets/blobs/bb/bbeb2af8c1b22d6452b585c07ddba9e6a6357757ee2b6b3c4eb0f869fd9f5718.png
+    - map: roughness
+      sha256: e505a66fb94c8281a2fe1aba1557d1bbc913c30fd28c5d32ba77c7a37ba7ce8d
+      path: /home/kutaibashi/.cache/blender-assets/blobs/e5/e505a66fb94c8281a2fe1aba1557d1bbc913c30fd28c5d32ba77c7a37ba7ce8d.png
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: unchecked
+  realSizeM:
+    - 0.0025
+    - 0.0025
+  credit: gemini_ai_ablaq — generated locally with a local tool (own work)
+  generator:
+    tool: other
+    version: null
+    graph:
+      path: /home/kutaibashi/Desktop/Projects/Operation deterrence
+        aggression/trailer/blender/build/textures/gemini/gm_ablaq/PROVENANCE.json
+      sha256: 66b66455197c5defcfe75406a4d42a3e8e6fda323391f07691aad8833f8499de
+    normal: gl
+    sourceDir: /home/kutaibashi/Desktop/Projects/Operation deterrence
+      aggression/trailer/blender/build/textures/gemini/gm_ablaq
+- id: local:gemini_ai_armour
+  source: local
+  url: null
+  author: owner
+  licence: LicenseRef-OwnWork
+  sha256: 75eea633b4011bbe1339c123e29443fb6e029cdeef94b41f8ee939f5f242220f
+  upstreamVersion: 7c1c02c56c6d0725
+  fetchedAt: 2026-12-04T10:32:29.194Z
+  files:
+    - map: basecolor
+      sha256: 75eea633b4011bbe1339c123e29443fb6e029cdeef94b41f8ee939f5f242220f
+      path: /home/kutaibashi/.cache/blender-assets/blobs/75/75eea633b4011bbe1339c123e29443fb6e029cdeef94b41f8ee939f5f242220f.png
+    - map: height
+      sha256: 9e91c311c8f6b9d3d262409d648cbbc008713f90e3febe79aabdd9029710ed1e
+      path: /home/kutaibashi/.cache/blender-assets/blobs/9e/9e91c311c8f6b9d3d262409d648cbbc008713f90e3febe79aabdd9029710ed1e.png
+    - map: roughness
+      sha256: a7702d00457205542579eaec7ea73b8f02a78587cc40e0d6626da2b25d779118
+      path: /home/kutaibashi/.cache/blender-assets/blobs/a7/a7702d00457205542579eaec7ea73b8f02a78587cc40e0d6626da2b25d779118.png
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: unchecked
+  realSizeM:
+    - 0.0016
+    - 0.0016
+  credit: gemini_ai_armour — generated locally with a local tool (own work)
+  generator:
+    tool: other
+    version: null
+    graph:
+      path: /home/kutaibashi/Desktop/Projects/Operation deterrence
+        aggression/trailer/blender/build/textures/gemini/gm_armour/PROVENANCE.json
+      sha256: 288af7ac1e06c72725dfd1b1bcd9188ae93908f16643a53a692109d938397ca1
+    normal: gl
+    sourceDir: /home/kutaibashi/Desktop/Projects/Operation deterrence
+      aggression/trailer/blender/build/textures/gemini/gm_armour
+- id: local:gemini_ai_asphalt
+  source: local
+  url: null
+  author: owner
+  licence: LicenseRef-OwnWork
+  sha256: fcbed52a2ec43ea85466cfd832427f4318f05b16e2e60af98f2e238391bfbd2d
+  upstreamVersion: 948db56a96321996
+  fetchedAt: 2026-12-04T10:32:29.280Z
+  files:
+    - map: basecolor
+      sha256: fcbed52a2ec43ea85466cfd832427f4318f05b16e2e60af98f2e238391bfbd2d
+      path: /home/kutaibashi/.cache/blender-assets/blobs/fc/fcbed52a2ec43ea85466cfd832427f4318f05b16e2e60af98f2e238391bfbd2d.png
+    - map: height
+      sha256: e9735816900147559a1afa503d3c4907ee63d2ab76b247a1cd1d447f442af1e5
+      path: /home/kutaibashi/.cache/blender-assets/blobs/e9/e9735816900147559a1afa503d3c4907ee63d2ab76b247a1cd1d447f442af1e5.png
+    - map: roughness
+      sha256: 17f5b65d8c2539d8a1528e29c98a47327cbb4e37afd4ee87ede543de27857924
+      path: /home/kutaibashi/.cache/blender-assets/blobs/17/17f5b65d8c2539d8a1528e29c98a47327cbb4e37afd4ee87ede543de27857924.png
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: unchecked
+  realSizeM:
+    - 0.004
+    - 0.004
+  credit: gemini_ai_asphalt — generated locally with a local tool (own work)
+  generator:
+    tool: other
+    version: null
+    graph:
+      path: /home/kutaibashi/Desktop/Projects/Operation deterrence
+        aggression/trailer/blender/build/textures/gemini/gm_asphalt/PROVENANCE.json
+      sha256: f54f6c0f2a754b9e447cc74f6655d43af4945e7bd1601bbcf970a6b0654a31b2
+    normal: gl
+    sourceDir: /home/kutaibashi/Desktop/Projects/Operation deterrence
+      aggression/trailer/blender/build/textures/gemini/gm_asphalt
+- id: local:gemini_ai_basalt
+  source: local
+  url: null
+  author: owner
+  licence: LicenseRef-OwnWork
+  sha256: f8064752052456919498876dbb54154f28ccf4c7c54e0e998a36159338f8400a
+  upstreamVersion: a14494bce10f9172
+  fetchedAt: 2026-12-04T10:32:29.379Z
+  files:
+    - map: basecolor
+      sha256: f8064752052456919498876dbb54154f28ccf4c7c54e0e998a36159338f8400a
+      path: /home/kutaibashi/.cache/blender-assets/blobs/f8/f8064752052456919498876dbb54154f28ccf4c7c54e0e998a36159338f8400a.png
+    - map: height
+      sha256: 410d03ae32544c0d20bb392547cfde322f1fe26a078e0c1d6a9014c3c380c7ab
+      path: /home/kutaibashi/.cache/blender-assets/blobs/41/410d03ae32544c0d20bb392547cfde322f1fe26a078e0c1d6a9014c3c380c7ab.png
+    - map: roughness
+      sha256: 2c70351d4102f308d28db93d4820da0f4a9127b439a06db008adcb295fc73c96
+      path: /home/kutaibashi/.cache/blender-assets/blobs/2c/2c70351d4102f308d28db93d4820da0f4a9127b439a06db008adcb295fc73c96.png
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: unchecked
+  realSizeM:
+    - 0.003
+    - 0.003
+  credit: gemini_ai_basalt — generated locally with a local tool (own work)
+  generator:
+    tool: other
+    version: null
+    graph:
+      path: /home/kutaibashi/Desktop/Projects/Operation deterrence
+        aggression/trailer/blender/build/textures/gemini/gm_basalt/PROVENANCE.json
+      sha256: cd1e894be63df2c5d09d6d6e4430fe2fca9d3bc7e57962f419effa8467d95622
+    normal: gl
+    sourceDir: /home/kutaibashi/Desktop/Projects/Operation deterrence
+      aggression/trailer/blender/build/textures/gemini/gm_basalt
+- id: local:gemini_ai_canvas
+  source: local
+  url: null
+  author: owner
+  licence: LicenseRef-OwnWork
+  sha256: 0cac6c2adacd9267340e51535350222b16bb33a1b9e69de0165478e86ee170c1
+  upstreamVersion: 2b244a94a7f6cb6c
+  fetchedAt: 2026-12-04T10:32:29.475Z
+  files:
+    - map: basecolor
+      sha256: 0cac6c2adacd9267340e51535350222b16bb33a1b9e69de0165478e86ee170c1
+      path: /home/kutaibashi/.cache/blender-assets/blobs/0c/0cac6c2adacd9267340e51535350222b16bb33a1b9e69de0165478e86ee170c1.png
+    - map: height
+      sha256: 6cb78c4e8bf48f2e3ec39278ec633f18db69b11c6e93b77af65b865bd73e9815
+      path: /home/kutaibashi/.cache/blender-assets/blobs/6c/6cb78c4e8bf48f2e3ec39278ec633f18db69b11c6e93b77af65b865bd73e9815.png
+    - map: roughness
+      sha256: f0ee023d19809309d9fabd5f46f74ea2014259305e74796e7936a1266c0de459
+      path: /home/kutaibashi/.cache/blender-assets/blobs/f0/f0ee023d19809309d9fabd5f46f74ea2014259305e74796e7936a1266c0de459.png
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: unchecked
+  realSizeM:
+    - 0.002
+    - 0.002
+  credit: gemini_ai_canvas — generated locally with a local tool (own work)
+  generator:
+    tool: other
+    version: null
+    graph:
+      path: /home/kutaibashi/Desktop/Projects/Operation deterrence
+        aggression/trailer/blender/build/textures/gemini/gm_canvas/PROVENANCE.json
+      sha256: d8f75aeef713b7c18ff9ec57b9a7e270185a68f87c9dd4463519fc41f66727a8
+    normal: gl
+    sourceDir: /home/kutaibashi/Desktop/Projects/Operation deterrence
+      aggression/trailer/blender/build/textures/gemini/gm_canvas
+- id: local:gemini_ai_citadel
+  source: local
+  url: null
+  author: owner
+  licence: LicenseRef-OwnWork
+  sha256: 67df60971456706a09f77de9b2afc90e66009642b0b6138cdac034df359c161a
+  upstreamVersion: 07f5e53f70e151ed
+  fetchedAt: 2026-12-04T10:32:29.573Z
+  files:
+    - map: basecolor
+      sha256: 67df60971456706a09f77de9b2afc90e66009642b0b6138cdac034df359c161a
+      path: /home/kutaibashi/.cache/blender-assets/blobs/67/67df60971456706a09f77de9b2afc90e66009642b0b6138cdac034df359c161a.png
+    - map: height
+      sha256: 71d5e913e3442076b4cc55c0efd19cc1bf27929b5c60e800425a58fe7dea9f08
+      path: /home/kutaibashi/.cache/blender-assets/blobs/71/71d5e913e3442076b4cc55c0efd19cc1bf27929b5c60e800425a58fe7dea9f08.png
+    - map: roughness
+      sha256: e233c25ed9bc6b3eed7b260814314583370be570c2f8fe9e0a70ba5a8c8a9348
+      path: /home/kutaibashi/.cache/blender-assets/blobs/e2/e233c25ed9bc6b3eed7b260814314583370be570c2f8fe9e0a70ba5a8c8a9348.png
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: unchecked
+  realSizeM:
+    - 0.003
+    - 0.003
+  credit: gemini_ai_citadel — generated locally with a local tool (own work)
+  generator:
+    tool: other
+    version: null
+    graph:
+      path: /home/kutaibashi/Desktop/Projects/Operation deterrence
+        aggression/trailer/blender/build/textures/gemini/gm_citadel/PROVENANCE.json
+      sha256: 2652f85acd6cbbb1fac0205e3014c8d9e29558041c4b203930b03621fea6f7fd
+    normal: gl
+    sourceDir: /home/kutaibashi/Desktop/Projects/Operation deterrence
+      aggression/trailer/blender/build/textures/gemini/gm_citadel
+- id: local:gemini_ai_concrete
+  source: local
+  url: null
+  author: owner
+  licence: LicenseRef-OwnWork
+  sha256: 01db0ef242486680145cb7f2949f42d8458a2875ba5044d0b2a894000c69b1fc
+  upstreamVersion: 9b5609efcdf9ec63
+  fetchedAt: 2026-12-04T10:32:29.666Z
+  files:
+    - map: basecolor
+      sha256: 01db0ef242486680145cb7f2949f42d8458a2875ba5044d0b2a894000c69b1fc
+      path: /home/kutaibashi/.cache/blender-assets/blobs/01/01db0ef242486680145cb7f2949f42d8458a2875ba5044d0b2a894000c69b1fc.png
+    - map: height
+      sha256: 158eb9b7313e24ed05c1478d6fece6dd1c0fe7f9f5efe61641599395de3c6ae9
+      path: /home/kutaibashi/.cache/blender-assets/blobs/15/158eb9b7313e24ed05c1478d6fece6dd1c0fe7f9f5efe61641599395de3c6ae9.png
+    - map: roughness
+      sha256: eb24b272d0fd776b1590bf7e4b35f7ab74d2d86cb2703062a323e27589991b91
+      path: /home/kutaibashi/.cache/blender-assets/blobs/eb/eb24b272d0fd776b1590bf7e4b35f7ab74d2d86cb2703062a323e27589991b91.png
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: unchecked
+  realSizeM:
+    - 0.002
+    - 0.002
+  credit: gemini_ai_concrete — generated locally with a local tool (own work)
+  generator:
+    tool: other
+    version: null
+    graph:
+      path: /home/kutaibashi/Desktop/Projects/Operation deterrence
+        aggression/trailer/blender/build/textures/gemini/gm_concrete/PROVENANCE.json
+      sha256: 9daaabe880f091bdcf070e64b01148d78b1f43a79168cfd168037422b30b9e7a
+    normal: gl
+    sourceDir: /home/kutaibashi/Desktop/Projects/Operation deterrence
+      aggression/trailer/blender/build/textures/gemini/gm_concrete
+- id: local:gemini_ai_farmland
+  source: local
+  url: null
+  author: owner
+  licence: LicenseRef-OwnWork
+  sha256: f83e73dd481a0f58a6f9c50476e6cc2349345c240e1a3a20dc28da6ee9fadad8
+  upstreamVersion: afa8dd0cf9694dc3
+  fetchedAt: 2026-12-04T10:32:29.769Z
+  files:
+    - map: basecolor
+      sha256: f83e73dd481a0f58a6f9c50476e6cc2349345c240e1a3a20dc28da6ee9fadad8
+      path: /home/kutaibashi/.cache/blender-assets/blobs/f8/f83e73dd481a0f58a6f9c50476e6cc2349345c240e1a3a20dc28da6ee9fadad8.png
+    - map: height
+      sha256: 2189cc01c4575ced0400ab9aeaae60862504a6f48665f7f07cab7a88b76099c2
+      path: /home/kutaibashi/.cache/blender-assets/blobs/21/2189cc01c4575ced0400ab9aeaae60862504a6f48665f7f07cab7a88b76099c2.png
+    - map: roughness
+      sha256: f9b7eea40b2ec4632ab9cd3935eccdfc3d762571856e2bb1610c3824ec773332
+      path: /home/kutaibashi/.cache/blender-assets/blobs/f9/f9b7eea40b2ec4632ab9cd3935eccdfc3d762571856e2bb1610c3824ec773332.png
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: unchecked
+  realSizeM:
+    - 0.08
+    - 0.08
+  credit: gemini_ai_farmland — generated locally with a local tool (own work)
+  generator:
+    tool: other
+    version: null
+    graph:
+      path: /home/kutaibashi/Desktop/Projects/Operation deterrence
+        aggression/trailer/blender/build/textures/gemini/gm_farmland/PROVENANCE.json
+      sha256: 419db14d4ce991b16f6b48d88e6cae005fa4c140c96172a43d452a3a10b08492
+    normal: gl
+    sourceDir: /home/kutaibashi/Desktop/Projects/Operation deterrence
+      aggression/trailer/blender/build/textures/gemini/gm_farmland
+- id: local:gemini_ai_lead
+  source: local
+  url: null
+  author: owner
+  licence: LicenseRef-OwnWork
+  sha256: e6c0f0312b6d68615ca8013a0f70e025c6be830179d112f85e615284e057f24f
+  upstreamVersion: a0b50d75204225f4
+  fetchedAt: 2026-12-04T10:32:29.867Z
+  files:
+    - map: basecolor
+      sha256: e6c0f0312b6d68615ca8013a0f70e025c6be830179d112f85e615284e057f24f
+      path: /home/kutaibashi/.cache/blender-assets/blobs/e6/e6c0f0312b6d68615ca8013a0f70e025c6be830179d112f85e615284e057f24f.png
+    - map: height
+      sha256: f1d9b0603b0e7353725d366befa166caf9a4b4677da923a299251c7ef90bc316
+      path: /home/kutaibashi/.cache/blender-assets/blobs/f1/f1d9b0603b0e7353725d366befa166caf9a4b4677da923a299251c7ef90bc316.png
+    - map: roughness
+      sha256: d7a4112e5334d40bb9f39e81e858d20e30b7d5d201f1afca4bb08bb87dc1975c
+      path: /home/kutaibashi/.cache/blender-assets/blobs/d7/d7a4112e5334d40bb9f39e81e858d20e30b7d5d201f1afca4bb08bb87dc1975c.png
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: unchecked
+  realSizeM:
+    - 0.0015
+    - 0.0015
+  credit: gemini_ai_lead — generated locally with a local tool (own work)
+  generator:
+    tool: other
+    version: null
+    graph:
+      path: /home/kutaibashi/Desktop/Projects/Operation deterrence
+        aggression/trailer/blender/build/textures/gemini/gm_lead/PROVENANCE.json
+      sha256: 276dc2e3c1bbb33512e6be613530235cce90dbf4594a18316dd0b584ba3715a3
+    normal: gl
+    sourceDir: /home/kutaibashi/Desktop/Projects/Operation deterrence
+      aggression/trailer/blender/build/textures/gemini/gm_lead
+- id: local:gemini_ai_mosaic
+  source: local
+  url: null
+  author: owner
+  licence: LicenseRef-OwnWork
+  sha256: eb870cfffb509e03295011c9a64e20dec889070d89c749697ea92f929a5a2804
+  upstreamVersion: 57c23a319ac111ba
+  fetchedAt: 2026-12-04T10:32:29.972Z
+  files:
+    - map: basecolor
+      sha256: eb870cfffb509e03295011c9a64e20dec889070d89c749697ea92f929a5a2804
+      path: /home/kutaibashi/.cache/blender-assets/blobs/eb/eb870cfffb509e03295011c9a64e20dec889070d89c749697ea92f929a5a2804.png
+    - map: height
+      sha256: 032c2af09224d2b22713bd5ff969410775472882091f438405750126427aaeb2
+      path: /home/kutaibashi/.cache/blender-assets/blobs/03/032c2af09224d2b22713bd5ff969410775472882091f438405750126427aaeb2.png
+    - map: roughness
+      sha256: 96428faeba468130c0f1044f7e5574e18739e3ea3a59e16a69af159682a9390e
+      path: /home/kutaibashi/.cache/blender-assets/blobs/96/96428faeba468130c0f1044f7e5574e18739e3ea3a59e16a69af159682a9390e.png
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: unchecked
+  realSizeM:
+    - 0.003
+    - 0.003
+  credit: gemini_ai_mosaic — generated locally with a local tool (own work)
+  generator:
+    tool: other
+    version: null
+    graph:
+      path: /home/kutaibashi/Desktop/Projects/Operation deterrence
+        aggression/trailer/blender/build/textures/gemini/gm_mosaic/PROVENANCE.json
+      sha256: 80a4f8a19c9246b4b805391ce2e6d9261809b2d27d976e05e71be047afbfe7a9
+    normal: gl
+    sourceDir: /home/kutaibashi/Desktop/Projects/Operation deterrence
+      aggression/trailer/blender/build/textures/gemini/gm_mosaic
+- id: local:gemini_ai_mountain
+  source: local
+  url: null
+  author: owner
+  licence: LicenseRef-OwnWork
+  sha256: 9b9132d2b900458a27ff7778cdc141f53c53dc31135239dcc1e927bae9a1db14
+  upstreamVersion: 33dda22e9de57d3e
+  fetchedAt: 2026-12-04T10:32:30.075Z
+  files:
+    - map: basecolor
+      sha256: 9b9132d2b900458a27ff7778cdc141f53c53dc31135239dcc1e927bae9a1db14
+      path: /home/kutaibashi/.cache/blender-assets/blobs/9b/9b9132d2b900458a27ff7778cdc141f53c53dc31135239dcc1e927bae9a1db14.png
+    - map: height
+      sha256: 81f4d9f41242d8dce600686836bc7ab00a9c34349ba6d9931137ad06de641224
+      path: /home/kutaibashi/.cache/blender-assets/blobs/81/81f4d9f41242d8dce600686836bc7ab00a9c34349ba6d9931137ad06de641224.png
+    - map: roughness
+      sha256: ddbd76e8b135b57b3aa46dcd70910f22dc6c1fa099c47e9f00a27a977f96abef
+      path: /home/kutaibashi/.cache/blender-assets/blobs/dd/ddbd76e8b135b57b3aa46dcd70910f22dc6c1fa099c47e9f00a27a977f96abef.png
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: unchecked
+  realSizeM:
+    - 0.05
+    - 0.05
+  credit: gemini_ai_mountain — generated locally with a local tool (own work)
+  generator:
+    tool: other
+    version: null
+    graph:
+      path: /home/kutaibashi/Desktop/Projects/Operation deterrence
+        aggression/trailer/blender/build/textures/gemini/gm_mountain/PROVENANCE.json
+      sha256: 8f67f5396cd9741b2452fe08cada92d3ad4ada0e0e3b570ad41faac0d6e0c103
+    normal: gl
+    sourceDir: /home/kutaibashi/Desktop/Projects/Operation deterrence
+      aggression/trailer/blender/build/textures/gemini/gm_mountain
+- id: local:gemini_ai_wood
+  source: local
+  url: null
+  author: owner
+  licence: LicenseRef-OwnWork
+  sha256: fec98c814b98109c9ed9f43bb5a44ccf236cd5e69c758d475f28a2182478669d
+  upstreamVersion: 5252cf15bc42078b
+  fetchedAt: 2026-12-04T10:32:30.174Z
+  files:
+    - map: basecolor
+      sha256: fec98c814b98109c9ed9f43bb5a44ccf236cd5e69c758d475f28a2182478669d
+      path: /home/kutaibashi/.cache/blender-assets/blobs/fe/fec98c814b98109c9ed9f43bb5a44ccf236cd5e69c758d475f28a2182478669d.png
+    - map: height
+      sha256: 7c6a2fe3202c41b5d460bb491c9bd3410739db71a364218c21f1738bd75673ca
+      path: /home/kutaibashi/.cache/blender-assets/blobs/7c/7c6a2fe3202c41b5d460bb491c9bd3410739db71a364218c21f1738bd75673ca.png
+    - map: roughness
+      sha256: baca0930d881b626c0b04c63e6ae46460633e83d2a549f3f9287fbe04fe430f0
+      path: /home/kutaibashi/.cache/blender-assets/blobs/ba/baca0930d881b626c0b04c63e6ae46460633e83d2a549f3f9287fbe04fe430f0.png
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: unchecked
+  realSizeM:
+    - 0.0016
+    - 0.0016
+  credit: gemini_ai_wood — generated locally with a local tool (own work)
+  generator:
+    tool: other
+    version: null
+    graph:
+      path: /home/kutaibashi/Desktop/Projects/Operation deterrence
+        aggression/trailer/blender/build/textures/gemini/gm_wood/PROVENANCE.json
+      sha256: e67c31ffea364105a99db7446ce7da4c7095c2f0e7ccc8cf90d519d11aee7d21
+    normal: gl
+    sourceDir: /home/kutaibashi/Desktop/Projects/Operation deterrence
+      aggression/trailer/blender/build/textures/gemini/gm_wood
+- id: local:gemini_ai_ablaq_warm
+  source: local
+  url: null
+  author: owner
+  licence: LicenseRef-OwnWork
+  sha256: cc4ed0baaa6939ff8223e3f2133790caec54edc0c33330e90a35e3584dc6b2e6
+  upstreamVersion: aa555f182f65a349
+  fetchedAt: 2026-12-04T11:34:50.063Z
+  files:
+    - map: basecolor
+      sha256: cc4ed0baaa6939ff8223e3f2133790caec54edc0c33330e90a35e3584dc6b2e6
+      path: /home/kutaibashi/.cache/blender-assets/blobs/cc/cc4ed0baaa6939ff8223e3f2133790caec54edc0c33330e90a35e3584dc6b2e6.png
+    - map: height
+      sha256: 00eca7afd1f56b83b03ac3c5f36e79e90e28bbca854712f58723efb6a8d06610
+      path: /home/kutaibashi/.cache/blender-assets/blobs/00/00eca7afd1f56b83b03ac3c5f36e79e90e28bbca854712f58723efb6a8d06610.png
+    - map: roughness
+      sha256: 8fb0c4cefb2f66de4502c51527586e11ac8c6039e804834631d31f9d22b94481
+      path: /home/kutaibashi/.cache/blender-assets/blobs/8f/8fb0c4cefb2f66de4502c51527586e11ac8c6039e804834631d31f9d22b94481.png
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: unchecked
+  realSizeM:
+    - 0.0025
+    - 0.0025
+  credit: gemini_ai_ablaq_warm — generated locally with a local tool (own work)
+  generator:
+    tool: other
+    version: null
+    graph:
+      path: /home/kutaibashi/Desktop/Projects/Operation deterrence
+        aggression/trailer/blender/build/textures/gemini/gm_ablaq_warm/PROVENANCE.json
+      sha256: 1025ca95c068f261ad46b4c4f7c2267a501936059a0650e3e3535c0a9513aacc
+    normal: gl
+    sourceDir: /home/kutaibashi/Desktop/Projects/Operation deterrence
+      aggression/trailer/blender/build/textures/gemini/gm_ablaq_warm
+- id: local:room_shell
+  source: local
+  url: null
+  author: owner
+  licence: LicenseRef-OwnWork
+  sha256: a3a57b48b1d92fef66832109a72fe8b7f5674286e59b3068f8cbc081b29f0d21
+  upstreamVersion: 5dfc1c67ffeb33ef
+  fetchedAt: 2026-12-04T15:37:31.173Z
+  files:
+    - map: basecolor
+      sha256: a3a57b48b1d92fef66832109a72fe8b7f5674286e59b3068f8cbc081b29f0d21
+      path: /home/kutaibashi/.cache/blender-assets/blobs/a3/a3a57b48b1d92fef66832109a72fe8b7f5674286e59b3068f8cbc081b29f0d21.png
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: unchecked
+  realSizeM:
+    - 7.5
+    - 6.75
+  credit: room_shell — generated locally with a local tool (own work)
+  generator:
+    tool: other
+    version: null
+    graph:
+      path: /home/kutaibashi/Desktop/Projects/Operation deterrence
+        aggression/trailer/blender/build/room/PROVENANCE.md
+      sha256: 394d31e671f1654ce0d2925cb3a56eb463f024f53546814401f1aa12f5474510
+    normal: gl
+    sourceDir: /home/kutaibashi/Desktop/Projects/Operation deterrence
+      aggression/trailer/blender/build/textures/room_shell
+- id: local:room_props
+  source: local
+  url: null
+  author: owner
+  licence: LicenseRef-OwnWork
+  sha256: 2682d1dd2c595d37bff5cbab2ae6c00374f1ad81535a1a4ee6647acb284e4055
+  upstreamVersion: a9a920ed1027490b
+  fetchedAt: 2026-12-04T15:37:31.242Z
+  files:
+    - map: basecolor
+      sha256: 2682d1dd2c595d37bff5cbab2ae6c00374f1ad81535a1a4ee6647acb284e4055
+      path: /home/kutaibashi/.cache/blender-assets/blobs/26/2682d1dd2c595d37bff5cbab2ae6c00374f1ad81535a1a4ee6647acb284e4055.png
+  modifications: []
+  deliveryScope:
+    - still
+    - plate
+    - glb
+  ai: null
+  sensitivity: unchecked
+  realSizeM:
+    - 7.5
+    - 6.75
+  credit: room_props — generated locally with a local tool (own work)
+  generator:
+    tool: other
+    version: null
+    graph:
+      path: /home/kutaibashi/Desktop/Projects/Operation deterrence
+        aggression/trailer/blender/build/room/PROVENANCE.md
+      sha256: 394d31e671f1654ce0d2925cb3a56eb463f024f53546814401f1aa12f5474510
+    normal: gl
+    sourceDir: /home/kutaibashi/Desktop/Projects/Operation deterrence
+      aggression/trailer/blender/build/textures/room_props

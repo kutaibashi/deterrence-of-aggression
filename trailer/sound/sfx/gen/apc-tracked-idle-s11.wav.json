@@ -1,0 +1,17 @@
+{
+  "engine": "moss-sfx",
+  "licence": "Apache-2.0",
+  "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0@e35df4d82fbe87fcd5d14e5d100e349c0c3c076d",
+  "prompt": "a tracked armoured vehicle idling outdoors, heavy diesel engine rumble, occasional metallic track clanks, distant, field recording",
+  "negative": "music, speech, voices, singing, beeps",
+  "seconds": 12.0,
+  "seed": 11,
+  "steps": 100,
+  "cfg": 4.0,
+  "shift": 5.0,
+  "rawPeak": 0.8571,
+  "genSeconds": 19.3,
+  "peakVramMb": 12402,
+  "sampleRate": 48000,
+  "sha256": "b9b146d1dbab6b18c4c9d17e6e4a366391f5bada89d3b535997e03bba6297283"
+}

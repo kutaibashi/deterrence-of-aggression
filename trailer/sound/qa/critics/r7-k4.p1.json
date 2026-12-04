@@ -1,0 +1,21 @@
+{
+  "id": "k4",
+  "pass": 1,
+  "items": {
+    "R1": {"verdict": "pass", "at": [0.0], "note": "First-50 ms crop rises from zero over about 5 ms and reaches a -25 dBFS peak, a short fade but no hard step. The reference waveform also opens with low energy already present. That is a shared feature, and the reference crop is not shown to compare against."},
+    "R2": {"verdict": "pass", "at": [69.95], "note": "Last 50 ms peaks at -88 dBFS and decays to zero. Row 3 falls smoothly to -60 LUFS at the end, a settled fade like the reference."},
+    "R3": {"verdict": "fail", "at": [24.3, 36.5, 37.2, 47.5, 49.0, 50.5, 52.0, 53.5, 55.0, 56.5], "note": "Full-height black stripes in 2b cut through sustained sections. The one at about 24.3 s has a grey span in row 1 and a momentary dip to -60. The rest are a run of evenly spaced holes across the 46-58 s peak. The brief scripts silences only at 8-9 s and 40-46 s, and the reference peak (48-58 s) is continuous, with no such stripes."},
+    "R4": {"verdict": "cannot_judge", "at": [47.5, 49.0, 50.5, 52.0, 53.5, 55.0, 56.5], "note": "No red ticks and no lone spike in row 1. But the stripes in the peak have hard full-band edges in 2b, which could be clicks at each gate edge. At this image resolution I cannot tell a click from a hard onset."},
+    "R5": {"verdict": "pass", "at": [], "note": "2a shows candidate content up to about 17-18 kHz, more than the reference. The 1/3-octave curve sits at or above the reference above 4 kHz and rolls off at about 16-20 kHz, the same as the reference. One dip near 2 kHz (about -28 vs -20 dB) is not a band limit."},
+    "R6": {"verdict": "fail", "at": [23.5, 33.0, 36.5, 46.0, 60.0], "note": "Across the 46-60 s peak the momentary loudness repeatedly dips from about -17 to -30 LUFS and the short-term curve is lumpy. The reference peak holds flat at about -18. More dips inside phrases at about 23.5 s and 33-37 s. This reads as pumping or gating, not breaths at phrase ends."},
+    "R7": {"verdict": "cannot_judge", "at": [], "note": "No F0 line is drawn in either column (polyphonic choir), so pitch movement cannot be judged."},
+    "R8": {"verdict": "cannot_judge", "at": [], "note": "Wordless cue: row 6 is empty in both columns."},
+    "R9": {"verdict": "pass", "at": [], "note": "No red pause spans in row 6."},
+    "R10": {"verdict": "pass", "at": [8.5, 44.7], "note": "Grey spans mark the scripted silence (about 8-9 s) and the hush (about 44.5-45 s), and the gaps are black in 2b. Low-level haze in quiet passages is similar to the reference."},
+    "R11": {"verdict": "fail", "at": [21.0, 30.0, 46.0, 58.0], "note": "Advisory. (a) The peak's regular stripes in rows 1, 2b and 3 give a chopped, rhythmic texture. This works against 'sustained voices only' and may read as pulsing or percussive. (b) 2a shows blocky 17-18 kHz energy, switching on and off abruptly, in about 21-38 s and 46-58 s; the reference does not have this. (c) Sample peak is -3.2 dBFS vs -7.4 for the reference, with similar short-term loudness, so the candidate is more transient-heavy. The overall arc (quiet opening, silence at about 8.5 s, build, hush, entry at about 45.5-46 s, peak to about 59 s, settled tail) does match the brief. The reference column looks cleaner and more score-like, so I prefer it."}
+  },
+  "changes": [],
+  "conflicts": [],
+  "overall": "defects_seen",
+  "disclaimer": "Judged from images and numbers only; not listened."
+}

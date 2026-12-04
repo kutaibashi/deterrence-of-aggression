@@ -1,0 +1,758 @@
+{
+ "note": "Real-recording SFX library (route 1). Originals in refs/sfx/ are untouched; cut and cleaned clips are in sfx/lib/ (see sfx/lib/CATALOGUE.json). Licences read on each page during research (2026-12-04, WebFetch); all CC0, no credit required (crediting is optional courtesy). Not in the library: richwise 787509 (bell, not downloaded; bsb-3445 stands in) and the mortar line 240567 (not downloaded).",
+ "sources": [
+  {
+   "file": "refs/sfx/156414__felixblume__wind-blowing-into-some-cactus-spine-on-the-top-of-the-mountain-in-the-desert-of-atacama-chile.wav",
+   "category": "wind",
+   "title": "wind blowing into some cactus spine on the top of the mountain in the desert of Atacama, Chile",
+   "author": "felix.blume",
+   "page": "https://freesound.org/people/felix.blume/sounds/156414/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "pcm_s24le, 96 kHz, stereo, 120.1 s",
+   "bytes": 69156538,
+   "sha256": "ef8b693d2490e84153a6e21ed0bef054ee6d808f81921c899567720866b297d9",
+   "screen": {
+    "status": "clean",
+    "use": null,
+    "avoid": [],
+    "earCheck": [],
+    "why": "no Jais, Whisper (beyond its stock hallucinations) or VAD speech hit",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD on the whole file, zoomed spectrograms (sfx/screen/SAFETY.json)"
+   }
+  },
+  {
+   "file": "refs/sfx/212671__monotraum__fireworks-distant.wav",
+   "category": "fireworks",
+   "title": "fireworks, distant.wav",
+   "author": "monotraum",
+   "page": "https://freesound.org/people/monotraum/sounds/212671/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "pcm_s24le, 48 kHz, stereo, 102.0 s",
+   "bytes": 29383300,
+   "sha256": "b3576fd3772894971bfb3b0e99d10d2bce69699b65a5e002da3a817809025ea7",
+   "screen": {
+    "status": "clean",
+    "use": [
+     [
+      0.5,
+      15.3
+     ]
+    ],
+    "avoid": [
+     [
+      15.5,
+      40
+     ]
+    ],
+    "earCheck": [],
+    "why": "no speech hit (a Jais hallucination on the silent tail at 100 s); 15.5-40 s has a steady 2.1 kHz pulsing tone and is not used",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD on the whole file, zoomed spectrograms (sfx/screen/SAFETY.json)"
+   }
+  },
+  {
+   "file": "refs/sfx/324370__klangfabrik__f15-eagle-flyover.wav",
+   "category": "jet",
+   "title": "F15 Eagle flyover.wav",
+   "author": "klangfabrik",
+   "page": "https://freesound.org/people/klangfabrik/sounds/324370/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "pcm_s16le, 44.1 kHz, stereo, 30.6 s",
+   "bytes": 5406268,
+   "sha256": "a88e4daef3c67602c7ebee899938d713d2dea9868ee18ca384a6682aaa41f16d",
+   "screen": {
+    "status": "clean",
+    "use": [
+     [
+      0.5,
+      27.5
+     ]
+    ],
+    "avoid": [
+     [
+      27.5,
+      30.65
+     ]
+    ],
+    "earCheck": [],
+    "why": "Jais made up words on the near-silent tail only",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD on the whole file, zoomed spectrograms (sfx/screen/SAFETY.json)"
+   }
+  },
+  {
+   "file": "refs/sfx/405007__kyles__group-of-motorcycles-pass-by-slow-speed-blaring-horns-celebrating-saravena-colombia-2016.flac",
+   "category": "motorcycle-group",
+   "title": "group of motorcycles pass by slow speed blaring horns celebrating, Saravena, Colombia 2016",
+   "author": "kyles",
+   "page": "https://freesound.org/people/kyles/sounds/405007/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "flac, 48 kHz, stereo, 39.2 s",
+   "bytes": 7340415,
+   "sha256": "0c4605070cbdc9f93834163149321d4adf89dbb25f72dedc1ea9275d886b4866",
+   "screen": {
+    "status": "clean",
+    "use": [
+     [
+      0,
+      14
+     ]
+    ],
+    "avoid": [
+     [
+      23,
+      39.22
+     ]
+    ],
+    "earCheck": [
+     [
+      7.3,
+      8.6
+     ]
+    ],
+    "why": "convoy: Whisper read English sentences at 24-37 s (both phases) and the spectrogram shows possible shouting at 28-35 s; Jais refused every chunk; small voice-like glides under the horns at 7.3-8.6 s; owner cleared the use ranges by ear (avoid ranges stay rejected)",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD on the whole file, zoomed spectrograms (sfx/screen/SAFETY.json)",
+    "ownerEar": "2026-12-04 18:25 ok approved"
+   }
+  },
+  {
+   "file": "refs/sfx/405020__kyles__motorcycle-real-pass-by-slow-saravena-colombia-2016.flac",
+   "category": "motorcycle-single",
+   "title": "motorcycle real pass by slow, Saravena, Colombia 2016",
+   "author": "kyles",
+   "page": "https://freesound.org/people/kyles/sounds/405020/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "flac, 48 kHz, mono, 12.6 s",
+   "bytes": 1151535,
+   "sha256": "ae29e220c3d4d881c3808438e7f9160b99a25d63d3abe88114f6a35765ee2a40",
+   "screen": {
+    "status": "clean",
+    "use": null,
+    "avoid": [],
+    "earCheck": [],
+    "why": "no Jais, Whisper (beyond its stock hallucinations) or VAD speech hit",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD on the whole file, zoomed spectrograms (sfx/screen/SAFETY.json)"
+   }
+  },
+  {
+   "file": "refs/sfx/405086__kyles__truck-large-diesel-or-military-tank-apc-armored-personnel-carrier-accelerate-big-rev-and-pull-away-then-other-distant-engine-rev-and-another-one-close-pass-by-saravena-colombia-2016.flac",
+   "category": "apc",
+   "title": "truck large diesel or military tank APC accelerate, big rev and pull away, then other distant engine rev and another one close pass by, Saravena, Colombia 2016",
+   "author": "kyles",
+   "page": "https://freesound.org/people/kyles/sounds/405086/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "flac, 48 kHz, mono, 91.0 s",
+   "bytes": 7970058,
+   "sha256": "e5b07ec03a65ba6b51dee4b885547f5ac5daad39d88ab9e7fe4e471f15603fa0",
+   "screen": {
+    "status": "clean",
+    "use": null,
+    "avoid": [],
+    "earCheck": [],
+    "why": "no Jais, Whisper (beyond its stock hallucinations) or VAD speech hit",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD on the whole file, zoomed spectrograms (sfx/screen/SAFETY.json)"
+   }
+  },
+  {
+   "file": "refs/sfx/406498__kyles__pickup-truck-or-minivan-shuttle-throaty-drive-by-pass-dirt-road-goes-offmic-after-pass.wav",
+   "category": "pickup",
+   "title": "pickup truck or minivan shuttle throaty drive by pass dirt road, goes offmic after pass",
+   "author": "kyles",
+   "page": "https://freesound.org/people/kyles/sounds/406498/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "pcm_s24le, 48 kHz, mono, 27.7 s",
+   "bytes": 4058924,
+   "sha256": "a7e0d790d9c186498dc192e2a2a8041b66ae3ed31fbffd61b8f41767250511ec",
+   "screen": {
+    "status": "clean",
+    "use": null,
+    "avoid": [],
+    "earCheck": [],
+    "why": "no Jais, Whisper (beyond its stock hallucinations) or VAD speech hit",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD on the whole file, zoomed spectrograms (sfx/screen/SAFETY.json)"
+   }
+  },
+  {
+   "file": "refs/sfx/455659__kyles__applause-cheer-ext-medium-crowd-enthusiastic-whistling-for-outdoor-show-nice-if-take-out-close-claps.flac",
+   "category": "crowd",
+   "title": "applause cheer ext medium crowd enthusiastic whistling for outdoor show (nice if take out close claps)",
+   "author": "kyles",
+   "page": "https://freesound.org/people/kyles/sounds/455659/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "flac, 48 kHz, stereo, 31.8 s",
+   "bytes": 3410291,
+   "sha256": "4311fe66b21c47c415dbd844628ba9c3f3fc92db0e246f4beeac185e4e55d4db",
+   "screen": {
+    "status": "clean",
+    "use": [
+     [
+      0,
+      15.5
+     ]
+    ],
+    "avoid": [
+     [
+      15.5,
+      31.78
+     ]
+    ],
+    "earCheck": [
+     [
+      0,
+      15.5
+     ]
+    ],
+    "why": "crowd file: Jais read religious phrases, including takbir, at 16-32 s (takbir at 24-32 s), and Whisper heard 'Thank you very much' at 24-25.6 s, so that part is rejected; 0-15.5 s had no ASR hit but stays held for the owner's ear; owner cleared the use ranges by ear (avoid ranges stay rejected)",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD on the whole file, zoomed spectrograms (sfx/screen/SAFETY.json)",
+    "ownerEar": "2026-12-04 18:25 ok approved"
+   }
+  },
+  {
+   "file": "refs/sfx/524331__5demayo__quadcopter-flyby-multiple.mp3",
+   "category": "fpv",
+   "title": "Quadcopter Flyby (Multiple).mp3",
+   "author": "5deMayo",
+   "page": "https://freesound.org/people/5deMayo/sounds/524331/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "mp3, 44.1 kHz, stereo, 22.0 s",
+   "bytes": 353677,
+   "sha256": "24f8948ce4c9453a32bdae332808b516bd643e7655c787b4cc91706ae6910b1d",
+   "screen": {
+    "status": "clean",
+    "use": null,
+    "avoid": [],
+    "earCheck": [],
+    "why": "no Jais, Whisper (beyond its stock hallucinations) or VAD speech hit",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD on the whole file, zoomed spectrograms (sfx/screen/SAFETY.json)"
+   }
+  },
+  {
+   "file": "refs/sfx/572292__monosfera__tank_ride_stereo.wav",
+   "category": "tank",
+   "title": "tank_ride_stereo.wav",
+   "author": "monosfera",
+   "page": "https://freesound.org/people/monosfera/sounds/572292/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "pcm_s16le, 48 kHz, stereo, 328.5 s",
+   "bytes": 63082024,
+   "sha256": "1d15c215bcc28de8e90f61e1e2f84158047cc691c8b8c73556a245176ad09c44",
+   "screen": {
+    "status": "clean",
+    "use": [
+     [
+      140,
+      170
+     ]
+    ],
+    "avoid": [
+     [
+      222,
+      240
+     ]
+    ],
+    "earCheck": [],
+    "why": "possible crew voice at 226-236 s (Jais and Whisper both); the rest had no hit",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD on the whole file, zoomed spectrograms (sfx/screen/SAFETY.json)"
+   }
+  },
+  {
+   "file": "refs/sfx/572294__monosfera__tank_engine.wav",
+   "category": "tank",
+   "title": "tank_engine.wav",
+   "author": "monosfera",
+   "page": "https://freesound.org/people/monosfera/sounds/572294/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "pcm_s16le, 48 kHz, stereo, 79.4 s",
+   "bytes": 15237304,
+   "sha256": "25677ef65804fd03fe53ad85cd351c7dfd6ba92ea2a82439eeef24a4a2ca55e4",
+   "screen": {
+    "status": "clean",
+    "use": [
+     [
+      8,
+      36.5
+     ],
+     [
+      55,
+      65.5
+     ]
+    ],
+    "avoid": [
+     [
+      0,
+      8
+     ],
+     [
+      66,
+      72
+     ]
+    ],
+    "earCheck": [],
+    "why": "Whisper hints at 54.4 and 68-69.5 s (a squeak or voice at 68.4-69.4 s); the parts used had no hit",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD on the whole file, zoomed spectrograms (sfx/screen/SAFETY.json)",
+    "ownerEar": "2026-12-04 18:25 ok approved (tank-idle click candidate at 4.64 s of the clip accepted)"
+   }
+  },
+  {
+   "file": "refs/sfx/613560__garuda1982__small-explosion-in-city-far-away.wav",
+   "category": "artillery",
+   "title": "small explosion in city far away",
+   "author": "Garuda1982",
+   "page": "https://freesound.org/people/Garuda1982/sounds/613560/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "pcm_s16le, 192 kHz, stereo, 15.5 s",
+   "bytes": 11871566,
+   "sha256": "6bb3f362f3e145300b1d17a9c76fb0188eef0251c0da801713ab852b241ce69b",
+   "screen": {
+    "status": "clean",
+    "use": null,
+    "avoid": [],
+    "earCheck": [],
+    "why": "no Jais, Whisper (beyond its stock hallucinations) or VAD speech hit",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD on the whole file, zoomed spectrograms (sfx/screen/SAFETY.json)"
+   }
+  },
+  {
+   "file": "refs/sfx/637438__kyles__crowd-ext-large-cheering-parade-whistling-loud-close-montreal-canada.flac",
+   "category": "crowd",
+   "title": "crowd ext large cheering parade +whistling loud close, Montreal, Canada",
+   "author": "kyles",
+   "page": "https://freesound.org/people/kyles/sounds/637438/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "flac, 48 kHz, stereo, 23.2 s",
+   "bytes": 2482841,
+   "sha256": "6f6a87c7eaa34c8b2d93d273a9496b6ab158a17e9f1c76b87adced16c1cddf30",
+   "screen": {
+    "status": "clean",
+    "use": [
+     [
+      0,
+      11.5
+     ]
+    ],
+    "avoid": [
+     [
+      11.5,
+      23.19
+     ]
+    ],
+    "earCheck": [
+     [
+      0,
+      11.5
+     ]
+    ],
+    "why": "crowd file: Jais (an Egyptian-dialect sentence) and Whisper (English words) both heard speech at 12-20 s; 0-11.5 s had no ASR or VAD hit, but a crowd clip stays held until the owner clears it by ear; owner cleared the use ranges by ear (avoid ranges stay rejected)",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD on the whole file, zoomed spectrograms (sfx/screen/SAFETY.json)",
+    "ownerEar": "2026-12-04 18:25 ok approved"
+   }
+  },
+  {
+   "file": "refs/sfx/637918__kyles__truck-ext-pickup-rattly-pass-close-fast-speed.flac",
+   "category": "pickup",
+   "title": "truck ext pickup rattly pass close fast speed",
+   "author": "kyles",
+   "page": "https://freesound.org/people/kyles/sounds/637918/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "flac, 48 kHz, stereo, 4.6 s",
+   "bytes": 405742,
+   "sha256": "a8e0a979ed3c7e2d8b27bd357d05303c42768d88cbed5c8b592b517fe796f86f",
+   "screen": {
+    "status": "clean",
+    "use": null,
+    "avoid": [],
+    "earCheck": [],
+    "why": "no Jais, Whisper (beyond its stock hallucinations) or VAD speech hit",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD on the whole file, zoomed spectrograms (sfx/screen/SAFETY.json)"
+   }
+  },
+  {
+   "file": "refs/sfx/661642__brunoauzet__locking-cells-door2.wav",
+   "category": "gate",
+   "title": "locking cell's door2.wav",
+   "author": "bruno.auzet",
+   "page": "https://freesound.org/people/bruno.auzet/sounds/661642/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "pcm_s24le, 48 kHz, stereo, 32.7 s",
+   "bytes": 9424096,
+   "sha256": "c8774d90116ca4b013bed288953c3c566072b3ba95e40461af797de088df0d0c",
+   "screen": {
+    "status": "clean",
+    "use": null,
+    "avoid": [],
+    "earCheck": [],
+    "why": "no Jais, Whisper (beyond its stock hallucinations) or VAD speech hit",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD on the whole file, zoomed spectrograms (sfx/screen/SAFETY.json)"
+   }
+  },
+  {
+   "file": "refs/sfx/667577__yoyodaman234__close-and-distant-jet-flybys.flac",
+   "category": "jet",
+   "title": "Close and Distant Jet Flybys",
+   "author": "Yoyodaman234",
+   "page": "https://freesound.org/people/Yoyodaman234/sounds/667577/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "flac, 96 kHz, stereo, 321.5 s",
+   "bytes": 64004042,
+   "sha256": "b7f4dc42cafcebedb192c1dbd1bab74aeb89397213851870d60a5f17a01d2e5d",
+   "screen": {
+    "status": "clean",
+    "use": [
+     [
+      93,
+      118
+     ],
+     [
+      237,
+      262
+     ]
+    ],
+    "avoid": [
+     [
+      274,
+      290
+     ]
+    ],
+    "earCheck": [
+     [
+      93,
+      118
+     ],
+     [
+      237,
+      262
+     ]
+    ],
+    "why": "airshow: Jais read a flight-number announcement at 276-288 s; the two passes used had no ASR or VAD hit, but an airshow can carry crowd or PA sound, so listen once; owner cleared the use ranges by ear (avoid ranges stay rejected)",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD on the whole file, zoomed spectrograms (sfx/screen/SAFETY.json)",
+    "ownerEar": "2026-12-04 18:25 ok approved"
+   }
+  },
+  {
+   "file": "refs/sfx/852764__garuda1982__forest-town-atmosphere-with-distant-shots-at-a-shooting-range.wav",
+   "category": "small-arms",
+   "title": "forest town atmosphere with distant shots at a shooting range",
+   "author": "Garuda1982",
+   "page": "https://freesound.org/people/Garuda1982/sounds/852764/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "pcm_s16le, 48 kHz, stereo, 206.4 s",
+   "bytes": 39632000,
+   "sha256": "0fd8e56d82356ea984ad54ce8ab8bcafb44e63a82cb8b31d17091c4fef50bfb4",
+   "screen": {
+    "status": "clean",
+    "use": null,
+    "avoid": [],
+    "earCheck": [],
+    "why": "no Jais, Whisper (beyond its stock hallucinations) or VAD speech hit",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD on the whole file, zoomed spectrograms (sfx/screen/SAFETY.json)"
+   }
+  },
+  {
+   "file": "refs/sfx/bsb-0831-fireworks.wav",
+   "category": "fireworks",
+   "title": "Fireworks #1",
+   "author": "Joseph Sardin, BigSoundBank",
+   "page": "https://bigsoundbank.com/fireworks-s0831.html",
+   "licence": "CC0 (public domain): Free and royalty-free (BigSoundBank page)",
+   "creditRequired": false,
+   "downloadedBy": "owner, 2026-12-04",
+   "format": "pcm_s16le, 48 kHz, stereo, 201.7 s",
+   "bytes": 38726958,
+   "sha256": "ce0413f91ced44d99360949bb693165ba59b7fd67bda95769a7f8f4324f438af",
+   "screen": {
+    "status": "clean",
+    "use": [
+     [
+      0,
+      25
+     ],
+     [
+      145.5,
+      181
+     ]
+    ],
+    "avoid": [
+     [
+      181,
+      201.7
+     ]
+    ],
+    "earCheck": [
+     [
+      176.5,
+      181
+     ]
+    ],
+    "why": "people talking after the last burst, with a Jais takbir read at 188-196 s: that part is rejected; Whisper read words in the crackle at 177-181 s; owner cleared the use ranges by ear (avoid ranges stay rejected)",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD on the whole file, zoomed spectrograms (sfx/screen/SAFETY.json)",
+    "ownerEar": "2026-12-04 18:25 ok approved"
+   }
+  },
+  {
+   "file": "refs/sfx/bsb-1023-explosion-far-away.wav",
+   "category": "artillery",
+   "title": "Explosion far Away #1",
+   "author": "Joseph Sardin, BigSoundBank",
+   "page": "https://bigsoundbank.com/explosion-far-away-s1023.html",
+   "licence": "CC0 (public domain): Free and royalty-free (BigSoundBank page)",
+   "creditRequired": false,
+   "downloadedBy": "owner, 2026-12-04",
+   "format": "pcm_s16le, 48 kHz, mono, 4.5 s",
+   "bytes": 436220,
+   "sha256": "9b77f30f6a27b2e7a32dce4a39ed14d4c19933341bcbcc01350c225a90a5f700",
+   "screen": {
+    "status": "clean",
+    "use": null,
+    "avoid": [],
+    "earCheck": [],
+    "why": "no Jais, Whisper (beyond its stock hallucinations) or VAD speech hit",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD on the whole file, zoomed spectrograms (sfx/screen/SAFETY.json)"
+   }
+  },
+  {
+   "file": "refs/sfx/bsb-3445-bell-5-oclock.wav",
+   "category": "bell",
+   "title": "Bell 5 O'clock",
+   "author": "Joseph Sardin, BigSoundBank",
+   "page": "https://bigsoundbank.com/bell-5-o-clock-s3445.html",
+   "licence": "CC0 (public domain): Free and royalty-free (BigSoundBank page)",
+   "creditRequired": false,
+   "downloadedBy": "owner, 2026-12-04",
+   "format": "pcm_s24le, 48 kHz, mono, 12.7 s",
+   "bytes": 1833980,
+   "sha256": "95a3b850e82a0340da4eb1dc0fadf5b32c4de23a6af957923d7f4885cbfa4371",
+   "screen": {
+    "status": "clean",
+    "use": null,
+    "avoid": [],
+    "earCheck": [],
+    "why": "no Jais, Whisper (beyond its stock hallucinations) or VAD speech hit",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD on the whole file, zoomed spectrograms (sfx/screen/SAFETY.json)"
+   }
+  },
+  {
+   "file": "refs/sfx/184750__qubodup__ak-47.flac",
+   "category": "gunfire",
+   "title": "AK-47",
+   "author": "qubodup",
+   "page": "https://freesound.org/people/qubodup/sounds/184750/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "sourceNote": "Page: AK-47s shot at training grounds, mostly Afghanistan; extracted from YouTube videos by a US Government agency (public domain). Uploader asks for a link (optional; CC0 requires none).",
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "flac, 48 kHz, mono, 91.9 s",
+   "bytes": 4691862,
+   "sha256": "738d260e64482fc7dca55191b51b90525cf5c07ce1d73cf4f0bcbde2d43ff2fb",
+   "screen": {
+    "status": "clean",
+    "use": null,
+    "avoid": [],
+    "earCheck": [],
+    "why": "Jais refused every chunk; VAD found no speech; Whisper gave only its stock hallucinations ('see you next time', 'I'm sorry') on the bursts",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD (0.3) on the whole file, gunfire event detection, zoomed spectrograms (sfx/screen/SAFETY-guns.json)"
+   }
+  },
+  {
+   "file": "refs/sfx/520935__ninebilly__ak-47-burst.mp3",
+   "category": "gunfire",
+   "title": "ak 47 - burst.mp3",
+   "author": "ninebilly",
+   "page": "https://freesound.org/people/ninebilly/sounds/520935/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "sourceNote": "Uploader's own recording (Zoom H2n).",
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "mp3, 48 kHz, stereo, 2.0 s",
+   "bytes": 79712,
+   "sha256": "cbda323c75aa2230bd02f99d63ef3a70bdab9c0b55afb3140be3b62af240fcbf",
+   "screen": {
+    "status": "clean",
+    "use": null,
+    "avoid": [],
+    "earCheck": [],
+    "why": "no ASR or VAD hit",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD (0.3) on the whole file, gunfire event detection, zoomed spectrograms (sfx/screen/SAFETY-guns.json)"
+   }
+  },
+  {
+   "file": "refs/sfx/205588__qubodup__gunfire.flac",
+   "category": "gunfire",
+   "title": "Gunfire",
+   "author": "qubodup",
+   "page": "https://freesound.org/people/qubodup/sounds/205588/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "sourceNote": "Page: machine guns, rifles, grenade launchers at different perspectives, extracted from US Government videos (public domain).",
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "flac, 48 kHz, stereo, 73.7 s",
+   "bytes": 4991830,
+   "sha256": "1eaebcb54159a0b229fc9d5ebde0b60665f38e19c30b3b15f24d419e4df0d989",
+   "screen": {
+    "status": "clean",
+    "use": null,
+    "avoid": [],
+    "earCheck": [],
+    "why": "Jais refused every chunk; VAD none; Whisper looped a stock phrase ('I'm going to put it in…') over the continuous machine-gun fire at 8-24 s; the zoomed spectrogram shows only the gun's comb pattern, no voice harmonics",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD (0.3) on the whole file, gunfire event detection, zoomed spectrograms (sfx/screen/SAFETY-guns.json)"
+   }
+  },
+  {
+   "file": "refs/sfx/855244__qubodup__distant-gunfire-3.flac",
+   "category": "gunfire",
+   "title": "Distant Gunfire 3",
+   "author": "qubodup",
+   "page": "https://freesound.org/people/qubodup/sounds/855244/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "sourceNote": "Page: extracted from a DVIDS b-roll (Ukrainian troops training, Norwegian camp in Poland, 9 Nov 2025), public domain.",
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "flac, 48 kHz, mono, 2.3 s",
+   "bytes": 93899,
+   "sha256": "2e84f27fc2e2255d941c3dfa37a6575c828ca5a5cf6e8bdbfdbb7a0578ba3db4",
+   "screen": {
+    "status": "clean",
+    "use": null,
+    "avoid": [],
+    "earCheck": [],
+    "why": "no ASR or VAD hit",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD (0.3) on the whole file, gunfire event detection, zoomed spectrograms (sfx/screen/SAFETY-guns.json)"
+   }
+  },
+  {
+   "file": "refs/sfx/702225__areniporgen__fn-scar-h.wav",
+   "category": "gunfire",
+   "title": "FN SCAR-H",
+   "author": "areniporgen",
+   "page": "https://freesound.org/people/areniporgen/sounds/702225/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "sourceNote": "Page: 'FN SCAR-H Semi auto and Full Auto recorded on exterior.' Pack 'Real Gun Sounds'.",
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "pcm_f32le, 48 kHz, stereo, 3.0 s",
+   "bytes": 1167638,
+   "sha256": "5f9c97614286d3a01bdc0cecc8158852b3770f673650ed9859e649d6e34a3a27",
+   "screen": {
+    "status": "clean",
+    "use": null,
+    "avoid": [],
+    "earCheck": [],
+    "why": "no ASR or VAD hit",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD (0.3) on the whole file, gunfire event detection, zoomed spectrograms (sfx/screen/SAFETY-guns.json)"
+   }
+  },
+  {
+   "file": "refs/sfx/469895__marcelorabago__distant-gunshots-in-mexico-city.wav",
+   "category": "gunfire",
+   "title": "Distant Gunshots in Mexico City",
+   "author": "marcelorabago",
+   "page": "https://freesound.org/people/marcelorabago/sounds/469895/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "sourceNote": "Page: 'gunfire in the distance and it starts raining' (Zoom H4n, Mexico City).",
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "pcm_s16le, 48 kHz, stereo, 324.3 s",
+   "bytes": 62259598,
+   "sha256": "236028bf18a0d116057ed504d24430ebb0a7a553005b51aefbb390dca21d9b91",
+   "screen": {
+    "status": "owner-check",
+    "use": [
+     [
+      60.8,
+      72.8
+     ]
+    ],
+    "avoid": [
+     [
+      137,
+      324.26
+     ]
+    ],
+    "earCheck": [
+     [
+      66.8,
+      68.3
+     ],
+     [
+      70.9,
+      72.2
+     ]
+    ],
+    "why": "Jais refused every chunk and VAD found no speech; Whisper gave stock hallucinations only (FEMA, 'let's get started'). But this is a long street recording: steady tonal lines at 1.6-2.4 kHz around 67.2-68.1 and 71.1-72.0 s (car brakes, a whistle or a far voice; no formant glides seen) need one listen. A bird/beeper chirps at ~3.5-5 kHz all through (low-passed out of the bed). Rain from ~137 s: not used.",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD (0.3) on the whole file, gunfire event detection, zoomed spectrograms (sfx/screen/SAFETY-guns.json)"
+   }
+  },
+  {
+   "file": "refs/sfx/706145__felixblume__gock-gun-cal-40-shooting-in-marines-military-range-with-resonance-in-the-mountain-and-motorcycle-far-away.wav",
+   "category": "gunfire",
+   "title": "Gock gun cal 40 shooting in marines military range with resonance in the mountain and motorcycle far away",
+   "author": "felix.blume",
+   "page": "https://freesound.org/people/felix.blume/sounds/706145/",
+   "licence": "Creative Commons 0 (CC0 1.0). Page line: 'You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.'",
+   "creditRequired": false,
+   "sourceNote": "Page: Schoeps CCM41+CCM8 MS into a Sound Devices 788T, California, October 2012; 'resonance in the mountain', 'motorcycle far away', 'slight bird singing'. No voices mentioned.",
+   "downloadedBy": "owner, 2026-12-04 (Freesound login)",
+   "format": "pcm_s24le, 96 kHz, stereo, 514.8 s",
+   "bytes": 296510080,
+   "sha256": "f9be555659399befad25a50abf50db2ccd7ed80cdc9aaa175685fb1f561c8cd1",
+   "screen": {
+    "status": "clean",
+    "use": [
+     [
+      25.5,
+      38.8
+     ],
+     [
+      217.1,
+      222.0
+     ],
+     [
+      390.9,
+      395.8
+     ]
+    ],
+    "avoid": [
+     [
+      300,
+      316
+     ]
+    ],
+    "earCheck": [],
+    "why": "VAD none in 8.5 min; Jais read its stock 'flight number 242' on quiet ambience at 304-312 s (avoided) and 'eee' at the end; Whisper only stock hallucinations; the shots used have long clean echo tails",
+    "method": "Jais-ASR + Whisper on 8 s chunks at 2 phases, Silero VAD (0.3) on the whole file, gunfire event detection, zoomed spectrograms (sfx/screen/SAFETY-guns.json)"
+   }
+  }
+ ],
+ "screenNote": "screen.status: clean = no speech hint in the parts listed under use (use null = whole file); owner-check = held until the owner clears the earCheck ranges by ear; avoid = ranges of the source not to use. Times are seconds of the original file."
+}

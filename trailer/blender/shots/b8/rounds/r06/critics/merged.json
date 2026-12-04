@@ -1,0 +1,234 @@
+{
+  "version": 2,
+  "round": "r06",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "8bb41d321e4464d22f3be598f1e90ebe178df86d0d4b1e5be64421c179e69541"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t2401021cce62",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.45,
+      "what": "the sky is a flat dark void covered in blotchy grain",
+      "why": "a lit square at night would throw some glow or haze into the sky; this is an even dark backdrop whose noise looks like an overlay texture",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t7185426d6d66",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "what": "the depth of field is a toy-model tilt-shift: only a thin slice at the tower is sharp, and everything nearer melts away",
+      "why": "for a tower and square at this apparent scale, a real lens could not give a focus band this thin; it reads as a miniature",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t51293d409c39",
+      "image": "plate",
+      "x": 0.43,
+      "y": 0.09,
+      "w": 0.12,
+      "h": 0.52,
+      "what": "the tower shaft has dead-straight silhouettes and an evenly repeating stone pattern",
+      "why": "no weathering streaks, stains or uneven blocks; the masonry looks the same from top to bottom",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t3d06eb107a54",
+      "image": "plate",
+      "x": 0.44,
+      "y": 0.09,
+      "w": 0.1,
+      "h": 0.1,
+      "what": "the spire roof edges and cornice are knife-sharp with no weathering or bevel highlight",
+      "why": "real roofing and stone edges are worn and catch small highlights; these are clean geometric planes",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "te563784d9c14",
+      "image": "plate",
+      "x": 0.43,
+      "y": 0.19,
+      "w": 0.1,
+      "h": 0.08,
+      "what": "both clock faces clip to flat pure white, with hands at the same angle on both",
+      "why": "a backlit dial would show some gradation or glass; here it is solid white with no falloff and lights only a thin rim of the stone around it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t8414a662a624",
+      "image": "plate",
+      "x": 0.11,
+      "y": 0.45,
+      "w": 0.64,
+      "h": 0.06,
+      "what": "the background buildings are plain blocks, each with a pair of identical glowing white window squares",
+      "why": "the windows match in size, spacing and pure-white brightness from building to building, with no frames, curtains or variation",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t1051f2401031",
+      "image": "plate",
+      "x": 0,
+      "y": 0.49,
+      "w": 1,
+      "h": 0.05,
+      "what": "the far row of flags is a perfectly level band of identical small flags",
+      "why": "a real crowd holds flags at uneven heights and angles; this row is laid out like a ruler",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t165985780032",
+      "image": "plate",
+      "x": 0.09,
+      "y": 0.5,
+      "w": 0.8,
+      "h": 0.1,
+      "what": "the flags in the middle rows show as flat dark-brown slabs, while the flags in the row behind them show green, white, black and red stars",
+      "why": "flags at nearly the same distance and in the same light should keep the same colours when defocused; these panels have lost their colour and turned into featureless boxes",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tc30e736ab68f",
+      "image": "plate",
+      "x": 0,
+      "y": 0.52,
+      "w": 1,
+      "h": 0.48,
+      "what": "the figures stand on a completely featureless flat plane with only faint smudged shadows",
+      "why": "no kerbs, steps or unevenness anywhere in the ground, and the figures barely anchor to it",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t8bd9b453541a",
+      "image": "plate",
+      "x": 0,
+      "y": 0.55,
+      "w": 1,
+      "h": 0.2,
+      "what": "the crowd figures are all the same height, evenly spaced, with repeated poses",
+      "why": "real crowds bunch and vary in height and stance; this one is laid out like a grid",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.58,
+      "w": 1,
+      "h": 0.42,
+      "what": "the foreground crowd melts into brown smears while the tower a short distance behind is sharp",
+      "why": "the blur is a uniform smudge with no bokeh shape and no edge detail, and it falls off so fast that the crowd reads as tabletop miniatures; no lens that keeps the tower this crisp would dissolve figures only a few rows nearer this completely",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t143f413e2da0",
+      "image": "plate",
+      "x": 0,
+      "y": 0.74,
+      "w": 1,
+      "h": 0.26,
+      "what": "the ground is a single even green wash with no paving, grass texture or wear",
+      "why": "a public square carries joints, dirt and trampled patches; this surface has none",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 29,
+  "biggest": {
+    "blind-AB-plate": "B: the crowd is faceless mannequins (sphere heads, box torsos, cylinder arms, no hands) waving cloned flags that are all identical.",
+    "blind-BA-plate": "A: the crowd is made of identical faceless mannequins with sphere heads and cylinder limbs, which no photograph of real people could show."
+  }
+}

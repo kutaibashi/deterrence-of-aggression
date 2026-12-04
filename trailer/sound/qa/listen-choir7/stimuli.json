@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "choir7-I-fit",
+  "type": "music",
+  "lang": "ar",
+  "mode": "pick",
+  "targetLufs": -23.0,
+  "checklist": [
+    "It fits the brief's emotion",
+    "Nothing is harsh, clicky or broken",
+    "The ending (or loop seam) works",
+    "No unwanted voice or vocal-like sound",
+    "It sits under speech without fighting it"
+  ],
+  "stimuli": [
+    {
+      "label": "A",
+      "src": "stim/a.wav",
+      "origSha256": "000fd1efd04fd5021454a548ccffcc14a8ded861782d5ec835631040a48b8bce"
+    },
+    {
+      "label": "B",
+      "src": "stim/b.wav",
+      "origSha256": "000fd1efd04fd5021454a548ccffcc14a8ded861782d5ec835631040a48b8bce"
+    },
+    {
+      "label": "C",
+      "src": "stim/c.wav",
+      "origSha256": "1142c0d5e1a0a2a05d3a77d89d58c87425bbf9f114967b2ba65a2c002d324862"
+    },
+    {
+      "label": "D",
+      "src": "stim/d.wav",
+      "origSha256": "fd5e1739d378b8c7c7539450c1d92ef66a0b84d76b366b293498e3b4fc24ff3d"
+    }
+  ]
+}

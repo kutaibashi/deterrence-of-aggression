@@ -1,0 +1,243 @@
+{
+ "sets": {
+  "BURST": [
+   "burst-a",
+   "burst-b",
+   "burst-c",
+   "burst-d",
+   "burst-e",
+   "burst-f",
+   "burst-g",
+   "burst-h",
+   "burst-far-echo"
+  ],
+  "SINGLE": [
+   "single-a",
+   "single-b",
+   "single-c",
+   "single-d",
+   "single-e",
+   "single-f",
+   "single-h",
+   "single-i",
+   "single-j"
+  ],
+  "BED": [
+   "gunbed-a",
+   "gunbed-b",
+   "gunbed-c"
+  ]
+ },
+ "clips": {
+  "burst-a": {
+   "set": "BURST",
+   "kind": "shot",
+   "seconds": 1.19,
+   "rmsDb": -20.2,
+   "peakRms400Db": -17.5,
+   "peakDb": -1.0,
+   "webmBytes": 8781,
+   "m4aBytes": 8398
+  },
+  "burst-b": {
+   "set": "BURST",
+   "kind": "shot",
+   "seconds": 1.38,
+   "rmsDb": -20.0,
+   "peakRms400Db": -17.5,
+   "peakDb": -1.0,
+   "webmBytes": 9422,
+   "m4aBytes": 9674
+  },
+  "burst-c": {
+   "set": "BURST",
+   "kind": "shot",
+   "seconds": 2.6,
+   "rmsDb": -20.5,
+   "peakRms400Db": -18.1,
+   "peakDb": -1.0,
+   "webmBytes": 18203,
+   "m4aBytes": 17362
+  },
+  "burst-d": {
+   "set": "BURST",
+   "kind": "shot",
+   "seconds": 2.01,
+   "rmsDb": -15.6,
+   "peakRms400Db": -13.9,
+   "peakDb": -1.0,
+   "webmBytes": 13875,
+   "m4aBytes": 13405
+  },
+  "burst-e": {
+   "set": "BURST",
+   "kind": "shot",
+   "seconds": 1.87,
+   "rmsDb": -16.7,
+   "peakRms400Db": -13.8,
+   "peakDb": -1.0,
+   "webmBytes": 11632,
+   "m4aBytes": 13607
+  },
+  "burst-f": {
+   "set": "BURST",
+   "kind": "shot",
+   "seconds": 2.01,
+   "rmsDb": -22.0,
+   "peakRms400Db": -17.5,
+   "peakDb": -1.0,
+   "webmBytes": 13139,
+   "m4aBytes": 13610
+  },
+  "burst-g": {
+   "set": "BURST",
+   "kind": "shot",
+   "seconds": 1.29,
+   "rmsDb": -20.2,
+   "peakRms400Db": -15.3,
+   "peakDb": -1.0,
+   "webmBytes": 8199,
+   "m4aBytes": 9157
+  },
+  "burst-h": {
+   "set": "BURST",
+   "kind": "shot",
+   "seconds": 1.5157,
+   "rmsDb": -20.3,
+   "peakRms400Db": -17.2,
+   "peakDb": -1.0,
+   "webmBytes": 9834,
+   "m4aBytes": 10483
+  },
+  "burst-far-echo": {
+   "set": "BURST",
+   "kind": "shot",
+   "seconds": 5.32,
+   "rmsDb": -28.4,
+   "peakRms400Db": -24.3,
+   "peakDb": -1.0,
+   "webmBytes": 28398,
+   "m4aBytes": 34223
+  },
+  "single-a": {
+   "set": "SINGLE",
+   "kind": "shot",
+   "seconds": 0.48,
+   "rmsDb": -20.4,
+   "peakRms400Db": -19.6,
+   "peakDb": -1.0,
+   "webmBytes": 3860,
+   "m4aBytes": 4119
+  },
+  "single-b": {
+   "set": "SINGLE",
+   "kind": "shot",
+   "seconds": 0.91,
+   "rmsDb": -24.0,
+   "peakRms400Db": -20.5,
+   "peakDb": -1.0,
+   "webmBytes": 6115,
+   "m4aBytes": 6723
+  },
+  "single-c": {
+   "set": "SINGLE",
+   "kind": "shot",
+   "seconds": 0.6,
+   "rmsDb": -21.2,
+   "peakRms400Db": -19.4,
+   "peakDb": -1.0,
+   "webmBytes": 4331,
+   "m4aBytes": 4836
+  },
+  "single-d": {
+   "set": "SINGLE",
+   "kind": "shot",
+   "seconds": 0.74,
+   "rmsDb": -24.4,
+   "peakRms400Db": -21.7,
+   "peakDb": -1.0,
+   "webmBytes": 5051,
+   "m4aBytes": 5755
+  },
+  "single-e": {
+   "set": "SINGLE",
+   "kind": "shot",
+   "seconds": 0.84,
+   "rmsDb": -21.3,
+   "peakRms400Db": -18.2,
+   "peakDb": -1.0,
+   "webmBytes": 5635,
+   "m4aBytes": 6299
+  },
+  "single-f": {
+   "set": "SINGLE",
+   "kind": "shot",
+   "seconds": 0.71,
+   "rmsDb": -22.2,
+   "peakRms400Db": -20.8,
+   "peakDb": -1.0,
+   "webmBytes": 5211,
+   "m4aBytes": 5531
+  },
+  "single-h": {
+   "set": "SINGLE",
+   "kind": "shot",
+   "seconds": 4.81,
+   "rmsDb": -37.5,
+   "peakRms400Db": -28.0,
+   "peakDb": -1.0,
+   "webmBytes": 23727,
+   "m4aBytes": 30992
+  },
+  "single-i": {
+   "set": "SINGLE",
+   "kind": "shot",
+   "seconds": 4.82,
+   "rmsDb": -39.4,
+   "peakRms400Db": -29.3,
+   "peakDb": -1.0,
+   "webmBytes": 25484,
+   "m4aBytes": 31017
+  },
+  "single-j": {
+   "set": "SINGLE",
+   "kind": "shot",
+   "seconds": 4.82,
+   "rmsDb": -38.7,
+   "peakRms400Db": -28.6,
+   "peakDb": -1.0,
+   "webmBytes": 23346,
+   "m4aBytes": 30915
+  },
+  "gunbed-a": {
+   "set": "BED",
+   "kind": "loop",
+   "seconds": 11.1,
+   "rmsDb": -24.9,
+   "peakRms400Db": -19.1,
+   "peakDb": -1.0,
+   "webmBytes": 76673,
+   "m4aBytes": 70344
+  },
+  "gunbed-b": {
+   "set": "BED",
+   "kind": "loop",
+   "seconds": 9.3,
+   "rmsDb": -20.4,
+   "peakRms400Db": -16.4,
+   "peakDb": -1.0,
+   "webmBytes": 60862,
+   "m4aBytes": 58551
+  },
+  "gunbed-c": {
+   "set": "BED",
+   "kind": "loop",
+   "seconds": 12.0,
+   "rmsDb": -26.8,
+   "peakRms400Db": -18.4,
+   "peakDb": -1.0,
+   "webmBytes": 72515,
+   "m4aBytes": 75670
+  }
+ }
+}

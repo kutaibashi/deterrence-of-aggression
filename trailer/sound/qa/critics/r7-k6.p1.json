@@ -1,0 +1,21 @@
+{
+  "id": "k6",
+  "pass": 1,
+  "items": {
+    "R1": {"verdict": "fail", "at": [0.0], "note": "First-50 ms crop already reaches -24 dBFS with full oscillation by 30-50 ms; row 3 starts at about -25 LUFS at t=0, while the reference opens near -30 to -35 LUFS. Not the quiet opening the brief asks for."},
+    "R2": {"verdict": "pass", "at": [69.95], "note": "Last 50 ms peak -56 dBFS; row 3 decays smoothly from about 64 s to 70 s, with a short grey span at the very end."},
+    "R3": {"verdict": "pass", "at": [21.7, 34.5, 36.0, 37.5, 39.0], "note": "Black stripe at about 21.5-22 s, where row 3 dips to -60, matches the reference's phrase gap at the same place. The thin dark stripes in 2b at 34-41 s look like the reference's phrase-break stripes at 48-56 s; not clearly dropouts."},
+    "R4": {"verdict": "fail", "at": [33.5, 35.0, 37.0, 39.0, 41.0, 47.0, 50.0, 53.0, 55.0, 57.0], "note": "Row 1 envelope shows a run of thin isolated spikes standing well above the body from about 33 s to 57 s (times approximate, read off the image). The reference envelope has no such lone spikes. Could be transient consonant/attack artefacts or clicks; a listener should check."},
+    "R5": {"verdict": "pass", "at": [], "note": "2a content reaches about 17-18 kHz like the reference. The 1/3-octave curve follows the reference, a few dB lower around 500-700 Hz and 4-15 kHz, but there is no roll-off."},
+    "R6": {"verdict": "pass", "at": [], "note": "No steps or pumping inside sustained passages; the only deep dip (about 22 s) is at a phrase gap."},
+    "R7": {"verdict": "cannot_judge", "at": [], "note": "No F0 line on either column (polyphonic choir)."},
+    "R8": {"verdict": "cannot_judge", "at": [], "note": "Wordless piece; no word boxes in either column."},
+    "R9": {"verdict": "pass", "at": [], "note": "No red pause spans (row 6 empty in both columns, which is expected for a wordless piece)."},
+    "R10": {"verdict": "pass", "at": [], "note": "No haze visible in the gap at 22 s or over the tail. The candidate has no grey spans, but that is because it has no real silences (see R11), not because of a raised floor."},
+    "R11": {"verdict": "fail", "at": [8.5, 40.0, 46.0, 52.0], "note": "The arc in the brief is missing. No silence near 8-9 s (the reference has a grey span there). No hush at 40-46 s and no big entry at 46 s: row 3 stays around -22 LUFS through it. The loudest stretch is about 33-41 s rather than 52-60 s. Dynamics are compressed to about -25 to -18 LUFS for 0-64 s, against about -35 to -15 in the reference. The reference shows every brief landmark (silences at about 8.5, 21.5 and 45.5 s, a hush and then a big entry at 46 s, and a peak at 47-58 s), so I prefer the REFERENCE: from the images it is both cleaner and more score-like."}
+  },
+  "changes": [],
+  "conflicts": [],
+  "overall": "defects_seen",
+  "disclaimer": "Judged from images and numbers only; not listened."
+}

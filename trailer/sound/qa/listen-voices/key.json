@@ -1,0 +1,118 @@
+{
+  "asset_id": "voice-audition-1",
+  "targetLufs": -24.67,
+  "labels": {
+    "A": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/ds-arvoice-male-asc/L1-s2.wav",
+      "sha256": "8e89aabf054c1723e682663a61eba0b6b2f5df368d32b1af67b8f37d38e9afa1",
+      "gainDb": -9.54,
+      "measuredLufs": -24.673,
+      "duplicateOf": null
+    },
+    "B": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/ds-arvoice-male-asc/L9-s1.wav",
+      "sha256": "5c056b9316327c5938708c1d41e61b87e955dc8944179f1e9e519818b70e3278",
+      "gainDb": -9.21,
+      "measuredLufs": -24.673,
+      "duplicateOf": null
+    },
+    "C": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/owner-1/L1-s2.wav",
+      "sha256": "dd4f2638d963385ba6cc6df6c35d3b852480dafdcae05460855d9605a079dfeb",
+      "gainDb": 1.68,
+      "measuredLufs": -24.673,
+      "duplicateOf": null
+    },
+    "D": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/ds-arvoice-male-asc/L3-s1.wav",
+      "sha256": "1a5db122fab0e9654072b60ada445da8e628a6551089a8d47659d6cb8100b171",
+      "gainDb": -8.75,
+      "measuredLufs": -24.673,
+      "duplicateOf": null
+    },
+    "E": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/ds-arvoice-male-asc/L7-s1.wav",
+      "sha256": "d68501f9e3a59ff66ee8e1f27140df6b711593f4428ff642dd1f8049f9d1a1b9",
+      "gainDb": -10.25,
+      "measuredLufs": -24.673,
+      "duplicateOf": null
+    },
+    "F": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/owner-1/L9-s2.wav",
+      "sha256": "e6fffcc3ef6ad9c3a71677edff01a91d79b8ccaa29413608150af92cfb71cf4a",
+      "gainDb": -0.35,
+      "measuredLufs": -24.672,
+      "duplicateOf": null
+    },
+    "G": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/ds-arvoice-male-asc/L9-s2.wav",
+      "sha256": "4300880b8fc6c3ce9fbb241964a114bb3276cabeaa2b5fd936275bba208520a9",
+      "gainDb": -8.83,
+      "measuredLufs": -24.673,
+      "duplicateOf": null
+    },
+    "H": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/ds-arvoice-male-asc/L1-s1.wav",
+      "sha256": "679f21e20fbf216a2af14ec04031c8f09fbb498d432b8f1bd2b89c9a61e0be18",
+      "gainDb": -8.53,
+      "measuredLufs": -24.673,
+      "duplicateOf": null
+    },
+    "I": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/ds-arvoice-male-asc/L3-s2.wav",
+      "sha256": "c86458772b689d3a50e511e768f6b1facf339142ceb649d840403f4a29eddb65",
+      "gainDb": -8.19,
+      "measuredLufs": -24.673,
+      "duplicateOf": null
+    },
+    "J": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/owner-1/L3-s1.wav",
+      "sha256": "b62b7a27503c2d832c0f50588eba67760677852c3a9b2b419540d36fc623aed4",
+      "gainDb": -2.17,
+      "measuredLufs": -24.673,
+      "duplicateOf": null
+    },
+    "K": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/ds-arvoice-male-asc/L7-s2.wav",
+      "sha256": "76ee6d240976e7e663ee06b2a8ffb955eac93fb306f5b8c17848b8312a59e32d",
+      "gainDb": -9.27,
+      "measuredLufs": -24.673,
+      "duplicateOf": null
+    },
+    "L": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/owner-1/L7-s1.wav",
+      "sha256": "4504e2fe41cbe77206d9379028e1725a97e52a0f4153bd809be5872cca158d38",
+      "gainDb": -1.32,
+      "measuredLufs": -24.672,
+      "duplicateOf": null
+    },
+    "M": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/owner-1/L3-s1.wav",
+      "sha256": "b62b7a27503c2d832c0f50588eba67760677852c3a9b2b419540d36fc623aed4",
+      "gainDb": -2.17,
+      "measuredLufs": -24.673,
+      "duplicateOf": "J"
+    },
+    "N": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/owner-1/L3-s2.wav",
+      "sha256": "6db13530077e6a5df44cad5eff73fb82209b33e03259fcb2a396ac09cc805ebb",
+      "gainDb": -0.27,
+      "measuredLufs": -24.672,
+      "duplicateOf": null
+    },
+    "O": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/owner-1/L1-s1.wav",
+      "sha256": "05075d27dcb173aa245a8cc90cd619d516c61d60fd596bad15823c054fb297a2",
+      "gainDb": 0.0,
+      "measuredLufs": -24.673,
+      "duplicateOf": null
+    },
+    "P": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/owner-1/L9-s1.wav",
+      "sha256": "3978954fc01f35bef52bd1e95b90f7c8031eb71763311e6fab3dfebf9251a282",
+      "gainDb": -1.62,
+      "measuredLufs": -24.673,
+      "duplicateOf": null
+    }
+  }
+}

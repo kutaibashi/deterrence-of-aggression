@@ -1,0 +1,69 @@
+{
+ "note": "extra takes, round 2: L9 must not be flat; L4 had one survivor ('ثمّ حماة' misread). Words unchanged; punctuation/pauses only.",
+ "variants": [
+  {
+   "id": "m20",
+   "ref": "msa",
+   "cfg": 2.0,
+   "seeds": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "m26",
+   "ref": "msa",
+   "cfg": 2.6,
+   "seeds": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "d20",
+   "ref": "msa",
+   "cfg": 2.0,
+   "seeds": [
+    3,
+    4
+   ],
+   "describe": true
+  }
+ ],
+ "lines": [
+  {
+   "id": "L9",
+   "text": "سوريا حرّة.",
+   "spoken": "سوريا حرّة!",
+   "describe": "(full of pride, open and ringing, to a whole crowd)",
+   "emotion": "full pride",
+   "tag": "x"
+  },
+  {
+   "id": "L9",
+   "text": "سوريا حرّة.",
+   "spoken": "سوريا...[pause:350] حرّة!",
+   "describe": "(full of pride, open and ringing, to a whole crowd)",
+   "emotion": "full pride",
+   "tag": "y"
+  },
+  {
+   "id": "L4",
+   "text": "ثمّ حماة... المدينةُ التي لم تنسَ.",
+   "spoken": "ثمّ حماة...[pause:700] المدينةُ التي لم تنسَ.",
+   "describe": "(tender remembrance, speaking softly to someone who lost a home)",
+   "emotion": "remembrance",
+   "tag": "x"
+  },
+  {
+   "id": "L4",
+   "text": "ثمّ حماة... المدينةُ التي لم تنسَ.",
+   "spoken": "ثمّ،[pause:250] حماة...[pause:700] المدينةُ التي لم تنسَ.",
+   "describe": "(tender remembrance, speaking softly to someone who lost a home)",
+   "emotion": "remembrance",
+   "tag": "y"
+  }
+ ]
+}

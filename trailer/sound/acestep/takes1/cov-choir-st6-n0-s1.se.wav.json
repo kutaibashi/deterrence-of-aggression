@@ -1,0 +1,11 @@
+{
+  "engine": "enhance",
+  "task": "se",
+  "model": "alibabasglab/MossFormer2_SE_48K",
+  "licence": "Apache-2.0",
+  "input": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/takes1/cov-choir-st6-n0-s1.wav",
+  "inputSha256": "888f2d3a43d2f41ca722c22b344bb90863909fc642578045a9d4fb6d5be10f14",
+  "seconds": 3.8,
+  "peakVramMb": 258,
+  "sha256": "906ca6d4e20a21c6dbdbb1c9001f5f1c2e1051c350cacc14d2b97bd7f46dd532"
+}

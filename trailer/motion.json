@@ -1,0 +1,18 @@
+{
+  "composition": "Trailer",
+  "lang": "ar",
+  "safeZone": "9x16-bilingual",
+  "placement": "organic",
+  "loudness": "social",
+  "requireAudio": false,
+  "deliver": [],
+  "waivers": [],
+  "keyMoments": [
+    {
+      "frames": [
+        240,
+        360
+      ]
+    }
+  ]
+}

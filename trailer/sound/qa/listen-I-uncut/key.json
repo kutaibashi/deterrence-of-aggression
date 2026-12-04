@@ -1,0 +1,34 @@
+{
+  "asset_id": "I-uncut",
+  "targetLufs": -23.0,
+  "labels": {
+    "A": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/preview/epic-over-Iboots-70s.wav",
+      "sha256": "9e9aec5f6a8568675fb7654c5216311eb2b27d25a605dfc58bafe623bf85eda0",
+      "gainDb": -3.81,
+      "measuredLufs": -22.993,
+      "duplicateOf": null
+    },
+    "B": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/march/I/I-boots-70s.wav",
+      "sha256": "e00836248cd59bfccd8231de027d691e700089f0310f8f58df407f34b0a15a32",
+      "gainDb": -3.61,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "C": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/preview/epic-over-Iboots-70s.wav",
+      "sha256": "9e9aec5f6a8568675fb7654c5216311eb2b27d25a605dfc58bafe623bf85eda0",
+      "gainDb": -3.81,
+      "measuredLufs": -22.993,
+      "duplicateOf": "A"
+    },
+    "D": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/march/I/I-alone-70s.wav",
+      "sha256": "85badd4d4df0d1a6be8d308c6e70a1a7f091c2665263d242a84ba1a0cff11c63",
+      "gainDb": -5.0,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    }
+  }
+}

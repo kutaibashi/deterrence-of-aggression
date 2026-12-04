@@ -1,0 +1,21 @@
+{
+  "id": "j2",
+  "pass": 1,
+  "items": {
+    "R1": {"verdict": "pass", "at": [0.0, 0.03], "note": "First 50 ms crop is near-silent for ~25 ms, then a low onset (peak -32 dBFS); row 3 starts near -35 LUFS, which fits the quiet intro. The reference also opens at a low level."},
+    "R2": {"verdict": "pass", "at": [66.0, 70.0], "note": "Last 50 ms peak is -106 dBFS (flat line). Rows 1 and 3 show a gradual decay to the end."},
+    "R3": {"verdict": "pass", "at": [8.6, 9.2, 43.8, 45.3], "note": "The only black columns in 2b, and the grey spans in row 1, sit at about 8.6-9.2 s and 43.8-45.3 s, which match the scripted silence and hush. No holes inside sustained sections."},
+    "R4": {"verdict": "pass", "at": [], "note": "No red ticks and no lone spike in row 1. The many thin vertical lines in 2b during 16-37 s and 46-62 s are regular and fit the body percussion. From the image alone a click hidden in that pattern cannot be ruled out."},
+    "R5": {"verdict": "fail", "at": [16.0, 62.0], "note": "Mild. In 2a the candidate's faint energy stops at the 16 kHz cyan line, while the reference has bursts up to about 17.5 kHz. The 1/3-octave curve follows the reference and rolls off at the same point (~14 kHz), so this is a ~16 kHz ceiling, not a loss of the upper mids."},
+    "R6": {"verdict": "pass", "at": [27.5, 46.0], "note": "Row 3 is steady inside the march sections (about -25 then -21 LUFS from ~28 s, -20 LUFS from 46 s). The steps fall at the arc's section changes (build, hush, return). No pumping visible."},
+    "R7": {"verdict": "cannot_judge", "at": [], "note": "No F0 line is drawn for the candidate or the reference (choir/music material)."},
+    "R8": {"verdict": "cannot_judge", "at": [], "note": "Wordless take: row 6 is empty for both, so cadence cannot be judged from word boxes."},
+    "R9": {"verdict": "cannot_judge", "at": [], "note": "No red spans, but row 6 has no words at all, so this check gives no evidence for a wordless choir."},
+    "R10": {"verdict": "pass", "at": [8.6, 43.8], "note": "Grey spans appear where the silences are scripted, as in the reference. The low-level 2b content in the 38-43 s hush and the 0-8 s intro is musical (harmonic lines), not a broadband haze."},
+    "R11": {"verdict": "pass", "at": [18.0, 60.0], "note": "Advisory: in row 1 the march sections look asymmetric (negative excursions to about -0.35, positive to about +0.25), while the reference looks symmetric. This may be asymmetric percussion transients or a DC/polarity skew; worth checking. Short-term loudness sits about 2-3 LU above the target line for 28-37 s and 46-60 s with a very flat envelope (dense or compressed), and the low end (40-80 Hz) is well above the reference. Both fit a stomp march; they are not defects in themselves."}
+  },
+  "changes": [],
+  "conflicts": [],
+  "overall": "defects_seen",
+  "disclaimer": "Judged from images and numbers only; not listened."
+}

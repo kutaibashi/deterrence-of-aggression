@@ -1,0 +1,517 @@
+{
+ "engine": "asr",
+ "model": "IFM/Jais-ASR-FP8",
+ "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+ "licence": "Apache-2.0",
+ "lang": "msa",
+ "seconds": 18.41,
+ "peakVramMb": 11528,
+ "results": [
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-d20-s1.wav",
+   "text": "فِي ثَلَاثَةِ أَيَّامٍ عَادَتْ حَلَبُ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "في",
+     "start": 1.1,
+     "end": 1.2,
+     "score": -0.182
+    },
+    {
+     "w": "ثلاثةِ",
+     "start": 1.26,
+     "end": 1.66,
+     "score": -0.0,
+     "gapDb": 3.1
+    },
+    {
+     "w": "أيّامٍ،",
+     "start": 1.78,
+     "end": 2.14,
+     "score": -0.0,
+     "gapDb": -7.3
+    },
+    {
+     "w": "عادت",
+     "start": 3.08,
+     "end": 3.48,
+     "score": -0.002,
+     "gapDb": -5.4
+    },
+    {
+     "w": "حلب.",
+     "start": 3.62,
+     "end": 3.92,
+     "score": -0.0
+    }
+   ],
+   "seconds": 6.64,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-d20-s2.wav",
+   "text": "في ثلاثة أيام، يَتَعَدَّى حَرْب",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "في",
+     "start": 0.08,
+     "end": 0.18,
+     "score": -0.0,
+     "gapDb": -2.8
+    },
+    {
+     "w": "ثلاثةِ",
+     "start": 0.32,
+     "end": 0.72,
+     "score": -0.002,
+     "gapDb": -3.7
+    },
+    {
+     "w": "أيّامٍ،",
+     "start": 0.84,
+     "end": 1.2,
+     "score": -0.0,
+     "gapDb": -4.7
+    },
+    {
+     "w": "عادت",
+     "start": 2.5,
+     "end": 2.66,
+     "score": -0.17,
+     "gapDb": -1.3
+    },
+    {
+     "w": "حلب.",
+     "start": 2.78,
+     "end": 3.06,
+     "score": -0.0
+    }
+   ],
+   "seconds": 3.28,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-m20-s1.wav",
+   "text": "فِي ثَلَاثَةِ أَيَّامٍ عَادَتْ حَلَبُ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "في",
+     "start": 0.1,
+     "end": 0.2,
+     "score": -0.0
+    },
+    {
+     "w": "ثلاثةِ",
+     "start": 0.3,
+     "end": 0.78,
+     "score": -0.0,
+     "gapDb": 2.0
+    },
+    {
+     "w": "أيّامٍ،",
+     "start": 0.9,
+     "end": 1.2,
+     "score": -0.116,
+     "gapDb": -9.6
+    },
+    {
+     "w": "عادت",
+     "start": 2.78,
+     "end": 3.12,
+     "score": -0.015
+    },
+    {
+     "w": "حلب.",
+     "start": 3.18,
+     "end": 3.44,
+     "score": -0.017
+    }
+   ],
+   "seconds": 3.6,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-m20-s2.wav",
+   "text": "فِي ثَلَاثَةِ أَيَّامٍ إِعَادَةُ حَلَبِ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "في",
+     "start": 0.08,
+     "end": 0.18,
+     "score": -0.003
+    },
+    {
+     "w": "ثلاثةِ",
+     "start": 0.26,
+     "end": 0.74,
+     "score": -0.0,
+     "gapDb": -1.0
+    },
+    {
+     "w": "أيّامٍ،",
+     "start": 0.86,
+     "end": 1.2,
+     "score": -0.007,
+     "gapDb": -2.9
+    },
+    {
+     "w": "عادت",
+     "start": 1.76,
+     "end": 2.14,
+     "score": -0.134
+    },
+    {
+     "w": "حلب.",
+     "start": 2.2,
+     "end": 2.48,
+     "score": -0.0
+    }
+   ],
+   "seconds": 2.64,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-m20-s3.wav",
+   "text": "فِي ثَلَاثَةِ أَيَّامٍ أَعَادَتْ حَلَبُ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "في",
+     "start": 0.08,
+     "end": 0.2,
+     "score": -0.0,
+     "gapDb": -4.4
+    },
+    {
+     "w": "ثلاثةِ",
+     "start": 0.34,
+     "end": 0.78,
+     "score": -0.006
+    },
+    {
+     "w": "أيّامٍ،",
+     "start": 0.88,
+     "end": 1.16,
+     "score": -0.149,
+     "gapDb": -3.0
+    },
+    {
+     "w": "عادت",
+     "start": 1.66,
+     "end": 2.02,
+     "score": -0.0,
+     "gapDb": -14.7
+    },
+    {
+     "w": "حلب.",
+     "start": 2.12,
+     "end": 2.38,
+     "score": -0.001
+    }
+   ],
+   "seconds": 2.48,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-m26-s1.wav",
+   "text": "فِي ثَلَاثَةِ أَيَّامٍ عَادَتْ حَلَبَةُ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "في",
+     "start": 0.1,
+     "end": 0.2,
+     "score": -0.0
+    },
+    {
+     "w": "ثلاثةِ",
+     "start": 0.3,
+     "end": 0.78,
+     "score": -0.001
+    },
+    {
+     "w": "أيّامٍ،",
+     "start": 0.88,
+     "end": 1.22,
+     "score": -0.017,
+     "gapDb": -9.7
+    },
+    {
+     "w": "عادت",
+     "start": 2.72,
+     "end": 3.04,
+     "score": -0.091
+    },
+    {
+     "w": "حلب.",
+     "start": 3.12,
+     "end": 3.38,
+     "score": -0.0
+    }
+   ],
+   "seconds": 3.76,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-m26-s2.wav",
+   "text": "فِي ثَلَاثَةِ أَيَّامٍ إِعَادَةُ حَلَبِ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "في",
+     "start": 0.08,
+     "end": 0.16,
+     "score": -0.0,
+     "gapDb": -2.3
+    },
+    {
+     "w": "ثلاثةِ",
+     "start": 0.26,
+     "end": 0.74,
+     "score": -0.0,
+     "gapDb": -0.0
+    },
+    {
+     "w": "أيّامٍ،",
+     "start": 0.86,
+     "end": 1.2,
+     "score": -0.0,
+     "gapDb": -2.9
+    },
+    {
+     "w": "عادت",
+     "start": 1.76,
+     "end": 2.12,
+     "score": -0.016
+    },
+    {
+     "w": "حلب.",
+     "start": 2.2,
+     "end": 2.48,
+     "score": -0.0
+    }
+   ],
+   "seconds": 2.64,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-p20-s1.wav",
+   "text": "فِي ثَلَاثَةِ أَيَّامٍ عَدَتْ حَلَبْ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "في",
+     "start": 1.64,
+     "end": 1.74,
+     "score": -0.071
+    },
+    {
+     "w": "ثلاثةِ",
+     "start": 1.78,
+     "end": 2.1,
+     "score": -0.009
+    },
+    {
+     "w": "أيّامٍ،",
+     "start": 2.16,
+     "end": 2.46,
+     "score": -0.0,
+     "gapDb": -18.4
+    },
+    {
+     "w": "عادت",
+     "start": 3.9,
+     "end": 4.14,
+     "score": -0.079
+    },
+    {
+     "w": "حلب.",
+     "start": 4.2,
+     "end": 4.42,
+     "score": -0.003
+    }
+   ],
+   "seconds": 4.56,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-p20-s2.wav",
+   "text": "فِي ثَلَاثَةِ أَيَّامٍ عَادَتْ حَلَبْ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "في",
+     "start": 0.32,
+     "end": 0.4,
+     "score": -0.0
+    },
+    {
+     "w": "ثلاثةِ",
+     "start": 0.48,
+     "end": 0.84,
+     "score": -0.0
+    },
+    {
+     "w": "أيّامٍ،",
+     "start": 0.94,
+     "end": 1.26,
+     "score": -0.0,
+     "gapDb": -14.7
+    },
+    {
+     "w": "عادت",
+     "start": 2.42,
+     "end": 2.7,
+     "score": -0.12
+    },
+    {
+     "w": "حلب.",
+     "start": 2.76,
+     "end": 2.98,
+     "score": -0.001
+    }
+   ],
+   "seconds": 3.12,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-p26-s1.wav",
+   "text": "فِي ثَلَاثَةِ أَيَّامٍ عَادَتْ حَلَبْ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "في",
+     "start": 1.1,
+     "end": 1.18,
+     "score": -0.0
+    },
+    {
+     "w": "ثلاثةِ",
+     "start": 1.22,
+     "end": 1.62,
+     "score": -0.0
+    },
+    {
+     "w": "أيّامٍ،",
+     "start": 1.7,
+     "end": 2.06,
+     "score": -0.001,
+     "gapDb": -15.3
+    },
+    {
+     "w": "عادت",
+     "start": 3.4,
+     "end": 3.66,
+     "score": -0.093
+    },
+    {
+     "w": "حلب.",
+     "start": 3.72,
+     "end": 3.94,
+     "score": -0.0
+    }
+   ],
+   "seconds": 4.08,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-p26-s2.wav",
+   "text": "فِي ثَلَاثَةِ أَيَّامٍ عَادَتْ حَلَبْ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "في",
+     "start": 0.32,
+     "end": 0.4,
+     "score": -0.0
+    },
+    {
+     "w": "ثلاثةِ",
+     "start": 0.48,
+     "end": 0.84,
+     "score": -0.0
+    },
+    {
+     "w": "أيّامٍ،",
+     "start": 0.94,
+     "end": 1.26,
+     "score": -0.0,
+     "gapDb": -12.4
+    },
+    {
+     "w": "عادت",
+     "start": 2.42,
+     "end": 2.66,
+     "score": -0.001
+    },
+    {
+     "w": "حلب.",
+     "start": 2.74,
+     "end": 2.96,
+     "score": -0.0
+    }
+   ],
+   "seconds": 3.12,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  }
+ ]
+}

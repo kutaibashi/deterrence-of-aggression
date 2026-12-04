@@ -1,0 +1,322 @@
+{
+  "version": 2,
+  "round": "r06",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "1b9e4fbedf5c9bd61c95a4fcf8f955a445938909f749fc0f79671f7d8437acc5"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [
+    {
+      "id": "t47366a224994",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.49,
+      "w": 0.09,
+      "h": 0.09,
+      "what": "the window lights clip to white and spill no light onto the surrounding masonry",
+      "why": "these are emissive patches, not light sources",
+      "severity": "minor",
+      "confirmed": true,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [
+        "plate.fireflies"
+      ],
+      "bothOrders": true
+    }
+  ],
+  "unconfirmed": [
+    {
+      "id": "t4f568612bf2a",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.17,
+      "what": "the sky is a flat, noise-free near-black with a faint warm cast, no stars and no smoke lit by the fireworks",
+      "why": "an underexposed real night sky shows noise and smoke around bursts; this is a clean, empty fill",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t2193c5e28fc7",
+      "image": "plate",
+      "x": 0.3,
+      "y": 0.08,
+      "w": 0.4,
+      "h": 0.3,
+      "what": "the firework streaks are clay geometry floating in the sky, and the terrain beneath is not lit by them",
+      "why": "they are placed objects, not light events",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t2193c5e28fc7-2",
+      "image": "plate",
+      "x": 0.31,
+      "y": 0.085,
+      "w": 0.385,
+      "h": 0.285,
+      "what": "the same stamped firework sprites: straight streaks of even width, with no bloom, smoke or sparks",
+      "why": "real bursts smear and glow; these are crisp, hard-edged spokes",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t803260bbf7e7",
+      "image": "plate",
+      "x": 0,
+      "y": 0.155,
+      "w": 0.13,
+      "h": 0.07,
+      "what": "the terrain ends abruptly at a lit ridge cut off against the void at top left, and the far right horizon is a flat line where the ground just stops",
+      "why": "the land is a finite slab floating in an empty background, not a landscape running to a horizon",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t77aaa45fe371",
+      "image": "plate",
+      "x": 0,
+      "y": 0.17,
+      "w": 1,
+      "h": 0.2,
+      "what": "strong blur across the whole top band of hills and across the bottom foreground, with only a narrow sharp strip through the mosque",
+      "why": "a tilted focal plane laid over a high oblique view gives the miniature look; together with the sharp sky bursts it does not match a single plausible lens",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t49adf94fe36e",
+      "image": "plate",
+      "x": 0.44,
+      "y": 0.24,
+      "w": 0.125,
+      "h": 0.125,
+      "what": "the pink burst sits in front of the hill slopes, low over the terrain, and is as sharp as the bursts in open sky while the hill behind it is blurred",
+      "why": "both scale and focus are off: the burst is either tiny and close or it should be out of focus like the hills around it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6a1bb7a4ee71",
+      "image": "plate",
+      "x": 0,
+      "y": 0.35,
+      "w": 1,
+      "h": 0.65,
+      "what": "the scene takes no coloured light from the bursts and is lit by a warm low key from the left with no source in a black night sky",
+      "why": "the light direction and colour do not match the only visible light sources in the frame",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "td79c7665a3d6",
+      "image": "plate",
+      "x": 0.05,
+      "y": 0.37,
+      "w": 0.45,
+      "h": 0.2,
+      "what": "the slopes are dotted with identical small round pebbles at uniform spacing and size",
+      "why": "the same rock repeated evenly over the terrain, with no size range or grouping",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t918b18c73517",
+      "image": "plate",
+      "x": 0.68,
+      "y": 0.42,
+      "w": 0.32,
+      "h": 0.26,
+      "what": "evenly distributed identical dark dashes over a uniform streaky grass texture",
+      "why": "procedural scatter with no clustering or variation in size",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "ta9eaab9d4413",
+      "image": "plate",
+      "x": 0.22,
+      "y": 0.49,
+      "w": 0.48,
+      "h": 0.12,
+      "what": "the prayer-hall roofs are uniform flat dark-grey slabs with no tiles, weathering, staining or variation",
+      "why": "real roofs hold texture, dirt and colour shifts; these are single flat material fills",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tb4eac1e66838",
+      "image": "plate",
+      "x": 0,
+      "y": 0.53,
+      "w": 0.17,
+      "h": 0.3,
+      "what": "the left crowd repeats the same raised-arm figure and flag card",
+      "why": "pose and flag silhouettes match exactly",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t81cc720d5e3c",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.57,
+      "w": 0.47,
+      "h": 0.15,
+      "what": "the courtyard floor is one uniform grey with no wear, joints or tonal drift",
+      "why": "a large surface with zero micro-variation is a single flat material",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tdc6c8ce725ab",
+      "image": "plate",
+      "x": 0.21,
+      "y": 0.6,
+      "w": 0.33,
+      "h": 0.22,
+      "what": "the plinth has perfectly straight, hard edges that cut into the grass with no transition",
+      "why": "a geometric box pushed into terrain, with no scatter or soil at the join",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t4b05b674bb63",
+      "image": "plate",
+      "x": 0.57,
+      "y": 0.6,
+      "w": 0.43,
+      "h": 0.4,
+      "what": "the right crowd is one figure model repeated in near-identical poses, carrying identical flags",
+      "why": "exact duplication of shape and pose across dozens of figures",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t73f906923a39",
+      "image": "plate",
+      "x": 0.8,
+      "y": 0.6,
+      "w": 0.17,
+      "h": 0.1,
+      "what": "the flags are zero-thickness flat planes",
+      "why": "a single quad per flag, with no cloth form",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tddc9bd0880a7",
+      "image": "plate",
+      "x": 0,
+      "y": 0.75,
+      "w": 0.62,
+      "h": 0.22,
+      "what": "uniform parallel raking shadows from one low directional key under a black sky",
+      "why": "the light has no plausible night-time source, and there is no fill from the bursts",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 27,
+  "biggest": {
+    "blind-AB-plate": "A and B share it: the firework bursts are crisp stamped streaks that throw no coloured light on the scene, which is lit instead by a warm sunset key from the left with no source under a night sky",
+    "blind-BA-plate": "A (and B identically): the fireworks are rigid, perfectly radial sprays of uniform streaks that light nothing in the scene, set against a flat empty sky."
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "name": "b8-homs",
+  "description": "B8 Homs (f 1020-1200): Homs's clock tower at night (d12s1), a crowd gathering with the three-star flag.",
+  "units": "m",
+  "subject": "ClockTower",
+  "objects": [
+    {
+      "name": "ClockTower",
+      "expectedSizeM": 0.0155
+    },
+    {
+      "name": "Relief",
+      "expectedSizeM": 1.25
+    }
+  ],
+  "look": {
+    "engine": "CYCLES",
+    "view": "AgX",
+    "agxLook": "Base Contrast",
+    "exposure": 0.0,
+    "gamma": 1.0
+  },
+  "world": {
+    "color": [
+      0.0008,
+      0.0009,
+      0.0014
+    ],
+    "strength": 1.0
+  },
+  "lights": [
+    {
+      "name": "Lamp",
+      "type": "SPOT",
+      "sizeM": 0.05,
+      "spotSizeDeg": 30,
+      "spotBlend": 0.6,
+      "powerW": 2.0,
+      "temperatureK": 2900,
+      "location": [
+        -0.19874999999999998,
+        -0.02107,
+        0.35
+      ],
+      "target": [
+        -0.24875,
+        0.03893,
+        0.006
+      ]
+    },
+    {
+      "name": "Moon",
+      "type": "SUN",
+      "strength": 0.03,
+      "angleDeg": 1.0,
+      "temperatureK": 8000,
+      "location": [
+        0,
+        0,
+        1
+      ],
+      "target": [
+        0.3,
+        0.4,
+        0.0
+      ]
+    }
+  ],
+  "cameras": {
+    "plate": {
+      "widthPx": 2160,
+      "heightPx": 2160,
+      "lensMm": 30,
+      "fStop": 80,
+      "focusObject": "ClockTower",
+      "sensorFit": "HORIZONTAL",
+      "location": [
+        -0.2588,
+        0.0199,
+        0.0102
+      ],
+      "target": [
+        -0.24875,
+        0.03893,
+        0.0105
+      ],
+      "clipStartM": 0.0003,
+      "clipEndM": 5.0
+    }
+  },
+  "materials": {
+    "Walnut": {
+      "kind": "scanned",
+      "asset": "polyhaven:black_walnut_veneer_01",
+      "roughness": 0.55
+    }
+  },
+  "axes": {
+    "lighting": {
+      "key": "warm room lamp spot over Homs 2900K",
+      "fill": "cool moon",
+      "practicals": "the square lamps and clock faces"
+    },
+    "materials": {
+      "set": "board paint d12s1, walnut frame",
+      "r02": "Gemini AI texture sets (seamless, roughness + height derived) box-projected on stone, mosaic, lead, armour, wood, concrete, asphalt, canvas, basalt; farmland/mountain micro-detail and bump on the relief; scale ~1:80 miniature",
+      "r03": "lit windows: the Clock Square blocks' lit windows and shopfronts at emission 220, warm 2700 K-ish",
+      "r07": "critics: clipped flat-white windows and clock faces; square windows 220 -> 60, clock light 1.0 -> 0.45"
+    },
+    "camera": {
+      "lens": 30,
+      "fStop": 80,
+      "height": "4.5 mm, among the crowd",
+      "r05": "owner-approved: the square's buildings read; f/22 -> f/32",
+      "r08": "owner: crowd a soft blur, flags unread; f/32 -> f/80 (position, lens, focus unchanged)"
+    },
+    "geometry": {
+      "rev": 4,
+      "r01": "twdetail models (vehicles, landmarks, FPV drones, crowd poses, flags), terrain seated under landmarks, miniature rock/scrub scatter, roads as ribbons",
+      "r04": "Clock Square blocks turned to face the square: r01 built them back to front (windows on the outside), which hid r03's lit windows",
+      "r06": "HomsSquare not seen by glossy rays: removes the out-of-focus reflection of a lit shopfront bottom-left",
+      "r09": "owner: a room behind the board; the operations room (diorama build_room.py bake, emission-only, dim warm) and a brass bead on the frame"
+    },
+    "look": {
+      "view": "AgX",
+      "agxLook": "Base Contrast"
+    },
+    "quality": {
+      "preset": "lookdev"
+    }
+  },
+  "video": {
+    "widthPx": 2160,
+    "heightPx": 2160,
+    "fps": 30,
+    "camera": "plate"
+  }
+}

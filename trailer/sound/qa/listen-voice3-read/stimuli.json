@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "voice3-read-dry-vs-epic",
+  "type": "vo",
+  "lang": "ar",
+  "mode": "pick",
+  "targetLufs": -23.0,
+  "checklist": [
+    "Every word is intelligible on the first listen",
+    "Names and numbers are right",
+    "Emphatics, long vowels and shadda are right",
+    "Register and dialect are right",
+    "Nothing is dropped or added"
+  ],
+  "stimuli": [
+    {
+      "label": "A",
+      "src": "stim/a.wav",
+      "origSha256": "756fe976ee780d9ae799c2b5bb0e253ab036f68376843245d06e6b8933fb2421"
+    },
+    {
+      "label": "B",
+      "src": "stim/b.wav",
+      "origSha256": "1e1566547cac00d05351ec08166b8a2e9abb1738e9e5823fa5327c5689876268"
+    },
+    {
+      "label": "C",
+      "src": "stim/c.wav",
+      "origSha256": "1e1566547cac00d05351ec08166b8a2e9abb1738e9e5823fa5327c5689876268"
+    }
+  ]
+}

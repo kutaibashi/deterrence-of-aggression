@@ -1,0 +1,302 @@
+{
+  "version": 2,
+  "round": "r11",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "8725060bc0efae50d2d42b24fc23448a01f4089fcf825c8d7b9a902c605dce30"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "ta8ef3a6a9072",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "what": "a full-scale night landscape runs to every edge, with no table, wood, room or control coats",
+      "why": "contract: the board, a carved relief map of Syria on a wooden war table, carrying the control coats",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "informed"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tac3fd37e187f",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.12,
+      "what": "the sky is pure, noise-free black with no stars, cloud or gradient",
+      "why": "a real night exposure this bright on the buildings would show sensor noise and some sky tone; this is a clean void",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t79bc8076d410",
+      "image": "plate",
+      "x": 0.5,
+      "y": 0.13,
+      "w": 0.085,
+      "h": 0.08,
+      "what": "the moon is a soft disc with blotchy, low-resolution mottling",
+      "why": "a real moon behind this much blur would be a clean, even bokeh disc; the internal blotches read as a low-res texture on a card",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "td086d5c48092",
+      "image": "plate",
+      "x": 0,
+      "y": 0.2,
+      "w": 1,
+      "h": 0.14,
+      "what": "small bright dots scattered across the dark hillside and sky with no structure or source",
+      "why": "isolated pinpoint lights with no lamp, road or building attached look like scattered fireflies or placed points",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t749a142883c1",
+      "image": "plate",
+      "x": 0.39,
+      "y": 0.22,
+      "w": 0.5,
+      "h": 0.13,
+      "what": "a large warm orange glow sits on the hillside behind the prison with no lamp or fire that could make it",
+      "why": "the light has no plausible source; it is a soft disc of colour painted onto the slope",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t0a35fbc1517d",
+      "image": "plate",
+      "x": 0.16,
+      "y": 0.32,
+      "w": 0.05,
+      "h": 0.26,
+      "what": "the street lamp head glows brightly but there is no pool of light on the ground or wall beneath it",
+      "why": "a lamp that bright would light the ground and wall below it; the glow puts no light on anything",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tb9de60760a5a",
+      "image": "plate",
+      "x": 0.35,
+      "y": 0.32,
+      "w": 0.58,
+      "h": 0.13,
+      "what": "the building blocks are plain boxes with knife-sharp corners and perfectly straight rooflines",
+      "why": "real masonry has bevelled, chipped edges and slight sag; these edges catch no bevel highlight",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tfb19a0d5a1a6",
+      "image": "plate",
+      "x": 0.34,
+      "y": 0.35,
+      "w": 0.56,
+      "h": 0.12,
+      "what": "every window is the same flat, pure-white glowing square with no interior, frame or colour variation",
+      "why": "real lit windows vary in colour temperature, brightness and curtains; identical clipped white squares are emissive patches",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t1c15c79c397d",
+      "image": "plate",
+      "x": 0,
+      "y": 0.4,
+      "w": 1,
+      "h": 0.17,
+      "what": "the courtyard ground is a perfectly even flat tone outside the spotlight",
+      "why": "no markings, stains or texture across a large paved area",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t1362f62a9728",
+      "image": "plate",
+      "x": 0.6,
+      "y": 0.4,
+      "w": 0.38,
+      "h": 0.12,
+      "what": "the courtyard floor is a featureless beige plane with a smooth elliptical pool of light on it",
+      "why": "a real yard shows paving joints, stains, tyre marks and dust; this is one flat colour with no surface detail",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tef38d2ab629f",
+      "image": "plate",
+      "x": 0.48,
+      "y": 0.43,
+      "w": 0.05,
+      "h": 0.06,
+      "what": "a black, irregular blob sits on the gate pillar top with no object to cast it",
+      "why": "a hard dark patch with no shape or object to explain it is a shading artifact, not a shadow",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tbd8b23fe6166",
+      "image": "plate",
+      "x": 0,
+      "y": 0.45,
+      "w": 1,
+      "h": 0.19,
+      "what": "the perimeter wall has the same grunge stain pattern repeating panel after panel, and identical spikes run along the top",
+      "why": "real concrete weathers unevenly; a stain pattern that repeats panel by panel means a tiled texture",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t5c885c590c99",
+      "image": "plate",
+      "x": 0.32,
+      "y": 0.45,
+      "w": 0.14,
+      "h": 0.105,
+      "what": "a dark wedge-shaped shadow hangs in the gate opening and matches nothing above it",
+      "why": "the shadow shape cannot be traced back to the arch or any object, so the lighting does not hold together",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t01aa18e932f2",
+      "image": "plate",
+      "x": 0.1,
+      "y": 0.59,
+      "w": 0.33,
+      "h": 0.2,
+      "what": "the walkway slab is a plain box hovering over the grass with a straight cut front edge",
+      "why": "B-clay shows its front edge standing clear of the grass with no supports or contact shadow",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.6,
+      "w": 1,
+      "h": 0.4,
+      "what": "the whole foreground grass is a smooth smear of blur that gets stronger toward the bottom edge, and the hill behind is blurred the same way",
+      "why": "this is a tilt-shift depth of field that turns a full-size compound into a miniature; a wide view of buildings shot from this distance would have a deep focus zone, not a thin sharp band",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t92edeabe6d58",
+      "image": "plate",
+      "x": 0.03,
+      "y": 0.79,
+      "w": 0.83,
+      "h": 0.15,
+      "what": "small white blurred blobs are dotted across the foreground grass",
+      "why": "pale discs dot the blur at random with no flowers or stones visible behind them",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 36,
+  "biggest": {
+    "blind-AB-plate": "B: the whole foreground grass is flat triangular blades in repeated clumps on a flat bright-green ground, plainly modelled geometry.",
+    "blind-BA-plate": "A: solid white cubes float in mid-air above the hillside and courtyard, touching nothing and casting no shadow."
+  }
+}

@@ -1,0 +1,11 @@
+{
+ "in": "march/I/I-alone-raw.wav",
+ "out": "march/I/I-alone-70s.wav",
+ "integratedLufs": -18.0,
+ "truePeakDb": -2.23,
+ "monoLufs": -21.44,
+ "sideMinusMidDb": -10.3,
+ "peakRideDb": 0.0,
+ "voDuckWindows": [],
+ "chain": "HP35, shelf -1@120, -1.5@2.5k, VO-keyed -3 dB 1-4 kHz, mono < 150 Hz"
+}

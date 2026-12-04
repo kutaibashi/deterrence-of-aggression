@@ -1,0 +1,51 @@
+{
+ "engine": "asr",
+ "model": "IFM/Jais-ASR-FP8",
+ "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+ "licence": "Apache-2.0",
+ "lang": "msa",
+ "seconds": 4.38,
+ "peakVramMb": 11472,
+ "results": [
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/polished3/L5-m20-s1-polished-epic.wav",
+   "text": "ثمّ حمص، عاصمة الثّورة.",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "ثمّ",
+     "start": 0.22,
+     "end": 0.42,
+     "score": -0.0,
+     "gapDb": 1.7
+    },
+    {
+     "w": "حمص،",
+     "start": 0.58,
+     "end": 0.96,
+     "score": -0.0,
+     "gapDb": -17.9
+    },
+    {
+     "w": "عاصمةُ",
+     "start": 2.76,
+     "end": 3.26,
+     "score": -0.0
+    },
+    {
+     "w": "الثورة.",
+     "start": 3.32,
+     "end": 3.78,
+     "score": -0.091
+    }
+   ],
+   "seconds": 5.439,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  }
+ ]
+}

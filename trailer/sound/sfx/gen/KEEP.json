@@ -1,0 +1,75 @@
+{
+ "note": "Route 2 (generated) SFX, only for categories with no usable real recording under the licence rules (research 2026-12-04). All takes: MOSS-SoundEffect v2.0 (Apache-2.0) via crafting-sound engines/moss-sfx/generate.py, 48 kHz mono, 100 steps, CFG 4.0, shift 5.0, negative prompt 'music, speech, voices, singing, beeps' (+ 'explosion' for FPV). Per-take prompt, seed, model revision and timings are in each <take>.wav.json. Labelled synthesised. Screened with sfx/sfxscreen.py (screen1.json, screen2.json) and spectrograms; no ASR word check run (no speech-like content seen in the spectrograms; check by ear).",
+ "keep": {
+  "apc-tracked-pass": [
+   {
+    "file": "apc-tracked-pass-s12.wav",
+    "seed": 12,
+    "why": "clean approach-peak-recede arc (-56 -> -11 dB at 8.7 s -> -35), brightness rises and falls with the pass"
+   },
+   {
+    "file": "apc-tracked-pass-s11.wav",
+    "seed": 11,
+    "why": "earlier, longer pass (peak ~5-6 s, -39 -> -7 -> -33 dB), heavy low engine body"
+   }
+  ],
+  "apc-tracked-idle": [
+   {
+    "file": "apc-tracked-idle-s13.wav",
+    "seed": 13,
+    "why": "steady heavy diesel idle, darkest of four (centroid ~1.3 kHz), level flat"
+   },
+   {
+    "file": "apc-tracked-idle-s14.wav",
+    "seed": 14,
+    "why": "steady idle, slightly brighter, small level movement"
+   }
+  ],
+  "tank-track-squeal": [
+   {
+    "file": "tank-track-squeal-s14.wav",
+    "seed": 14,
+    "why": "intermittent 5 kHz track squeaks at ~2.2/4.1/6.1/8.6 s over clanks and a low engine"
+   },
+   {
+    "file": "tank-track-squeal-s11.wav",
+    "seed": 11,
+    "why": "continuous squeal at ~2.4 kHz with clanking from 2.6 s; the steady tone may read as a whistle, check by ear"
+   }
+  ],
+  "fpv-dive": [
+   {
+    "file": "fpv-dive-s12.wav",
+    "seed": 12,
+    "why": "the only approach take with a rising rotor pitch (~0.9 -> 2.4 kHz over 0-3.5 s) and level rising -41 -> -16 dB"
+   },
+   {
+    "file": "fpv-dive-pass-s11.wav",
+    "seed": 11,
+    "why": "dive into a close pass: -60 -> -14 dB at 4.3 s -> -56, clear Doppler drop of the rotor harmonics at ~3.7 s"
+   }
+  ]
+ },
+ "reserve": [
+  "fpv-dive-pass-s12.wav (similar pass, peak 3.95 s)",
+  "apc-tracked-pass-s14.wav (late peak 10.35 s)"
+ ],
+ "rejected": {
+  "apc-tracked-pass-s13.wav": "no real pass: loud almost throughout",
+  "apc-tracked-idle-s11.wav": "hissy (centroid ~2.8 kHz), thin",
+  "apc-tracked-idle-s12.wav": "fine but weaker than s13/s14",
+  "tank-track-squeal-s12.wav": "broadband clatter, no squeal",
+  "tank-track-squeal-s13.wav": "flat noise with a few clicks",
+  "fpv-dive-s11.wav": "static buzz, no pitch rise",
+  "fpv-dive-s13.wav": "static buzz",
+  "fpv-dive-s14.wav": "static buzz",
+  "fpv-dive-pass-s13.wav": "duller pass, less drone-like",
+  "fpv-dive-pass-s14.wav": "heavy low end (below 120 Hz -9.8 dB), not a small quad"
+ },
+ "ownerVerdict": {
+  "date": "2026-12-04T18:13",
+  "listened": "all 20 takes (sfx/gen/index.html, page built by the coordinator)",
+  "words": "ok they are fine",
+  "decision": "kept takes approved as the fallbacks for the tracked APC (pass, idle), the track squeal and the FPV dive; no ElevenLabs needed"
+ }
+}

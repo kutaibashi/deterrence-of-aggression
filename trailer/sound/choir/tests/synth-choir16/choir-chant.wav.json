@@ -1,0 +1,11 @@
+{
+ "synthesised": true,
+ "style": "layered",
+ "label": "synthesised male choir and chant (wordless; no instruments)",
+ "renderer": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/choir/choir.py",
+ "start": 46.0,
+ "end": 61.0,
+ "singersPerPart": 4,
+ "seed": 1,
+ "file": "choir-chant.wav"
+}

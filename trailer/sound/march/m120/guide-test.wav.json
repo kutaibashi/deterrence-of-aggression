@@ -1,0 +1,12 @@
+{
+ "take": "../choir/out-120/guide-120.wav",
+ "measuredTempo": 120.0,
+ "measuredPhase": 0.0,
+ "tempoCorrection": 1.0,
+ "globalShiftS": -0.0,
+ "integratedLufs": -16.94,
+ "peakTrimDb": -0.94,
+ "truePeakDb": -1.0,
+ "bootsDbUnderChoirClimax": -7.0,
+ "hall": false
+}

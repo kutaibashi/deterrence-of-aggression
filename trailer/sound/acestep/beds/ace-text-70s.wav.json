@@ -1,0 +1,16 @@
+{
+ "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/beds/ace-text-70s.wav",
+ "seconds": 70.0,
+ "parts": [
+  {
+   "part": "aceText",
+   "source": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/takes4/txt-c5-s30.wav",
+   "label": "AI-generated a cappella male choir (ACE-Step 1.5, text only), wordless"
+  }
+ ],
+ "synthesised": true,
+ "aiGenerated": true,
+ "ownerVoice": false,
+ "noInstruments": true,
+ "builder": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/build_beds.py"
+}

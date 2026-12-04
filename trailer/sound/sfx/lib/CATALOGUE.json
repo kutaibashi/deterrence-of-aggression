@@ -1,0 +1,1522 @@
+{
+ "clips": {
+  "tank-startup-revs": {
+   "file": "sfx/lib/tank-startup-revs.wav",
+   "category": "tank",
+   "label": "Tank engine start + revs (monosfera)",
+   "src": "refs/sfx/572294__monosfera__tank_engine.wav",
+   "srcRange": [
+    8.0,
+    22.5
+   ],
+   "seconds": 14.5,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.3:curve=qsin",
+    "afade=t=out:st=13.900:d=0.6:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -9.73,
+   "gainDb": -9.2,
+   "loudnessLimitedByPeak": false,
+   "quality": "Clean, strong close recording; 16-bit 48 kHz. Start-up at ~0.5 s into the clip, rev bursts.",
+   "safety": "",
+   "rank": 1,
+   "sha256": "2b079ca920a214dd40e4a593e0004b6b81fb610672aa994a958c890176f9e7cf"
+  },
+  "tank-idle": {
+   "file": "sfx/lib/tank-idle.wav",
+   "category": "tank",
+   "label": "Tank idle, steady (monosfera)",
+   "src": "refs/sfx/572294__monosfera__tank_engine.wav",
+   "srcRange": [
+    23.0,
+    36.5
+   ],
+   "seconds": 13.5,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.4:curve=qsin",
+    "afade=t=out:st=12.900:d=0.6:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -10.66,
+   "gainDb": -8.03,
+   "loudnessLimitedByPeak": false,
+   "quality": "Steady heavy idle, loopable with a crossfade.",
+   "safety": "",
+   "rank": 1,
+   "sha256": "a5de515d2e87ad6b6a66b07a046ef4d03cbee256f016d631877df4c2751dc9a3",
+   "ownerEar": "2026-12-04 18:25 ok approved",
+   "status": "approved"
+  },
+  "tank-idle-low": {
+   "file": "sfx/lib/tank-idle-low.wav",
+   "category": "tank",
+   "label": "Tank idle, lower and rougher (monosfera)",
+   "src": "refs/sfx/572294__monosfera__tank_engine.wav",
+   "srcRange": [
+    55.0,
+    65.5
+   ],
+   "seconds": 10.5,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.4:curve=qsin",
+    "afade=t=out:st=9.900:d=0.6:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -10.67,
+   "gainDb": -4.79,
+   "loudnessLimitedByPeak": false,
+   "quality": "Lower idle with a steady low hum line (~370 Hz).",
+   "safety": "",
+   "rank": 2,
+   "sha256": "c6c45df8c8b3214346f95cc7554dad14c889d4c977b012ec217f23ef1aad96b4"
+  },
+  "tank-ride-onboard": {
+   "file": "sfx/lib/tank-ride-onboard.wav",
+   "category": "tank",
+   "label": "Tank moving, on board (monosfera)",
+   "src": "refs/sfx/572292__monosfera__tank_ride_stereo.wav",
+   "srcRange": [
+    140.0,
+    170.0
+   ],
+   "seconds": 30.0,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.8:curve=qsin",
+    "afade=t=out:st=28.800:d=1.2:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -11.1,
+   "gainDb": -6.95,
+   "loudnessLimitedByPeak": false,
+   "quality": "On-board perspective (dense engine and track roar, no pass-by). 16-bit. Avoids 222-240 s of the source (possible crew voice).",
+   "safety": "",
+   "rank": 2,
+   "sha256": "b4e5992a649cca356c56326c46f76ad6fe246666963df2bacb1ec3f2560f2829"
+  },
+  "gen-apc-tracked-pass-s12": {
+   "file": "sfx/lib/gen-apc-tracked-pass-s12.wav",
+   "category": "tank",
+   "label": "GENERATED fallback: tracked vehicle pass-by (moss-sfx seed 12)",
+   "src": "sfx/gen/apc-tracked-pass-s12.wav",
+   "srcRange": [
+    0.0,
+    14.0
+   ],
+   "seconds": 14.0,
+   "channels": 1,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=20:poles=2",
+    "afade=t=in:st=0:d=0.02:curve=qsin",
+    "afade=t=out:st=13.900:d=0.1:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -6.62,
+   "gainDb": -6.12,
+   "loudnessLimitedByPeak": false,
+   "quality": "Synthesised. There is no real tank pass-by in the downloads, so this stays the pass-by fallback.",
+   "safety": "",
+   "rank": 1,
+   "sha256": "dd0690ad2001424432cd9f9bc7e5e74e86c7ec7b2e13c49c15310cef69cda69b"
+  },
+  "apc-rev-pullaway": {
+   "file": "sfx/lib/apc-rev-pullaway.wav",
+   "category": "apc",
+   "label": "Armoured truck/APC rev and pull away (kyles)",
+   "src": "refs/sfx/405086__kyles__truck-large-diesel-or-military-tank-apc-armored-personnel-carrier-accelerate-big-rev-and-pull-away-then-other-distant-engine-rev-and-another-one-close-pass-by-saravena-colombia-2016.flac",
+   "srcRange": [
+    8.0,
+    26.0
+   ],
+   "seconds": 18.0,
+   "channels": 1,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.5:curve=qsin",
+    "afade=t=out:st=17.000:d=1.0:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -6.24,
+   "gainDb": -5.41,
+   "loudnessLimitedByPeak": false,
+   "quality": "Heavy diesel, 24-bit mono. A wheeled vehicle (no track clatter).",
+   "safety": "",
+   "rank": 1,
+   "sha256": "c5abda0b285b3cfd1e016d3282e3823fae4040dc1adee21443048c7c9ef099eb"
+  },
+  "apc-close-pass": {
+   "file": "sfx/lib/apc-close-pass.wav",
+   "category": "apc",
+   "label": "Armoured truck/APC distant rev then close pass (kyles)",
+   "src": "refs/sfx/405086__kyles__truck-large-diesel-or-military-tank-apc-armored-personnel-carrier-accelerate-big-rev-and-pull-away-then-other-distant-engine-rev-and-another-one-close-pass-by-saravena-colombia-2016.flac",
+   "srcRange": [
+    47.0,
+    63.0
+   ],
+   "seconds": 16.0,
+   "channels": 1,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.5:curve=qsin",
+    "afade=t=out:st=15.000:d=1.0:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -2.59,
+   "gainDb": 2.63,
+   "loudnessLimitedByPeak": false,
+   "quality": "Close pass peaking at ~8.5 s into the clip.",
+   "safety": "",
+   "rank": 2,
+   "sha256": "3848bcdb112e48dd73a1d75ef0f2a3d657a135dbadbcb61cd777c749c03d94f6"
+  },
+  "gen-apc-tracked-idle-s13": {
+   "file": "sfx/lib/gen-apc-tracked-idle-s13.wav",
+   "category": "apc",
+   "label": "GENERATED fallback: tracked APC idle (moss-sfx seed 13)",
+   "src": "sfx/gen/apc-tracked-idle-s13.wav",
+   "srcRange": [
+    0.0,
+    12.0
+   ],
+   "seconds": 12.0,
+   "channels": 1,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=20:poles=2",
+    "afade=t=in:st=0:d=0.02:curve=qsin",
+    "afade=t=out:st=11.900:d=0.1:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -13.66,
+   "gainDb": -13.68,
+   "loudnessLimitedByPeak": false,
+   "quality": "Synthesised. Still needed: the real APC is wheeled.",
+   "safety": "",
+   "rank": 1,
+   "sha256": "647cf81c417d29ec171cff1da389493be72f5140a2fdfe72b1657cac9fc05d45"
+  },
+  "gen-tank-track-squeal-s14": {
+   "file": "sfx/lib/gen-tank-track-squeal-s14.wav",
+   "category": "apc",
+   "label": "GENERATED fallback: track squeal and clank (moss-sfx seed 14)",
+   "src": "sfx/gen/tank-track-squeal-s14.wav",
+   "srcRange": [
+    0.0,
+    10.0
+   ],
+   "seconds": 10.0,
+   "channels": 1,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=20:poles=2",
+    "afade=t=in:st=0:d=0.02:curve=qsin",
+    "afade=t=out:st=9.900:d=0.1:curve=qsin"
+   ],
+   "lufs": -24.4,
+   "truePeakDb": -1.0,
+   "gainDb": 1.08,
+   "loudnessLimitedByPeak": true,
+   "quality": "Synthesised. Still needed: no real track squeal was downloaded.",
+   "safety": "",
+   "rank": 1,
+   "sha256": "5dab25dbaf0c62d4b2fb43c1ef4629758e3db2305b009f5620892159e453c285"
+  },
+  "pickup-rattly-pass": {
+   "file": "sfx/lib/pickup-rattly-pass.wav",
+   "category": "pickup",
+   "label": "Pickup, rattly fast close pass (kyles)",
+   "src": "refs/sfx/637918__kyles__truck-ext-pickup-rattly-pass-close-fast-speed.flac",
+   "srcRange": [
+    0.0,
+    4.6
+   ],
+   "seconds": 4.6,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.05:curve=qsin",
+    "afade=t=out:st=4.200:d=0.4:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -7.3,
+   "gainDb": 1.59,
+   "loudnessLimitedByPeak": false,
+   "quality": "Short and punchy; 16-bit.",
+   "safety": "",
+   "rank": 1,
+   "sha256": "f8c6cd40174823353a0b2e6e0499a2120ed298c2dd2fff83a1d8c22a9c5b2f92"
+  },
+  "pickup-dirt-pass": {
+   "file": "sfx/lib/pickup-dirt-pass.wav",
+   "category": "pickup",
+   "label": "Pickup, throaty pass on a dirt road (kyles)",
+   "src": "refs/sfx/406498__kyles__pickup-truck-or-minivan-shuttle-throaty-drive-by-pass-dirt-road-goes-offmic-after-pass.wav",
+   "srcRange": [
+    6.0,
+    27.7
+   ],
+   "seconds": 21.7,
+   "channels": 1,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.8:curve=qsin",
+    "afade=t=out:st=20.200:d=1.5:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -4.86,
+   "gainDb": 6.25,
+   "loudnessLimitedByPeak": false,
+   "quality": "Long approach, peak at ~15 s into the clip; 24-bit mono.",
+   "safety": "",
+   "rank": 2,
+   "sha256": "3f181b960d3c9074116cb2a4693b613e02a05a05efd35d81ccecb5aaf9e1b640"
+  },
+  "moto-group-horns": {
+   "file": "sfx/lib/moto-group-horns.wav",
+   "category": "motorcycle",
+   "label": "Motorcycle group passing with horns (kyles, Saravena)",
+   "src": "refs/sfx/405007__kyles__group-of-motorcycles-pass-by-slow-speed-blaring-horns-celebrating-saravena-colombia-2016.flac",
+   "srcRange": [
+    0.0,
+    14.0
+   ],
+   "seconds": 14.0,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.1:curve=qsin",
+    "afade=t=out:st=12.500:d=1.5:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -12.63,
+   "gainDb": -2.56,
+   "loudnessLimitedByPeak": false,
+   "quality": "Real celebratory convoy; horns dominate the first 8.5 s. Avoids the source's 24-37 s (possible voices).",
+   "safety": "ear-check 7.3-8.6 s of this clip (small voice-like glides under the horns)",
+   "rank": 1,
+   "sha256": "34e86aa1c7ac787da40b0927a7e6a4c07bbf95e68a983934631e331cf2edbdab",
+   "ownerEar": "2026-12-04 18:25 ok approved",
+   "status": "approved"
+  },
+  "moto-single-pass": {
+   "file": "sfx/lib/moto-single-pass.wav",
+   "category": "motorcycle",
+   "label": "Single small motorcycle pass (kyles)",
+   "src": "refs/sfx/405020__kyles__motorcycle-real-pass-by-slow-saravena-colombia-2016.flac",
+   "srcRange": [
+    0.0,
+    12.6
+   ],
+   "seconds": 12.6,
+   "channels": 1,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.3:curve=qsin",
+    "afade=t=out:st=11.800:d=0.8:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -2.53,
+   "gainDb": 5.5,
+   "loudnessLimitedByPeak": false,
+   "quality": "Small street bike, 24-bit mono.",
+   "safety": "",
+   "rank": 1,
+   "sha256": "0c345e016bea9005f1874a5b142ab2729bb4048497202c3c4d86125cbbe3c3b0"
+  },
+  "fpv-flyby-a": {
+   "file": "sfx/lib/fpv-flyby-a.wav",
+   "category": "fpv",
+   "label": "Quadcopter fly-by, long (5deMayo)",
+   "src": "refs/sfx/524331__5demayo__quadcopter-flyby-multiple.mp3",
+   "srcRange": [
+    2.1,
+    8.5
+   ],
+   "seconds": 6.4,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.05:curve=qsin",
+    "afade=t=out:st=6.100:d=0.3:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -7.84,
+   "gainDb": 11.26,
+   "loudnessLimitedByPeak": false,
+   "quality": "Real 5-inch quad. MP3 128 kbps: top end stops near 16 kHz and is a little swirly; fine in a mix, weak solo. The source has hard edits at 2.0/8.6/12.0/17.5/20.1 s.",
+   "safety": "",
+   "rank": 1,
+   "sha256": "b1c9ca0112eaf5eace09828dc885b1b778869b50b4b59f49e17aec07a38d6bee"
+  },
+  "fpv-flyby-b": {
+   "file": "sfx/lib/fpv-flyby-b.wav",
+   "category": "fpv",
+   "label": "Quadcopter fly-by, second pass (5deMayo)",
+   "src": "refs/sfx/524331__5demayo__quadcopter-flyby-multiple.mp3",
+   "srcRange": [
+    12.1,
+    17.4
+   ],
+   "seconds": 5.3,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.05:curve=qsin",
+    "afade=t=out:st=5.000:d=0.3:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -6.52,
+   "gainDb": 2.23,
+   "loudnessLimitedByPeak": false,
+   "quality": "Same MP3 caveat.",
+   "safety": "",
+   "rank": 2,
+   "sha256": "a7b5dea893ba4c16aed17731645f01e32b90608d34f7576792dd691dd3b99cf6"
+  },
+  "gen-fpv-dive-s12": {
+   "file": "sfx/lib/gen-fpv-dive-s12.wav",
+   "category": "fpv",
+   "label": "GENERATED fallback: FPV dive, rising pitch (moss-sfx seed 12)",
+   "src": "sfx/gen/fpv-dive-s12.wav",
+   "srcRange": [
+    0.0,
+    7.0
+   ],
+   "seconds": 7.0,
+   "channels": 1,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=20:poles=2",
+    "afade=t=in:st=0:d=0.02:curve=qsin",
+    "afade=t=out:st=6.900:d=0.1:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -10.01,
+   "gainDb": -9.65,
+   "loudnessLimitedByPeak": false,
+   "quality": "Synthesised. Still needed: no real dive exists.",
+   "safety": "",
+   "rank": 1,
+   "sha256": "2b6dc599f3801d5dd366fc3da308829336ede24df015524aad78aaa833e949b6"
+  },
+  "gen-fpv-dive-pass-s11": {
+   "file": "sfx/lib/gen-fpv-dive-pass-s11.wav",
+   "category": "fpv",
+   "label": "GENERATED fallback: FPV dive into close pass (moss-sfx seed 11)",
+   "src": "sfx/gen/fpv-dive-pass-s11.wav",
+   "srcRange": [
+    0.0,
+    8.0
+   ],
+   "seconds": 8.0,
+   "channels": 1,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=20:poles=2",
+    "afade=t=in:st=0:d=0.02:curve=qsin",
+    "afade=t=out:st=7.900:d=0.1:curve=qsin"
+   ],
+   "lufs": -22.84,
+   "truePeakDb": -11.04,
+   "gainDb": -10.14,
+   "loudnessLimitedByPeak": false,
+   "quality": "Synthesised.",
+   "safety": "",
+   "rank": 2,
+   "sha256": "9fd83b9c9240bb59eb1afa01350a9904abaf13a8b9e7100f71144c6322f67de5"
+  },
+  "jet-f15-flyover": {
+   "file": "sfx/lib/jet-f15-flyover.wav",
+   "category": "jet",
+   "label": "F-15 flyover (klangfabrik)",
+   "src": "refs/sfx/324370__klangfabrik__f15-eagle-flyover.wav",
+   "srcRange": [
+    0.5,
+    27.5
+   ],
+   "seconds": 27.0,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.3:curve=qsin",
+    "afade=t=out:st=24.000:d=3.0:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -7.66,
+   "gainDb": -6.64,
+   "loudnessLimitedByPeak": false,
+   "quality": "Clean full arc, 16-bit 44.1 kHz. Ends before the near-silent tail (Jais hallucinated words there).",
+   "safety": "",
+   "rank": 1,
+   "sha256": "6c2dd6ef40a48db3e5621841eaa966c310dbadbcb262f43dae5033aca3387f3e"
+  },
+  "jet-close-pass": {
+   "file": "sfx/lib/jet-close-pass.wav",
+   "category": "jet",
+   "label": "Fighter jet close pass, airshow (Yoyodaman234)",
+   "src": "refs/sfx/667577__yoyodaman234__close-and-distant-jet-flybys.flac",
+   "srcRange": [
+    93.0,
+    118.0
+   ],
+   "seconds": 25.0,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=1.0:curve=qsin",
+    "afade=t=out:st=23.000:d=2.0:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -5.45,
+   "gainDb": -1.9,
+   "loudnessLimitedByPeak": false,
+   "quality": "96 kHz/24-bit, very clean, powerful low end; peak ~6 s into the clip.",
+   "safety": "",
+   "rank": 1,
+   "sha256": "b8c7bd8ed8e09577ca76465770c318fdae3a5c484687c5d195de580336273205",
+   "ownerEar": "2026-12-04 18:25 ok approved",
+   "status": "approved"
+  },
+  "jet-pass-2": {
+   "file": "sfx/lib/jet-pass-2.wav",
+   "category": "jet",
+   "label": "Fighter jet second pass, airshow (Yoyodaman234)",
+   "src": "refs/sfx/667577__yoyodaman234__close-and-distant-jet-flybys.flac",
+   "srcRange": [
+    237.0,
+    262.0
+   ],
+   "seconds": 25.0,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=1.0:curve=qsin",
+    "afade=t=out:st=23.000:d=2.0:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -3.28,
+   "gainDb": -2.29,
+   "loudnessLimitedByPeak": false,
+   "quality": "Peak ~5 s into the clip. Avoids 274-290 s of the source (Jais read a flight-number PA there).",
+   "safety": "",
+   "rank": 2,
+   "sha256": "dee47db4df2c63af97afcd8d8fdbb5e42b5d9d3f9c8bb8b6238cdd8a53e11ca7",
+   "ownerEar": "2026-12-04 18:25 ok approved",
+   "status": "approved"
+  },
+  "boom-distant-city": {
+   "file": "sfx/lib/boom-distant-city.wav",
+   "category": "artillery",
+   "label": "Distant explosion over a city (Garuda1982)",
+   "src": "refs/sfx/613560__garuda1982__small-explosion-in-city-far-away.wav",
+   "srcRange": [
+    4.5,
+    15.4
+   ],
+   "seconds": 10.9,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.3:curve=qsin",
+    "afade=t=out:st=9.900:d=1.0:curve=qsin"
+   ],
+   "lufs": -28.5,
+   "truePeakDb": -1.0,
+   "gainDb": -0.16,
+   "loudnessLimitedByPeak": true,
+   "quality": "Real distant boom with long tail plus a smaller second one; recorded at 192 kHz, the source's top end is filtered (~2 kHz) so it sits far away. Recorded at New Year.",
+   "safety": "",
+   "rank": 1,
+   "sha256": "a2f9a4a2069fab6e51abd023570c3cf95390097c64a09d697ab53d7541e1cee5"
+  },
+  "boom-far-bsb": {
+   "file": "sfx/lib/boom-far-bsb.wav",
+   "category": "artillery",
+   "label": "Explosion far away #1 (BigSoundBank)",
+   "src": "refs/sfx/bsb-1023-explosion-far-away.wav",
+   "srcRange": [
+    0.0,
+    2.0
+   ],
+   "seconds": 2.0,
+   "channels": 1,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.01:curve=qsin",
+    "afade=t=out:st=1.600:d=0.4:curve=qsin"
+   ],
+   "lufs": -32.16,
+   "truePeakDb": -1.0,
+   "gainDb": -0.43,
+   "loudnessLimitedByPeak": true,
+   "quality": "Short single thud (bird-scaring cannon), mono; the source ends in digital silence after ~2 s.",
+   "safety": "",
+   "rank": 2,
+   "sha256": "7dd1086cc3d85558c40861b27051fec2eb2758bf27446e1efb26f19594c942b5"
+  },
+  "shots-distant-birds": {
+   "file": "sfx/lib/shots-distant-birds.wav",
+   "category": "small-arms",
+   "label": "Distant single shots over forest birdsong (Garuda1982)",
+   "src": "refs/sfx/852764__garuda1982__forest-town-atmosphere-with-distant-shots-at-a-shooting-range.wav",
+   "srcRange": [
+    84.0,
+    118.0
+   ],
+   "seconds": 34.0,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=1.0:curve=qsin",
+    "afade=t=out:st=32.500:d=1.5:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -1.43,
+   "gainDb": 14.46,
+   "loudnessLimitedByPeak": false,
+   "quality": "Only single shots (~one every 27-30 s; here at 2.3 and 29.3 s into the clip) and heavy birdsong. No bursts anywhere in the file: distant bursts are still a gap.",
+   "safety": "",
+   "rank": 1,
+   "sha256": "4681ec5e54bb8cec6e7da8e8602d6ee2e67e6109025dbda2d4d26c797f8181ce"
+  },
+  "wind-gusts-atacama": {
+   "file": "sfx/lib/wind-gusts-atacama.wav",
+   "category": "wind",
+   "label": "Desert wind gusts (felix.blume, Atacama)",
+   "src": "refs/sfx/156414__felixblume__wind-blowing-into-some-cactus-spine-on-the-top-of-the-mountain-in-the-desert-of-atacama-chile.wav",
+   "srcRange": [
+    10.0,
+    40.0
+   ],
+   "seconds": 30.0,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=1.5:curve=qsin",
+    "afade=t=out:st=28.000:d=2.0:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -7.64,
+   "gainDb": 9.33,
+   "loudnessLimitedByPeak": false,
+   "quality": "Pro field recording, 96 kHz/24-bit; gusty, some soft whistle from the cactus spines.",
+   "safety": "",
+   "rank": 1,
+   "sha256": "a39a7b05889b32a264259eba6a776078651700dc35a92eb0c2f3c03016825f43"
+  },
+  "wind-strong-gust": {
+   "file": "sfx/lib/wind-strong-gust.wav",
+   "category": "wind",
+   "label": "Desert wind, stronger gust (felix.blume)",
+   "src": "refs/sfx/156414__felixblume__wind-blowing-into-some-cactus-spine-on-the-top-of-the-mountain-in-the-desert-of-atacama-chile.wav",
+   "srcRange": [
+    95.0,
+    114.0
+   ],
+   "seconds": 19.0,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=1.5:curve=qsin",
+    "afade=t=out:st=17.000:d=2.0:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -6.03,
+   "gainDb": 13.68,
+   "loudnessLimitedByPeak": false,
+   "quality": "Rising gusts at ~2-8 and 15 s into the clip.",
+   "safety": "",
+   "rank": 2,
+   "sha256": "6ba4ade6223589728310d39ed35649a922cb6582dee35b931783cdbac8ced426"
+  },
+  "crowd-parade-held": {
+   "file": "sfx/lib/crowd-parade-held.wav",
+   "category": "crowd",
+   "label": "HELD: large parade crowd cheering + whistles (kyles, Montreal)",
+   "src": "refs/sfx/637438__kyles__crowd-ext-large-cheering-parade-whistling-loud-close-montreal-canada.flac",
+   "srcRange": [
+    0.0,
+    11.5
+   ],
+   "seconds": 11.5,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "adeclip=window=55:overlap=75:arorder=8:threshold=10",
+    "afade=t=in:st=0:d=0.3:curve=qsin",
+    "afade=t=out:st=10.500:d=1.0:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -10.99,
+   "gainDb": -13.98,
+   "loudnessLimitedByPeak": false,
+   "quality": "Source is clipped (8,635 samples at 0 dBFS): declipped. Whistle trill at 6.2-8.2 s.",
+   "safety": "HELD until the owner clears it by ear. Cut ends before 12 s, where both Jais (Egyptian sentence) and Whisper heard words.",
+   "rank": 1,
+   "sha256": "fc194610a36cc61dc272c649b6cc67cf52676a5bcc248eabe81e85522ffab40e",
+   "ownerEar": "2026-12-04 18:25 ok approved",
+   "status": "approved"
+  },
+  "crowd-applause-held": {
+   "file": "sfx/lib/crowd-applause-held.wav",
+   "category": "crowd",
+   "label": "HELD: outdoor show crowd, cheering and applause (kyles)",
+   "src": "refs/sfx/455659__kyles__applause-cheer-ext-medium-crowd-enthusiastic-whistling-for-outdoor-show-nice-if-take-out-close-claps.flac",
+   "srcRange": [
+    0.0,
+    15.5
+   ],
+   "seconds": 15.5,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "adeclip=window=55:overlap=75:arorder=8:threshold=10",
+    "afade=t=in:st=0:d=0.3:curve=qsin",
+    "afade=t=out:st=14.500:d=1.0:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -4.46,
+   "gainDb": -9.54,
+   "loudnessLimitedByPeak": false,
+   "quality": "Source is clipped (4,139 samples): declipped. Close claps as the uploader warned; sustained 'woo' voices at 0-6 and 9-10.6 s.",
+   "safety": "HELD until the owner clears it by ear. The source's 16-32 s is rejected: Jais output religious phrases there, including takbir, at 24-32 s.",
+   "rank": 2,
+   "sha256": "58be1b419ffed08805bfc1523817bf8931602d98dfd07fc47e93613e3bba3b9f",
+   "ownerEar": "2026-12-04 18:25 ok approved",
+   "status": "approved"
+  },
+  "fireworks-barrage": {
+   "file": "sfx/lib/fireworks-barrage.wav",
+   "category": "fireworks",
+   "label": "Fireworks finale barrage, close (BigSoundBank)",
+   "src": "refs/sfx/bsb-0831-fireworks.wav",
+   "srcRange": [
+    145.5,
+    181.0
+   ],
+   "seconds": 35.5,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.2:curve=qsin",
+    "afade=t=out:st=34.900:d=0.6:curve=qsin"
+   ],
+   "lufs": -26.47,
+   "truePeakDb": -1.0,
+   "gainDb": -1.17,
+   "loudnessLimitedByPeak": true,
+   "quality": "Dense, punchy, whistling rockets; 16-bit.",
+   "safety": "ear-check 31-35.5 s of this clip (Whisper read words in the crackle). The source after 181 s is rejected: people talking and a Jais takbir read at 188-196 s.",
+   "rank": 1,
+   "sha256": "31b3723b7068d5816b04fdd4c27c8b144a822443b2e487cceae37f0d5e2b51ef",
+   "ownerEar": "2026-12-04 18:25 ok approved",
+   "status": "approved"
+  },
+  "fireworks-sparse": {
+   "file": "sfx/lib/fireworks-sparse.wav",
+   "category": "fireworks",
+   "label": "Fireworks, sparser opening (BigSoundBank)",
+   "src": "refs/sfx/bsb-0831-fireworks.wav",
+   "srcRange": [
+    0.0,
+    25.0
+   ],
+   "seconds": 25.0,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.05:curve=qsin",
+    "afade=t=out:st=24.000:d=1.0:curve=qsin"
+   ],
+   "lufs": -32.21,
+   "truePeakDb": -1.0,
+   "gainDb": -0.01,
+   "loudnessLimitedByPeak": true,
+   "quality": "Single launches and bangs with gaps.",
+   "safety": "",
+   "rank": 2,
+   "sha256": "cb57d6b277f8424dbebcc354eab9169bc5efa7c25876d6a671060cdff4dd3ef1"
+  },
+  "fireworks-distant": {
+   "file": "sfx/lib/fireworks-distant.wav",
+   "category": "fireworks",
+   "label": "Fireworks, distant (monotraum)",
+   "src": "refs/sfx/212671__monotraum__fireworks-distant.wav",
+   "srcRange": [
+    0.5,
+    15.3
+   ],
+   "seconds": 14.8,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.3:curve=qsin",
+    "afade=t=out:st=14.000:d=0.8:curve=qsin"
+   ],
+   "lufs": -25.82,
+   "truePeakDb": -1.0,
+   "gainDb": 6.87,
+   "loudnessLimitedByPeak": true,
+   "quality": "Distant bangs over the town, 24-bit. Avoids the source's 15.5-40 s (a steady 2.1 kHz pulsing tone, insects or a machine).",
+   "safety": "",
+   "rank": 1,
+   "sha256": "002e6a353d4a9d07701017524d8550096c5a420602311ae974dfe7af5c941b14"
+  },
+  "bell-5-oclock": {
+   "file": "sfx/lib/bell-5-oclock.wav",
+   "category": "bell",
+   "label": "Clock bell, five strikes (BigSoundBank)",
+   "src": "refs/sfx/bsb-3445-bell-5-oclock.wav",
+   "srcRange": [
+    0.0,
+    12.73
+   ],
+   "seconds": 12.73,
+   "channels": 1,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=40:poles=2",
+    "afade=t=in:st=0:d=0.005:curve=qsin",
+    "afade=t=out:st=11.230:d=1.5:curve=qsin"
+   ],
+   "lufs": -22.94,
+   "truePeakDb": -4.51,
+   "gainDb": -3.56,
+   "loudnessLimitedByPeak": false,
+   "quality": "Mono, stands in for richwise 787509 (not downloaded). A single bell strike pattern, no tune.",
+   "safety": "",
+   "rank": 1,
+   "sha256": "cbde1f9c51b56eb9fe82e99944e5c5d54e332df2e1f3534a54446d2749387f2a"
+  },
+  "gate-lock-a": {
+   "file": "sfx/lib/gate-lock-a.wav",
+   "category": "gate",
+   "label": "Prison cell door lock (bruno.auzet)",
+   "src": "refs/sfx/661642__brunoauzet__locking-cells-door2.wav",
+   "srcRange": [
+    6.8,
+    12.0
+   ],
+   "seconds": 5.2,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.01:curve=qsin",
+    "afade=t=out:st=4.800:d=0.4:curve=qsin"
+   ],
+   "lufs": -23.29,
+   "truePeakDb": -1.0,
+   "gainDb": -0.63,
+   "loudnessLimitedByPeak": true,
+   "quality": "Real French prison, 24-bit; clean metal bang, key and bolt.",
+   "safety": "",
+   "rank": 1,
+   "sha256": "7005ee0e35fc30d5b3ac1e30d94c42e160dc5826b8408d5f6a6c70c59363b9f9"
+  },
+  "gate-lock-b": {
+   "file": "sfx/lib/gate-lock-b.wav",
+   "category": "gate",
+   "label": "Prison cell door lock, last of the series (bruno.auzet)",
+   "src": "refs/sfx/661642__brunoauzet__locking-cells-door2.wav",
+   "srcRange": [
+    27.9,
+    31.9
+   ],
+   "seconds": 4.0,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.01:curve=qsin",
+    "afade=t=out:st=3.600:d=0.4:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -4.68,
+   "gainDb": -3.89,
+   "loudnessLimitedByPeak": false,
+   "quality": "Harder slam.",
+   "safety": "",
+   "rank": 2,
+   "sha256": "d8facca9090bac9a7c4f5acc345ce2aec425d1469966ad32403ea577f3342037"
+  },
+  "burst-a": {
+   "file": "sfx/lib/burst-a.wav",
+   "category": "gunfire-burst",
+   "label": "AK-47 burst, 8 rounds, open range (qubodup, US Gov video)",
+   "src": "refs/sfx/184750__qubodup__ak-47.flac",
+   "srcRange": [
+    5.05,
+    6.24
+   ],
+   "seconds": 1.19,
+   "channels": 1,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "adeclip=window=55:overlap=75:arorder=8:threshold=10",
+    "afade=t=in:st=0:d=0.003:curve=qsin",
+    "afade=t=out:st=1.070:d=0.12:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -4.19,
+   "gainDb": -4.4,
+   "loudnessLimitedByPeak": false,
+   "quality": "Real AK-47; video-sourced mono, slightly boxy, short natural tail before the next take.",
+   "safety": "",
+   "rank": 1,
+   "set": "BURST",
+   "sha256": "4541dad9ff382ae76ff2b690821c6aa3fc020f1701143755c0c9dcb1b7039d0f"
+  },
+  "burst-b": {
+   "file": "sfx/lib/burst-b.wav",
+   "category": "gunfire-burst",
+   "label": "AK-47 burst, 7 rounds (qubodup)",
+   "src": "refs/sfx/184750__qubodup__ak-47.flac",
+   "srcRange": [
+    2.32,
+    3.7
+   ],
+   "seconds": 1.38,
+   "channels": 1,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "adeclip=window=55:overlap=75:arorder=8:threshold=10",
+    "afade=t=in:st=0:d=0.003:curve=qsin",
+    "afade=t=out:st=1.200:d=0.18:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -5.76,
+   "gainDb": -4.6,
+   "loudnessLimitedByPeak": false,
+   "quality": "Real AK-47, mid distance.",
+   "safety": "",
+   "rank": 2,
+   "set": "BURST",
+   "sha256": "754877c1e0b99516e69e8f8ebedca635e0d51f7615785ff95586a50ede8a2b8a"
+  },
+  "burst-c": {
+   "file": "sfx/lib/burst-c.wav",
+   "category": "gunfire-burst",
+   "label": "AK-47 long burst, about 12 rounds (qubodup)",
+   "src": "refs/sfx/184750__qubodup__ak-47.flac",
+   "srcRange": [
+    9.71,
+    12.31
+   ],
+   "seconds": 2.6,
+   "channels": 1,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "adeclip=window=55:overlap=75:arorder=8:threshold=10",
+    "afade=t=in:st=0:d=0.003:curve=qsin",
+    "afade=t=out:st=2.450:d=0.15:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -2.3,
+   "gainDb": -4.95,
+   "loudnessLimitedByPeak": false,
+   "quality": "Real AK-47, a full-magazine-feel celebratory burst.",
+   "safety": "",
+   "rank": 1,
+   "set": "BURST",
+   "sha256": "2914900093ab0df140f39b5b506c7ef95be6daded52387552f33f0e0b08017c6"
+  },
+  "burst-d": {
+   "file": "sfx/lib/burst-d.wav",
+   "category": "gunfire-burst",
+   "label": "AK-47 burst, about 12 rounds, second take (qubodup)",
+   "src": "refs/sfx/184750__qubodup__ak-47.flac",
+   "srcRange": [
+    41.94,
+    43.95
+   ],
+   "seconds": 2.01,
+   "channels": 1,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "adeclip=window=55:overlap=75:arorder=8:threshold=10",
+    "afade=t=in:st=0:d=0.003:curve=qsin",
+    "afade=t=out:st=1.860:d=0.15:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -10.4,
+   "gainDb": -6.65,
+   "loudnessLimitedByPeak": false,
+   "quality": "Real AK-47, mid distance.",
+   "safety": "",
+   "rank": 2,
+   "set": "BURST",
+   "sha256": "201f14c7063267a068fc0eaaa5bb76a3ccd3c52e2db063b59c2783d22742e890"
+  },
+  "burst-e": {
+   "file": "sfx/lib/burst-e.wav",
+   "category": "gunfire-burst",
+   "label": "AK-47 burst, 9 rounds, with its tail (ninebilly)",
+   "src": "refs/sfx/520935__ninebilly__ak-47-burst.mp3",
+   "srcRange": [
+    0.12,
+    1.99
+   ],
+   "seconds": 1.87,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "adeclip=window=55:overlap=75:arorder=8:threshold=10",
+    "afade=t=in:st=0:d=0.003:curve=qsin",
+    "afade=t=out:st=1.570:d=0.3:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -11.39,
+   "gainDb": -11.81,
+   "loudnessLimitedByPeak": false,
+   "quality": "Real AK (Zoom H2n), close, the only burst with its whole natural tail; MP3 source.",
+   "safety": "",
+   "rank": 1,
+   "set": "BURST",
+   "sha256": "dccbe3fa6516b305b5571bd8b39434b72e7a8b720e194936263972dda2dd10f9"
+  },
+  "burst-f": {
+   "file": "sfx/lib/burst-f.wav",
+   "category": "gunfire-burst",
+   "label": "Rifle burst, 11 rounds, with free tail (qubodup, US Gov video)",
+   "src": "refs/sfx/205588__qubodup__gunfire.flac",
+   "srcRange": [
+    46.17,
+    48.18
+   ],
+   "seconds": 2.01,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "adeclip=window=55:overlap=75:arorder=8:threshold=10",
+    "afade=t=in:st=0:d=0.003:curve=qsin",
+    "afade=t=out:st=1.810:d=0.2:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -5.39,
+   "gainDb": -7.86,
+   "loudnessLimitedByPeak": false,
+   "quality": "Real automatic rifle/machine gun, stereo, open range; tail decays from 47.55 s.",
+   "safety": "",
+   "rank": 2,
+   "set": "BURST",
+   "sha256": "1f89d52861c8e3ba224a7f17b0db7060c589d08e3dd4138be656f4475f094177"
+  },
+  "burst-g": {
+   "file": "sfx/lib/burst-g.wav",
+   "category": "gunfire-burst",
+   "label": "Distant burst, 8 rounds (qubodup, DVIDS)",
+   "src": "refs/sfx/855244__qubodup__distant-gunfire-3.flac",
+   "srcRange": [
+    1.01,
+    2.3
+   ],
+   "seconds": 1.29,
+   "channels": 1,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.003:curve=qsin",
+    "afade=t=out:st=1.140:d=0.15:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -4.26,
+   "gainDb": -4.27,
+   "loudnessLimitedByPeak": false,
+   "quality": "Truly distant burst; ends at the file's end (short fade).",
+   "safety": "",
+   "rank": 1,
+   "set": "BURST",
+   "sha256": "b6600c2bd537ceba263523e1c38459ce859db6986dfd6f9e6e2252c8123a1e17"
+  },
+  "burst-h": {
+   "file": "sfx/lib/burst-h.wav",
+   "category": "gunfire-burst",
+   "label": "FN SCAR-H full auto, 7 rounds, outdoors (areniporgen)",
+   "src": "refs/sfx/702225__areniporgen__fn-scar-h.wav",
+   "srcRange": [
+    1.51,
+    3.03
+   ],
+   "seconds": 1.52,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "adeclip=window=55:overlap=75:arorder=8:threshold=10",
+    "afade=t=in:st=0:d=0.003:curve=qsin",
+    "afade=t=out:st=1.270:d=0.25:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -13.28,
+   "gainDb": -14.69,
+   "loudnessLimitedByPeak": false,
+   "quality": "Real 7.62 mm rifle, close outdoors, stereo; source has clipped samples (repaired).",
+   "safety": "",
+   "rank": 2,
+   "set": "BURST",
+   "sha256": "e5e7f05f43941601b63b11541a0f80aeb7d9111e0ce10bed92ce7ac08f604bc0"
+  },
+  "burst-far-echo": {
+   "file": "sfx/lib/burst-far-echo.wav",
+   "category": "gunfire-burst",
+   "label": "Rapid fire far off, mountain echo (felix.blume, Marines range)",
+   "src": "refs/sfx/706145__felixblume__gock-gun-cal-40-shooting-in-marines-military-range-with-resonance-in-the-mountain-and-motorcycle-far-away.wav",
+   "srcRange": [
+    33.48,
+    38.8
+   ],
+   "seconds": 5.32,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.003:curve=qsin",
+    "afade=t=out:st=4.520:d=0.8:curve=qsin"
+   ],
+   "lufs": -25.48,
+   "truePeakDb": -1.0,
+   "gainDb": -0.89,
+   "loudnessLimitedByPeak": true,
+   "quality": "Pro recording (Schoeps MS, 96 kHz/24-bit): a rapid string of pistol shots with the long rolling echo off the mountains. The far, echoing version (5.3 s, longer than the other bursts because of its tail).",
+   "safety": "",
+   "rank": 1,
+   "set": "BURST",
+   "sha256": "a17c259777c77b73d06ff201e9004aab98efec12ac58c7395be13aefe7a0c0c8"
+  },
+  "single-a": {
+   "file": "sfx/lib/single-a.wav",
+   "category": "gunfire-single",
+   "label": "AK-47 single shot (qubodup)",
+   "src": "refs/sfx/184750__qubodup__ak-47.flac",
+   "srcRange": [
+    26.08,
+    26.56
+   ],
+   "seconds": 0.48,
+   "channels": 1,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "adeclip=window=55:overlap=75:arorder=8:threshold=10",
+    "afade=t=in:st=0:d=0.003:curve=qsin",
+    "afade=t=out:st=0.380:d=0.1:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -3.07,
+   "gainDb": -6.32,
+   "loudnessLimitedByPeak": false,
+   "quality": "Loudest clean AK single; short tail (next take follows).",
+   "safety": "",
+   "rank": 1,
+   "set": "SINGLE",
+   "sha256": "c010753e4af6b867730ec2665ca46431849967a2e0bc57231496685760c24e35"
+  },
+  "single-b": {
+   "file": "sfx/lib/single-b.wav",
+   "category": "gunfire-single",
+   "label": "AK-47 single shot, mid distance (qubodup)",
+   "src": "refs/sfx/184750__qubodup__ak-47.flac",
+   "srcRange": [
+    18.99,
+    19.9
+   ],
+   "seconds": 0.91,
+   "channels": 1,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "adeclip=window=55:overlap=75:arorder=8:threshold=10",
+    "afade=t=in:st=0:d=0.003:curve=qsin",
+    "afade=t=out:st=0.760:d=0.15:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -2.15,
+   "gainDb": -2.29,
+   "loudnessLimitedByPeak": false,
+   "quality": "Real AK single with ~0.7 s of tail.",
+   "safety": "",
+   "rank": 2,
+   "set": "SINGLE",
+   "sha256": "0a65f9c22ce85f1a9aca5baed852c5e401fb44a6ff100a7cd2e017d87941e2e0"
+  },
+  "single-c": {
+   "file": "sfx/lib/single-c.wav",
+   "category": "gunfire-single",
+   "label": "AK-47 single shot (qubodup)",
+   "src": "refs/sfx/184750__qubodup__ak-47.flac",
+   "srcRange": [
+    46.19,
+    46.79
+   ],
+   "seconds": 0.6,
+   "channels": 1,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "adeclip=window=55:overlap=75:arorder=8:threshold=10",
+    "afade=t=in:st=0:d=0.003:curve=qsin",
+    "afade=t=out:st=0.480:d=0.12:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -3.85,
+   "gainDb": -4.56,
+   "loudnessLimitedByPeak": false,
+   "quality": "Real AK single.",
+   "safety": "",
+   "rank": 2,
+   "set": "SINGLE",
+   "sha256": "f7db9cdc2a0252c383d00999a00bdb78d9a5ad8899f3cbb34885472e0d8156c5"
+  },
+  "single-d": {
+   "file": "sfx/lib/single-d.wav",
+   "category": "gunfire-single",
+   "label": "AK-47 single shot (qubodup)",
+   "src": "refs/sfx/184750__qubodup__ak-47.flac",
+   "srcRange": [
+    60.2,
+    60.94
+   ],
+   "seconds": 0.74,
+   "channels": 1,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "adeclip=window=55:overlap=75:arorder=8:threshold=10",
+    "afade=t=in:st=0:d=0.003:curve=qsin",
+    "afade=t=out:st=0.590:d=0.15:curve=qsin"
+   ],
+   "lufs": -23.02,
+   "truePeakDb": -1.0,
+   "gainDb": -1.19,
+   "loudnessLimitedByPeak": false,
+   "quality": "Real AK single.",
+   "safety": "",
+   "rank": 3,
+   "set": "SINGLE",
+   "sha256": "e331a642cb9061eb281e01f99ec23413bf3e5b6d7e9ce6a15b65a4ef771d1d41"
+  },
+  "single-e": {
+   "file": "sfx/lib/single-e.wav",
+   "category": "gunfire-single",
+   "label": "FN SCAR-H single shot with tail (areniporgen)",
+   "src": "refs/sfx/702225__areniporgen__fn-scar-h.wav",
+   "srcRange": [
+    0.69,
+    1.53
+   ],
+   "seconds": 0.84,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "adeclip=window=55:overlap=75:arorder=8:threshold=10",
+    "afade=t=in:st=0:d=0.003:curve=qsin",
+    "afade=t=out:st=0.690:d=0.15:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -1.76,
+   "gainDb": 11.19,
+   "loudnessLimitedByPeak": false,
+   "quality": "Real rifle, close outdoors, stereo.",
+   "safety": "",
+   "rank": 1,
+   "set": "SINGLE",
+   "sha256": "3244650d9a748e88bcea25c7adb058081a6cbf46e773d00ba77d987a4e1ab643"
+  },
+  "single-f": {
+   "file": "sfx/lib/single-f.wav",
+   "category": "gunfire-single",
+   "label": "FN SCAR-H double shot (areniporgen)",
+   "src": "refs/sfx/702225__areniporgen__fn-scar-h.wav",
+   "srcRange": [
+    0.0,
+    0.71
+   ],
+   "seconds": 0.71,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "adeclip=window=55:overlap=75:arorder=8:threshold=10",
+    "afade=t=in:st=0:d=0.003:curve=qsin",
+    "afade=t=out:st=0.590:d=0.12:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -4.57,
+   "gainDb": -6.42,
+   "loudnessLimitedByPeak": false,
+   "quality": "Two quick rounds.",
+   "safety": "",
+   "rank": 2,
+   "set": "SINGLE",
+   "sha256": "a1d3168882efb9fdbd01445a114fe063a4a1ce9febabcdaeb4fdbdb3d2d6fe8f"
+  },
+  "single-h": {
+   "file": "sfx/lib/single-h.wav",
+   "category": "gunfire-single",
+   "label": "Far single shot with mountain echo (felix.blume)",
+   "src": "refs/sfx/706145__felixblume__gock-gun-cal-40-shooting-in-marines-military-range-with-resonance-in-the-mountain-and-motorcycle-far-away.wav",
+   "srcRange": [
+    25.59,
+    30.4
+   ],
+   "seconds": 4.81,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.003:curve=qsin",
+    "afade=t=out:st=3.610:d=1.2:curve=qsin"
+   ],
+   "lufs": -35.63,
+   "truePeakDb": -1.0,
+   "gainDb": -0.85,
+   "loudnessLimitedByPeak": true,
+   "quality": "Pro field recording; the echo returns ~1 s after the shot and rolls for ~2 s. Pistol, but at this distance it reads as any shot in the hills.",
+   "safety": "",
+   "rank": 1,
+   "set": "SINGLE",
+   "sha256": "9a03a8b44bbc9cc266dc9892c1d6a11be068578a72f7d6db180c0bfa1356734f"
+  },
+  "single-i": {
+   "file": "sfx/lib/single-i.wav",
+   "category": "gunfire-single",
+   "label": "Far single shot with mountain echo, 2 (felix.blume)",
+   "src": "refs/sfx/706145__felixblume__gock-gun-cal-40-shooting-in-marines-military-range-with-resonance-in-the-mountain-and-motorcycle-far-away.wav",
+   "srcRange": [
+    217.18,
+    222.0
+   ],
+   "seconds": 4.82,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.003:curve=qsin",
+    "afade=t=out:st=3.620:d=1.2:curve=qsin"
+   ],
+   "lufs": -36.88,
+   "truePeakDb": -1.0,
+   "gainDb": -0.62,
+   "loudnessLimitedByPeak": true,
+   "quality": "Cleanest decay of the set (-53 dB by 2.5 s).",
+   "safety": "",
+   "rank": 1,
+   "set": "SINGLE",
+   "sha256": "df9f63a0e7fcdf1eb69460ff65e93fd70ddd97c72091878ab509f146bae8c654"
+  },
+  "single-j": {
+   "file": "sfx/lib/single-j.wav",
+   "category": "gunfire-single",
+   "label": "Far single shot with mountain echo, 3 (felix.blume)",
+   "src": "refs/sfx/706145__felixblume__gock-gun-cal-40-shooting-in-marines-military-range-with-resonance-in-the-mountain-and-motorcycle-far-away.wav",
+   "srcRange": [
+    390.98,
+    395.8
+   ],
+   "seconds": 4.82,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.003:curve=qsin",
+    "afade=t=out:st=3.620:d=1.2:curve=qsin"
+   ],
+   "lufs": -36.13,
+   "truePeakDb": -1.0,
+   "gainDb": -0.56,
+   "loudnessLimitedByPeak": true,
+   "quality": "As above.",
+   "safety": "",
+   "rank": 2,
+   "set": "SINGLE",
+   "sha256": "9e54a7426909fae2e5a5ee44d2ee30fbe50dbac60321d98f60f088f0771ff3ea"
+  },
+  "gunbed-a": {
+   "file": "sfx/lib/gunbed-a.wav",
+   "category": "gunfire-bed",
+   "label": "Distant battle gunfire bed: bursts at range (qubodup, US Gov video)",
+   "src": "refs/sfx/205588__qubodup__gunfire.flac",
+   "srcRange": [
+    27.1,
+    38.2
+   ],
+   "seconds": 11.1,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.5:curve=qsin",
+    "afade=t=out:st=10.100:d=1.0:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -3.03,
+   "gainDb": -5.19,
+   "loudnessLimitedByPeak": false,
+   "quality": "Overlapping rifle and machine-gun bursts at a distance, stereo; video-sourced.",
+   "safety": "",
+   "rank": 1,
+   "set": "BED",
+   "sha256": "01aafff29ef0c090243880bf5c3d6dea21d7e0cdcc1bd04bc0b3d908eed6cd2f"
+  },
+  "gunbed-b": {
+   "file": "sfx/lib/gunbed-b.wav",
+   "category": "gunfire-bed",
+   "label": "Battle gunfire bed: continuous bursts, nearer (qubodup)",
+   "src": "refs/sfx/205588__qubodup__gunfire.flac",
+   "srcRange": [
+    7.3,
+    16.6
+   ],
+   "seconds": 9.3,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "afade=t=in:st=0:d=0.5:curve=qsin",
+    "afade=t=out:st=8.300:d=1.0:curve=qsin"
+   ],
+   "lufs": -23.0,
+   "truePeakDb": -5.85,
+   "gainDb": -8.43,
+   "loudnessLimitedByPeak": false,
+   "quality": "Dense, nearer firing.",
+   "safety": "",
+   "rank": 2,
+   "set": "BED",
+   "sha256": "0f504e96bedd841953b9f7b2f78914e4d5950e20b8a435b17bff43efc70950b3"
+  },
+  "gunbed-c": {
+   "file": "sfx/lib/gunbed-c.wav",
+   "category": "gunfire-bed",
+   "label": "Distant shots over a city (marcelorabago, Mexico City)",
+   "src": "refs/sfx/469895__marcelorabago__distant-gunshots-in-mexico-city.wav",
+   "srcRange": [
+    60.8,
+    72.8
+   ],
+   "seconds": 12.0,
+   "channels": 2,
+   "sr": 48000,
+   "chain": [
+    "aresample=48000:resampler=soxr:precision=28",
+    "highpass=f=25:poles=2",
+    "lowpass=f=2400:poles=2",
+    "afade=t=in:st=0:d=0.8:curve=qsin",
+    "afade=t=out:st=11.000:d=1.0:curve=qsin"
+   ],
+   "lufs": -25.75,
+   "truePeakDb": -1.0,
+   "gainDb": 14.87,
+   "loudnessLimitedByPeak": true,
+   "quality": "Real distant gunshots over a city, very far; low-passed at 2.4 kHz to take out a chirping bird/beeper (~3 kHz, once a second) that runs through the whole recording.",
+   "safety": "owner-check: listen at 6.0-7.5 s and 10.1-11.4 s of this clip (steady tones 1.6-2.4 kHz: brakes, a whistle or a far voice)",
+   "rank": 2,
+   "set": "BED",
+   "sha256": "637f382f4fe21abce2c5a48675e0f81e22ab195a638d4bafa221f96d41b4a974"
+  }
+ },
+ "note": "Real SFX library cut from refs/sfx (originals untouched) plus loudness-matched copies of the owner-approved generated fallbacks (sfx/gen, verdict 2026-12-04 18:13). All clips -23 LUFS integrated unless the true peak cap (-1 dBTP) lowers them. Safety screen: sfx/screen/SAFETY.json.",
+ "ownerVerdict": {
+  "date": "2026-12-04T18:25",
+  "words": "ok approved",
+  "scope": "the whole library page sfx/lib/index.html, held clips included"
+ },
+ "notes": {
+  "cuts-guns.json": "Gunfire set (owner request 2026-12-04 18:37, 'add gun fires to the celebrations too'): real CC0 recordings from refs/sfx, cut at detected shot onsets (sfx/screen/gunevents.json, sfx/snap.py) with their real tails, fades only, no synthesis. -23 LUFS integrated, or lower where the -1 dBTP cap holds a short burst down (as for every impulsive clip in the library). Screen: sfx/screen/SAFETY-guns.json."
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "outDir": "takes2",
+ "takes": [
+  {
+   "id": "txt-c3-s11",
+   "caption": "unaccompanied male choir, a cappella, only human voices, deep basses and baritones humming and singing long ooh and aah vowels, solemn and heroic, slow, natural concert hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 11,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c3-s12",
+   "caption": "unaccompanied male choir, a cappella, only human voices, deep basses and baritones humming and singing long ooh and aah vowels, solemn and heroic, slow, natural concert hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 12,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c3-s13",
+   "caption": "unaccompanied male choir, a cappella, only human voices, deep basses and baritones humming and singing long ooh and aah vowels, solemn and heroic, slow, natural concert hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 13,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c4-s11",
+   "caption": "deep men's choir in close harmony, unaccompanied, wordless vowels, powerful and dark, voices only, rising to a mighty climax",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 11,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c4-s12",
+   "caption": "deep men's choir in close harmony, unaccompanied, wordless vowels, powerful and dark, voices only, rising to a mighty climax",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 12,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "txt-c4-s13",
+   "caption": "deep men's choir in close harmony, unaccompanied, wordless vowels, powerful and dark, voices only, rising to a mighty climax",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 13,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor"
+  },
+  {
+   "id": "cov-choir-st10-n5-c3-s1",
+   "caption": "unaccompanied male choir, a cappella, only human voices, deep basses and baritones humming and singing long ooh and aah vowels, solemn and heroic, slow, natural concert hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 1,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor",
+   "task": "cover",
+   "src": "../choir/out-v2/choir-70s.wav",
+   "coverStrength": 1.0,
+   "coverNoise": 0.5
+  },
+  {
+   "id": "cov-choir-st10-n8-c3-s1",
+   "caption": "unaccompanied male choir, a cappella, only human voices, deep basses and baritones humming and singing long ooh and aah vowels, solemn and heroic, slow, natural concert hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 1,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor",
+   "task": "cover",
+   "src": "../choir/out-v2/choir-70s.wav",
+   "coverStrength": 1.0,
+   "coverNoise": 0.8
+  },
+  {
+   "id": "cov-choir-st6-n5-c3-s1",
+   "caption": "unaccompanied male choir, a cappella, only human voices, deep basses and baritones humming and singing long ooh and aah vowels, solemn and heroic, slow, natural concert hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+   "seed": 1,
+   "duration": 70,
+   "bpm": 90,
+   "key": "F minor",
+   "task": "cover",
+   "src": "../choir/out-v2/choir-70s.wav",
+   "coverStrength": 0.6,
+   "coverNoise": 0.5
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "gm_mosaic",
+  "source_file": "textures/gemini/02-umayyad-mosaic.jpeg",
+  "generator": "Google Gemini (image model), prompted at the owner's request, 2026-12",
+  "ai_generated": true,
+  "licence": "no third-party licence: AI output made for the owner (not a scan, not a stock asset)",
+  "processing": "prep/prep_gemini.py: low-frequency light flattened (strength 0.35); seamless by min-error cut over a 128-384 px overlap (best-matching width, default 192) on both axes, feathered 6 px, resized to 2048; roughness from luminance levels (base 0.42, range 0.30); height = luminance high-passed at 6 px",
+  "tile_m": 0.003,
+  "graded": null,
+  "wrap_edge_ratio_before": 2.44,
+  "wrap_edge_ratio_after": 1.05
+}

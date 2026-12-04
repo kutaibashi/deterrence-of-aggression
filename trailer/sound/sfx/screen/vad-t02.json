@@ -1,0 +1,1053 @@
+{
+ "156414": {
+  "file": "../refs/sfx/156414__felixblume__wind-blowing-into-some-cactus-spine-on-the-top-of-the-mountain-in-the-desert-of-atacama-chile.wav",
+  "dur": 120.06,
+  "vadSpeech": [],
+  "vadSeconds": 0,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     0,
+     8
+    ],
+    "text": "The you.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     20,
+     28
+    ],
+    "text": "right back.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     40,
+     48
+    ],
+    "text": "don't know.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     104,
+     112
+    ],
+    "text": "you much",
+    "language": "en"
+   }
+  ]
+ },
+ "212671": {
+  "file": "../refs/sfx/212671__monotraum__fireworks-distant.wav",
+  "dur": 102.02,
+  "vadSpeech": [],
+  "vadSeconds": 0,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     36,
+     44
+    ],
+    "text": "don't know.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     40,
+     48
+    ],
+    "text": "yeah, yeah, yeah.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     64,
+     72
+    ],
+    "text": "don't know.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     68,
+     76
+    ],
+    "text": "don't know.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     72,
+     80
+    ],
+    "text": "right.",
+    "language": "en"
+   }
+  ]
+ },
+ "324370": {
+  "file": "../refs/sfx/324370__klangfabrik__f15-eagle-flyover.wav",
+  "dur": 30.65,
+  "vadSpeech": [
+   [
+    7.32,
+    9.0
+   ]
+  ],
+  "vadSeconds": 1.68,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     0,
+     8
+    ],
+    "text": "... ... ...",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     4,
+     12
+    ],
+    "text": "see you next time.",
+    "language": "en"
+   }
+  ]
+ },
+ "406498": {
+  "file": "../refs/sfx/406498__kyles__pickup-truck-or-minivan-shuttle-throaty-drive-by-pass-dirt-road-goes-offmic-after-pass.wav",
+  "dur": 27.74,
+  "vadSpeech": [],
+  "vadSeconds": 0,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     4,
+     12
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     16,
+     24
+    ],
+    "text": "right back.",
+    "language": "en"
+   }
+  ]
+ },
+ "572292": {
+  "file": "../refs/sfx/572292__monosfera__tank_ride_stereo.wav",
+  "dur": 328.55,
+  "vadSpeech": [],
+  "vadSeconds": 0,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     0,
+     8
+    ],
+    "text": "right back.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     56,
+     64
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     104,
+     112
+    ],
+    "text": "don't know.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     132,
+     140
+    ],
+    "text": "don't know.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     204,
+     212
+    ],
+    "text": "right back.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     208,
+     216
+    ],
+    "text": "don't know.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     228,
+     236
+    ],
+    "text": "sorry sorry sorry",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     232,
+     240
+    ],
+    "text": "don't to",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     292,
+     300
+    ],
+    "text": "you next time.",
+    "language": "en"
+   }
+  ]
+ },
+ "572294": {
+  "file": "../refs/sfx/572294__monosfera__tank_engine.wav",
+  "dur": 79.36,
+  "vadSpeech": [],
+  "vadSeconds": 0,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     0,
+     8
+    ],
+    "text": "to at",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     8,
+     16
+    ],
+    "text": "CHIRP",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     12,
+     20
+    ],
+    "text": "Ah! Ah!",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     16,
+     24
+    ],
+    "text": "don't know.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     24,
+     32
+    ],
+    "text": "you next time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     32,
+     40
+    ],
+    "text": "don't know do.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     48,
+     56
+    ],
+    "text": "we go!",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     52,
+     60
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     64,
+     72
+    ],
+    "text": "God.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     68,
+     76
+    ],
+    "text": "Dio,",
+    "language": "en"
+   }
+  ]
+ },
+ "613560": {
+  "file": "../refs/sfx/613560__garuda1982__small-explosion-in-city-far-away.wav",
+  "dur": 15.46,
+  "vadSpeech": [],
+  "vadSeconds": 0,
+  "asr": []
+ },
+ "661642": {
+  "file": "../refs/sfx/661642__brunoauzet__locking-cells-door2.wav",
+  "dur": 32.72,
+  "vadSpeech": [
+   [
+    6.65,
+    7.24
+   ]
+  ],
+  "vadSeconds": 0.59,
+  "asr": []
+ },
+ "852764": {
+  "file": "../refs/sfx/852764__garuda1982__forest-town-atmosphere-with-distant-shots-at-a-shooting-range.wav",
+  "dur": 206.42,
+  "vadSpeech": [],
+  "vadSeconds": 0,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     64,
+     72
+    ],
+    "text": "right back.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     108,
+     116
+    ],
+    "text": "5 6 7",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     120,
+     128
+    ],
+    "text": "you next time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     128,
+     136
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     132,
+     140
+    ],
+    "text": "... ... you.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     152,
+     160
+    ],
+    "text": "the",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     156,
+     164
+    ],
+    "text": "15. 16.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     188,
+     196
+    ],
+    "text": "go.",
+    "language": "en"
+   }
+  ]
+ },
+ "bsb-0831": {
+  "file": "../refs/sfx/bsb-0831-fireworks.wav",
+  "dur": 201.7,
+  "vadSpeech": [
+   [
+    139.61,
+    140.48
+   ],
+   [
+    145.85,
+    146.47
+   ]
+  ],
+  "vadSeconds": 1.49,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     4,
+     12
+    ],
+    "text": "right back.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     8,
+     16
+    ],
+    "text": "let's",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     20,
+     28
+    ],
+    "text": "right, let's",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     24,
+     32
+    ],
+    "text": "let's",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     28,
+     36
+    ],
+    "text": "to you to you.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     32,
+     40
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     40,
+     48
+    ],
+    "text": "not sure what I'm saying.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     44,
+     52
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     48,
+     56
+    ],
+    "text": "to you to",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     52,
+     60
+    ],
+    "text": "to and to",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     60,
+     68
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     68,
+     76
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     72,
+     80
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     76,
+     84
+    ],
+    "text": "... ... ...",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     84,
+     92
+    ],
+    "text": "let's",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     96,
+     104
+    ],
+    "text": "to and the",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     100,
+     108
+    ],
+    "text": "right.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     108,
+     116
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     112,
+     120
+    ],
+    "text": "right.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     116,
+     124
+    ],
+    "text": "right.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     168,
+     176
+    ],
+    "text": "let's",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     172,
+     180
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     176,
+     184
+    ],
+    "text": "I'm sorry. I'm sorry. I'm sorry.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     180,
+     188
+    ],
+    "text": "you time.",
+    "language": "en"
+   }
+  ]
+ },
+ "bsb-1023": {
+  "file": "../refs/sfx/bsb-1023-explosion-far-away.wav",
+  "dur": 4.53,
+  "vadSpeech": [
+   [
+    0.19,
+    0.93
+   ]
+  ],
+  "vadSeconds": 0.74,
+  "asr": []
+ },
+ "bsb-3445": {
+  "file": "../refs/sfx/bsb-3445-bell-5-oclock.wav",
+  "dur": 12.73,
+  "vadSpeech": [],
+  "vadSeconds": 0,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     0,
+     8
+    ],
+    "text": ". .",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     12,
+     20
+    ],
+    "text": "be right back.",
+    "language": "en"
+   }
+  ]
+ },
+ "405007": {
+  "file": "../refs/sfx/405007__kyles__group-of-motorcycles-pass-by-slow-speed-blaring-horns-celebrating-saravena-colombia-2016.flac",
+  "dur": 39.22,
+  "vadSpeech": [],
+  "vadSeconds": 0,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     4,
+     12
+    ],
+    "text": "TOO, TOO, TOO, TOO.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     8,
+     16
+    ],
+    "text": "be right back.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     24,
+     32
+    ],
+    "text": "to are going to to beach are going to to the beach you.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     28,
+     36
+    ],
+    "text": "you doing? not gonna go.",
+    "language": "en"
+   }
+  ]
+ },
+ "405020": {
+  "file": "../refs/sfx/405020__kyles__motorcycle-real-pass-by-slow-saravena-colombia-2016.flac",
+  "dur": 12.6,
+  "vadSpeech": [],
+  "vadSeconds": 0,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     0,
+     8
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     4,
+     12
+    ],
+    "text": "right back.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     8,
+     16
+    ],
+    "text": "you next time.",
+    "language": "en"
+   }
+  ]
+ },
+ "405086": {
+  "file": "../refs/sfx/405086__kyles__truck-large-diesel-or-military-tank-apc-armored-personnel-carrier-accelerate-big-rev-and-pull-away-then-other-distant-engine-rev-and-another-one-close-pass-by-saravena-colombia-2016.flac",
+  "dur": 91.05,
+  "vadSpeech": [
+   [
+    2.3,
+    2.79
+   ]
+  ],
+  "vadSeconds": 0.49,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     4,
+     12
+    ],
+    "text": "oh, oh.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     12,
+     20
+    ],
+    "text": "you next time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     16,
+     24
+    ],
+    "text": "be right back.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     36,
+     44
+    ],
+    "text": "0 0 0",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     52,
+     60
+    ],
+    "text": "be right back.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     60,
+     68
+    ],
+    "text": "sorry.",
+    "language": "en"
+   }
+  ]
+ },
+ "455659": {
+  "file": "../refs/sfx/455659__kyles__applause-cheer-ext-medium-crowd-enthusiastic-whistling-for-outdoor-show-nice-if-take-out-close-claps.flac",
+  "dur": 31.78,
+  "vadSpeech": [],
+  "vadSeconds": 0,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     24,
+     32
+    ],
+    "text": "you much. Thank you.",
+    "language": "en"
+   }
+  ]
+ },
+ "637438": {
+  "file": "../refs/sfx/637438__kyles__crowd-ext-large-cheering-parade-whistling-loud-close-montreal-canada.flac",
+  "dur": 23.19,
+  "vadSpeech": [],
+  "vadSeconds": 0,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     4,
+     12
+    ],
+    "text": "don't know.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     12,
+     20
+    ],
+    "text": "to miss him. can't do it. can't do it.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     16,
+     24
+    ],
+    "text": "can't do it.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     20,
+     28
+    ],
+    "text": "be right back.",
+    "language": "en"
+   }
+  ]
+ },
+ "637918": {
+  "file": "../refs/sfx/637918__kyles__truck-ext-pickup-rattly-pass-close-fast-speed.flac",
+  "dur": 4.6,
+  "vadSpeech": [
+   [
+    1.12,
+    1.67
+   ]
+  ],
+  "vadSeconds": 0.55,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     0,
+     8
+    ],
+    "text": "more information www .fema .org",
+    "language": "en"
+   }
+  ]
+ },
+ "667577": {
+  "file": "../refs/sfx/667577__yoyodaman234__close-and-distant-jet-flybys.flac",
+  "dur": 321.51,
+  "vadSpeech": [],
+  "vadSeconds": 0,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     48,
+     56
+    ],
+    "text": "let's",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     116,
+     124
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     200,
+     208
+    ],
+    "text": "right, let's",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     236,
+     244
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     240,
+     248
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     244,
+     252
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     316,
+     324
+    ],
+    "text": "right.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     320,
+     328
+    ],
+    "text": "right.",
+    "language": "en"
+   }
+  ]
+ },
+ "524331": {
+  "file": "../refs/sfx/524331__5demayo__quadcopter-flyby-multiple.mp3",
+  "dur": 22.03,
+  "vadSpeech": [
+   [
+    18.65,
+    19.27
+   ]
+  ],
+  "vadSeconds": 0.62,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     0,
+     8
+    ],
+    "text": "Screams Screams",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     4,
+     12
+    ],
+    "text": "CHIRP BIRDS CHIRP",
+    "language": "en"
+   }
+  ]
+ }
+}

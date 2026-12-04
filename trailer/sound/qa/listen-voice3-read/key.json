@@ -1,0 +1,27 @@
+{
+  "asset_id": "voice3-read-dry-vs-epic",
+  "targetLufs": -23.0,
+  "labels": {
+    "A": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/vo/read-epic-70s.wav",
+      "sha256": "756fe976ee780d9ae799c2b5bb0e253ab036f68376843245d06e6b8933fb2421",
+      "gainDb": -4.06,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "B": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/vo/read-dry-70s.wav",
+      "sha256": "1e1566547cac00d05351ec08166b8a2e9abb1738e9e5823fa5327c5689876268",
+      "gainDb": 1.96,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "C": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/vo/read-dry-70s.wav",
+      "sha256": "1e1566547cac00d05351ec08166b8a2e9abb1738e9e5823fa5327c5689876268",
+      "gainDb": 1.96,
+      "measuredLufs": -23.0,
+      "duplicateOf": "B"
+    }
+  }
+}

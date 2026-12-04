@@ -1,0 +1,22 @@
+{
+ "work/owner-test-1.wav": {
+  "voiceOnsetS": 7.78,
+  "transientCandidatesS": [
+   1.57,
+   2.2,
+   4.63,
+   4.64,
+   4.88
+  ]
+ },
+ "work/owner-test-2.wav": {
+  "voiceOnsetS": 3.41,
+  "transientCandidatesS": [
+   0.47,
+   1.31,
+   1.51,
+   1.52,
+   2.84
+  ]
+ }
+}

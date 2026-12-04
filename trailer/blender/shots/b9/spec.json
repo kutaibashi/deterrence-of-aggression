@@ -1,0 +1,163 @@
+{
+  "name": "b9-saydnaya",
+  "description": "B9 Saydnaya (f 1200-1380): the prison, quiet, before dawn (d12s2); the gate open and light falling in.",
+  "units": "m",
+  "subject": "Saydnaya",
+  "objects": [
+    {
+      "name": "Saydnaya",
+      "expectedSizeM": 0.019
+    },
+    {
+      "name": "GateL",
+      "expectedSizeM": 0.0011
+    },
+    {
+      "name": "Relief",
+      "expectedSizeM": 1.25
+    }
+  ],
+  "look": {
+    "engine": "CYCLES",
+    "view": "AgX",
+    "agxLook": "Base Contrast",
+    "exposure": 0.0,
+    "gamma": 1.0
+  },
+  "world": {
+    "color": [
+      0.0018,
+      0.0022,
+      0.0042
+    ],
+    "strength": 1.0
+  },
+  "lights": [
+    {
+      "name": "Opening",
+      "type": "SPOT",
+      "sizeM": 0.01,
+      "spotSizeDeg": 6,
+      "spotBlend": 0.3,
+      "powerW": 0.25,
+      "temperatureK": 3600,
+      "location": [
+        -0.29839,
+        -0.22055000000000002,
+        0.035
+      ],
+      "target": [
+        -0.30139,
+        -0.14255,
+        0.0143
+      ]
+    },
+    {
+      "name": "Moon",
+      "type": "SUN",
+      "strength": 0.05,
+      "angleDeg": 1.0,
+      "temperatureK": 9000,
+      "location": [
+        0,
+        0,
+        1
+      ],
+      "target": [
+        -0.2,
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "name": "Floods",
+      "type": "SPOT",
+      "sizeM": 0.002,
+      "spotSizeDeg": 45,
+      "spotBlend": 0.6,
+      "powerW": 0.006,
+      "temperatureK": 4200,
+      "location": [
+        -0.2935,
+        -0.144,
+        0.0215
+      ],
+      "target": [
+        -0.30039,
+        -0.1398,
+        0.0158
+      ]
+    }
+  ],
+  "cameras": {
+    "plate": {
+      "widthPx": 2160,
+      "heightPx": 2160,
+      "lensMm": 35,
+      "fStop": 128,
+      "focusObject": "FocusMid",
+      "sensorFit": "HORIZONTAL",
+      "location": [
+        -0.29789,
+        -0.15705000000000002,
+        0.0172
+      ],
+      "target": [
+        -0.30139,
+        -0.14355,
+        0.014
+      ],
+      "clipStartM": 0.0003,
+      "clipEndM": 5.0
+    }
+  },
+  "materials": {
+    "Walnut": {
+      "kind": "scanned",
+      "asset": "polyhaven:black_walnut_veneer_01",
+      "roughness": 0.55
+    }
+  },
+  "axes": {
+    "lighting": {
+      "key": "narrow warm spot from outside through the open gate 3600K",
+      "fill": "blue pre-dawn moon",
+      "r05": "owner-approved: the prison reads as a building; compound floodlight (SPOT 4 mW 4200 K from above the gate, out of frame, on the hub); moon 0.025 -> 0.05; world x1.6 to lift the crushed blacks",
+      "r09": "the prison's form: Floods moved to the compound's east corner, low (raking across the wings and hub facets), 4 -> 6 mW; still out of frame"
+    },
+    "materials": {
+      "set": "board paint d12s2, walnut frame",
+      "r02": "Gemini AI texture sets (seamless, roughness + height derived) box-projected on stone, mosaic, lead, armour, wood, concrete, asphalt, canvas, basalt; farmland/mountain micro-detail and bump on the relief; scale ~1:80 miniature",
+      "r04": "lit windows: prison wings, gatehouse and watchtower lamps at emission 1.5, warm (they were unlit)"
+    },
+    "camera": {
+      "lens": 35,
+      "fStop": 128,
+      "height": "3 mm over the gate, outside",
+      "r03": "owner note: foreground blur too strong, the gate must read; f/22 -> f/48",
+      "r07": "prison readable: focus GateL -> FocusMid (between the gate and the prison hub), f/48 -> f/128; position, lens, target unchanged"
+    },
+    "geometry": {
+      "rev": 6,
+      "r01": "twdetail models (vehicles, landmarks, FPV drones, crowd poses, flags), terrain seated under landmarks, miniature rock/scrub scatter, roads as ribbons",
+      "r06": "haze density 1.2 -> 0.35; FocusMid empty between gate and prison hub (no camera change yet)",
+      "r08": "dust motes 250 -> 70",
+      "r10": "critics: bokeh discs everywhere; motes 70 -> 15",
+      "r11": "owner: lawn a flat green carpet; 9000 static-grass tufts (5-9 blades each) before the gate",
+      "r12": "owner: a room behind the board; the operations room (diorama build_room.py bake, emission-only, dim warm) and a brass bead on the frame"
+    },
+    "look": {
+      "view": "AgX",
+      "agxLook": "Base Contrast"
+    },
+    "quality": {
+      "preset": "lookdev"
+    }
+  },
+  "video": {
+    "widthPx": 2160,
+    "heightPx": 2160,
+    "fps": 30,
+    "camera": "plate"
+  }
+}

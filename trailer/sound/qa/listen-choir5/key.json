@@ -1,0 +1,48 @@
+{
+  "asset_id": "choir5-v1-vs-v2",
+  "targetLufs": -23.0,
+  "labels": {
+    "A": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/choir/out-v2/choir-70s.wav",
+      "sha256": "6030c89085ca05f0d35d65487310debc9e0b754f8e6a7ea2cd5ef32e6c0bb8cd",
+      "gainDb": -2.07,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "B": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/preview/epic-over-choir-chant-70s.wav",
+      "sha256": "7e79d8cf93403e09ca22c63a3a4b6c97d55bc2bf49fa4c513aa2dd6cccaee02e",
+      "gainDb": -3.47,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "C": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/choir/out-v2/choir-chant-70s.wav",
+      "sha256": "dc02d5035fbfa0be0ac2df3c045dd01b254b95ea863637aaa121c44629a40d17",
+      "gainDb": -3.53,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "D": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/preview/epic-over-choirv2-chant-70s.wav",
+      "sha256": "60e1b884de88aaf668bac8106ae12ef49459867fc8ad59aa27a2152b98e2e1b4",
+      "gainDb": -3.48,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "E": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/choir/out-v2/choir-70s.wav",
+      "sha256": "6030c89085ca05f0d35d65487310debc9e0b754f8e6a7ea2cd5ef32e6c0bb8cd",
+      "gainDb": -2.07,
+      "measuredLufs": -23.0,
+      "duplicateOf": "A"
+    },
+    "F": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/choir/out/choir-chant-70s.wav",
+      "sha256": "fa18820c49d8e9e2f016e4490314ed9c3694e30b3ff55462d66c8a05a27678ef",
+      "gainDb": -4.27,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    }
+  }
+}

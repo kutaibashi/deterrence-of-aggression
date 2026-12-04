@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-04",
+ "files": 7,
+ "method": [
+  "Each file in 8 s chunks at two phases (0 and 4 s offset): 255 chunks, 16 kHz mono.",
+  "Jais-ASR FP8 (IFM/Jais-ASR-FP8 rev 72b5b09052) on every chunk: 253 refused (no speech), 2 returned text, both in the marine-range file: 'الفلوق رقم 242' at 304-312 s (the same stock hallucination it produced on the airshow's quiet ambience) and 'eee' at 512-515 s.",
+  "Whisper large-v3-turbo (English) on every chunk: only stock hallucinations ('see you next time', 'I'm sorry', 'let's get started', 'for more information visit fema.gov', 'Captioning Brandhagen') plus one looped phrase on 205588 at 8-24 s ('I'm going to put it in a little bit').",
+  "Silero VAD v6 at the sensitive 0.3 threshold on whole files: no speech in any of the 7.",
+  "Zoomed spectrograms (sfx/screen/zoom/205588_*, 469895_59-74, 184750_0-16) of the flagged windows; overview sheets in sfx/screen/guns/ and sfx/screen/guns-felix/.",
+  "No takbir or sacred phrase was read by either engine anywhere in these files."
+ ],
+ "findings": [
+  {"file": "205588 qubodup Gunfire", "where": "8-24 s", "what": "Whisper looped a phrase over continuous machine-gun fire; the spectrogram shows only the gun's comb pattern, no voice harmonics or formant glides", "decision": "clean (stock hallucination); gunbed-b uses 7.3-16.6 s"},
+  {"file": "469895 Mexico City", "where": "67.2-68.1 and 71.1-72.0 s", "what": "steady tonal lines at 1.6-2.4 kHz under the distant shots (brakes, a whistle or a far voice; no formant glides seen); a bird or beeper chirps at 3.5-5 kHz about once a second through the whole file; rain from ~137 s", "decision": "gunbed-c (60.8-72.8 s, low-passed at 2.4 kHz) is OWNER-CHECK: listen at 6.0-7.5 s and 10.1-11.4 s of the clip"},
+  {"file": "706145 felix.blume Marines range", "where": "304-312 s", "what": "Jais stock hallucination on quiet ambience", "decision": "not used; the cuts (25.6-30.4, 33.5-38.8, 217.2-222.0, 391.0-395.8 s) are clean"},
+  {"file": "184750, 520935, 855244, 702225", "where": "-", "what": "no hit from Jais or VAD; Whisper stock phrases only", "decision": "clean"}
+ ],
+ "notes": [
+  "184750, 205588 and 855244 were extracted by the uploader from US-Government / DVIDS video (public domain; uploaded as CC0). Expect video-audio quality; no voices found in the parts used.",
+  "Clipped samples in the sources (184750: 27, 520935: 9, 205588: 8, 702225: 448) were repaired with ffmpeg adeclip in the clips cut from them."
+ ]
+}

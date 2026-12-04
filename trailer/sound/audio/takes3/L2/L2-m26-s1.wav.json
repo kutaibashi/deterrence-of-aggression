@@ -1,0 +1,28 @@
+{
+  "voiceId": "owner-1",
+  "engine": "tts-voxcpm",
+  "model": "openbmb/VoxCPM2",
+  "revision": "32279effe8c19989596f05d353d1447f51d9e915",
+  "licence": "Apache-2.0",
+  "text": "حتى فجرِ السابعِ والعشرين من تشرين الثاني.",
+  "said": "حتى فجرِ السابعِ والعشرين من تشرين الثاني.",
+  "lexicon": [],
+  "voice": "",
+  "seed": 1,
+  "cfg": 2.6,
+  "steps": 30,
+  "reference": {
+    "mode": "ultimate",
+    "file": "/home/kutaibashi/.local/share/crafting-sound/voices/owner-1/dfn3/rec6-16.wav",
+    "sha256": "f223de492aa54b1e300fe56e5550ec06e4669e1b171029669cfa7f5d3e36b3c3",
+    "transcript": "عائلات كثيرة يواجهها الموت في غزة. أخي المتبرع، تبرعك هذا سيكون طوق نجاة لأهلنا في غزة. تبرعك مهما كان ضئيلا هو طوق نجاة لهم. فلا تبخل على أهلك في غزة وتبرع ومهما كان التبرع صغيرا."
+  },
+  "sampleRate": 48000,
+  "seconds": 4.0,
+  "loadSeconds": 18.16,
+  "generateSeconds": 2.21,
+  "peakVramMb": 7690,
+  "sha256": "61baade701c7732a35e033956d2282d8b6bbc76d04f7b4d70bddf4c2bd0d9458",
+  "variant": "m26",
+  "contractText": "حتى فجرِ السابعِ والعشرين من تشرين الثاني."
+}

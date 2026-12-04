@@ -1,0 +1,21 @@
+{
+  "id": "k2",
+  "pass": 1,
+  "items": {
+    "R1": {"verdict": "pass", "at": [0.0], "note": "First 50 ms crop starts at zero and ramps up over about 5-10 ms to a peak of -25 dBFS, about 22 dB below the take's -3.2 dBFS peak. Row 3 opens near -32 LUFS. The reference also has sound from 0 s. This is a quick fade-in, not a hard mid-sound start."},
+    "R2": {"verdict": "pass", "at": [68.0, 70.0], "note": "Last 50 ms peak is -88 dBFS and decays to zero. Row 3 falls smoothly from about -40 to -60 LUFS over 68-70 s, so the tail decays rather than stopping dead."},
+    "R3": {"verdict": "fail", "at": [21.5, 22.0, 36.4, 37.5, 47.9, 49.7, 51.5, 53.3, 55.1, 56.9], "note": "There is a full silence at 21.5-22.0 s (grey span in row 1, black in 2b) in the middle of the build, and the brief does not ask for one. Thin full-height black stripes in 2b break the texture at about 36.4-37.5 s and roughly every 1.8 s through the 47-57 s peak. The reference's 46-57 s block is continuous. These may be phrase breaths, but they look like hard gaps in what should be sustained voices. A listener should confirm."},
+    "R4": {"verdict": "pass", "at": [], "note": "No thin bright full-height line in 2b. No lone spike or red tick in row 1."},
+    "R5": {"verdict": "pass", "at": [], "note": "No band limit. 2a shows more energy than the reference at 14-18 kHz (22-37 s and 46-57 s). The 1/3-octave curve sits above the reference from about 3 kHz to 15 kHz and only rolls off near 20 kHz, where both do. The extra treble is noted under R11."},
+    "R6": {"verdict": "fail", "at": [47.9, 49.7, 51.5, 53.3, 55.1, 56.9, 17.5, 21.7], "note": "Momentary loudness inside the 47-57 s peak dips by about 12-15 dB (to about -30/-35 LUFS) at a regular interval of about 1.8 s while short-term holds near -17. Across the same span the reference stays within about -18 to -22, so the candidate looks pulsed or pumping-like. There is also a short-term step down at about 17.5 s and a drop to -60 at 21.7 s (the R3 silence). This is the same cause as R3. The 46 s jump is the scripted entry and is not counted."},
+    "R7": {"verdict": "cannot_judge", "at": [], "note": "No F0 line drawn in either column (polyphonic choir, no voiced-speech pitch track)."},
+    "R8": {"verdict": "cannot_judge", "at": [], "note": "Wordless cue: row 6 is empty in both columns, so there are no word boxes to judge cadence from."},
+    "R9": {"verdict": "cannot_judge", "at": [21.5], "note": "No red span because there are no words, so row 6 cannot show pauses. The unscripted 21.5-22.0 s silence is reported under R3/R11 instead."},
+    "R10": {"verdict": "pass", "at": [8.1, 9.0, 45.1, 46.0], "note": "The rests at 8.1-9.0 s and 45.1-46.0 s are black in 2b and grey in row 1. Haze in the quiet opening looks comparable to the reference. No raised floor is visible."},
+    "R11": {"verdict": "fail", "at": [21.5, 47.0, 57.0], "note": "(a) Unscripted full stop at 21.5-22.0 s inside the build. (b) The peak (47-57 s) looks rhythmically chopped, with regular vertical striation and loudness dips, rather than the reference's continuous sustained block. That reads less like a sustained score cue and more like a pulse. (c) Brighter top end: 2a energy at 14-18 kHz and the long-term average spectrum (LTAS) is about 5-10 dB over the reference above 4 kHz. It is gated with the singing, so it looks signal-related (sibilance/air or processing) rather than hiss. (d) The peak is 3.4 dB hotter (-3.2 vs -6.6 dBFS) and short-term reaches about -16 LUFS against about -18. (e) The arc matches the brief otherwise: quiet open, rest at 8.1-9.0 s, hush about 38-46 s ending in silence 45.1-46.0 s, big entry at 46 s, settled decay. The loud plateau eases off from about 57 s, a little before the brief's 52-60 s peak window ends. Preference: the REFERENCE, because its texture and loudness are more continuous and sustained and it has no unscripted gap. The candidate has the bolder dynamic contrast but looks less clean and less score-like."}
+  },
+  "changes": [],
+  "conflicts": [],
+  "overall": "defects_seen",
+  "disclaimer": "Judged from images and numbers only; not listened."
+}

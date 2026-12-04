@@ -1,0 +1,69 @@
+{
+  "asset_id": "choir6-acestep-owner",
+  "targetLufs": -24.06,
+  "labels": {
+    "A": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/beds/owner-over-coded-chant-70s.wav",
+      "sha256": "44a5b939d9cae24dc788437069f554a3868da95418e52af497e51dac75d241d1",
+      "gainDb": -3.05,
+      "measuredLufs": -24.056,
+      "duplicateOf": null
+    },
+    "B": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/choir/out-v2/choir-chant-70s.wav",
+      "sha256": "dc02d5035fbfa0be0ac2df3c045dd01b254b95ea863637aaa121c44629a40d17",
+      "gainDb": -4.58,
+      "measuredLufs": -24.056,
+      "duplicateOf": null
+    },
+    "C": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/beds/ace-cover-chant-70s.wav",
+      "sha256": "ce7ca865be7dfb38ab11db8c13a69821bb8123ca9afd179e2c05891c292a4db9",
+      "gainDb": -4.6,
+      "measuredLufs": -24.056,
+      "duplicateOf": null
+    },
+    "D": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/beds/owner-over-ace-chant-70s.wav",
+      "sha256": "c56503de44548694eb21b54fca1c9ba2258046bbbed01fe497fa984fe64c2d1b",
+      "gainDb": -4.27,
+      "measuredLufs": -24.056,
+      "duplicateOf": null
+    },
+    "E": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/recording/layered/owner-drone-70s.wav",
+      "sha256": "3471c387d56ea1e944439c26284483104e27197fb713187125bb0ac3ebbf7a85",
+      "gainDb": 2.0,
+      "measuredLufs": -24.057,
+      "duplicateOf": null
+    },
+    "F": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/beds/ace-cover-70s.wav",
+      "sha256": "abb9b22a771d71aa3754fc9ab9306b0b77f9779856e63ca77a325bd078b8e89c",
+      "gainDb": -8.72,
+      "measuredLufs": -24.057,
+      "duplicateOf": null
+    },
+    "G": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/beds/ace-cover-coded-chant-70s.wav",
+      "sha256": "6810e58d670a0c35d76b0b7b17ca26658165e659da7d254c7bf610cde6d751e2",
+      "gainDb": -5.24,
+      "measuredLufs": -24.057,
+      "duplicateOf": null
+    },
+    "H": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/choir/out-v2/choir-chant-70s.wav",
+      "sha256": "dc02d5035fbfa0be0ac2df3c045dd01b254b95ea863637aaa121c44629a40d17",
+      "gainDb": -4.58,
+      "measuredLufs": -24.056,
+      "duplicateOf": "B"
+    },
+    "I": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/beds/ace-text-70s.wav",
+      "sha256": "c7766c31e8b0111591c346b3023d4692089e9db22db6168e490e93a892440136",
+      "gainDb": -7.24,
+      "measuredLufs": -24.057,
+      "duplicateOf": null
+    }
+  }
+}

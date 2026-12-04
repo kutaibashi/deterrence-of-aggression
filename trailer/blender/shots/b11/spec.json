@@ -1,0 +1,140 @@
+{
+  "name": "b11-damascus",
+  "description": "B11 Damascus (f 1560-1710): dawn over the Umayyad Mosque (d12s3), crowds with the flag, fireworks (<= 3 flashes/s in sequence).",
+  "units": "m",
+  "subject": "Umayyad",
+  "objects": [
+    {
+      "name": "Umayyad",
+      "expectedSizeM": 0.0195
+    },
+    {
+      "name": "Relief",
+      "expectedSizeM": 1.25
+    }
+  ],
+  "look": {
+    "engine": "CYCLES",
+    "view": "AgX",
+    "agxLook": "Base Contrast",
+    "exposure": 0.0,
+    "gamma": 1.0
+  },
+  "world": {
+    "color": [
+      0.004,
+      0.0035,
+      0.003
+    ],
+    "strength": 1.0
+  },
+  "lights": [
+    {
+      "name": "Dawn",
+      "type": "SUN",
+      "strength": 2.6,
+      "angleDeg": 2.0,
+      "temperatureK": 3100,
+      "location": [
+        1.0,
+        0.15,
+        0.12
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "RoomFill",
+      "type": "AREA",
+      "shape": "RECTANGLE",
+      "sizeM": [
+        0.8,
+        0.4
+      ],
+      "powerW": 0.4,
+      "temperatureK": 7000,
+      "location": [
+        -0.3,
+        -0.6,
+        0.5
+      ],
+      "target": [
+        -0.30667,
+        -0.16634,
+        0.0
+      ]
+    }
+  ],
+  "cameras": {
+    "plate": {
+      "widthPx": 2160,
+      "heightPx": 2160,
+      "lensMm": 28,
+      "fStop": 50,
+      "focusObject": "Umayyad",
+      "sensorFit": "HORIZONTAL",
+      "location": [
+        -0.315,
+        -0.189,
+        0.0215
+      ],
+      "target": [
+        -0.3065,
+        -0.166,
+        0.013
+      ],
+      "clipStartM": 0.0003,
+      "clipEndM": 5.0
+    }
+  },
+  "materials": {
+    "Walnut": {
+      "kind": "scanned",
+      "asset": "polyhaven:black_walnut_veneer_01",
+      "roughness": 0.55
+    }
+  },
+  "axes": {
+    "lighting": {
+      "key": "low dawn sun from the east 3100K",
+      "fill": "cool room area 7000K",
+      "practicals": "fireworks, mosque lights",
+      "r06": "critics: cool blue sky over warm-lit hills, not the dark warm room; world [0.012, 0.014, 0.024] -> [0.004, 0.0035, 0.003] (the night key #0B0A08, as B6)"
+    },
+    "materials": {
+      "set": "board paint d12s3, walnut frame",
+      "r02": "Gemini AI texture sets (seamless, roughness + height derived) box-projected on stone, mosaic, lead, armour, wood, concrete, asphalt, canvas, basalt; farmland/mountain micro-detail and bump on the relief; scale ~1:80 miniature",
+      "r03": "warm stone: tx_ablaq uses gemini_ai_ablaq_warm (ablaq graded honey-ochre), normalised by its own mean so the walls keep r01's warm value with the texture's courses and pitting; lead and mosaic unchanged",
+      "r07": "critics (confirmed with G3 fireflies: Umayyad window lights clip to white and spill nothing): landmark window light 0.4 -> 0.2; G3 round_diff no-op (emission 24 -> 12 still clips)",
+      "r08": "window emission via glow_windows 3.0 (was 24 through light=0.4); critics r06/r07: windows clip to white, no spill"
+    },
+    "camera": {
+      "lens": 26,
+      "fStop": 50,
+      "height": "5 mm, south-west of the mosque",
+      "r04": "owner-approved: the crowd edge reads; f/22 -> f/30",
+      "r05": "critics: a thin sharp band, crowd smeared; f/30 -> f/50 (position, lens, focus unchanged)"
+    },
+    "geometry": {
+      "rev": 2,
+      "r01": "twdetail models (vehicles, landmarks, FPV drones, crowd poses, flags), terrain seated under landmarks, miniature rock/scrub scatter, roads as ribbons",
+      "r09": "owner: a room behind the board; the operations room (diorama build_room.py bake, emission-only, dim warm) and a brass bead on the frame"
+    },
+    "look": {
+      "view": "AgX",
+      "agxLook": "Base Contrast"
+    },
+    "quality": {
+      "preset": "lookdev"
+    }
+  },
+  "video": {
+    "widthPx": 2160,
+    "heightPx": 2160,
+    "fps": 30,
+    "camera": "plate"
+  }
+}

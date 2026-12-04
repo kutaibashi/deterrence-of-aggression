@@ -1,0 +1,90 @@
+{
+  "original": {
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-xd20-s3.wav",
+    "sampleRate": 48000,
+    "seconds": 1.12,
+    "sibilanceDb": -10.14,
+    "airDb": -38.14,
+    "floorDbfs": -50.1,
+    "snrDb": 35.6
+  },
+  "denoised": {
+    "file": "/home/kutaibashi/.local/share/crafting-sound/tmp/polish-741413-1796380174105/dn.wav",
+    "sampleRate": 48000,
+    "seconds": 1.12,
+    "sibilanceDb": -10.14,
+    "airDb": -38.06,
+    "floorDbfs": -50.1,
+    "snrDb": 35.7
+  },
+  "superResolved": {
+    "file": "/home/kutaibashi/.local/share/crafting-sound/tmp/polish-741413-1796380174105/sr.wav",
+    "sampleRate": 48000,
+    "seconds": 1.12,
+    "sibilanceDb": -7.62,
+    "airDb": -26.99,
+    "floorDbfs": -50.3,
+    "snrDb": 35.7
+  },
+  "tried": [
+    {
+      "intensity": 0.0,
+      "sibilanceDb": -7.62
+    },
+    {
+      "intensity": 0.1,
+      "sibilanceDb": -7.62
+    },
+    {
+      "intensity": 0.2,
+      "sibilanceDb": -7.62
+    },
+    {
+      "intensity": 0.25,
+      "sibilanceDb": -7.64
+    },
+    {
+      "intensity": 0.3,
+      "sibilanceDb": -7.76
+    },
+    {
+      "intensity": 0.35,
+      "sibilanceDb": -8.22
+    },
+    {
+      "intensity": 0.4,
+      "sibilanceDb": -11.4
+    },
+    {
+      "intensity": 0.36,
+      "sibilanceDb": -8.4
+    },
+    {
+      "intensity": 0.37,
+      "sibilanceDb": -9.04
+    },
+    {
+      "intensity": 0.38,
+      "sibilanceDb": -9.82
+    },
+    {
+      "intensity": 0.39,
+      "sibilanceDb": -10.62
+    }
+  ],
+  "status": "POLISHED",
+  "deesserIntensity": 0.38,
+  "final": {
+    "file": "/tmp/tmpfv18blpt/c-0.38.wav",
+    "sampleRate": 48000,
+    "seconds": 1.12,
+    "sibilanceDb": -9.82,
+    "airDb": -26.98,
+    "floorDbfs": -50.2,
+    "snrDb": 35.7
+  },
+  "sha256": "6b9a1f747ada55401b4da305d31d82d49877164cf419f54055b803d8d348618e",
+  "engine": "polish",
+  "input": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-xd20-s3.wav",
+  "inputSha256": "ae7596d3a07534e45b81ee3ef75d21c9680992fccfe523d5959738984e8faba9"
+}

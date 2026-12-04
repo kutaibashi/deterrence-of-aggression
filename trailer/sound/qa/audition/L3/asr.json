@@ -1,0 +1,196 @@
+{
+ "engine": "asr",
+ "model": "IFM/Jais-ASR-FP8",
+ "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+ "licence": "Apache-2.0",
+ "lang": "msa",
+ "seconds": 7.27,
+ "peakVramMb": 11568,
+ "results": [
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/owner-1/L3-s1.wav",
+   "text": "في ثلاثة أيّام عادت حلب",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "في",
+     "start": 0.1,
+     "end": 0.2,
+     "score": -0.0
+    },
+    {
+     "w": "ثلاثةِ",
+     "start": 0.3,
+     "end": 0.78,
+     "score": -0.022
+    },
+    {
+     "w": "أيّامٍ،",
+     "start": 0.88,
+     "end": 1.3,
+     "score": -0.0,
+     "gapDb": -11.0
+    },
+    {
+     "w": "عادت",
+     "start": 2.08,
+     "end": 2.42,
+     "score": -0.0
+    },
+    {
+     "w": "حلب.",
+     "start": 2.5,
+     "end": 2.78,
+     "score": -0.003
+    }
+   ],
+   "seconds": 2.88,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/owner-1/L3-s2.wav",
+   "text": "في ثلاثة أيام عادت حلب",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "في",
+     "start": 0.08,
+     "end": 0.18,
+     "score": -0.0
+    },
+    {
+     "w": "ثلاثةِ",
+     "start": 0.26,
+     "end": 0.74,
+     "score": -0.002,
+     "gapDb": -0.9
+    },
+    {
+     "w": "أيّامٍ،",
+     "start": 0.86,
+     "end": 1.28,
+     "score": -0.0,
+     "gapDb": -12.8
+    },
+    {
+     "w": "عادت",
+     "start": 2.0,
+     "end": 2.36,
+     "score": -0.11
+    },
+    {
+     "w": "حلب.",
+     "start": 2.44,
+     "end": 2.74,
+     "score": -0.0
+    }
+   ],
+   "seconds": 2.88,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/ds-arvoice-male-asc/L3-s1.wav",
+   "text": "فِي ثَلَاثَةِ أَيَّامٍ عَادَتْ حَلَبُ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "في",
+     "start": 0.1,
+     "end": 0.2,
+     "score": -0.0,
+     "gapDb": -1.9
+    },
+    {
+     "w": "ثلاثةِ",
+     "start": 0.36,
+     "end": 0.78,
+     "score": -0.005,
+     "gapDb": 0.4
+    },
+    {
+     "w": "أيّامٍ،",
+     "start": 0.9,
+     "end": 1.3,
+     "score": -0.0,
+     "gapDb": -3.6
+    },
+    {
+     "w": "عادت",
+     "start": 1.72,
+     "end": 2.1,
+     "score": -0.0
+    },
+    {
+     "w": "حلب.",
+     "start": 2.16,
+     "end": 2.42,
+     "score": -0.0
+    }
+   ],
+   "seconds": 2.56,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/audition/ds-arvoice-male-asc/L3-s2.wav",
+   "text": "فِي ثَلَاثَةِ أَيَّامٍ عَادَتْ حَلَبُ",
+   "language": "SD",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "في",
+     "start": 0.24,
+     "end": 0.34,
+     "score": -0.0,
+     "gapDb": -4.2
+    },
+    {
+     "w": "ثلاثةِ",
+     "start": 0.52,
+     "end": 1.0,
+     "score": -0.0,
+     "gapDb": -3.3
+    },
+    {
+     "w": "أيّامٍ،",
+     "start": 1.14,
+     "end": 1.56,
+     "score": -0.0,
+     "gapDb": -8.7
+    },
+    {
+     "w": "عادت",
+     "start": 2.26,
+     "end": 2.62,
+     "score": -0.001
+    },
+    {
+     "w": "حلب.",
+     "start": 2.68,
+     "end": 2.96,
+     "score": -0.0
+    }
+   ],
+   "seconds": 3.2,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  }
+ ]
+}

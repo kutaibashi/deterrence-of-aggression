@@ -1,0 +1,31 @@
+{
+  "engine": "speaker",
+  "model": "speechbrain/spkrec-ecapa-voxceleb@0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+  "licence": "Apache-2.0",
+  "refs": [
+    "/home/kutaibashi/.local/share/crafting-sound/voices/owner-1/rec1.wav",
+    "/home/kutaibashi/.local/share/crafting-sound/voices/owner-1/rec3.wav"
+  ],
+  "results": [
+    {
+      "file": "recording/work/owner-test-1.wav",
+      "cosine": 0.2797
+    },
+    {
+      "file": "recording/work/owner-test-2.wav",
+      "cosine": 0.2766
+    },
+    {
+      "file": "choir/out-v2/choir-70s.wav",
+      "cosine": 0.0014
+    },
+    {
+      "file": "acestep/takes4/txt-c5-s30.wav",
+      "cosine": -0.0596
+    },
+    {
+      "file": "/home/kutaibashi/.local/share/crafting-sound/voices/owner-1/raw-hum/hum1.wav",
+      "cosine": 0.0604
+    }
+  ]
+}

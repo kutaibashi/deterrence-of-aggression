@@ -1,0 +1,836 @@
+{
+ "engine": "asr",
+ "model": "IFM/Jais-ASR-FP8",
+ "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+ "licence": "Apache-2.0",
+ "lang": "msa",
+ "seconds": 38.03,
+ "peakVramMb": 11566,
+ "results": [
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-d20-s1.wav",
+   "text": "أَرْبَعُ سَنَوَاتٍ وَالْخَرِيطَةُ لَا تَتَحَرَّكُ. لُجَاتِي مَلِكٌ خُطُوطٌ جَامِدَةٌ وَمُدُنٌ تَنْتَظِرُ.",
+   "language": "EG",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "أربعُ",
+     "start": 0.76,
+     "end": 1.14,
+     "score": -0.053,
+     "gapDb": 3.5
+    },
+    {
+     "w": "سنوات...",
+     "start": 1.32,
+     "end": 2.08,
+     "score": -0.0,
+     "gapDb": -36.1
+    },
+    {
+     "w": "والخريطةُ",
+     "start": 3.24,
+     "end": 3.84,
+     "score": -0.031,
+     "gapDb": -0.0
+    },
+    {
+     "w": "لا",
+     "start": 3.96,
+     "end": 4.04,
+     "score": -0.0
+    },
+    {
+     "w": "تتحرّك.",
+     "start": 4.1,
+     "end": 4.7,
+     "score": -0.0,
+     "gapDb": -6.1
+    },
+    {
+     "w": "خطوطٌ",
+     "start": 6.62,
+     "end": 6.94,
+     "score": -0.002,
+     "gapDb": 2.0
+    },
+    {
+     "w": "جامدة،",
+     "start": 7.12,
+     "end": 7.52,
+     "score": -0.0,
+     "gapDb": -30.2
+    },
+    {
+     "w": "ومدنٌ",
+     "start": 7.82,
+     "end": 8.18,
+     "score": -0.0,
+     "gapDb": -1.0
+    },
+    {
+     "w": "تنتظر.",
+     "start": 8.32,
+     "end": 8.8,
+     "score": -0.0
+    }
+   ],
+   "seconds": 8.98,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-d20-s2.wav",
+   "text": "أَرْبَعُ سَنَوَاتٍ وَالْخَرِيطَةُ لَا تَتَحَرَّكْ، خُطُوطٌ جَامِدَةٌ وَمُدُنٌ تَنْتَظِرْ.",
+   "language": "EG",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "أربعُ",
+     "start": 1.08,
+     "end": 1.46,
+     "score": -0.0,
+     "gapDb": 0.3
+    },
+    {
+     "w": "سنوات...",
+     "start": 1.7,
+     "end": 2.28,
+     "score": -0.001,
+     "gapDb": -24.9
+    },
+    {
+     "w": "والخريطةُ",
+     "start": 4.22,
+     "end": 5.02,
+     "score": -0.064,
+     "gapDb": -1.3
+    },
+    {
+     "w": "لا",
+     "start": 5.18,
+     "end": 5.28,
+     "score": -0.0
+    },
+    {
+     "w": "تتحرّك.",
+     "start": 5.36,
+     "end": 6.06,
+     "score": -0.03,
+     "gapDb": -24.9
+    },
+    {
+     "w": "خطوطٌ",
+     "start": 6.82,
+     "end": 7.08,
+     "score": -0.157,
+     "gapDb": 1.9
+    },
+    {
+     "w": "جامدة،",
+     "start": 7.26,
+     "end": 7.64,
+     "score": -0.021,
+     "gapDb": -19.5
+    },
+    {
+     "w": "ومدنٌ",
+     "start": 8.1,
+     "end": 8.48,
+     "score": -0.0,
+     "gapDb": -2.3
+    },
+    {
+     "w": "تنتظر.",
+     "start": 8.68,
+     "end": 9.14,
+     "score": -0.0
+    }
+   ],
+   "seconds": 9.3,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-m20-s1.wav",
+   "text": "أَرْبَعُ سَنَوَاتٍ وَالْخَرِيطَةُ لَا تَتَحَرَّكُ خُطُوطٌ جَامِدَةٌ وَمُدُنٌ تَنْتَظِرُ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "أربعُ",
+     "start": 0.74,
+     "end": 1.04,
+     "score": -0.0,
+     "gapDb": 3.0
+    },
+    {
+     "w": "سنوات...",
+     "start": 1.18,
+     "end": 1.66,
+     "score": -0.022,
+     "gapDb": -43.0
+    },
+    {
+     "w": "والخريطةُ",
+     "start": 3.04,
+     "end": 3.7,
+     "score": -0.032,
+     "gapDb": -7.2
+    },
+    {
+     "w": "لا",
+     "start": 4.22,
+     "end": 4.32,
+     "score": -0.152
+    },
+    {
+     "w": "تتحرّك.",
+     "start": 4.38,
+     "end": 4.96,
+     "score": -0.065,
+     "gapDb": -21.6
+    },
+    {
+     "w": "خطوطٌ",
+     "start": 5.34,
+     "end": 5.68,
+     "score": -0.01,
+     "gapDb": -0.5
+    },
+    {
+     "w": "جامدة،",
+     "start": 5.88,
+     "end": 6.32,
+     "score": -0.079,
+     "gapDb": -12.8
+    },
+    {
+     "w": "ومدنٌ",
+     "start": 6.54,
+     "end": 7.02,
+     "score": -0.083,
+     "gapDb": -4.7
+    },
+    {
+     "w": "تنتظر.",
+     "start": 7.24,
+     "end": 7.8,
+     "score": -0.0
+    }
+   ],
+   "seconds": 8.02,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-m20-s2.wav",
+   "text": "أَرْبَعُ سَنَوَاتٍ وَالْخَرِيطَةُ لَا تَتَحَرَّكُ خُطُوطٌ جَامِدَةٌ وَمُدُنٌ تَنْتَظِرُ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "أربعُ",
+     "start": 1.02,
+     "end": 1.3,
+     "score": -0.003,
+     "gapDb": 0.6
+    },
+    {
+     "w": "سنوات...",
+     "start": 1.44,
+     "end": 1.96,
+     "score": -0.092,
+     "gapDb": -11.5
+    },
+    {
+     "w": "والخريطةُ",
+     "start": 3.8,
+     "end": 4.5,
+     "score": -0.013,
+     "gapDb": -4.3
+    },
+    {
+     "w": "لا",
+     "start": 4.88,
+     "end": 4.96,
+     "score": -0.0
+    },
+    {
+     "w": "تتحرّك.",
+     "start": 5.06,
+     "end": 5.5,
+     "score": -0.218,
+     "gapDb": -30.1
+    },
+    {
+     "w": "خطوطٌ",
+     "start": 6.04,
+     "end": 6.38,
+     "score": -0.001,
+     "gapDb": 2.3
+    },
+    {
+     "w": "جامدة،",
+     "start": 6.54,
+     "end": 6.94,
+     "score": -0.001,
+     "gapDb": -15.9
+    },
+    {
+     "w": "ومدنٌ",
+     "start": 7.28,
+     "end": 7.66,
+     "score": -0.0,
+     "gapDb": -1.7
+    },
+    {
+     "w": "تنتظر.",
+     "start": 7.82,
+     "end": 8.26,
+     "score": -0.0
+    }
+   ],
+   "seconds": 8.66,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-m20-s3.wav",
+   "text": "أَرْبَعُ سَنَوَاتٍ الْخَرِيطَةُ لَا تَتَحَرَّكُ رُطُوطٌ جَامِدَةٌ وَمُدُنٌ تَنْتَظِرُ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "أربعُ",
+     "start": 0.02,
+     "end": 0.28,
+     "score": -0.012,
+     "gapDb": 0.3
+    },
+    {
+     "w": "سنوات...",
+     "start": 0.42,
+     "end": 0.84,
+     "score": -0.037,
+     "gapDb": -19.0
+    },
+    {
+     "w": "والخريطةُ",
+     "start": 1.8,
+     "end": 2.52,
+     "score": -0.003,
+     "gapDb": -4.3
+    },
+    {
+     "w": "لا",
+     "start": 3.0,
+     "end": 3.1,
+     "score": -0.268
+    },
+    {
+     "w": "تتحرّك.",
+     "start": 3.16,
+     "end": 3.7,
+     "score": -0.069,
+     "gapDb": -53.4
+    },
+    {
+     "w": "خطوطٌ",
+     "start": 4.2,
+     "end": 4.38,
+     "score": -0.019,
+     "gapDb": -0.2
+    },
+    {
+     "w": "جامدة،",
+     "start": 4.62,
+     "end": 5.04,
+     "score": -0.007,
+     "gapDb": -10.4
+    },
+    {
+     "w": "ومدنٌ",
+     "start": 5.46,
+     "end": 5.92,
+     "score": -0.0,
+     "gapDb": -2.7
+    },
+    {
+     "w": "تنتظر.",
+     "start": 6.2,
+     "end": 6.72,
+     "score": -0.127
+    }
+   ],
+   "seconds": 6.74,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-m26-s1.wav",
+   "text": "أَرْبَعُ سَنَوَاتٍ وَالْخَرِيطَةُ لَا تَتَحَرَّكُ خُطُوطٌ جَامِدَةٌ وَمُدُنٌ تَنْتَظِرُ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "أربعُ",
+     "start": 0.74,
+     "end": 1.04,
+     "score": -0.0,
+     "gapDb": 2.1
+    },
+    {
+     "w": "سنوات...",
+     "start": 1.2,
+     "end": 1.66,
+     "score": -0.003,
+     "gapDb": -9.5
+    },
+    {
+     "w": "والخريطةُ",
+     "start": 3.04,
+     "end": 3.72,
+     "score": -0.087,
+     "gapDb": -7.6
+    },
+    {
+     "w": "لا",
+     "start": 4.22,
+     "end": 4.32,
+     "score": -0.0
+    },
+    {
+     "w": "تتحرّك.",
+     "start": 4.4,
+     "end": 4.82,
+     "score": -0.031,
+     "gapDb": -29.2
+    },
+    {
+     "w": "خطوطٌ",
+     "start": 5.34,
+     "end": 5.68,
+     "score": -0.012,
+     "gapDb": -1.1
+    },
+    {
+     "w": "جامدة،",
+     "start": 5.88,
+     "end": 6.32,
+     "score": -0.001,
+     "gapDb": -14.0
+    },
+    {
+     "w": "ومدنٌ",
+     "start": 6.56,
+     "end": 6.94,
+     "score": -0.002,
+     "gapDb": -3.3
+    },
+    {
+     "w": "تنتظر.",
+     "start": 7.12,
+     "end": 7.62,
+     "score": -0.016
+    }
+   ],
+   "seconds": 8.18,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-m26-s2.wav",
+   "text": "أَرْبَعُ سَنَوَاتٍ وَالْخَرِيطَةُ لَا تَتَحَرَّكْ خُطُوطٌ جَامِدَةٌ وَمُدُنٌ تَنْتَظِرْ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "أربعُ",
+     "start": 0.72,
+     "end": 1.04,
+     "score": -0.027,
+     "gapDb": 0.9
+    },
+    {
+     "w": "سنوات...",
+     "start": 1.2,
+     "end": 1.68,
+     "score": -0.0,
+     "gapDb": -9.3
+    },
+    {
+     "w": "والخريطةُ",
+     "start": 2.72,
+     "end": 3.44,
+     "score": -0.001,
+     "gapDb": -0.2
+    },
+    {
+     "w": "لا",
+     "start": 3.58,
+     "end": 3.68,
+     "score": -0.0
+    },
+    {
+     "w": "تتحرّك.",
+     "start": 3.76,
+     "end": 4.22,
+     "score": -0.01,
+     "gapDb": -43.3
+    },
+    {
+     "w": "خطوطٌ",
+     "start": 4.72,
+     "end": 5.04,
+     "score": -0.014,
+     "gapDb": 2.2
+    },
+    {
+     "w": "جامدة،",
+     "start": 5.24,
+     "end": 5.64,
+     "score": -0.102,
+     "gapDb": -15.9
+    },
+    {
+     "w": "ومدنٌ",
+     "start": 6.0,
+     "end": 6.38,
+     "score": -0.004,
+     "gapDb": -1.4
+    },
+    {
+     "w": "تنتظر.",
+     "start": 6.58,
+     "end": 7.08,
+     "score": -0.095
+    }
+   ],
+   "seconds": 7.7,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-p20-s1.wav",
+   "text": "أَرْبَعُ سَنَوَاتٍ وَالْخَرِيطَةُ لَا تَتَحَرَّكْ، خُطُوطٌ جَامِدَةٌ وَمُدُنٌ تَنْتَظِرْ.",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "أربعُ",
+     "start": 0.72,
+     "end": 0.98,
+     "score": -0.0,
+     "gapDb": 4.0
+    },
+    {
+     "w": "سنوات...",
+     "start": 1.1,
+     "end": 1.68,
+     "score": -0.0,
+     "gapDb": -22.1
+    },
+    {
+     "w": "والخريطةُ",
+     "start": 3.58,
+     "end": 4.26,
+     "score": -0.048,
+     "gapDb": -2.0
+    },
+    {
+     "w": "لا",
+     "start": 4.4,
+     "end": 4.5,
+     "score": -0.0
+    },
+    {
+     "w": "تتحرّك.",
+     "start": 4.56,
+     "end": 5.2,
+     "score": -0.001,
+     "gapDb": -32.9
+    },
+    {
+     "w": "خطوطٌ",
+     "start": 6.24,
+     "end": 6.54,
+     "score": -0.001,
+     "gapDb": 1.5
+    },
+    {
+     "w": "جامدة،",
+     "start": 6.74,
+     "end": 7.18,
+     "score": -0.083,
+     "gapDb": -35.3
+    },
+    {
+     "w": "ومدنٌ",
+     "start": 7.88,
+     "end": 8.28,
+     "score": -0.001,
+     "gapDb": -2.7
+    },
+    {
+     "w": "تنتظر.",
+     "start": 8.44,
+     "end": 8.88,
+     "score": -0.0
+    }
+   ],
+   "seconds": 9.14,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-p20-s2.wav",
+   "text": "أَرْبَعُ سَنَوَاتٍ وَالْخَرِيطَةُ لَا تَتَحَرَّكْ. خُطُوطٌ جَامِدَةٌ وَمُدُنٌ تَنْتَظِرْ.",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "أربعُ",
+     "start": 1.06,
+     "end": 1.34,
+     "score": -0.0,
+     "gapDb": -2.5
+    },
+    {
+     "w": "سنوات...",
+     "start": 1.46,
+     "end": 1.96,
+     "score": -0.032,
+     "gapDb": -32.1
+    },
+    {
+     "w": "والخريطةُ",
+     "start": 3.4,
+     "end": 3.94,
+     "score": -0.04,
+     "gapDb": -9.1
+    },
+    {
+     "w": "لا",
+     "start": 4.34,
+     "end": 4.44,
+     "score": -0.0
+    },
+    {
+     "w": "تتحرّك.",
+     "start": 4.52,
+     "end": 5.16,
+     "score": -0.0,
+     "gapDb": -30.0
+    },
+    {
+     "w": "خطوطٌ",
+     "start": 6.74,
+     "end": 7.08,
+     "score": -0.006,
+     "gapDb": -2.0
+    },
+    {
+     "w": "جامدة،",
+     "start": 7.26,
+     "end": 7.62,
+     "score": -0.001,
+     "gapDb": -42.4
+    },
+    {
+     "w": "ومدنٌ",
+     "start": 8.48,
+     "end": 8.84,
+     "score": -0.001,
+     "gapDb": -6.2
+    },
+    {
+     "w": "تنتظر.",
+     "start": 9.0,
+     "end": 9.38,
+     "score": -0.0
+    }
+   ],
+   "seconds": 9.62,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-p26-s1.wav",
+   "text": "أَرْبَعُ سَنَوَاتٍ وَالْخَرِيطَةُ لَا تَتَحَرَّكْ. خُطُوطٌ جَامِدَةٌ وَمُدُنٌ تَنْتَظِرْ.",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "أربعُ",
+     "start": 0.72,
+     "end": 0.98,
+     "score": -0.0,
+     "gapDb": 3.5
+    },
+    {
+     "w": "سنوات...",
+     "start": 1.1,
+     "end": 1.68,
+     "score": -0.0,
+     "gapDb": -22.3
+    },
+    {
+     "w": "والخريطةُ",
+     "start": 3.48,
+     "end": 4.02,
+     "score": -0.043,
+     "gapDb": -9.4
+    },
+    {
+     "w": "لا",
+     "start": 4.46,
+     "end": 4.56,
+     "score": -0.0
+    },
+    {
+     "w": "تتحرّك.",
+     "start": 4.6,
+     "end": 5.18,
+     "score": -0.005,
+     "gapDb": -31.6
+    },
+    {
+     "w": "خطوطٌ",
+     "start": 6.28,
+     "end": 6.56,
+     "score": -0.177,
+     "gapDb": 2.7
+    },
+    {
+     "w": "جامدة،",
+     "start": 6.76,
+     "end": 7.18,
+     "score": -0.084,
+     "gapDb": -30.0
+    },
+    {
+     "w": "ومدنٌ",
+     "start": 7.88,
+     "end": 8.28,
+     "score": -0.0,
+     "gapDb": -2.0
+    },
+    {
+     "w": "تنتظر.",
+     "start": 8.44,
+     "end": 8.92,
+     "score": -0.031
+    }
+   ],
+   "seconds": 9.14,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-p26-s2.wav",
+   "text": "أَرْبَعُ سَنَوَاتْ، وَالْخَرِيطَةُ لَا تَتَحَرَّكْ. خُطُوطٌ جَامِدَةٌ وَمَدُونٌ تَنْتَظِرْ.",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "أربعُ",
+     "start": 1.06,
+     "end": 1.32,
+     "score": -0.0,
+     "gapDb": -1.8
+    },
+    {
+     "w": "سنوات...",
+     "start": 1.44,
+     "end": 1.94,
+     "score": -0.0,
+     "gapDb": -36.3
+    },
+    {
+     "w": "والخريطةُ",
+     "start": 3.22,
+     "end": 3.8,
+     "score": -0.042,
+     "gapDb": -9.6
+    },
+    {
+     "w": "لا",
+     "start": 4.18,
+     "end": 4.26,
+     "score": -0.0
+    },
+    {
+     "w": "تتحرّك.",
+     "start": 4.32,
+     "end": 4.86,
+     "score": -0.088,
+     "gapDb": -31.6
+    },
+    {
+     "w": "خطوطٌ",
+     "start": 6.44,
+     "end": 6.76,
+     "score": -0.036,
+     "gapDb": -1.1
+    },
+    {
+     "w": "جامدة،",
+     "start": 6.94,
+     "end": 7.3,
+     "score": -0.005,
+     "gapDb": -40.1
+    },
+    {
+     "w": "ومدنٌ",
+     "start": 8.1,
+     "end": 8.42,
+     "score": -0.091,
+     "gapDb": -4.0
+    },
+    {
+     "w": "تنتظر.",
+     "start": 8.58,
+     "end": 9.02,
+     "score": -0.024
+    }
+   ],
+   "seconds": 9.14,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  }
+ ]
+}

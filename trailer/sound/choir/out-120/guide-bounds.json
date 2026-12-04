@@ -1,0 +1,108 @@
+[
+ {
+  "file": "guide-120.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.61
+   },
+   {
+    "plan": 24,
+    "found": null,
+    "off": null,
+    "height": 0
+   },
+   {
+    "plan": 40,
+    "found": 40.0,
+    "off": 0.0,
+    "height": 0.65
+   },
+   {
+    "plan": 48,
+    "found": 47.95,
+    "off": -0.05,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.54
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -37.9,
+   "verse": -22.9,
+   "build": -18.1,
+   "break": -36.4,
+   "climax": -14.9,
+   "outro": -26.7
+  },
+  "shape": {
+   "breakUnderClimax": 21.5,
+   "introUnderVerse": 15.0,
+   "climaxLoudest": true
+  },
+  "tempo": 119.95,
+  "phase": 0.01,
+  "pulseStrength": 1.26
+ },
+ {
+  "file": "I-clean-90.wav",
+  "dur": 71.52,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.05,
+    "off": 0.05,
+    "height": 0.28
+   },
+   {
+    "plan": 24,
+    "found": 22.75,
+    "off": -1.25,
+    "height": 0.98
+   },
+   {
+    "plan": 40,
+    "found": 40.0,
+    "off": 0.0,
+    "height": 0.35
+   },
+   {
+    "plan": 48,
+    "found": 49.3,
+    "off": 1.3,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.0,
+    "off": 0.0,
+    "height": 0.52
+   }
+  ],
+  "onGrid": 3,
+  "lufs": {
+   "intro": -20.9,
+   "verse": -19.1,
+   "build": -17.9,
+   "break": -16.1,
+   "climax": -23.1,
+   "outro": -22.9
+  },
+  "shape": {
+   "breakUnderClimax": -7.0,
+   "introUnderVerse": 1.8,
+   "climaxLoudest": false
+  },
+  "tempo": 115.8,
+  "phase": 0.055,
+  "pulseStrength": 1.21
+ }
+]

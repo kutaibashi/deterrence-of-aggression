@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "march-bed",
+  "type": "music",
+  "lang": "ar",
+  "mode": "pick",
+  "targetLufs": -25.06,
+  "checklist": [
+    "It fits the brief's emotion",
+    "Nothing is harsh, clicky or broken",
+    "The ending (or loop seam) works",
+    "No unwanted voice or vocal-like sound",
+    "It sits under speech without fighting it"
+  ],
+  "stimuli": [
+    {
+      "label": "A",
+      "src": "stim/a.wav",
+      "origSha256": "a1613666a7a098b8d35f303c0b30d204bef2bd2984c10552d43102f28a263ebf"
+    },
+    {
+      "label": "B",
+      "src": "stim/b.wav",
+      "origSha256": "bbf567d22a327448968f35fec8c5b250bdf5abe996609ce785ed8fa75a8e3d0c"
+    },
+    {
+      "label": "C",
+      "src": "stim/c.wav",
+      "origSha256": "b036713ba1bbf8839498d77eaddd980168d3c36314dfe71cc6cbd3b7dcd54260"
+    },
+    {
+      "label": "D",
+      "src": "stim/d.wav",
+      "origSha256": "b036713ba1bbf8839498d77eaddd980168d3c36314dfe71cc6cbd3b7dcd54260"
+    },
+    {
+      "label": "E",
+      "src": "stim/e.wav",
+      "origSha256": "2aed1881247e52e15dbdec1b9a0bd61324b47f578821cba2c4ccf9cb6c81e8ae"
+    }
+  ]
+}

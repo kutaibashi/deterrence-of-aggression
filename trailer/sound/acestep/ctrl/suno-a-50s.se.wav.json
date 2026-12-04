@@ -1,0 +1,11 @@
+{
+  "engine": "enhance",
+  "task": "se",
+  "model": "alibabasglab/MossFormer2_SE_48K",
+  "licence": "Apache-2.0",
+  "input": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/ctrl/suno-a-50s.wav",
+  "inputSha256": "f17162e71142129ca6199e640dc6cd3ff8409887b7aa5ac3efebbe5a77b21038",
+  "seconds": 3.87,
+  "peakVramMb": 258,
+  "sha256": "5480ccff1fd952e5a8c5691ca7c73ca948791e01a574bbfdba524173914fb721"
+}

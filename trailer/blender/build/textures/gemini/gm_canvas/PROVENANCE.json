@@ -1,0 +1,12 @@
+{
+  "asset": "gm_canvas",
+  "source_file": "textures/gemini/11-truck-canvas.jpeg",
+  "generator": "Google Gemini (image model), prompted at the owner's request, 2026-12",
+  "ai_generated": true,
+  "licence": "no third-party licence: AI output made for the owner (not a scan, not a stock asset)",
+  "processing": "prep/prep_gemini.py: low-frequency light flattened (strength 0.60); seamless by min-error cut over a 128-384 px overlap (best-matching width, default 192) on both axes, feathered 6 px, resized to 2048; roughness from luminance levels (base 0.88, range 0.10); height = luminance high-passed at 12 px",
+  "tile_m": 0.002,
+  "graded": null,
+  "wrap_edge_ratio_before": 1.58,
+  "wrap_edge_ratio_after": 1.15
+}

@@ -1,0 +1,21 @@
+{
+  "id": "j3",
+  "pass": 1,
+  "items": {
+    "R1": {"verdict": "pass", "at": [0.0], "note": "First 50 ms crop starts at zero and rises gently to peak -41 dBFS; waveform and loudness (about -38 LUFS) show a quiet intro, not a mid-sound start."},
+    "R2": {"verdict": "pass", "at": [68.0, 70.0], "note": "Last 50 ms peak -101 dBFS, a flat near-zero trace; short-term loudness decays from about -28 to about -48 over the final ~2 s, like the reference's fade."},
+    "R3": {"verdict": "pass", "at": [8.1, 9.0, 45.0, 45.7], "note": "The only full-band black gaps in 2b and grey spans in row 1 are at ~8.1-9.0 s and ~45.0-45.7 s, matching the briefed silence near 8-9.3 s and the end of the hush before 46 s. No unexplained holes inside sustained material."},
+    "R4": {"verdict": "cannot_judge", "at": [20.0, 38.0, 46.0, 60.0], "note": "Dense thin vertical lines across 2b in ~20-38 s and ~46-60 s fit the briefed stomps/claps/chest hits, so the image cannot tell them apart from clicks. Row 1 shows no lone spikes and no red over-ticks (peak -2.3 dBFS)."},
+    "R5": {"verdict": "pass", "at": [], "note": "2a shows faint content up to ~17 kHz in loud sections, similar in extent to the reference. The 1/3-octave curve holds about -22 dB out to ~16 kHz and rolls off with the reference. It has more low end around 50-100 Hz, which fits body percussion."},
+    "R6": {"verdict": "pass", "at": [9.3, 19.5, 38.2, 45.8], "note": "Level steps sit at the briefed structural points (after the silence, the build into the march, the drop into the hush, the return at ~46 s). Inside 20-38 s and 46-60 s short-term loudness is steady near -20 LUFS, with no pumping."},
+    "R7": {"verdict": "cannot_judge", "at": [], "note": "No F0 line is drawn on either column (wordless choir plus percussion), so pitch movement cannot be judged from the image."},
+    "R8": {"verdict": "cannot_judge", "at": [], "note": "Word row is empty for both candidate and reference (wordless material); cadence by word boxes not applicable."},
+    "R9": {"verdict": "pass", "at": [], "note": "No red pause spans in row 6."},
+    "R10": {"verdict": "pass", "at": [8.1, 45.0], "note": "Grey below-60 dB spans exist at the briefed silences, as in the reference. The 38-45 s hush shows low tonal content in 2b at about -40 LUFS, consistent with an intended quiet passage rather than broadband haze."},
+    "R11": {"verdict": "pass", "at": [20.0, 46.0, 52.0, 60.0], "note": "Advisory. The candidate's loud sections show a regular broadband vertical striping that the reference (a sustained bed) lacks. It is consistent with marching percussion, but the listener should confirm it is not harsh or click-like. Also, short-term loudness in 52-60 s is not clearly above 46-52 s (both about -20 LUFS), so the briefed peak may be weak. That is an arc question for the listener, not a defect."}
+  },
+  "changes": [],
+  "conflicts": [],
+  "overall": "no_evidence_of_defect",
+  "disclaimer": "Judged from images and numbers only; not listened."
+}

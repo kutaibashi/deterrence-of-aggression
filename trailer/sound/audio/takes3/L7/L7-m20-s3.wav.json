@@ -1,0 +1,28 @@
+{
+  "voiceId": "owner-1",
+  "engine": "tts-voxcpm",
+  "model": "openbmb/VoxCPM2",
+  "revision": "32279effe8c19989596f05d353d1447f51d9e915",
+  "licence": "Apache-2.0",
+  "text": "أربعةٌ وخمسون عامًا...[pause:800] انتهت في اثني عشرَ يومًا.",
+  "said": "أربعةٌ وخمسون عامًا...[pause:800] انتهت في اثني عشرَ يومًا.",
+  "lexicon": [],
+  "voice": "",
+  "seed": 3,
+  "cfg": 2.0,
+  "steps": 30,
+  "reference": {
+    "mode": "ultimate",
+    "file": "/home/kutaibashi/.local/share/crafting-sound/voices/owner-1/dfn3/rec6-16.wav",
+    "sha256": "f223de492aa54b1e300fe56e5550ec06e4669e1b171029669cfa7f5d3e36b3c3",
+    "transcript": "عائلات كثيرة يواجهها الموت في غزة. أخي المتبرع، تبرعك هذا سيكون طوق نجاة لأهلنا في غزة. تبرعك مهما كان ضئيلا هو طوق نجاة لهم. فلا تبخل على أهلك في غزة وتبرع ومهما كان التبرع صغيرا."
+  },
+  "sampleRate": 48000,
+  "seconds": 6.08,
+  "loadSeconds": 18.16,
+  "generateSeconds": 3.06,
+  "peakVramMb": 7970,
+  "sha256": "f4845d13d18466da221d96abd3801d78717793cca30a885c2ca82d03c059b07e",
+  "variant": "m20",
+  "contractText": "أربعةٌ وخمسون عامًا... انتهت في اثني عشرَ يومًا."
+}

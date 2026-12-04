@@ -1,0 +1,93 @@
+{
+ "countInSeconds": 5.333333333333333,
+ "syncMark": "say 'ha' on click 5 = 2.667 s",
+ "bpm": 90,
+ "files": {
+  "1-bass": {
+   "wav": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/recording/guides/1-bass.wav",
+   "mp3": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/recording/guides/1-bass.mp3",
+   "seconds": 75.333
+  },
+  "1b-bass-octave-up": {
+   "wav": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/recording/guides/1b-bass-octave-up.wav",
+   "mp3": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/recording/guides/1b-bass-octave-up.mp3",
+   "seconds": 75.333
+  },
+  "2-baritone-low": {
+   "wav": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/recording/guides/2-baritone-low.wav",
+   "mp3": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/recording/guides/2-baritone-low.mp3",
+   "seconds": 75.333
+  },
+  "3-baritone-high": {
+   "wav": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/recording/guides/3-baritone-high.wav",
+   "mp3": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/recording/guides/3-baritone-high.mp3",
+   "seconds": 75.333
+  },
+  "4-tenor-melody": {
+   "wav": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/recording/guides/4-tenor-melody.wav",
+   "mp3": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/recording/guides/4-tenor-melody.mp3",
+   "seconds": 75.333
+  },
+  "4b-tenor-melody-low": {
+   "wav": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/recording/guides/4b-tenor-melody-low.wav",
+   "mp3": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/recording/guides/4b-tenor-melody-low.mp3",
+   "seconds": 75.333
+  },
+  "5-chant-hum-ha": {
+   "wav": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/recording/guides/5-chant-hum-ha.wav",
+   "mp3": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/recording/guides/5-chant-hum-ha.mp3",
+   "seconds": 75.333
+  },
+  "6-breath-hits": {
+   "wav": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/recording/guides/6-breath-hits.wav",
+   "mp3": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/recording/guides/6-breath-hits.mp3",
+   "seconds": 75.333
+  }
+ },
+ "ranges": {
+  "1-bass": [
+   "F2",
+   "D\u266f3"
+  ],
+  "1b-bass-octave-up": [
+   "F3",
+   "D\u266f4"
+  ],
+  "2-baritone-low": [
+   "C3",
+   "G3"
+  ],
+  "3-baritone-high": [
+   "F3",
+   "A\u266f3"
+  ],
+  "4-tenor-melody": [
+   "F3",
+   "F4"
+  ],
+  "4b-tenor-melody-low": [
+   "D\u266f3",
+   "C\u266f4"
+  ]
+ },
+ "chantSections": [
+  [
+   12.0,
+   40.0,
+   30.0
+  ],
+  [
+   46.0,
+   57.333,
+   52.0
+  ]
+ ],
+ "breathHits": [
+  9.333,
+  12.0,
+  30.667,
+  46.0,
+  52.0,
+  57.333
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "grid": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/perc/grid-108.json",
+ "seed": 7,
+ "wet": 0.35,
+ "events": {
+  "boot": 98,
+  "stomp": 18,
+  "clap": 22,
+  "chest": 6,
+  "hit-stomp": 4,
+  "hit-chest": 2,
+  "hit-clap": 1
+ },
+ "synthesised": true,
+ "provenance": "synthesised in perc/bodyperc.py (noise + decaying sines, no samples)",
+ "label": "synthesised body percussion"
+}

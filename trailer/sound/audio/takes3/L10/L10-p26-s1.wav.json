@@ -1,0 +1,28 @@
+{
+  "voiceId": "owner-1",
+  "engine": "tts-voxcpm",
+  "model": "openbmb/VoxCPM2",
+  "revision": "32279effe8c19989596f05d353d1447f51d9e915",
+  "licence": "Apache-2.0",
+  "text": "اثنا عشرَ يومًا...[pause:600] بين يديك.[pause:500] اختر اليوم، والمدينة، وتابع المعركة بنفسك.",
+  "said": "اثنا عشرَ يومًا...[pause:600] بين يديك.[pause:500] اختر اليوم، والمدينة، وتابع المعركة بنفسك.",
+  "lexicon": [],
+  "voice": "",
+  "seed": 1,
+  "cfg": 2.6,
+  "steps": 30,
+  "reference": {
+    "mode": "ultimate",
+    "file": "/home/kutaibashi/.local/share/crafting-sound/voices/owner-1/dfn2/ref-msa-performed.wav",
+    "sha256": "f01c8d56d6e888ec98ad58b60bc68282c776250c99089a8b607d5b96f0e77f26",
+    "transcript": "تعاني غزة هذا الشتاء من برد قارس بالإضافة إلى الحرب والمشاكل التي تعاني منها غزة تعاني من هذا البرد الذي يقصم العظام ويدمر الخيام أخي المتبرع أنت سند الآن لأهل غزة"
+  },
+  "sampleRate": 48000,
+  "seconds": 7.5,
+  "loadSeconds": 18.16,
+  "generateSeconds": 3.68,
+  "peakVramMb": 7970,
+  "sha256": "37387f922d439fc16cbec932c2324f188db7743a805fcce0f07f9dedc08bc491",
+  "variant": "p26",
+  "contractText": "اثنا عشرَ يومًا... بين يديك. اختر اليوم، والمدينة، وتابع المعركة بنفسك."
+}

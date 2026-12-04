@@ -1,0 +1,153 @@
+{
+  "name": "b1-cold-open",
+  "description": "B1 cold open (f 0-240): the board frozen under grey dust in the dark; a low crawl past the regime's dug-in T-72s east of Idlib towards Idlib's stopped clock tower; one lamp, motes in its shaft.",
+  "units": "m",
+  "subject": "HeroTank",
+  "objects": [
+    {
+      "name": "HeroTank",
+      "expectedSizeM": 0.0098,
+      "restsOn": "Relief"
+    },
+    {
+      "name": "IdlibTower",
+      "expectedSizeM": 0.0105
+    },
+    {
+      "name": "Relief",
+      "expectedSizeM": 1.25
+    }
+  ],
+  "look": {
+    "engine": "CYCLES",
+    "view": "AgX",
+    "agxLook": "Base Contrast",
+    "exposure": 0.5,
+    "gamma": 1.0
+  },
+  "world": {
+    "color": [
+      0.0026,
+      0.0028,
+      0.0032
+    ],
+    "strength": 1.0
+  },
+  "lights": [
+    {
+      "name": "Lamp",
+      "type": "SPOT",
+      "sizeM": 0.06,
+      "spotSizeDeg": 32,
+      "spotBlend": 0.55,
+      "powerW": 6.0,
+      "temperatureK": 5200,
+      "location": [
+        -0.275,
+        0.255,
+        0.36
+      ],
+      "target": [
+        -0.245,
+        0.235,
+        0.004
+      ]
+    },
+    {
+      "name": "RoomFill",
+      "type": "AREA",
+      "shape": "RECTANGLE",
+      "sizeM": [
+        0.8,
+        0.4
+      ],
+      "powerW": 0.2,
+      "temperatureK": 6500,
+      "location": [
+        0.15,
+        0.0,
+        0.5
+      ],
+      "target": [
+        -0.24,
+        0.23,
+        0.0
+      ]
+    }
+  ],
+  "cameras": {
+    "plate": {
+      "widthPx": 2160,
+      "heightPx": 2160,
+      "lensMm": 32,
+      "fStop": 56,
+      "focusObject": "HeroTank",
+      "sensorFit": "HORIZONTAL",
+      "location": [
+        -0.1915,
+        0.2135,
+        0.0125
+      ],
+      "target": [
+        -0.242,
+        0.233,
+        0.003
+      ],
+      "clipStartM": 0.0003,
+      "clipEndM": 5.0
+    }
+  },
+  "materials": {
+    "Walnut": {
+      "kind": "scanned",
+      "asset": "polyhaven:black_walnut_veneer_01",
+      "roughness": 0.55
+    }
+  },
+  "axes": {
+    "lighting": {
+      "key": "one spot lamp 2700K over Idlib, backlighting the front",
+      "fill": "dim room area 4200K",
+      "r03": "owner note \"too dark and flat\": lamp 3 W 3900 K -> 5 W 4300 K; room fill 0.12 W 4200 K -> 0.36 W 6500 K (cold); world colour lifted and cooled",
+      "r08": "owner: neutral stone, more contrast: lamp 5 W 4300 K -> 6 W 5200 K (neutral white), room fill 0.36 W -> 0.2 W (deeper shadow side)"
+    },
+    "materials": {
+      "set": "board paint d1s1 under dust 1.0, walnut frame",
+      "r02": "Gemini AI texture sets (seamless, roughness + height derived) box-projected on stone, mosaic, lead, armour, wood, concrete, asphalt, canvas, basalt; farmland/mountain micro-detail and bump on the relief; scale ~1:80 miniature",
+      "r06": "owner: B1 sepia and soft; dust coat 0.85 -> 0.35 so paint and stone keep their colour",
+      "r11": "owner: muddy pink sand; board-only dust 0.35 -> 0.8 (neutral grey), miniatures stay 0.35",
+      "r13": "critics (confirmed blocking: control coats hidden under the dust): board dust 0.8 -> 0.55, between r10's coats and r11's neutral sand",
+      "r14": "owner (keep the colour, make it a deliberate painted coat): board dust 0.55 -> 0.3, coat edges crisped (wash alpha band 0.3), coat saturation x1.2"
+    },
+    "camera": {
+      "lens": 28,
+      "fStop": 56,
+      "height": "4.3 mm over the relief",
+      "r05": "owner-approved: less blur on the hero tanks; f/22 -> f/32",
+      "r09": "owner: sharper detail; f/32 -> f/56 (position, lens, target unchanged)"
+    },
+    "geometry": {
+      "rev": 5,
+      "r01": "twdetail models (vehicles, landmarks, FPV drones, crowd poses, flags), terrain seated under landmarks, miniature rock/scrub scatter, roads as ribbons",
+      "r07": "room haze 0.12 -> 0.03 (no veil over the board)",
+      "r10": "critics: the motes read as stars against the black room; 400 -> 60, held within 8 mm of the board",
+      "r12": "owner: tanks simple and blocky; T-72 second detail pass (tyres and hub bolts, sprocket teeth, skirt panel joints, applique hull plates, tow hooks, lamp guards, drum straps, hatches, jerrycans, tarp, second whip)",
+      "r15": "owner: a room behind the board; the operations room (diorama build_room.py bake, emission-only, dim warm) and a brass bead on the frame"
+    },
+    "look": {
+      "view": "AgX",
+      "agxLook": "Base Contrast",
+      "exposure": 0.5,
+      "r04": "owner-approved: brighter so the tanks read; exposure 0 -> +0.5 EV (AgX Base Contrast kept)"
+    },
+    "quality": {
+      "preset": "lookdev"
+    }
+  },
+  "video": {
+    "widthPx": 2160,
+    "heightPx": 2160,
+    "fps": 30,
+    "camera": "plate"
+  }
+}

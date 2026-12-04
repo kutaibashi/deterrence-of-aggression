@@ -1,0 +1,85 @@
+{
+ "engine": "asr",
+ "model": "IFM/Jais-ASR-FP8",
+ "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+ "licence": "Apache-2.0",
+ "lang": "msa",
+ "seconds": 6.48,
+ "peakVramMb": 11526,
+ "results": [
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/polished3/L1-m20-s1-polished-epic.wav",
+   "text": "أَرْبَعُ سَنَوَاتٍ وَالْخَرِيطَةُ لَا تَتَحَرَّكُ خُطُوطٌ جَامِدَةٌ وَمُدُنٌ تَنْتَظِرُ",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "أربعُ",
+     "start": 0.74,
+     "end": 1.04,
+     "score": -0.0,
+     "gapDb": 0.0
+    },
+    {
+     "w": "سنوات...",
+     "start": 1.18,
+     "end": 1.58,
+     "score": -0.152,
+     "gapDb": -25.7
+    },
+    {
+     "w": "والخريطةُ",
+     "start": 3.04,
+     "end": 3.7,
+     "score": -0.0,
+     "gapDb": -5.1
+    },
+    {
+     "w": "لا",
+     "start": 4.24,
+     "end": 4.32,
+     "score": -0.003
+    },
+    {
+     "w": "تتحرّك.",
+     "start": 4.38,
+     "end": 5.26,
+     "score": -0.165
+    },
+    {
+     "w": "خطوطٌ",
+     "start": 5.34,
+     "end": 5.68,
+     "score": -0.006,
+     "gapDb": 0.3
+    },
+    {
+     "w": "جامدة،",
+     "start": 5.88,
+     "end": 6.32,
+     "score": -0.104,
+     "gapDb": -10.1
+    },
+    {
+     "w": "ومدنٌ",
+     "start": 6.56,
+     "end": 7.04,
+     "score": -0.138,
+     "gapDb": -2.7
+    },
+    {
+     "w": "تنتظر.",
+     "start": 7.24,
+     "end": 7.78,
+     "score": -0.0
+    }
+   ],
+   "seconds": 9.316,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  }
+ ]
+}

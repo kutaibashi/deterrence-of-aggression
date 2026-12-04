@@ -1,0 +1,82 @@
+{
+  "original": {
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-m26-s1.wav",
+    "sampleRate": 48000,
+    "seconds": 5.2,
+    "sibilanceDb": -2.05,
+    "airDb": -31.74,
+    "floorDbfs": -90.8,
+    "snrDb": 77.8
+  },
+  "denoised": null,
+  "superResolved": {
+    "file": "/home/kutaibashi/.local/share/crafting-sound/tmp/polish-802125-1796380591506/sr.wav",
+    "sampleRate": 48000,
+    "seconds": 5.2,
+    "sibilanceDb": 6.32,
+    "airDb": -18.52,
+    "floorDbfs": -87.3,
+    "snrDb": 73.5
+  },
+  "tried": [
+    {
+      "intensity": 0.0,
+      "sibilanceDb": 6.32
+    },
+    {
+      "intensity": 0.1,
+      "sibilanceDb": 6.32
+    },
+    {
+      "intensity": 0.2,
+      "sibilanceDb": 6.31
+    },
+    {
+      "intensity": 0.25,
+      "sibilanceDb": 6.13
+    },
+    {
+      "intensity": 0.3,
+      "sibilanceDb": 5.17
+    },
+    {
+      "intensity": 0.35,
+      "sibilanceDb": 2.67
+    },
+    {
+      "intensity": 0.4,
+      "sibilanceDb": -2.05
+    },
+    {
+      "intensity": 0.36,
+      "sibilanceDb": 2.08
+    },
+    {
+      "intensity": 0.37,
+      "sibilanceDb": 0.88
+    },
+    {
+      "intensity": 0.38,
+      "sibilanceDb": -0.24
+    },
+    {
+      "intensity": 0.39,
+      "sibilanceDb": -1.18
+    }
+  ],
+  "status": "POLISHED",
+  "deesserIntensity": 0.4,
+  "final": {
+    "file": "/tmp/tmp9n10mekh/c-0.40.wav",
+    "sampleRate": 48000,
+    "seconds": 5.2,
+    "sibilanceDb": -2.05,
+    "airDb": -18.49,
+    "floorDbfs": -86.7,
+    "snrDb": 73.5
+  },
+  "sha256": "576cb75f358d61894fbe32ba95a2af3bb297eeb5b36d5a0670d40652093c36a6",
+  "engine": "polish",
+  "input": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-m26-s1.wav",
+  "inputSha256": "85cd6b0a40ac8de0010dfc5da4ebc79135017287618fef0b158e30e5dfaf13ea"
+}

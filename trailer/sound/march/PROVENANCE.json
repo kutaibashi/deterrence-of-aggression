@@ -1,0 +1,57 @@
+{
+ "note": "Licensed real recordings used as the boots layer (contract plan.hum.bodyPercussion: 'synthesised or licensed, provenance recorded per source'). Downloaded by the owner on 2026-12-04; files in refs/march/ are untouched originals.",
+ "captionCreditRequired": "klankbeeld / freesound.org (round 9 candidates all use klankbeeld)",
+ "sources": [
+  {
+   "file": "refs/march/172369__klankbeeld__marching-boots.wav",
+   "title": "marching boots.wav",
+   "author": "klankbeeld",
+   "page": "https://freesound.org/people/klankbeeld/sounds/172369/",
+   "licence": "CC BY 4.0 (Attribution 4.0)",
+   "credit": "klankbeeld / freesound.org (in the post caption)",
+   "measured": "54.1 s, 48 kHz stereo; fine comb fit 124.1 steps/min (its 6.77 s repeat is exactly 14 steps); the earlier 121.6 was a coarse autocorrelation estimate",
+   "usedIn": "round 9 (march/build_120.py): the only boots source, Rubber Band to 120 (-3.3 %), continuous 0-39.5 s and 48-72 s; variant B of round 8 earlier"
+  },
+  {
+   "file": "refs/march/333907__martian__squad-march.wav",
+   "title": "squad march.wav",
+   "author": "martian",
+   "page": "https://freesound.org/people/martian/sounds/333907/",
+   "licence": "CC0 1.0",
+   "measured": "36.7 s, 48 kHz stereo; slow march 3.1-8.8 s (~104/min) and 11.6-22.8 s (~101 slowing to 96/min), quick time 24.4-32.4 s, halt step 32.85 s and stamp 33.44 s",
+   "usedIn": "all variants: steps from 4.2-8.8 s and 11.6-20.9 s re-placed on a 102/min grid; its own halt at 38.15/38.75 s; round 9: its halt stamp (33.44 s) as the stomp accents"
+  },
+  {
+   "file": "refs/march/bsb-3023-marching-in-1.wav",
+   "title": "Marching in #1",
+   "author": "Joseph Sardin, BigSoundBank",
+   "page": "https://bigsoundbank.com/marching-in-1-s3023.html",
+   "licence": "CC0 (public domain): Free and royalty-free",
+   "measured": "11.1 s, mono, ~103/min; studio foley, 12 pairs of boots on a marching-machine prop",
+   "usedIn": "variants A and B, second layer from 18 s to the halt; variant A also from 46 s"
+  },
+  {
+   "file": "refs/march/bsb-3024-marching-in-2.wav",
+   "title": "Marching in #2",
+   "author": "Joseph Sardin, BigSoundBank",
+   "page": "https://bigsoundbank.com/marching-in-2-s3024.html",
+   "licence": "CC0 (public domain): Free and royalty-free",
+   "measured": "10.6 s, mono, 106-112/min",
+   "usedIn": "same as Marching in #1 (only steps within 5 % of 102/min)"
+  },
+  {
+   "file": "refs/march/stib-marching-loop-32908.mp3",
+   "title": "Marching loop",
+   "author": "stib (Freesound 240724, CC0), re-hosted on Pixabay",
+   "page": "https://pixabay.com/sound-effects/people-marching-loop-32908/",
+   "licence": "Pixabay Content License (original Freesound upload CC0)",
+   "measured": "25.9 s MP3, 24 kHz, a layered gravel wash, weak pulse ~99/min",
+   "usedIn": "variants A and B, a quiet gravel bed at -12 dB under the build 9.33-38 s, retimed +2.6 % (Rubber Band)"
+  }
+ ],
+ "hum": {
+  "ownerDrone": "recording/layered/owner-drone-70s.wav (owner's own voice, consent on file), low-passed 1.5 kHz",
+  "ACE-I": "acestep/fit/I-fit-70s.wav, harmonic part only (HPSS), band 80-1200 Hz, -3 dB under the drone; labelled synthesised",
+  "round8": "14 new ACE-Step 'mm' takes (acestep/takes8) all failed the instrument/beat screen, also after harmonic extraction; none used"
+ }
+}

@@ -1,0 +1,217 @@
+{
+  "version": 2,
+  "round": "r04",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "643432f4885163bac4bf5be895b017293d9ee2ee1b8a4fa3f3e2a7b293530a2c"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t835cfae05ba6",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.33,
+      "what": "bright diagonal light shafts fall across an almost black backdrop, with no visible light source and nothing for them to light",
+      "why": "the shafts hang in empty darkness and nothing in the scene motivates them",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tc3002b250aa6",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.4,
+      "what": "above the terrain there is a pure black void with no environment",
+      "why": "the subject is placed in empty space; nothing is behind it",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "td9dc405ed0f5",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.3,
+      "what": "the dark background is smooth and noise-free right down to near black",
+      "why": "a real photo of a scene this dark shows sensor grain in the shadows; this one stays perfectly clean",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tfd689c67efdd",
+      "image": "plate",
+      "x": 0.19,
+      "y": 0.31,
+      "w": 0.6,
+      "h": 0.25,
+      "what": "the wheel rims and spokes are thin, crisp dark silhouettes, the same tone all over, with no bevel highlight or wood grain",
+      "why": "the dark parts read as flat cut-outs, with no material variation where the warm light falls on them",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tddff8f49a776",
+      "image": "plate",
+      "x": 0.75,
+      "y": 0.42,
+      "w": 0.25,
+      "h": 0.2,
+      "what": "the ground to the right of the wheels catches light in hard-edged flat facets, with scattered bits casting sharp little shadows",
+      "why": "faceted geometry and crisp-edged shadows show a mesh lit by one hard light",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tce7e0647695e",
+      "image": "plate",
+      "x": 0.33,
+      "y": 0.44,
+      "w": 0.62,
+      "h": 0.25,
+      "what": "the figures standing just in front of the plinth melt into shapeless blobs while the plinth edge a short distance behind them is sharp",
+      "why": "the blur changes too abruptly over a small depth difference, and the flag and heads turn into clean round discs (the white disc at right, the green and white blobs at the flag)",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t73277efc0726",
+      "image": "plate",
+      "x": 0.33,
+      "y": 0.45,
+      "w": 0.1,
+      "h": 0.07,
+      "what": "the flag has become two glowing, evenly rounded white and green discs floating in front of the wheels",
+      "why": "the blur turns a flat sheet into clean round blobs with no edges, so the object reads as floating",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tc55fb0273631",
+      "image": "plate",
+      "x": 0.37,
+      "y": 0.5,
+      "w": 0.43,
+      "h": 0.06,
+      "what": "identical cone trees are spaced evenly along the plinth",
+      "why": "they repeat the same shape and size with no variation",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6edd389d028e",
+      "image": "plate",
+      "x": 0.2,
+      "y": 0.53,
+      "w": 0.6,
+      "h": 0.1,
+      "what": "the base is a plain rectangular slab with sharp corners, and its front edge shows little contact darkening where it meets the ground",
+      "why": "a raised block should occlude light along its bottom edge; here the transition is weak and the block looks placed on the surface",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tf365e55291e9",
+      "image": "plate",
+      "x": 0.2,
+      "y": 0.55,
+      "w": 0.63,
+      "h": 0.07,
+      "what": "the front edge of the base is one perfectly straight, crisp line with an evenly lit face",
+      "why": "no chips, sag or edge highlight; a real edge this long shows some variation",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.6,
+      "w": 1,
+      "h": 0.4,
+      "what": "the whole lower 40% of the frame is a smooth, structureless blur; the people and ground in front of the focal plane melt into soft smears",
+      "why": "this much out-of-focus blur so close to a sharp subject at this scale is an exaggerated depth of field that hides the foreground",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 33,
+  "biggest": {
+    "blind-AB-plate": "B: the people are faceless primitive mannequins standing on a field of identical copy-pasted pebbles, and that gives the image away at a glance.",
+    "blind-BA-plate": "A: bright light shafts fall out of a pure black void sky while the ground is lit by a hard low sun, so the light has no visible source."
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1.0",
+  "stage": 2,
+  "lang": "msa",
+  "asr": {
+    "model": "IFM/Jais-ASR-FP8",
+    "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+    "licence": "Apache-2.0"
+  },
+  "bestCer": 0.0,
+  "takes": [
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/polished3/L8-m26-s1-polished-epic.wav",
+      "transcript": "وفي فجر الثامن من كانون الأول أشرقت دمشق",
+      "language": "msa",
+      "metrics": {
+        "cer": 0.0,
+        "wer": 0.0,
+        "wpm": 110.6,
+        "speechSeconds": 4.34,
+        "scriptWords": 8,
+        "f0RangeSt": 6.3
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.0,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "WER 0.000; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [],
+          "limit": "every protected token heard",
+          "verdict": "pass",
+          "tag": "S/R",
+          "wouldFail": false,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "msa",
+          "limit": "= msa",
+          "verdict": "pass",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 110.6,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "+16% vs target; script words over the speech span (4.34 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 4.34,
+          "limit": "≤ 1.4 × 5.05 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 6.3,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 92 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    }
+  ],
+  "verdict": "warn"
+}

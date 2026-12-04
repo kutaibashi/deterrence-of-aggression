@@ -1,0 +1,605 @@
+{
+  "engine": "asr",
+  "model": "IFM/Jais-ASR-FP8",
+  "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+  "licence": "Apache-2.0",
+  "lang": "msa",
+  "seconds": 30.64,
+  "peakVramMb": 11572,
+  "results": [
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-70s@00.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-70s@06.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-70s@12.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-70s@18.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-70s@24.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-70s@30.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-70s@36.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-70s@42.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-70s@48.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-70s@54.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-70s@60.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-chant-70s@00.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-chant-70s@06.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-chant-70s@12.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-chant-70s@18.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-chant-70s@24.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-chant-70s@30.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-chant-70s@36.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-chant-70s@42.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-chant-70s@48.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-chant-70s@54.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-cover-chant-70s@60.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-text-70s@00.wav",
+      "text": "ممم",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-text-70s@06.wav",
+      "text": "أوووه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-text-70s@12.wav",
+      "text": "أوووه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-text-70s@18.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-text-70s@24.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-text-70s@30.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-text-70s@36.wav",
+      "text": "ها ها ها",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-text-70s@42.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-text-70s@48.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-text-70s@54.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/ace-text-70s@60.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-drone-70s@00.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-drone-70s@06.wav",
+      "text": "أوووه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-drone-70s@12.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-drone-70s@18.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-drone-70s@24.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-drone-70s@30.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-drone-70s@36.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-drone-70s@42.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-drone-70s@48.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-drone-70s@54.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-drone-70s@60.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-1@00.wav",
+      "text": "ها",
+      "language": "EG",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-1@06.wav",
+      "text": "مم",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-1@12.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-1@18.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-1@24.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-1@30.wav",
+      "text": "أوووه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-1@36.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-1@42.wav",
+      "text": "آه آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-1@48.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-1@54.wav",
+      "text": "آه آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-1@60.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-2@00.wav",
+      "text": "ها",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-2@06.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-2@12.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-2@18.wav",
+      "text": "الله",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-2@24.wav",
+      "text": "أوووه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-2@30.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-2@36.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-2@42.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-2@48.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-2@54.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/beds/owner-test-2@60.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    }
+  ]
+}

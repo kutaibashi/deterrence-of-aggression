@@ -1,0 +1,234 @@
+{
+  "version": 2,
+  "round": "r06",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "8dc560e39aeb5ec11abaa60f7f01522e3b2f716678dcdfe11add2286d0665035"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t2c95b21fbf60",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.32,
+      "what": "above the terrain the clay view is pure black with nothing in it",
+      "why": "the scene is a patch of ground floating in an empty void; nothing beyond it bounces any light back",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t835cfae05ba6",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.36,
+      "what": "diagonal light shafts glow against a flat dark-brown void behind the scene",
+      "why": "there is no window, lamp or haze source anywhere in frame; the beams hang in an empty backdrop that has no walls, no room and no falloff",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t8c366d5debad",
+      "image": "plate",
+      "x": 0.21,
+      "y": 0.3,
+      "w": 0.53,
+      "h": 0.07,
+      "what": "the wall's brick band is a uniform repeating pattern with identical small white cubes evenly spaced along the top edge",
+      "why": "same block size and tone across the whole span and a ruler-straight top line; the cubes are exactly alike and evenly spaced, like instanced pieces",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tfd689c67efdd",
+      "image": "plate",
+      "x": 0.19,
+      "y": 0.31,
+      "w": 0.61,
+      "h": 0.27,
+      "what": "the three water wheels are flat dark-brown cutouts with identical thin spokes and uniform matte colour",
+      "why": "no wear, staining or variation from spoke to spoke; each wheel is a perfect circle with the spokes evenly spaced",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t06ed9d950856",
+      "image": "plate",
+      "x": 0.78,
+      "y": 0.33,
+      "w": 0.22,
+      "h": 0.1,
+      "what": "the terrain ends behind the wheels in reddish and pale strips that look like a flat printed map",
+      "why": "the ground changes abruptly from 3D grass to a flat graphic strip, then drops into the black void with no horizon",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t582be74936ff",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.36,
+      "w": 0.12,
+      "h": 0.06,
+      "what": "inside the arches is a flat, even yellow-green fill with no detail",
+      "why": "the space behind the arches reads as a plain lit colour, not depth",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tddff8f49a776",
+      "image": "plate",
+      "x": 0.75,
+      "y": 0.42,
+      "w": 0.25,
+      "h": 0.2,
+      "what": "posts on the right cast parallel, evenly spaced hard-edged shadows on the ground",
+      "why": "they are crisp-edged and identical, as though from one distant point source, which does not match the soft warm glow over the rest of the scene",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tce7e0647695e",
+      "image": "plate",
+      "x": 0.33,
+      "y": 0.44,
+      "w": 0.6,
+      "h": 0.24,
+      "what": "the figures and flag just in front of the plinth are smeared into large soft blobs while the plinth edge a short distance behind them is sharp",
+      "why": "depth of field falls off far too fast for the small distance between them; the blur is perfectly smooth and clean with no noise",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t3ba79745e703",
+      "image": "plate",
+      "x": 0,
+      "y": 0.48,
+      "w": 0.22,
+      "h": 0.12,
+      "what": "small dark specks scattered evenly over a uniform green ground at left",
+      "why": "the scatter is regular, with the same size everywhere and no clustering",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t9a36a74fa58f",
+      "image": "plate",
+      "x": 0.37,
+      "y": 0.5,
+      "w": 0.43,
+      "h": 0.06,
+      "what": "a row of tiny green cone trees, all the same shape and size, regularly spaced along the plinth",
+      "why": "identical repeated props placed at even intervals are a duplication pattern, not hand-placed scenery",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t13ef0c180c50",
+      "image": "plate",
+      "x": 0.2,
+      "y": 0.54,
+      "w": 0.63,
+      "h": 0.08,
+      "what": "the plinth under the wheels is a single flat peach slab with a knife-straight top edge and square ends",
+      "why": "the colour is perfectly even along its whole length, with no chips, dust, grain or bevel highlight on the edge where the warm key light hits it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.6,
+      "w": 1,
+      "h": 0.4,
+      "what": "the foreground blur is perfectly smooth, with soft round bokeh discs and no grain at all",
+      "why": "the dark green foreground shows no sensor noise and no texture in the blurred region; a real macro shot at this depth of field would show grain in the shadows",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 32,
+  "biggest": {
+    "blind-AB-plate": "B: the people are faceless mannequins made of boxes and tubes with ball heads, so the scene is plainly CG at any viewing size.",
+    "blind-BA-plate": "A: the waterwheels, figures and evenly scattered identical white pebbles are clean untextured geometry under hard straight god-rays in an empty grey void."
+  }
+}

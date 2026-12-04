@@ -1,0 +1,3193 @@
+{
+  "schemaVersion": "1.0",
+  "stage": 2,
+  "lang": "msa",
+  "asr": {
+    "model": "IFM/Jais-ASR-FP8",
+    "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+    "licence": "Apache-2.0"
+  },
+  "bestCer": 0.0,
+  "takes": [
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-d20-s1.wav",
+      "transcript": "ثُمَّ خَمَّا، الْمَدِينَةُ الَّتِي لَمْ تَنْسَ. كَانَ التَّدَوُّرَاتُ مِسَاحَةً مُتَنَاسِقَةً مَرَّةً أُخْرَى.",
+      "language": "msa",
+      "metrics": {
+        "cer": 1.4545,
+        "wer": 1.1667,
+        "wpm": 59.4,
+        "speechSeconds": 6.06,
+        "scriptWords": 6,
+        "f0RangeSt": 5.89
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 1.4545,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 1.167; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": [
+              "كان التدورات مساحه متناسقه مره اخري"
+            ]
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "msa",
+          "limit": "= msa",
+          "verdict": "pass",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 59.4,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "-37% vs target; script words over the speech span (6.06 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 6.06,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 5.89,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 98 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-d20-s2.wav",
+      "transcript": "ثُمَّ حَمَاةُ الْمَدِينَةُ الَّتِي لَمْ تَنْسَ",
+      "language": "OM",
+      "metrics": {
+        "cer": 0.0,
+        "wer": 0.0,
+        "wpm": 76.3,
+        "speechSeconds": 4.72,
+        "scriptWords": 6,
+        "f0RangeSt": null
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.0,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "WER 0.000; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [],
+          "limit": "every protected token heard",
+          "verdict": "pass",
+          "tag": "S/R",
+          "wouldFail": false,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "OM",
+          "limit": "= msa",
+          "verdict": "warn",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 76.3,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "-20% vs target; script words over the speech span (4.72 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 4.72,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-m20-s1.wav",
+      "transcript": "ثُمَّ حَمَاتَا الْمَدِينَةُ الَّتِي لَمْ تَنْسَ",
+      "language": "OM",
+      "metrics": {
+        "cer": 0.0909,
+        "wer": 0.1667,
+        "wpm": 91.8,
+        "speechSeconds": 3.92,
+        "scriptWords": 6,
+        "f0RangeSt": 4.68
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.0909,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.167; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "OM",
+          "limit": "= msa",
+          "verdict": "warn",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 91.8,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "-3% vs target; script words over the speech span (3.92 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 3.92,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 4.68,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 103 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-m20-s2.wav",
+      "transcript": "ثُمَّ حَمَاتَا الْمَدِينَةُ الَّتِي لَمْ تَنْسَ",
+      "language": "OM",
+      "metrics": {
+        "cer": 0.0909,
+        "wer": 0.1667,
+        "wpm": 104.0,
+        "speechSeconds": 3.46,
+        "scriptWords": 6,
+        "f0RangeSt": 4.7
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.0909,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.167; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "OM",
+          "limit": "= msa",
+          "verdict": "warn",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 104.0,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "+10% vs target; script words over the speech span (3.46 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 3.46,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 4.7,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 97 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-m20-s3.wav",
+      "transcript": "ثمّ حمّت المدينة الّتي لم تنس",
+      "language": "msa",
+      "metrics": {
+        "cer": 0.0909,
+        "wer": 0.1667,
+        "wpm": 113.9,
+        "speechSeconds": 3.16,
+        "scriptWords": 6,
+        "f0RangeSt": null
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.0909,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.167; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "msa",
+          "limit": "= msa",
+          "verdict": "pass",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 113.9,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "+20% vs target; script words over the speech span (3.16 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 3.16,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-m26-s1.wav",
+      "transcript": "ثُمَّ حَمَى الْمَدِينَةَ الَّتِي لَمْ تَنْسَ",
+      "language": "OM",
+      "metrics": {
+        "cer": 0.0909,
+        "wer": 0.1667,
+        "wpm": 98.9,
+        "speechSeconds": 3.64,
+        "scriptWords": 6,
+        "f0RangeSt": 5.18
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.0909,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.167; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "OM",
+          "limit": "= msa",
+          "verdict": "warn",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 98.9,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "+4% vs target; script words over the speech span (3.64 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 3.64,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 5.18,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 111 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-m26-s2.wav",
+      "transcript": "تَفَمَّحَمَاتُ الْمَدِينَةُ الَّتِي لَمْ تَنْسَ",
+      "language": "OM",
+      "metrics": {
+        "cer": 0.1364,
+        "wer": 0.3333,
+        "wpm": 96.8,
+        "speechSeconds": 3.72,
+        "scriptWords": 6,
+        "f0RangeSt": 2.0
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.1364,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.333; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "OM",
+          "limit": "= msa",
+          "verdict": "warn",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 96.8,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "+2% vs target; script words over the speech span (3.72 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 3.72,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 2.0,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 106 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-p20-s1.wav",
+      "transcript": "طَمْحَمَاءَ الْمَدِينَةِ الَّتِي لَمْ تَنْسَ",
+      "language": "OM",
+      "metrics": {
+        "cer": 0.0909,
+        "wer": 0.3333,
+        "wpm": 111.1,
+        "speechSeconds": 3.24,
+        "scriptWords": 6,
+        "f0RangeSt": null
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.0909,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.333; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "OM",
+          "limit": "= msa",
+          "verdict": "warn",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 111.1,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "+17% vs target; script words over the speech span (3.24 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 3.24,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-p20-s2.wav",
+      "transcript": "إِذْ ثُمَّ حَمَا الْمَدِينَةُ الَّتِي لَمْ تَنْسَ",
+      "language": "OM",
+      "metrics": {
+        "cer": 0.1364,
+        "wer": 0.3333,
+        "wpm": 106.5,
+        "speechSeconds": 3.38,
+        "scriptWords": 6,
+        "f0RangeSt": 9.32
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.1364,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.333; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "OM",
+          "limit": "= msa",
+          "verdict": "warn",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 106.5,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "+12% vs target; script words over the speech span (3.38 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 3.38,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 9.32,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 129 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-p26-s1.wav",
+      "transcript": "تَمْحَمَاءُ الْمَدِينَةُ الَّتِي لَمْ تَنْسَ",
+      "language": "OM",
+      "metrics": {
+        "cer": 0.0909,
+        "wer": 0.3333,
+        "wpm": 94.2,
+        "speechSeconds": 3.82,
+        "scriptWords": 6,
+        "f0RangeSt": 4.6
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.0909,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.333; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "OM",
+          "limit": "= msa",
+          "verdict": "warn",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 94.2,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "-1% vs target; script words over the speech span (3.82 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 3.82,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 4.6,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 130 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-p26-s2.wav",
+      "transcript": "هِنَا مَحْمَاةُ الْمَدِينَةِ الَّتِي لَمْ تَنْسَ",
+      "language": "OM",
+      "metrics": {
+        "cer": 0.1364,
+        "wer": 0.3333,
+        "wpm": 102.3,
+        "speechSeconds": 3.52,
+        "scriptWords": 6,
+        "f0RangeSt": null
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.1364,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.333; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "OM",
+          "limit": "= msa",
+          "verdict": "warn",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 102.3,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "+8% vs target; script words over the speech span (3.52 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 3.52,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-xd20-s3.wav",
+      "transcript": "ثُمَّ حَمَاسَةُ الْمَدِينَةِ الَّتِي لَمْ تَنْسَ",
+      "language": "OM",
+      "metrics": {
+        "cer": 0.0455,
+        "wer": 0.1667,
+        "wpm": 106.5,
+        "speechSeconds": 3.38,
+        "scriptWords": 6,
+        "f0RangeSt": null
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.0455,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.167; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "OM",
+          "limit": "= msa",
+          "verdict": "warn",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 106.5,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "+12% vs target; script words over the speech span (3.38 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 3.38,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-xd20-s4.wav",
+      "transcript": "ثُمَّ حَمَى الْمَدِينَةَ الَّتِي لَمْ تَنْسَ",
+      "language": "OM",
+      "metrics": {
+        "cer": 0.0909,
+        "wer": 0.1667,
+        "wpm": 96.3,
+        "speechSeconds": 3.74,
+        "scriptWords": 6,
+        "f0RangeSt": 5.92
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.0909,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.167; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "OM",
+          "limit": "= msa",
+          "verdict": "warn",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 96.3,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "+1% vs target; script words over the speech span (3.74 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 3.74,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 5.92,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 95 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-xm20-s4.wav",
+      "transcript": "سُمِّيَ حَمَا الْمَدِينَةُ الَّتِي لَمْ تَنْسَ",
+      "language": "OM",
+      "metrics": {
+        "cer": 0.1364,
+        "wer": 0.3333,
+        "wpm": 52.6,
+        "speechSeconds": 6.84,
+        "scriptWords": 6,
+        "f0RangeSt": 2.3
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.1364,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.333; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "OM",
+          "limit": "= msa",
+          "verdict": "warn",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 52.6,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "-45% vs target; script words over the speech span (6.84 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 6.84,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 2.3,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 96 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-xm20-s5.wav",
+      "transcript": "ثمّ حماة المدينة التي لم تنس",
+      "language": "msa",
+      "metrics": {
+        "cer": 0.0,
+        "wer": 0.0,
+        "wpm": 92.3,
+        "speechSeconds": 3.9,
+        "scriptWords": 6,
+        "f0RangeSt": 3.7
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.0,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "WER 0.000; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [],
+          "limit": "every protected token heard",
+          "verdict": "pass",
+          "tag": "S/R",
+          "wouldFail": false,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "msa",
+          "limit": "= msa",
+          "verdict": "pass",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 92.3,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "-3% vs target; script words over the speech span (3.90 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 3.9,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 3.7,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 109 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-xm20-s6.wav",
+      "transcript": "ثُمَّ حَمَا الْمَدِينَةُ الَّتِي لَمْ تَنْسَ",
+      "language": "OM",
+      "metrics": {
+        "cer": 0.0455,
+        "wer": 0.1667,
+        "wpm": 89.6,
+        "speechSeconds": 4.02,
+        "scriptWords": 6,
+        "f0RangeSt": 7.5
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.0455,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.167; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "OM",
+          "limit": "= msa",
+          "verdict": "warn",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 89.6,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "-6% vs target; script words over the speech span (4.02 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 4.02,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 7.5,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 103 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-xm26-s3.wav",
+      "transcript": "ثمّ حمّت المدينة الّتي لم تنس",
+      "language": "msa",
+      "metrics": {
+        "cer": 0.0909,
+        "wer": 0.1667,
+        "wpm": 105.9,
+        "speechSeconds": 3.4,
+        "scriptWords": 6,
+        "f0RangeSt": 4.66
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.0909,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.167; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "msa",
+          "limit": "= msa",
+          "verdict": "pass",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 105.9,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "+11% vs target; script words over the speech span (3.40 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 3.4,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 4.66,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 92 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-xm26-s4.wav",
+      "transcript": "ثُمَّ حَمَاتُ الْمَدِينَةِ الَّتِي لَمْ تَنْسَ",
+      "language": "OM",
+      "metrics": {
+        "cer": 0.0455,
+        "wer": 0.1667,
+        "wpm": 84.1,
+        "speechSeconds": 4.28,
+        "scriptWords": 6,
+        "f0RangeSt": 3.73
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.0455,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.167; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "OM",
+          "limit": "= msa",
+          "verdict": "warn",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 84.1,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "-11% vs target; script words over the speech span (4.28 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 4.28,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 3.73,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 112 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-xm26-s5.wav",
+      "transcript": "ثمّ حماة المدينة الّتي لم تنس",
+      "language": "OM",
+      "metrics": {
+        "cer": 0.0,
+        "wer": 0.0,
+        "wpm": 99.4,
+        "speechSeconds": 3.62,
+        "scriptWords": 6,
+        "f0RangeSt": 3.67
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.0,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "WER 0.000; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [],
+          "limit": "every protected token heard",
+          "verdict": "pass",
+          "tag": "S/R",
+          "wouldFail": false,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "OM",
+          "limit": "= msa",
+          "verdict": "warn",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 99.4,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "+5% vs target; script words over the speech span (3.62 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 3.62,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 3.67,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 103 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-yd20-s3.wav",
+      "transcript": "ثُمَّ رَكَّهَ اللَّهُ حَمَا الْمَدِينَةُ الَّتِي لَمْ تَنْسَ أُوكَي أَي مَوَاطِنَنَا وَتَكَلَّمَ",
+      "language": "MA",
+      "metrics": {
+        "cer": 1.1818,
+        "wer": 1.1667,
+        "wpm": 45.9,
+        "speechSeconds": 7.84,
+        "scriptWords": 6,
+        "f0RangeSt": 6.88
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 1.1818,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 1.167; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": [
+              "ركه الله",
+              "اوكي اي مواطننا وتكلم"
+            ]
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "MA",
+          "limit": "= msa",
+          "verdict": "warn",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 45.9,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "-52% vs target; script words over the speech span (7.84 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 7.84,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 6.88,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 105 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-yd20-s4.wav",
+      "transcript": "سِيمَا شَفْحَمَاتَا الْمَدِينَةُ الَّتِي لَمْ تَنْسَ",
+      "language": "msa",
+      "metrics": {
+        "cer": 0.3182,
+        "wer": 0.3333,
+        "wpm": 75.6,
+        "speechSeconds": 4.76,
+        "scriptWords": 6,
+        "f0RangeSt": null
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.3182,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.333; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "msa",
+          "limit": "= msa",
+          "verdict": "pass",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 75.6,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "-20% vs target; script words over the speech span (4.76 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 4.76,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-ym20-s4.wav",
+      "transcript": "سَمَّا حَمَا الْمَدِينَةُ الَّتِي لَمْ تَنْسَ",
+      "language": "OM",
+      "metrics": {
+        "cer": 0.1364,
+        "wer": 0.3333,
+        "wpm": 68.7,
+        "speechSeconds": 5.24,
+        "scriptWords": 6,
+        "f0RangeSt": 8.9
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.1364,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.333; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "OM",
+          "limit": "= msa",
+          "verdict": "warn",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 68.7,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "-28% vs target; script words over the speech span (5.24 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 5.24,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 8.9,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 102 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 1,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [
+            0.38
+          ],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-ym20-s5.wav",
+      "transcript": "ثُمَّ حَمَا الْمَدِينَةُ الَّتِي لَمْ تَنْسَ",
+      "language": "OM",
+      "metrics": {
+        "cer": 0.0455,
+        "wer": 0.1667,
+        "wpm": 56.2,
+        "speechSeconds": 6.4,
+        "scriptWords": 6,
+        "f0RangeSt": 5.06
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.0455,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.167; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "OM",
+          "limit": "= msa",
+          "verdict": "warn",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 56.2,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "-41% vs target; script words over the speech span (6.40 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 6.4,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 5.06,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 125 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 1,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [
+            0.2
+          ],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-ym20-s6.wav",
+      "transcript": "ثُمَّ حَمَا الْمَدِينَةُ الَّتِي لَمْ تَنْسَ",
+      "language": "OM",
+      "metrics": {
+        "cer": 0.0455,
+        "wer": 0.1667,
+        "wpm": 82.2,
+        "speechSeconds": 4.38,
+        "scriptWords": 6,
+        "f0RangeSt": 5.4
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.0455,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.167; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "OM",
+          "limit": "= msa",
+          "verdict": "warn",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 82.2,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "-13% vs target; script words over the speech span (4.38 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 4.38,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 5.4,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 96 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-ym26-s3.wav",
+      "transcript": "ثمّ بحما المدينة التي لم تنسَ",
+      "language": "msa",
+      "metrics": {
+        "cer": 0.0909,
+        "wer": 0.1667,
+        "wpm": 75.9,
+        "speechSeconds": 4.74,
+        "scriptWords": 6,
+        "f0RangeSt": 4.95
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.0909,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.167; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "msa",
+          "limit": "= msa",
+          "verdict": "pass",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 75.9,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "-20% vs target; script words over the speech span (4.74 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 4.74,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 4.95,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 110 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-ym26-s4.wav",
+      "transcript": "ثمّ ححماتا المدينة التي لم تنس",
+      "language": "msa",
+      "metrics": {
+        "cer": 0.1364,
+        "wer": 0.1667,
+        "wpm": 82.9,
+        "speechSeconds": 4.34,
+        "scriptWords": 6,
+        "f0RangeSt": 8.22
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.1364,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.167; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "msa",
+          "limit": "= msa",
+          "verdict": "pass",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 82.9,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "-13% vs target; script words over the speech span (4.34 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 4.34,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 8.22,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 104 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 1,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [
+            0.38
+          ],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-ym26-s5.wav",
+      "transcript": "ثُمَّ حَمَاتَا الْمَدِينَةُ الَّتِي لَمْ تَنْسَ",
+      "language": "OM",
+      "metrics": {
+        "cer": 0.0909,
+        "wer": 0.1667,
+        "wpm": 72.0,
+        "speechSeconds": 5.0,
+        "scriptWords": 6,
+        "f0RangeSt": 5.56
+      },
+      "checks": [
+        {
+          "id": "vo_speech",
+          "stage": 2,
+          "value": true,
+          "limit": "speech recognised",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "the ASR abstained (Jais [IFM-NoTranscript]) or heard no words"
+        },
+        {
+          "id": "vo_cer",
+          "stage": 2,
+          "value": 0.0909,
+          "limit": "≤ 0.030 (best take 0.000 + 3 pts; no known-good reference yet)",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": true,
+          "at": [],
+          "note": "WER 0.167; diacritic-stripped, normalised"
+        },
+        {
+          "id": "vo_word_runs",
+          "stage": 2,
+          "value": {
+            "dropped": [],
+            "inserted": []
+          },
+          "limit": "no run of ≥ 2 words",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "one ASR only: a run may be the ASR's error; listen at the place"
+        },
+        {
+          "id": "vo_protected",
+          "stage": 2,
+          "value": [
+            "حماة"
+          ],
+          "limit": "every protected token heard",
+          "verdict": "warn",
+          "tag": "S/R",
+          "wouldFail": true,
+          "at": [],
+          "note": "names, numbers, amounts, organisation, CTA, Qur'an references"
+        },
+        {
+          "id": "vo_language",
+          "stage": 2,
+          "value": "OM",
+          "limit": "= msa",
+          "verdict": "warn",
+          "tag": "V/H",
+          "wouldFail": false,
+          "at": [],
+          "note": "dialect labels are broadcast-trained: compare with approved takes of the same voice"
+        },
+        {
+          "id": "vo_rate",
+          "stage": 2,
+          "value": 72.0,
+          "limit": "95 wpm ± 10 %",
+          "verdict": "warn",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "-24% vs target; script words over the speech span (5.00 s)"
+        },
+        {
+          "id": "vo_duration",
+          "stage": 2,
+          "value": 5.0,
+          "limit": "≤ 1.4 × 3.79 s",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": ""
+        },
+        {
+          "id": "vo_f0_range",
+          "stage": 2,
+          "value": 5.56,
+          "limit": "≥ 3 st (10th–90th percentile of voiced F0)",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "median F0 115 Hz; under the limit reads flat — a proxy, judged by ear"
+        },
+        {
+          "id": "vo_pause",
+          "stage": 2,
+          "value": 0,
+          "limit": "no pause > 0.7 s away from punctuation",
+          "verdict": "pass",
+          "tag": "H",
+          "wouldFail": false,
+          "at": [],
+          "note": "can be expressive; listen before retaking"
+        }
+      ],
+      "verdict": "warn"
+    }
+  ],
+  "verdict": "warn"
+}

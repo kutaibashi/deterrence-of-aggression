@@ -1,0 +1,268 @@
+{
+  "version": 2,
+  "round": "r04",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "d829f080561624c339b206f7c17ff2a0c25800bbf142b0b7aff758d1fc9fbd8f"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t3cc2fda338cf",
+      "image": "plate",
+      "x": 0.04,
+      "y": 0,
+      "w": 0.94,
+      "h": 0.4,
+      "what": "the backdrop is an empty brown void with soft vertical light shafts at both sides",
+      "why": "the shafts have no visible source or fixture, and the smooth dark gradient has no texture or noise",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "taa05be65b603",
+      "image": "plate",
+      "x": 0.05,
+      "y": 0,
+      "w": 0.13,
+      "h": 0.4,
+      "what": "vertical smeared streak bands in the dark background on the left",
+      "why": "they read as stretched texture or a backdrop seam rather than any real object, with perfectly vertical edges",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tcefb68c975b3",
+      "image": "plate",
+      "x": 0.86,
+      "y": 0,
+      "w": 0.12,
+      "h": 0.4,
+      "what": "matching vertical streak band in the dark background on the right",
+      "why": "mirrors the left band almost symmetrically; looks like a repeated smeared texture",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t8bc822b856da",
+      "image": "plate",
+      "x": 0,
+      "y": 0.33,
+      "w": 1,
+      "h": 0.08,
+      "what": "the horizon ridge glows a smooth warm band while the sky above is pure black",
+      "why": "the light on the ridge has no visible source and the hard cut to a black void has no gradient",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "te2c910c46f79",
+      "image": "plate",
+      "x": 0.5,
+      "y": 0.37,
+      "w": 0.08,
+      "h": 0.05,
+      "what": "the castle windows are three clipped white arches with nothing inside",
+      "why": "lit windows show interior variation, frames and falloff; these are flat white cut-outs",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tf0e1bbb7d1c6",
+      "image": "plate",
+      "x": 0.31,
+      "y": 0.41,
+      "w": 0.17,
+      "h": 0.13,
+      "what": "the castle mound is a perfect smooth cone with one even orange colour and no stones, erosion or grime",
+      "why": "a built or modelled earthwork shows texture, weathering and uneven tone; this is a clean primitive with uniform shading",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "te3ebb7bcd0e3",
+      "image": "plate",
+      "x": 0.85,
+      "y": 0.47,
+      "w": 0.1,
+      "h": 0.07,
+      "what": "the right fire is the same clipped white puff with a small orange halo",
+      "why": "it is the same shape and brightness as the left fire, and its light does not spread across the terrain",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t178c877a7c72",
+      "image": "plate",
+      "x": 0.09,
+      "y": 0.48,
+      "w": 0.1,
+      "h": 0.06,
+      "what": "the left fire is a flat white blob with no flame shape, no smoke and no flicker structure",
+      "why": "a real flame has a hot core, cooler orange edges, and smoke; this clips to an even white shape, and the ground around it barely picks up any light",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t26607561d7e6",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.49,
+      "w": 0.44,
+      "h": 0.06,
+      "what": "a flat disc with a crisp elliptical rim sits under the castle, separate from the terrain",
+      "why": "the platform's edge is a sharp perfect ellipse on top of the uneven ground, with no blending, dirt or soft transition where it meets the terrain",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t9c8fbb1ccb08",
+      "image": "plate",
+      "x": 0,
+      "y": 0.52,
+      "w": 1,
+      "h": 0.3,
+      "what": "the shrubs are dark dots of almost the same size, scattered evenly over the terrain",
+      "why": "real vegetation clumps and varies in size and shape; this reads as an even random scatter of one element",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t1f805359b378",
+      "image": "plate",
+      "x": 0.48,
+      "y": 0.54,
+      "w": 0.24,
+      "h": 0.32,
+      "what": "with materials removed, the road has no light pool, even though vehicles with lit headlights sit on it in A",
+      "why": "if headlights lit the road, the light would still show on matte grey; it vanishes, so the glow in A comes from the surface material, not from the lamps",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tcac4499c7f31",
+      "image": "plate",
+      "x": 0.5,
+      "y": 0.54,
+      "w": 0.22,
+      "h": 0.3,
+      "what": "the road is a pale, evenly glowing strip that reads as self-lit rather than lit by headlights",
+      "why": "headlight light should fall off with distance and pool in front of each vehicle; the strip has the same brightness along its whole length, and it shows no glow at all in A-clay",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t45021c51ea00",
+      "image": "plate",
+      "x": 0.62,
+      "y": 0.74,
+      "w": 0.37,
+      "h": 0.26,
+      "what": "the foreground truck is a heavy smear with headlights clipped to pure white discs, and bokeh discs continue past it to the frame edge",
+      "why": "the blur is smooth and noise-free, and the clipped lamps have no flare or bloom structure from a real lens",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t62685c426ac0",
+      "image": "plate",
+      "x": 0.64,
+      "y": 0.74,
+      "w": 0.18,
+      "h": 0.22,
+      "what": "in clay the foreground vehicle turns into a ghostly translucent smear with no readable shape",
+      "why": "the defocus is so extreme and so clean that the object loses all solidity, with no grain in the dark areas around it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 30,
+  "biggest": {
+    "blind-AB-plate": "B: tall black vertical spikes and streaks cover the lower-left foreground, reading as broken stretched geometry rather than any real object or shadow.",
+    "blind-BA-plate": "A: the black vertical spikes smeared across the lower-left foreground terrain match no object or shadow and look like stretched geometry."
+  }
+}

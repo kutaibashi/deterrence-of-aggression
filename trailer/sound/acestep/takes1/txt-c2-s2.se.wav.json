@@ -1,0 +1,11 @@
+{
+  "engine": "enhance",
+  "task": "se",
+  "model": "alibabasglab/MossFormer2_SE_48K",
+  "licence": "Apache-2.0",
+  "input": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/takes1/txt-c2-s2.wav",
+  "inputSha256": "edca10cc5ad5151b6917d477d3267b15da53d10bc8710302e42feaf4bfd5990b",
+  "seconds": 3.78,
+  "peakVramMb": 258,
+  "sha256": "d70ca906617534b0d13a5873ad6b457a3d9f62a0498f69ca30c53ac08eab04a0"
+}

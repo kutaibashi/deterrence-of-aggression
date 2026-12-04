@@ -1,0 +1,77 @@
+{
+ "engine": "asr",
+ "model": "IFM/Jais-ASR-FP8",
+ "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+ "licence": "Apache-2.0",
+ "lang": "msa",
+ "seconds": 5.54,
+ "peakVramMb": 11476,
+ "results": [
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/polished3/L8-m20-s3-polished-epic.wav",
+   "text": "وَفِي فَجْرِ الثَّامِنِ مِنْ كَانُونِ الْأَوَّلِ أَشْرَقَ دِمَشْقُ",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.48,
+     "end": 0.74,
+     "score": -0.24
+    },
+    {
+     "w": "فجرِ",
+     "start": 0.82,
+     "end": 1.12,
+     "score": -0.0
+    },
+    {
+     "w": "الثامنِ",
+     "start": 1.2,
+     "end": 1.66,
+     "score": -0.004,
+     "gapDb": 0.5
+    },
+    {
+     "w": "من",
+     "start": 1.82,
+     "end": 1.9,
+     "score": -0.0,
+     "gapDb": -5.7
+    },
+    {
+     "w": "كانون",
+     "start": 2.0,
+     "end": 2.36,
+     "score": -0.0,
+     "gapDb": 0.3
+    },
+    {
+     "w": "الأوّل،",
+     "start": 2.46,
+     "end": 2.9,
+     "score": -0.002,
+     "gapDb": -31.3
+    },
+    {
+     "w": "أشرقت",
+     "start": 3.6,
+     "end": 4.02,
+     "score": -0.035
+    },
+    {
+     "w": "دمشق.",
+     "start": 4.1,
+     "end": 4.54,
+     "score": -0.004
+    }
+   ],
+   "seconds": 6.18,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  }
+ ]
+}

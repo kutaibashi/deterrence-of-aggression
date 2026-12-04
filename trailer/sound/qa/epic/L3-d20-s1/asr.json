@@ -1,0 +1,58 @@
+{
+ "engine": "asr",
+ "model": "IFM/Jais-ASR-FP8",
+ "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+ "licence": "Apache-2.0",
+ "lang": "msa",
+ "seconds": 5.1,
+ "peakVramMb": 11518,
+ "results": [
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/polished3/L3-d20-s1-polished-epic.wav",
+   "text": "فِي ثَلَاثَةِ أَيَّامٍ عَادَتْ حَلَبْ. آهْ.",
+   "language": "MR",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "في",
+     "start": 1.1,
+     "end": 1.18,
+     "score": -0.0
+    },
+    {
+     "w": "ثلاثةِ",
+     "start": 1.26,
+     "end": 1.66,
+     "score": -0.043,
+     "gapDb": 2.2
+    },
+    {
+     "w": "أيّامٍ،",
+     "start": 1.78,
+     "end": 2.14,
+     "score": -0.0,
+     "gapDb": -5.0
+    },
+    {
+     "w": "عادت",
+     "start": 3.08,
+     "end": 3.48,
+     "score": -0.149,
+     "gapDb": -1.3
+    },
+    {
+     "w": "حلب.",
+     "start": 3.62,
+     "end": 3.9,
+     "score": -0.001
+    }
+   ],
+   "seconds": 8.24,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+{
+  "version": 2,
+  "round": "r02",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "53ad3c77a208fc048cfb114b44f82aa513618d5db6038f8d67f1952e2f6d9dc0"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t835cfae05ba6",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.37,
+      "what": "the whole top third is a pure black void scattered with evenly sized bokeh discs and glowing specks",
+      "why": "there is no room, wall or horizon behind the terrain, and the particles are spread across the frame like a uniform random scatter, not dust lit by a real source",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tb12c77792ec4",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.27,
+      "w": 0.18,
+      "h": 0.1,
+      "what": "the clay view shows two more drones in the sky behind the main one that can't be seen at all in B",
+      "why": "objects present in the geometry vanish into the black void in the beauty image, so the backdrop isn't lit by anything that also lights the ground",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t240afd7466ac",
+      "image": "plate",
+      "x": 0,
+      "y": 0.3,
+      "w": 1,
+      "h": 0.1,
+      "what": "the terrain ends in a soft edge straight into the black void with no horizon, sky or mountains",
+      "why": "the scene is a surface floating in emptiness rather than a place",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tc686643ff624",
+      "image": "plate",
+      "x": 0,
+      "y": 0.32,
+      "w": 1,
+      "h": 0.68,
+      "what": "the clay ground is a perfectly smooth sheet with only scattered specks on it",
+      "why": "there is no micro relief, no crumbs and no uneven contact anywhere; the tanks rest on a mathematically smooth surface",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t8602abc9d120",
+      "image": "plate",
+      "x": 0.43,
+      "y": 0.36,
+      "w": 0.06,
+      "h": 0.64,
+      "what": "a hard vertical seam where the grey ground meets the orange ground (and grey meets green above the white line)",
+      "why": "the colour changes along a ruler-straight line that ignores the surface relief, as if a flat colour mask had been applied over the terrain",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t1b689cee8b69",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.38,
+      "w": 0.11,
+      "h": 0.06,
+      "what": "the drone is crisp while the tank at about the same distance on the left and the ground under it are heavily blurred",
+      "why": "the focus falls on one object at a depth where neighbouring objects are blurred, giving an artificial tilt-shift look",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t856798b880be",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.42,
+      "w": 0.08,
+      "h": 0.58,
+      "what": "a dark vertical smoke smear runs from under the drone straight down to the bottom edge of the frame",
+      "why": "it stays the same width and darkness from the background to the closest foreground and lies over the near ground like a painted stripe, with no plume shape, lighting or perspective",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t2ce6ffe19baf",
+      "image": "plate",
+      "x": 0,
+      "y": 0.43,
+      "w": 1,
+      "h": 0.15,
+      "what": "the white border strip keeps the same width and brightness along its whole length",
+      "why": "a real painted or modelled border would vary in thickness, edge and tone; this reads as a uniform extruded line",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t5712952e61a2",
+      "image": "plate",
+      "x": 0.6,
+      "y": 0.47,
+      "w": 0.13,
+      "h": 0.08,
+      "what": "the orange tank has an even smooth reddish finish with soft sheen and no detail",
+      "why": "the paint is one flat tone with plastic-like smoothness, no chipping, dust or decals",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t3db8ec7b8cae",
+      "image": "plate",
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.55,
+      "h": 0.5,
+      "what": "the orange ground is one perfectly even colour with soft, regular parallel ripples",
+      "why": "there is no pigment variation, grain, dust or wear across a large area; the gentle repeating undulation looks like smooth procedural displacement",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tf6ca09defe92",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.54,
+      "w": 0.12,
+      "h": 0.06,
+      "what": "the drone casts a dark four-disc rotor shadow on the ground in the clay view, which is missing in the colour image",
+      "why": "the shadow shape shows the rotors as solid opaque discs, and in A the same spot is covered by the smoke smear instead of a shadow",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tf31be49916b3",
+      "image": "plate",
+      "x": 0.23,
+      "y": 0.55,
+      "w": 0.15,
+      "h": 0.18,
+      "what": "the near tank is built from plain blocky boxes with no surface detail",
+      "why": "even blurred, the hull and turret break down into simple rectangles with flat uniform shading and no markings or weathering",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tbc1023301433",
+      "image": "plate",
+      "x": 0.5,
+      "y": 0.55,
+      "w": 0.48,
+      "h": 0.14,
+      "what": "a band of sharp dark and light specks sits on the orange ground at one depth while the ground around them is soft",
+      "why": "the specks are evenly spread and equally sharp, like a scatter of particles rather than real grit settling",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 31,
+  "biggest": {
+    "blind-AB-plate": "B: the band of jagged, uniformly grey mountain spikes across the top third, set against a pure black void, gives it away at a glance.",
+    "blind-BA-plate": "A: the ground changes from flat grey to flat green and flat orange along a ruler-straight vertical seam down the middle of the frame, which no real terrain does."
+  }
+}

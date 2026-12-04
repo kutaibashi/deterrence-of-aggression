@@ -1,0 +1,76 @@
+{
+ "engine": "asr",
+ "model": "IFM/Jais-ASR-FP8",
+ "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+ "licence": "Apache-2.0",
+ "lang": "msa",
+ "seconds": 4.41,
+ "peakVramMb": 11476,
+ "results": [
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/polished3/L8-m26-s1-polished-epic.wav",
+   "text": "وفي فجر الثامن من كانون الأول أشرقت دمشق",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.04,
+     "end": 0.26,
+     "score": -0.147
+    },
+    {
+     "w": "فجرِ",
+     "start": 0.34,
+     "end": 0.6,
+     "score": -0.0
+    },
+    {
+     "w": "الثامنِ",
+     "start": 0.68,
+     "end": 1.16,
+     "score": -0.0,
+     "gapDb": -4.3
+    },
+    {
+     "w": "من",
+     "start": 1.48,
+     "end": 1.58,
+     "score": -0.004
+    },
+    {
+     "w": "كانون",
+     "start": 1.66,
+     "end": 2.02,
+     "score": -0.011
+    },
+    {
+     "w": "الأوّل،",
+     "start": 2.1,
+     "end": 2.56,
+     "score": -0.006,
+     "gapDb": -19.1
+    },
+    {
+     "w": "أشرقت",
+     "start": 3.28,
+     "end": 3.8,
+     "score": -0.027,
+     "gapDb": -2.7
+    },
+    {
+     "w": "دمشق.",
+     "start": 3.9,
+     "end": 4.38,
+     "score": -0.01
+    }
+   ],
+   "seconds": 6.5,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  }
+ ]
+}

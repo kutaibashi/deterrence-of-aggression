@@ -1,0 +1,130 @@
+{
+  "name": "b6-hama",
+  "description": "B6 Hama (f 780-900): Hama's norias turning through smoke at dusk (d9s2), fighters with the flag on the near bank.",
+  "units": "m",
+  "subject": "Norias",
+  "objects": [
+    {
+      "name": "Norias",
+      "expectedSizeM": 0.018
+    },
+    {
+      "name": "Relief",
+      "expectedSizeM": 1.25
+    }
+  ],
+  "look": {
+    "engine": "CYCLES",
+    "view": "AgX",
+    "agxLook": "Base Contrast",
+    "exposure": 0.0,
+    "gamma": 1.0
+  },
+  "world": {
+    "color": [
+      0.004,
+      0.0035,
+      0.003
+    ],
+    "strength": 1.0
+  },
+  "lights": [
+    {
+      "name": "Sun",
+      "type": "SUN",
+      "strength": 1.6,
+      "angleDeg": 1.5,
+      "temperatureK": 2900,
+      "location": [
+        -1.0,
+        -0.25,
+        0.13
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "RoomFill",
+      "type": "AREA",
+      "shape": "RECTANGLE",
+      "sizeM": [
+        0.8,
+        0.4
+      ],
+      "powerW": 0.5,
+      "temperatureK": 5200,
+      "location": [
+        0.1,
+        -0.3,
+        0.5
+      ],
+      "target": [
+        -0.24194,
+        0.10964,
+        0.0
+      ]
+    }
+  ],
+  "cameras": {
+    "plate": {
+      "widthPx": 2160,
+      "heightPx": 2160,
+      "lensMm": 32,
+      "fStop": 22,
+      "focusObject": "Norias",
+      "sensorFit": "HORIZONTAL",
+      "location": [
+        -0.2479,
+        0.0836,
+        0.0098
+      ],
+      "target": [
+        -0.24194,
+        0.10964,
+        0.0055
+      ],
+      "clipStartM": 0.0003,
+      "clipEndM": 5.0
+    }
+  },
+  "materials": {
+    "Walnut": {
+      "kind": "scanned",
+      "asset": "polyhaven:black_walnut_veneer_01",
+      "roughness": 0.55
+    }
+  },
+  "axes": {
+    "lighting": {
+      "key": "low dusk sun from the west 2900K",
+      "fill": "cool room area"
+    },
+    "materials": {
+      "set": "board paint d9s2, walnut frame"
+    },
+    "camera": {
+      "lens": 32,
+      "fStop": 22,
+      "height": "5.6 mm, south bank"
+    },
+    "geometry": {
+      "rev": 1
+    },
+    "look": {
+      "view": "AgX",
+      "agxLook": "Base Contrast"
+    },
+    "quality": {
+      "preset": "lookdev"
+    }
+  },
+  "video": {
+    "widthPx": 2160,
+    "heightPx": 2160,
+    "fps": 30,
+    "camera": "plate"
+  }
+}

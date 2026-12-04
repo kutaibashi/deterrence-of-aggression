@@ -1,0 +1,110 @@
+{
+  "original": {
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L10/L10-d20-s1.wav",
+    "sampleRate": 48000,
+    "seconds": 7.5,
+    "sibilanceDb": -14.41,
+    "airDb": -35.08,
+    "floorDbfs": -65.8,
+    "snrDb": 52.8
+  },
+  "denoised": null,
+  "superResolved": {
+    "file": "/home/kutaibashi/.local/share/crafting-sound/tmp/polish-737717-1796380158225/sr.wav",
+    "sampleRate": 48000,
+    "seconds": 7.5,
+    "sibilanceDb": -11.63,
+    "airDb": -32.69,
+    "floorDbfs": -93.1,
+    "snrDb": 79.5
+  },
+  "tried": [
+    {
+      "intensity": 0.0,
+      "sibilanceDb": -11.63
+    },
+    {
+      "intensity": 0.1,
+      "sibilanceDb": -11.63
+    },
+    {
+      "intensity": 0.2,
+      "sibilanceDb": -11.63
+    },
+    {
+      "intensity": 0.25,
+      "sibilanceDb": -11.63
+    },
+    {
+      "intensity": 0.3,
+      "sibilanceDb": -11.63
+    },
+    {
+      "intensity": 0.35,
+      "sibilanceDb": -11.64
+    },
+    {
+      "intensity": 0.4,
+      "sibilanceDb": -11.66
+    },
+    {
+      "intensity": 0.5,
+      "sibilanceDb": -13.65
+    },
+    {
+      "intensity": 0.6,
+      "sibilanceDb": -16.2
+    },
+    {
+      "intensity": 0.51,
+      "sibilanceDb": -13.7
+    },
+    {
+      "intensity": 0.52,
+      "sibilanceDb": -13.75
+    },
+    {
+      "intensity": 0.53,
+      "sibilanceDb": -13.82
+    },
+    {
+      "intensity": 0.54,
+      "sibilanceDb": -13.89
+    },
+    {
+      "intensity": 0.55,
+      "sibilanceDb": -14.32
+    },
+    {
+      "intensity": 0.56,
+      "sibilanceDb": -14.87
+    },
+    {
+      "intensity": 0.57,
+      "sibilanceDb": -15.42
+    },
+    {
+      "intensity": 0.58,
+      "sibilanceDb": -15.97
+    },
+    {
+      "intensity": 0.59,
+      "sibilanceDb": -16.1
+    }
+  ],
+  "status": "POLISHED",
+  "deesserIntensity": 0.55,
+  "final": {
+    "file": "/tmp/tmpy8vm94t5/c-0.55.wav",
+    "sampleRate": 48000,
+    "seconds": 7.5,
+    "sibilanceDb": -14.32,
+    "airDb": -32.75,
+    "floorDbfs": -92.6,
+    "snrDb": 79.4
+  },
+  "sha256": "c97f3e82b1e30dfb7db982540b03caf8631d7cec4f6f5f7aa78902f5c0f0dd2b",
+  "engine": "polish",
+  "input": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L10/L10-d20-s1.wav",
+  "inputSha256": "9b64f2cec00bc41387dfd9aa680a0abec26ce489152824da8858b4dcfe01be35"
+}

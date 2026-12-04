@@ -1,0 +1,21 @@
+{
+  "id": "j4",
+  "pass": 1,
+  "items": {
+    "R1": {"verdict": "pass", "at": [0.0], "note": "First 50 ms crop starts at zero and ramps up over ~15-30 ms; peak only -47 dBFS. Waveform does not start mid-sound."},
+    "R2": {"verdict": "pass", "at": [69.4, 70.0], "note": "Last 50 ms peak -93 dBFS, a small ripple that decays to flat. Row 3 shows level held near -27 LUFS until about 69.3 s, then a short fall. The fade is much shorter than the reference's long fade from ~62 s, but there is decay and no dead stop."},
+    "R3": {"verdict": "pass", "at": [8.3, 10.0, 19.0, 45.6], "note": "Black gaps in 2b at ~8.3-10 s and ~45.5-46 s match the scripted silence and the hush-to-return in the brief. Brief momentary dip (~-50 LUFS) at ~19 s sits at a section boundary, not inside a sustained note. The reference has similar boundary dips. No unexplained hole."},
+    "R4": {"verdict": "pass", "at": [30.0, 38.0, 46.0, 58.0], "note": "Many thin vertical lines in 2b over ~30-38 s and 46-58 s. They are regular and in step, consistent with the body percussion in the brief, not isolated lines. No red over-ticks in row 1. Peak -2.5 dBFS. No lone spike outside the rhythmic pattern."},
+    "R5": {"verdict": "pass", "at": [], "note": "2a shows content up to ~18 kHz in the loud sections, as in the reference. The 1/3-octave curve sits a few dB under the reference around 1-8 kHz but rolls off above ~15 kHz at the same point as the reference."},
+    "R6": {"verdict": "pass", "at": [38.0, 46.0], "note": "The only large steps in row 3 are the drop into the hush (~38 s) and the jump at 46 s, both scripted. Short-term loudness is otherwise smooth, with no pumping."},
+    "R7": {"verdict": "cannot_judge", "at": [], "note": "No F0 line is drawn on either column (polyphonic choir and percussion). Pitch movement cannot be read from the sheet."},
+    "R8": {"verdict": "cannot_judge", "at": [], "note": "Wordless piece. Row 6 has no word boxes on either side."},
+    "R9": {"verdict": "pass", "at": [], "note": "No red pause span in row 6 (the piece has no words)."},
+    "R10": {"verdict": "pass", "at": [8.3, 45.6], "note": "Grey sub -60 dB spans are present at the scripted silences, like the reference. 2b is dark in the gaps, with no broadband haze beyond the reference's."},
+    "R11": {"verdict": "pass", "at": [69.3], "note": "Nothing that looks broken. For the listener (advisory only): the ending holds level and closes with a short fade of about 0.5-0.7 s, where the reference fades over several seconds. Check by ear whether the end feels settled or clipped."}
+  },
+  "changes": [],
+  "conflicts": [],
+  "overall": "no_evidence_of_defect",
+  "disclaimer": "Judged from images and numbers only; not listened."
+}

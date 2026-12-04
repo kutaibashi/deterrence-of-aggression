@@ -1,0 +1,147 @@
+[
+ {
+  "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/beds/ace-cover-70s.wav",
+  "seconds": 70.0,
+  "percVsHarmDb": -24.2,
+  "onsetRate": 0.04,
+  "sub60Db": -37.6,
+  "highF0Share": 0.0,
+  "flatnessHi": 0.219,
+  "loud5s": [
+   -34.6,
+   -31.8,
+   -23.0,
+   -24.5,
+   -19.7,
+   -24.6,
+   -16.8,
+   -18.6,
+   -36.4,
+   -19.2,
+   -16.3,
+   -14.9,
+   -24.8,
+   -26.9
+  ],
+  "boomShare": 0.0,
+  "boomTimes": [],
+  "hitTimes": []
+ },
+ {
+  "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/beds/ace-text-70s.wav",
+  "seconds": 70.0,
+  "percVsHarmDb": -14.7,
+  "onsetRate": 0.17,
+  "sub60Db": -18.6,
+  "highF0Share": 0.0,
+  "flatnessHi": 0.2027,
+  "loud5s": [
+   -21.0,
+   -22.1,
+   -19.7,
+   -19.4,
+   -22.2,
+   -21.6,
+   -19.7,
+   -15.0,
+   -16.4,
+   -19.9,
+   -19.7,
+   -19.4,
+   -18.3,
+   -25.3
+  ],
+  "boomShare": 0.004,
+  "boomTimes": [
+   30.1,
+   48.3
+  ],
+  "hitTimes": [
+   49.02
+  ]
+ },
+ {
+  "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/../recording/layered/owner-drone-70s.wav",
+  "seconds": 70.0,
+  "percVsHarmDb": -18.9,
+  "onsetRate": 0.07,
+  "sub60Db": -31.4,
+  "highF0Share": 0.0,
+  "flatnessHi": 0.0438,
+  "loud5s": [
+   -36.1,
+   -35.4,
+   -33.8,
+   -34.0,
+   -35.3,
+   -35.8,
+   -30.0,
+   -31.7,
+   -40.8,
+   -29.9,
+   -22.4,
+   -25.8,
+   -32.5,
+   -37.8
+  ],
+  "boomShare": 0.037,
+  "boomTimes": [
+   8.1,
+   39.7,
+   45.4,
+   51.7,
+   69.2
+  ],
+  "hitTimes": [
+   0.01,
+   17.35,
+   25.89,
+   40.94,
+   47.8,
+   48.14,
+   50.53,
+   52.72,
+   54.36,
+   54.71,
+   63.53
+  ]
+ },
+ {
+  "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/beds/owner-over-ace-chant-70s.wav",
+  "seconds": 70.0,
+  "percVsHarmDb": -12.0,
+  "onsetRate": 0.06,
+  "sub60Db": -33.9,
+  "highF0Share": 0.0,
+  "flatnessHi": 0.105,
+  "loud5s": [
+   -34.2,
+   -33.4,
+   -28.1,
+   -27.6,
+   -24.6,
+   -26.0,
+   -21.3,
+   -22.6,
+   -38.9,
+   -24.0,
+   -18.7,
+   -20.0,
+   -28.8,
+   -32.4
+  ],
+  "boomShare": 0.019,
+  "boomTimes": [
+   8.3,
+   45.4,
+   69.3
+  ],
+  "hitTimes": [
+   21.55,
+   47.8,
+   54.39,
+   54.71,
+   55.93
+  ]
+ }
+]

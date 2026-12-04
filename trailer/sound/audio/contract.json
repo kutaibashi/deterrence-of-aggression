@@ -1,0 +1,227 @@
+{
+  "schemaVersion": "1.0",
+  "job": {
+    "id": "trailer-radaa-aladwan",
+    "class": "vo",
+    "title": "ردع العدوان: 70 s cinematic Arabic trailer of the interactive war-room board (VO + synthesised layered hum + battle and celebration SFX)",
+    "audience": "Syrian and Arab viewers on Instagram, TikTok, YouTube, X and Facebook",
+    "use": "public",
+    "context": "video",
+    "jobClass": "personal",
+    "jobClassNote": "published on the owner's own social accounts",
+    "lengthS": 70,
+    "motionProject": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer",
+    "sources": [
+      "trailer/qa/vo-script.md (approved 2026-12-04)",
+      "trailer/qa/motion-contract.md (beat map, audio policy)"
+    ]
+  },
+  "musicPolicy": {
+    "value": "vocal-only",
+    "position": "humming without instruments (the owner's choice: 'humming without music'); no instruments of any kind; human body percussion allowed (marching boots, stomps, claps, chest and thigh hits), never drums (owner, 2026-12-04 15:50)",
+    "vocalStyle": "layered",
+    "femaleSinging": "not needed",
+    "bedSource": "synthesised hum (scripts/hum_synth.py, layered style only), labelled as synthesised"
+  },
+  "content": {
+    "recitation": "none",
+    "underRecitation": null,
+    "adhan": "none",
+    "sacredPhraseUse": "none",
+    "arabicWalla": "none",
+    "melodise": [],
+    "takbir": "none",
+    "note": "Never generate Qur'an, adhan, takbir or any sacred phrase; celebration crowds are generic, takbir-free cheering, transcribed and listened to before use."
+  },
+  "disclosure": {
+    "syntheticVoice": true,
+    "syntheticHum": true,
+    "text": "AI-generated (synthetic) voice; synthesised hum; disclosed in the caption"
+  },
+  "destinations": [
+    "social-video via the motion skill (handover to trailer/audio/; motion mixes to -14 LUFS-I / <= -1 dBTP)"
+  ],
+  "budget": {
+    "paid": "off",
+    "capUsd": 0
+  },
+  "consent": [],
+  "signedOff": {
+    "by": "Kutaiba Shikhani",
+    "at": "2026-12-04T13:23:46.790Z",
+    "sha256": "d9f9f12630de280a1d334eaa705a75297448236c20c9666537b7e739b844af3f"
+  },
+  "vo": {
+    "lang": "msa",
+    "voice": {
+      "mode": "clone",
+      "description": "",
+      "voiceId": "owner-1",
+      "consentRef": null,
+      "personRole": null
+    },
+    "narratorGender": "male",
+    "direction": "epic and dignified, slow, long pauses; cinematic trailer narrator in fusha",
+    "targetWpm": 95,
+    "engine": "tts-voxcpm",
+    "lines": [
+      {
+        "id": "L1",
+        "text": "أربعُ سنوات... والخريطةُ لا تتحرّك. خطوطٌ جامدة، ومدنٌ تنتظر.",
+        "protect": [],
+        "window": "0–8 s"
+      },
+      {
+        "id": "L2",
+        "text": "حتى فجرِ السابعِ والعشرين من تشرين الثاني.",
+        "protect": [
+          "السابع والعشرين",
+          "تشرين الثاني"
+        ],
+        "window": "8–12 s"
+      },
+      {
+        "id": "L3",
+        "text": "في ثلاثةِ أيّامٍ، عادت حلب.",
+        "protect": [
+          "حلب"
+        ],
+        "window": "12–22 s"
+      },
+      {
+        "id": "L4",
+        "text": "ثمّ حماة... المدينةُ التي لم تنسَ.",
+        "protect": [
+          "حماة"
+        ],
+        "window": "22–30 s"
+      },
+      {
+        "id": "L5",
+        "text": "ثمّ حمص، عاصمةُ الثورة.",
+        "protect": [
+          "حمص"
+        ],
+        "window": "30–40 s"
+      },
+      {
+        "id": "L6",
+        "text": "وفي صيدنايا، انفتحت أبوابٌ ظنّ السوريّون أنّها لن تُفتح أبدًا.",
+        "protect": [
+          "صيدنايا"
+        ],
+        "window": "40–46 s"
+      },
+      {
+        "id": "L7",
+        "text": "أربعةٌ وخمسون عامًا... انتهت في اثني عشرَ يومًا.",
+        "protect": [
+          "أربعة وخمسون",
+          "اثني عشر"
+        ],
+        "window": "46–52 s"
+      },
+      {
+        "id": "L8",
+        "text": "وفي فجرِ الثامنِ من كانون الأوّل، أشرقت دمشق.",
+        "protect": [
+          "الثامن",
+          "كانون الأول",
+          "دمشق"
+        ],
+        "window": "52–57 s"
+      },
+      {
+        "id": "L9",
+        "text": "سوريا حرّة.",
+        "protect": [
+          "سوريا"
+        ],
+        "window": "57–60 s"
+      },
+      {
+        "id": "L10",
+        "text": "اثنا عشرَ يومًا... بين يديك. اختر اليوم، والمدينة، وتابع المعركة بنفسك.",
+        "protect": [
+          "اثنا عشر"
+        ],
+        "window": "60–68 s"
+      }
+    ],
+    "silentLines": [
+      {
+        "id": "L11",
+        "window": "68–70 s",
+        "text": null,
+        "note": "silence, the hum resolves (no voice)"
+      }
+    ],
+    "voiceCandidates": [
+      {
+        "voiceId": "owner-1",
+        "mode": "clone",
+        "note": "the owner's own voice; consent consent-owner-1 (written + spoken, all his own work)"
+      },
+      {
+        "voiceId": "ds-arvoice-male-asc",
+        "mode": "dataset-clone",
+        "note": "ArVoice (MBZUAI) Part 3 / Arabic Speech Corpus (N. Halabi), CC BY 4.0; attribution required"
+      }
+    ],
+    "voiceAudition": {
+      "decision": "owner, 2026-12-04: \"lets try both and decide\"",
+      "method": "both candidates read the same lines with the same seeds (crafting-sound run tts-voxcpm ... --voice-id <id>), Jais ASR + vo_check on each, then one blind loudness-matched page (crafting-sound audition) for the owner's verdict",
+      "lines": [
+        "L1",
+        "L3",
+        "L7",
+        "L9"
+      ],
+      "afterVerdict": "owner-1 wins: vo.voice stays, no new signature. ds-arvoice-male-asc wins: vo.voice becomes {voiceId: ds-arvoice-male-asc, mode: dataset-clone}, which needs one re-sign"
+    }
+  },
+  "handover": {
+    "tool": "crafting-sound handover",
+    "project": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer",
+    "jobClass": "personal",
+    "musicPolicy": "vocal-only"
+  },
+  "engines": {
+    "vo": "tts-voxcpm (VoxCPM2, MSA, library voice)",
+    "asr": "asr (Jais for Arabic; never Whisper) + align.py",
+    "hum": "choir/choir.py (coded, synthesised male choir; builds on hum/synth2.py) + earlier hum/synth2.py; analysis engine",
+    "sfxFoley": "moss-sfx (MOSS-SoundEffect: drones, engines, distant impacts, gunfire, wind/dust, crowd, fireworks)",
+    "sfxDesigned": "earshot (sfx.py: whooshes, risers, impacts)",
+    "polish": "crafting-sound polish",
+    "choirGenerated": "acestep (ACE-Step 1.5, MIT): a cappella male choir only; lyrics are wordless vocables (oh/ah/mm/ha), never words; project-local wrapper; every take transcribed with Jais and listened to; rejected if any instrument, drum or word appears; body sounds from the model (claps, stomps) are allowed only if they read as bodies, not snares or drums"
+  },
+  "plan": {
+    "hum": {
+      "lengthS": 70,
+      "source": "choir: choir/choir.py and choir/score.json (v2: written in E minor, sounded in F minor, TRANSPOSE = 1; Aeolian build Em-D-C-D written, Hijaz/Kurd colour at Homs; 90 BPM grid; 4 parts); hum/melody.md 'Choir score' and 'Score v2'",
+      "generatedChoir": "allowed as a layer (acestep, see engines.choirGenerated), labelled synthesised",
+      "realSingers": "the owner only (owner-1, consent on file): he records every part himself, one at a time, over the guide tracks in trailer/sound/recording/guides/ per trailer/sound/recording/README.md; takes come back into recording/incoming/ and are layered into a choir there (plan in that README)",
+      "synthesised": true,
+      "lift": "52–60 s",
+      "resolve": "68–70 s",
+      "quietAt": "40–46 s (Saydnaya)",
+      "bedLufs": "-26 to -30 under the voice",
+      "noInstruments": true,
+      "originalTune": "own composition; may borrow motifs from the owner's own Suno sketches (refs/suno), never from the game OST references",
+      "bodyPercussion": "allowed: human body sounds only (marching boots, stomps, claps, chest and thigh hits), synthesised or licensed, provenance recorded per source; drums and instruments stay forbidden (owner, 2026-12-04 15:50)",
+      "references": "owner's Suno sketches (refs/suno: guide, motifs may be borrowed) and two game cues supplied by the owner (refs/ost: style notes only, local analysis only; never copied, never in a mix, test, prompt or listening page)",
+      "style": "army-choir march (owner, 2026-12-04 15:50: 'the quality is good, but its not fitting for a military video'): deep male choir, steady march pulse, short hard sung notes in unison, I's hall sound; the march stops for the 40-46 s hush and returns at 46 s"
+    },
+    "sfx": "mapped to the motion contract beat map in phase 2"
+  },
+  "datasetVoices": {
+    "allowed": true,
+    "decidedBy": "Kutaiba Shikhani",
+    "at": "2026-12-04",
+    "words": "lets try both and decide",
+    "voices": [
+      "ds-arvoice-male-asc"
+    ],
+    "attribution": "ArVoice (MBZUAI) Part 3 / Arabic Speech Corpus (N. Halabi); CC BY 4.0"
+  }
+}

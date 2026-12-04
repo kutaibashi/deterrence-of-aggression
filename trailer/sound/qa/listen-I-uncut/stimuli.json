@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "I-uncut",
+  "type": "music",
+  "lang": "ar",
+  "mode": "pick",
+  "targetLufs": -23.0,
+  "checklist": [
+    "It fits the brief's emotion",
+    "Nothing is harsh, clicky or broken",
+    "The ending (or loop seam) works",
+    "No unwanted voice or vocal-like sound",
+    "It sits under speech without fighting it"
+  ],
+  "stimuli": [
+    {
+      "label": "A",
+      "src": "stim/a.wav",
+      "origSha256": "9e9aec5f6a8568675fb7654c5216311eb2b27d25a605dfc58bafe623bf85eda0"
+    },
+    {
+      "label": "B",
+      "src": "stim/b.wav",
+      "origSha256": "e00836248cd59bfccd8231de027d691e700089f0310f8f58df407f34b0a15a32"
+    },
+    {
+      "label": "C",
+      "src": "stim/c.wav",
+      "origSha256": "9e9aec5f6a8568675fb7654c5216311eb2b27d25a605dfc58bafe623bf85eda0"
+    },
+    {
+      "label": "D",
+      "src": "stim/d.wav",
+      "origSha256": "85badd4d4df0d1a6be8d308c6e70a1a7f091c2665263d242a84ba1a0cff11c63"
+    }
+  ]
+}

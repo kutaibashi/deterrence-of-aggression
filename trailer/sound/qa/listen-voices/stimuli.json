@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "voice-audition-1",
+  "type": "vo",
+  "lang": "ar",
+  "mode": "pick",
+  "targetLufs": -24.67,
+  "checklist": [
+    "Every word is intelligible on the first listen",
+    "Names and numbers are right",
+    "Emphatics, long vowels and shadda are right",
+    "Register and dialect are right",
+    "Nothing is dropped or added"
+  ],
+  "stimuli": [
+    {
+      "label": "A",
+      "src": "stim/a.wav",
+      "origSha256": "8e89aabf054c1723e682663a61eba0b6b2f5df368d32b1af67b8f37d38e9afa1"
+    },
+    {
+      "label": "B",
+      "src": "stim/b.wav",
+      "origSha256": "5c056b9316327c5938708c1d41e61b87e955dc8944179f1e9e519818b70e3278"
+    },
+    {
+      "label": "C",
+      "src": "stim/c.wav",
+      "origSha256": "dd4f2638d963385ba6cc6df6c35d3b852480dafdcae05460855d9605a079dfeb"
+    },
+    {
+      "label": "D",
+      "src": "stim/d.wav",
+      "origSha256": "1a5db122fab0e9654072b60ada445da8e628a6551089a8d47659d6cb8100b171"
+    },
+    {
+      "label": "E",
+      "src": "stim/e.wav",
+      "origSha256": "d68501f9e3a59ff66ee8e1f27140df6b711593f4428ff642dd1f8049f9d1a1b9"
+    },
+    {
+      "label": "F",
+      "src": "stim/f.wav",
+      "origSha256": "e6fffcc3ef6ad9c3a71677edff01a91d79b8ccaa29413608150af92cfb71cf4a"
+    },
+    {
+      "label": "G",
+      "src": "stim/g.wav",
+      "origSha256": "4300880b8fc6c3ce9fbb241964a114bb3276cabeaa2b5fd936275bba208520a9"
+    },
+    {
+      "label": "H",
+      "src": "stim/h.wav",
+      "origSha256": "679f21e20fbf216a2af14ec04031c8f09fbb498d432b8f1bd2b89c9a61e0be18"
+    },
+    {
+      "label": "I",
+      "src": "stim/i.wav",
+      "origSha256": "c86458772b689d3a50e511e768f6b1facf339142ceb649d840403f4a29eddb65"
+    },
+    {
+      "label": "J",
+      "src": "stim/j.wav",
+      "origSha256": "b62b7a27503c2d832c0f50588eba67760677852c3a9b2b419540d36fc623aed4"
+    },
+    {
+      "label": "K",
+      "src": "stim/k.wav",
+      "origSha256": "76ee6d240976e7e663ee06b2a8ffb955eac93fb306f5b8c17848b8312a59e32d"
+    },
+    {
+      "label": "L",
+      "src": "stim/l.wav",
+      "origSha256": "4504e2fe41cbe77206d9379028e1725a97e52a0f4153bd809be5872cca158d38"
+    },
+    {
+      "label": "M",
+      "src": "stim/m.wav",
+      "origSha256": "b62b7a27503c2d832c0f50588eba67760677852c3a9b2b419540d36fc623aed4"
+    },
+    {
+      "label": "N",
+      "src": "stim/n.wav",
+      "origSha256": "6db13530077e6a5df44cad5eff73fb82209b33e03259fcb2a396ac09cc805ebb"
+    },
+    {
+      "label": "O",
+      "src": "stim/o.wav",
+      "origSha256": "05075d27dcb173aa245a8cc90cd619d516c61d60fd596bad15823c054fb297a2"
+    },
+    {
+      "label": "P",
+      "src": "stim/p.wav",
+      "origSha256": "3978954fc01f35bef52bd1e95b90f7c8031eb71763311e6fab3dfebf9251a282"
+    }
+  ]
+}

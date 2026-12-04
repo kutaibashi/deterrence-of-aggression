@@ -1,0 +1,26 @@
+{
+ "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/beds/ace-cover-coded-chant-70s.wav",
+ "seconds": 70.0,
+ "parts": [
+  {
+   "part": "aceCover",
+   "source": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/takes3/cov-choir-st8-n3-c5-s3.wav",
+   "label": "AI-generated a cappella male choir (ACE-Step 1.5, cover of our coded choir v2), wordless"
+  },
+  {
+   "part": "coded",
+   "source": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/choir/out-v2/choir-70s.wav",
+   "label": "synthesised male choir (coded, choir/choir.py v2)"
+  },
+  {
+   "part": "chant",
+   "source": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/choir/out-v2/choir-chant-70s.wav",
+   "label": "synthesised hum-ha chant and breath hits (coded)"
+  }
+ ],
+ "synthesised": true,
+ "aiGenerated": true,
+ "ownerVoice": false,
+ "noInstruments": true,
+ "builder": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/build_beds.py"
+}

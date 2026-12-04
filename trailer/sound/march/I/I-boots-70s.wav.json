@@ -1,0 +1,11 @@
+{
+ "in": "march/I/I-boots-raw.wav",
+ "out": "march/I/I-boots-70s.wav",
+ "integratedLufs": -19.39,
+ "truePeakDb": -2.05,
+ "monoLufs": -22.81,
+ "sideMinusMidDb": -10.3,
+ "peakRideDb": -1.76,
+ "voDuckWindows": [],
+ "chain": "HP35, shelf -1@120, -1.5@2.5k, VO-keyed -3 dB 1-4 kHz, mono < 150 Hz"
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "voice3-L9",
+  "type": "vo",
+  "lang": "ar",
+  "mode": "pick",
+  "targetLufs": -23.0,
+  "checklist": [
+    "Every word is intelligible on the first listen",
+    "Names and numbers are right",
+    "Emphatics, long vowels and shadda are right",
+    "Register and dialect are right",
+    "Nothing is dropped or added"
+  ],
+  "stimuli": [
+    {
+      "label": "A",
+      "src": "stim/a.wav",
+      "origSha256": "f62c4fac89f99c5b8d6de6d0f6ea7133b1a15c3241fb110ebd83ce91b3ad3589"
+    },
+    {
+      "label": "B",
+      "src": "stim/b.wav",
+      "origSha256": "f62c4fac89f99c5b8d6de6d0f6ea7133b1a15c3241fb110ebd83ce91b3ad3589"
+    },
+    {
+      "label": "C",
+      "src": "stim/c.wav",
+      "origSha256": "573d50ee1040eb18588ac9dbbd7e202d10b8cb1d54d89da0fb15d983c04771cf"
+    },
+    {
+      "label": "D",
+      "src": "stim/d.wav",
+      "origSha256": "fc363c9964f88d5dc929f7d9916332ea85c7502ef2231d630b2e8ab682380f4c"
+    },
+    {
+      "label": "E",
+      "src": "stim/e.wav",
+      "origSha256": "6b9a1f747ada55401b4da305d31d82d49877164cf419f54055b803d8d348618e"
+    }
+  ]
+}

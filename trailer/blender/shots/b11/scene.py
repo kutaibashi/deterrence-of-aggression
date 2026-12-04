@@ -1,0 +1,61 @@
+"""B11 Damascus (f 1560-1710): dawn over the Umayyad Mosque on 8 Dec (d12s3), crowds with the three-star flag,
+fireworks over the city (at most 3 flashes a second in the sequence). Geometry only; look, world, lights and
+camera are spec.json's.
+
+r01 geometry: the relief levelled under the mosque (r00's hill rose through its west end), the mosque's detail
+(twdetail.build_umayyad_plus), crowds in more poses with fuller flags, scrub and rocks on the near slopes, the
+fireworks moved inside the central 9:16 column. r02 materials: TEXTURED (Gemini sets on the stone, mosaic, lead
+and the relief)."""
+import math
+import os
+import sys
+
+import bpy
+from mathutils import Vector
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "lib"))
+import twlib as tw  # noqa: E402
+import twdetail as td  # noqa: E402
+
+TEXTURED = True
+
+# burst centres picked on the plate (x 0.39 / 0.61 / 0.50 of the width, all inside the central 1215 px column) and
+# set at the mosque's focus distance (0.030-0.032 m from the lens), so the depth of field keeps the sparks streaks
+BURSTS = [((-0.30756, -0.15621, 0.02302), 0.0031, (0.35, 1.0, 0.45)),
+          ((-0.29886, -0.15829, 0.02458), 0.0032, (1.0, 0.95, 0.85)),
+          ((-0.30408, -0.15944, 0.01929), 0.0026, (1.0, 0.25, 0.2))]
+
+
+def build(spec, ctx):
+    td.enable(detail=True, textures=TEXTURED, terrain=TEXTURED)
+    # r03 materials (owner: "warm stone for the Umayyad"): the honey-ochre grade of the limestone set
+    tw.TX_SET_OVERRIDE['tx_ablaq'] = 'ablaq_warm'
+    tw.DUST.update(amount=0.0, cut=None)
+    ux, uy = tw.ll(36.292, 33.513)
+    tw.seat('umayyad', ux, uy, 180, margin=0.006)
+    frame = ctx.material('Walnut')
+    tw.build_board(ctx, 'local:wash_d12s3', stride=1, frame_mat=frame, table_mat=frame)
+    # r09 geometry (owner: a room behind the board, no black void): the operations room, dim, and a brass bead
+    tw.room(ctx)
+    tw.brass_trim()
+    minis = tw.collection('Minis')
+    tw.place(tw.glow_windows(tw.landmark_mesh('umayyad', light=0.4), 3.0), 'Umayyad', ux, uy, 180, coll=minis)
+    hw, hd = 0.80 * tw.S, 0.52 * tw.S
+
+    def on_mosque(x, y, m=0.0006):
+        return abs(x - ux) < hw + m and abs(y - uy) < hd + m
+
+    tw.crowd(ctx, 'Crowd', ux + 0.004, uy - hd - 0.0045, 0.0, 0.0055, 130, seed=11, flag_share=0.4, face=(ux, uy),
+             exclude=on_mosque, coll=minis, poses=td.CROWD_POSES)
+    tw.crowd(ctx, 'CrowdW', ux - hw - 0.005, uy - 0.002, 0.0, 0.004, 50, seed=12, flag_share=0.3,
+             face=(ux, uy), exclude=on_mosque, coll=minis, poses=td.CROWD_POSES)
+    crowd_c = [(ux + 0.004, uy - hd - 0.0045, 0.0062), (ux - hw - 0.005, uy - 0.002, 0.0047)]
+    tw.scatter('Scrub', (ux - 0.04, ux + 0.04, uy - 0.03, uy + 0.04), 1400, 2600, seed=31,
+               exclude=lambda x, y: on_mosque(x, y, 0.0015) or any((x - a) ** 2 + (y - b) ** 2 < r * r
+                                                                    for a, b, r in crowd_c),
+               coll=minis, dust=False)
+    fw = tw.collection('Fireworks')
+    for k, (c, r, col) in enumerate(BURSTS):
+        tw.firework('Burst_%d' % k, c, r, 130, col, strength=16.0, seed=20 + k, coll=fw, trail=0.4, thick=1.0,
+                    lights=False)
+    tw.atmosphere('Haze', (0.12, 0.12, 0.07), (ux, uy + 0.02, 0.03), density=0.25, colour=(0.95, 0.85, 0.8))

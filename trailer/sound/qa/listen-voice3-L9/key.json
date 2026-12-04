@@ -1,0 +1,41 @@
+{
+  "asset_id": "voice3-L9",
+  "targetLufs": -23.0,
+  "labels": {
+    "A": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/polished3/L9-p26-s2-polished.wav",
+      "sha256": "f62c4fac89f99c5b8d6de6d0f6ea7133b1a15c3241fb110ebd83ce91b3ad3589",
+      "gainDb": 5.06,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "B": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/polished3/L9-p26-s2-polished.wav",
+      "sha256": "f62c4fac89f99c5b8d6de6d0f6ea7133b1a15c3241fb110ebd83ce91b3ad3589",
+      "gainDb": 5.06,
+      "measuredLufs": -23.0,
+      "duplicateOf": "A"
+    },
+    "C": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/polished3/L9-p20-s2-polished.wav",
+      "sha256": "573d50ee1040eb18588ac9dbbd7e202d10b8cb1d54d89da0fb15d983c04771cf",
+      "gainDb": 5.85,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "D": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/polished3/L9-m26-s1-polished.wav",
+      "sha256": "fc363c9964f88d5dc929f7d9916332ea85c7502ef2231d630b2e8ab682380f4c",
+      "gainDb": -1.09,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "E": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/polished3/L9-xd20-s3-polished.wav",
+      "sha256": "6b9a1f747ada55401b4da305d31d82d49877164cf419f54055b803d8d348618e",
+      "gainDb": 2.32,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    }
+  }
+}

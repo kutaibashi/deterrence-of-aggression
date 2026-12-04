@@ -1,0 +1,443 @@
+{
+  "engine": "asr",
+  "model": "IFM/Jais-ASR-FP8",
+  "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+  "licence": "Apache-2.0",
+  "lang": "msa",
+  "seconds": 25.94,
+  "peakVramMb": 11472,
+  "results": [
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M1-final-70s@00.wav",
+      "text": "هم",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M1-final-70s@06.wav",
+      "text": "الله أكبر",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M1-final-70s@12.wav",
+      "text": "ها ها ها أوه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M1-final-70s@18.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M1-final-70s@24.wav",
+      "text": "الله",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M1-final-70s@30.wav",
+      "text": "ها ها ها",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M1-final-70s@36.wav",
+      "text": "ها",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M1-final-70s@42.wav",
+      "text": "الله أكبر",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M1-final-70s@48.wav",
+      "text": "ها ها ها",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M1-final-70s@54.wav",
+      "text": "ف ف ف",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M1-final-70s@60.wav",
+      "text": "يا ربّ، اللّهمّ اغفر لي.",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M1-final-70s@66.wav",
+      "text": "أهلا بكم من جديد",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 4.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3-final-70s@00.wav",
+      "text": "الله يحفظك",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3-final-70s@06.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3-final-70s@12.wav",
+      "text": "أوووه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3-final-70s@18.wav",
+      "text": "آه آه آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3-final-70s@24.wav",
+      "text": "الله أكبر",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3-final-70s@30.wav",
+      "text": "أوووه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3-final-70s@36.wav",
+      "text": "يا ربّ، اللّهمّ اغفر لي.",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3-final-70s@42.wav",
+      "text": "الله",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3-final-70s@48.wav",
+      "text": "أوه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3-final-70s@54.wav",
+      "text": "أوووه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3-final-70s@60.wav",
+      "text": "أوووه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3-final-70s@66.wav",
+      "text": "الله أكبر",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 4.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3b-final-70s@00.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3b-final-70s@06.wav",
+      "text": "أوووه أوووه أوووه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3b-final-70s@12.wav",
+      "text": "أوووه أوووه أوووه أوووه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3b-final-70s@18.wav",
+      "text": "أوووه أوووه أوووه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3b-final-70s@24.wav",
+      "text": "آه آه آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3b-final-70s@30.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3b-final-70s@36.wav",
+      "text": "الله",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3b-final-70s@42.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3b-final-70s@48.wav",
+      "text": "آه آه أوووه أوووه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3b-final-70s@54.wav",
+      "text": "أوووه أوووه أوووه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3b-final-70s@60.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/M3b-final-70s@66.wav",
+      "text": "ممم",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 4.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/MI-final-70s@00.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/MI-final-70s@06.wav",
+      "text": "أوووه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/MI-final-70s@12.wav",
+      "text": "أوووه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/MI-final-70s@18.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/MI-final-70s@24.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/MI-final-70s@30.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/MI-final-70s@36.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/MI-final-70s@42.wav",
+      "text": "أوووه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/MI-final-70s@48.wav",
+      "text": "آه آه آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/MI-final-70s@54.wav",
+      "text": "آه",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/MI-final-70s@60.wav",
+      "text": "",
+      "language": null,
+      "refused": true,
+      "truncated": false,
+      "words": null,
+      "seconds": 6.0
+    },
+    {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/asr/march8/MI-final-70s@66.wav",
+      "text": "الفلوق رقم 242",
+      "language": "msa",
+      "refused": false,
+      "truncated": false,
+      "words": null,
+      "seconds": 4.0
+    }
+  ]
+}

@@ -1,0 +1,522 @@
+{
+ "schemaVersion": "1.0",
+ "title": "ردع العدوان trailer hum (composed; synthesised hum, layered style)",
+ "synthesised": true,
+ "maqam": "Nahawand on D (lower jins Nahawand D-E-F-G; upper jins Hijaz on A rising A-Bb-C#-D, Kurd colour descending with C natural and Eb3 at Hama)",
+ "tempo": "free, timed in seconds (60 BPM grid: one beat = 1 s)",
+ "lengthS": 70.0,
+ "tuning": "12-TET, A4 = 440 Hz (no quarter tones)",
+ "glideMs": 90,
+ "noteFadeMs": 30,
+ "layerEnvelope": [
+  {
+   "from": 0,
+   "to": 14,
+   "lead": "solo"
+  },
+  {
+   "from": 14,
+   "to": 16,
+   "lead": "crossfade solo->layered"
+  },
+  {
+   "from": 16,
+   "to": 39.6,
+   "lead": "layered"
+  },
+  {
+   "from": 39.6,
+   "to": 46.6,
+   "lead": "solo only (Saydnaya, ppp)"
+  },
+  {
+   "from": 46.6,
+   "to": 48,
+   "lead": "crossfade solo->layered"
+  },
+  {
+   "from": 48,
+   "to": 67,
+   "lead": "layered"
+  },
+  {
+   "from": 67,
+   "to": 68,
+   "lead": "crossfade layered->solo"
+  },
+  {
+   "from": 68,
+   "to": 70,
+   "lead": "solo, resolves to silence by 69.7 (+0.3 s silence)"
+  }
+ ],
+ "lowerVoiceGainDb": -6,
+ "lead": [
+  {
+   "start": 1.5,
+   "end": 5.0,
+   "note": "D3",
+   "hz": 146.83,
+   "dyn": "pp",
+   "db": -18
+  },
+  {
+   "start": 5.0,
+   "end": 6.5,
+   "note": "E3",
+   "hz": 164.81,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 6.5,
+   "end": 7.6,
+   "note": "F3",
+   "hz": 174.61,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 7.6,
+   "end": 8.0,
+   "note": "E3",
+   "hz": 164.81,
+   "dyn": "pp",
+   "db": -18
+  },
+  {
+   "start": 10.4,
+   "end": 12.0,
+   "note": "D3",
+   "hz": 146.83,
+   "dyn": "pp",
+   "db": -18
+  },
+  {
+   "start": 12.0,
+   "end": 13.0,
+   "note": "F3",
+   "hz": 174.61,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 13.0,
+   "end": 14.0,
+   "note": "G3",
+   "hz": 196.0,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 14.0,
+   "end": 16.5,
+   "note": "A3",
+   "hz": 220.0,
+   "dyn": "mp",
+   "db": -8
+  },
+  {
+   "start": 16.5,
+   "end": 17.2,
+   "note": "G3",
+   "hz": 196.0,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 17.8,
+   "end": 19.0,
+   "note": "A3",
+   "hz": 220.0,
+   "dyn": "mp",
+   "db": -8
+  },
+  {
+   "start": 19.0,
+   "end": 20.0,
+   "note": "Bb3",
+   "hz": 233.08,
+   "dyn": "mp",
+   "db": -8
+  },
+  {
+   "start": 20.0,
+   "end": 22.0,
+   "note": "A3",
+   "hz": 220.0,
+   "dyn": "mf",
+   "db": -5
+  },
+  {
+   "start": 22.0,
+   "end": 23.0,
+   "note": "G3",
+   "hz": 196.0,
+   "dyn": "mp",
+   "db": -8
+  },
+  {
+   "start": 23.0,
+   "end": 24.0,
+   "note": "F3",
+   "hz": 174.61,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 24.6,
+   "end": 26.0,
+   "note": "E3",
+   "hz": 164.81,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 26.0,
+   "end": 27.0,
+   "note": "F3",
+   "hz": 174.61,
+   "dyn": "mp",
+   "db": -8
+  },
+  {
+   "start": 27.0,
+   "end": 29.0,
+   "note": "Eb3",
+   "hz": 155.56,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 29.0,
+   "end": 30.4,
+   "note": "D3",
+   "hz": 146.83,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 31.0,
+   "end": 32.0,
+   "note": "A3",
+   "hz": 220.0,
+   "dyn": "mp",
+   "db": -8
+  },
+  {
+   "start": 32.0,
+   "end": 33.0,
+   "note": "Bb3",
+   "hz": 233.08,
+   "dyn": "mf",
+   "db": -5
+  },
+  {
+   "start": 33.0,
+   "end": 35.5,
+   "note": "C#4",
+   "hz": 277.18,
+   "dyn": "mf",
+   "db": -5
+  },
+  {
+   "start": 35.5,
+   "end": 37.0,
+   "note": "D4",
+   "hz": 293.66,
+   "dyn": "f",
+   "db": -2
+  },
+  {
+   "start": 37.0,
+   "end": 38.0,
+   "note": "C4",
+   "hz": 261.63,
+   "dyn": "mf",
+   "db": -5
+  },
+  {
+   "start": 38.0,
+   "end": 38.8,
+   "note": "Bb3",
+   "hz": 233.08,
+   "dyn": "mp",
+   "db": -8
+  },
+  {
+   "start": 38.8,
+   "end": 39.6,
+   "note": "A3",
+   "hz": 220.0,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 42.0,
+   "end": 45.5,
+   "note": "D3",
+   "hz": 146.83,
+   "dyn": "ppp",
+   "db": -24
+  },
+  {
+   "start": 46.6,
+   "end": 48.0,
+   "note": "D3",
+   "hz": 146.83,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 48.0,
+   "end": 49.0,
+   "note": "F3",
+   "hz": 174.61,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 49.0,
+   "end": 50.0,
+   "note": "G3",
+   "hz": 196.0,
+   "dyn": "mp",
+   "db": -8
+  },
+  {
+   "start": 50.0,
+   "end": 51.0,
+   "note": "A3",
+   "hz": 220.0,
+   "dyn": "mf",
+   "db": -5
+  },
+  {
+   "start": 51.0,
+   "end": 51.6,
+   "note": "Bb3",
+   "hz": 233.08,
+   "dyn": "mf",
+   "db": -5
+  },
+  {
+   "start": 52.0,
+   "end": 54.5,
+   "note": "D4",
+   "hz": 293.66,
+   "dyn": "f",
+   "db": -2
+  },
+  {
+   "start": 54.5,
+   "end": 55.5,
+   "note": "C#4",
+   "hz": 277.18,
+   "dyn": "f",
+   "db": -2
+  },
+  {
+   "start": 55.5,
+   "end": 57.0,
+   "note": "D4",
+   "hz": 293.66,
+   "dyn": "f",
+   "db": -2
+  },
+  {
+   "start": 57.4,
+   "end": 59.0,
+   "note": "E4",
+   "hz": 329.63,
+   "dyn": "ff",
+   "db": 0
+  },
+  {
+   "start": 59.0,
+   "end": 60.4,
+   "note": "D4",
+   "hz": 293.66,
+   "dyn": "f",
+   "db": -2
+  },
+  {
+   "start": 61.0,
+   "end": 64.0,
+   "note": "A3",
+   "hz": 220.0,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 64.0,
+   "end": 65.0,
+   "note": "G3",
+   "hz": 196.0,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 65.0,
+   "end": 66.6,
+   "note": "F3",
+   "hz": 174.61,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 67.0,
+   "end": 67.6,
+   "note": "E3",
+   "hz": 164.81,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 67.6,
+   "end": 69.7,
+   "note": "D3",
+   "hz": 146.83,
+   "dyn": "pp",
+   "db": -18
+  }
+ ],
+ "lower": [
+  {
+   "start": 24.6,
+   "end": 27.0,
+   "note": "A2",
+   "hz": 110.0,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 27.0,
+   "end": 29.0,
+   "note": "Bb2",
+   "hz": 116.54,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 29.0,
+   "end": 30.4,
+   "note": "A2",
+   "hz": 110.0,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 31.0,
+   "end": 33.0,
+   "note": "D3",
+   "hz": 146.83,
+   "dyn": "mp",
+   "db": -8
+  },
+  {
+   "start": 33.0,
+   "end": 35.5,
+   "note": "E3",
+   "hz": 164.81,
+   "dyn": "mp",
+   "db": -8
+  },
+  {
+   "start": 35.5,
+   "end": 37.0,
+   "note": "F3",
+   "hz": 174.61,
+   "dyn": "mf",
+   "db": -5
+  },
+  {
+   "start": 37.0,
+   "end": 38.0,
+   "note": "E3",
+   "hz": 164.81,
+   "dyn": "mp",
+   "db": -8
+  },
+  {
+   "start": 38.0,
+   "end": 39.6,
+   "note": "D3",
+   "hz": 146.83,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 49.0,
+   "end": 51.6,
+   "note": "D3",
+   "hz": 146.83,
+   "dyn": "mp",
+   "db": -8
+  },
+  {
+   "start": 52.0,
+   "end": 54.5,
+   "note": "F3",
+   "hz": 174.61,
+   "dyn": "f",
+   "db": -2
+  },
+  {
+   "start": 54.5,
+   "end": 55.5,
+   "note": "E3",
+   "hz": 164.81,
+   "dyn": "f",
+   "db": -2
+  },
+  {
+   "start": 55.5,
+   "end": 57.0,
+   "note": "F3",
+   "hz": 174.61,
+   "dyn": "f",
+   "db": -2
+  },
+  {
+   "start": 57.4,
+   "end": 59.0,
+   "note": "A3",
+   "hz": 220.0,
+   "dyn": "f",
+   "db": -2
+  },
+  {
+   "start": 59.0,
+   "end": 60.4,
+   "note": "F3",
+   "hz": 174.61,
+   "dyn": "f",
+   "db": -2
+  },
+  {
+   "start": 61.0,
+   "end": 64.0,
+   "note": "D3",
+   "hz": 146.83,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 64.0,
+   "end": 65.0,
+   "note": "Bb2",
+   "hz": 116.54,
+   "dyn": "p",
+   "db": -12
+  },
+  {
+   "start": 65.0,
+   "end": 66.6,
+   "note": "D3",
+   "hz": 146.83,
+   "dyn": "p",
+   "db": -12
+  }
+ ]
+}

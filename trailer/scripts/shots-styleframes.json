@@ -1,0 +1,12 @@
+[
+  { "name": "d1-wide", "query": "day=1&step=1&t=0", "w": 1080, "h": 1920 },
+  { "name": "d1-late", "query": "day=1&step=1&t=6000", "w": 1080, "h": 1920 },
+  { "name": "d3-aleppo", "query": "day=3&step=3&t=5000", "w": 1080, "h": 1920 },
+  { "name": "d12-damascus", "query": "day=12&step=2&t=5000", "w": 1080, "h": 1920 },
+  { "name": "fin-aleppo", "query": "day=13&t=8400", "w": 1080, "h": 1920 },
+  { "name": "fin-hama", "query": "day=13&t=10100", "w": 1080, "h": 1920 },
+  { "name": "fin-homs", "query": "day=13&t=13400", "w": 1080, "h": 1920 },
+  { "name": "fin-saydnaya", "query": "day=13&t=15100", "w": 1080, "h": 1920 },
+  { "name": "fin-damascus", "query": "day=13&t=18500", "w": 1080, "h": 1920 },
+  { "name": "fin-end", "query": "day=13&t=24000", "w": 1080, "h": 1920 }
+]

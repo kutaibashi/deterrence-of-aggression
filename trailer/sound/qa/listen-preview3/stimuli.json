@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "preview3-epic-over-beds",
+  "type": "music",
+  "lang": "ar",
+  "mode": "pick",
+  "targetLufs": -23.0,
+  "checklist": [
+    "It fits the brief's emotion",
+    "Nothing is harsh, clicky or broken",
+    "The ending (or loop seam) works",
+    "No unwanted voice or vocal-like sound",
+    "It sits under speech without fighting it"
+  ],
+  "stimuli": [
+    {
+      "label": "A",
+      "src": "stim/a.wav",
+      "origSha256": "b213a0c9799ad25c625efb99ad52b2884bc2b92bbffa3f5a920b80e7ed2e5479"
+    },
+    {
+      "label": "B",
+      "src": "stim/b.wav",
+      "origSha256": "b213a0c9799ad25c625efb99ad52b2884bc2b92bbffa3f5a920b80e7ed2e5479"
+    },
+    {
+      "label": "C",
+      "src": "stim/c.wav",
+      "origSha256": "17daf55bfc91038265a5b04ed47f67eac755f88ae432fc797dc6619ca260a10e"
+    }
+  ]
+}

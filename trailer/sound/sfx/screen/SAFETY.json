@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-04",
+ "method": [
+  "All 20 downloaded files screened, not only the crowd ones: each cut into 8 s chunks at two phases (0 and 4 s offset, 430 chunks), 16 kHz mono.",
+  "Jais-ASR FP8 (IFM/Jais-ASR-FP8 rev 72b5b09052, Arabic/automatic dialect) on every chunk: 418 chunks refused (no speech), 12 returned text (listed below).",
+  "Whisper large-v3-turbo (English) on every chunk with word timings; its stock hallucinations on noise ('Thank you.', 'see you next time', 'be right back') were discarded; the rest is listed below as hints.",
+  "Silero VAD v6 (bundled with faster-whisper) on whole files: no speech at threshold 0.5 in any file; at 0.2 only short hits on engine peaks and bangs (F-15 peak 7.3-9.0 s, pickup pass, explosions, a firework at bsb-0831 139.6/145.9 s, the cell door).",
+  "Zoomed spectrograms (sfx/screen/zoom/) of every window either engine flagged, looked at for voice harmonics and formant glides.",
+  "Note: Jais is known to invent words on music and noise; this screen points at where to listen, it cannot clear a file. Every crowd clip stays HELD until the owner clears it by ear."
+ ],
+ "jaisText": [
+  {"file": "455659 crowd applause", "chunks": "16-24, 20-28, 24-32, 28-36 s", "text": "أوه أوه… / الله يبارك فيك / الله أكبر (24-32 s) / الله يحفظك", "whisper": "'Thank you very much. Thank you.' at 24.0-25.6 s (p 1.0)", "spectrogram": "voiced harmonic glides 22-25 s, consistent with a performer speaking", "decision": "source 16-32 s REJECTED; library clip uses 0-15.5 s only, HELD for ear check"},
+  {"file": "bsb-0831 fireworks", "chunks": "188-196 s", "text": "الله أكبر", "spectrogram": "after the last burst (186-200 s) faint voiced lines 500-700 Hz: people talking", "decision": "source from 181 s on REJECTED; clips use 0-25 and 145.5-181 s"},
+  {"file": "637438 Montreal crowd", "chunks": "12-20 s", "text": "Egyptian-dialect sentence (طب هو مين اللي قالك…)", "whisper": "'We're really going to miss him. I can't do it.' 12.0-16.5 s", "decision": "source from 11.5 s on not used; clip 0-11.5 s HELD for ear check"},
+  {"file": "572292 tank ride", "chunks": "228-240 s", "text": "an MSA sentence, then 'رقم 1، رقم 2، رقم 3'", "whisper": "'Oh, crap' 226.7-228.1; 'I don't want to stop the car' 232.6-235.0; 'I'm sorry' x4 228-235", "decision": "222-240 s avoided; clip uses 140-170 s"},
+  {"file": "667577 jet airshow", "chunks": "276-288 s", "text": "'الفلوق رقم 242' (a flight-number announcement?)", "decision": "274-290 s avoided; clips use 93-118 and 237-262 s (Jais refused there)"},
+  {"file": "324370 F-15 and 212671 distant fireworks", "chunks": "28-30.6 s and 100-102 s", "text": "'نهاية الدرس' on the near-silent tails (a stock Jais hallucination)", "decision": "F-15 clip ends at 27.5 s; fireworks clip ends at 15.3 s"}
+ ],
+ "whisperOnlyHints": [
+  {"file": "405007 motorcycle convoy", "where": "source 24-37 s ('We are going to the beach…', 'What are you doing? I'm not gonna go'), both phases", "spectrogram": "horns plus low glides 500-1500 Hz at 28-35 s: possible shouting", "decision": "not used; clip 0-14 s, ear-check 7.3-8.6 s (small glides under the horns)"},
+  {"file": "572294 tank engine", "where": "54.4 s 'There we go!'; 68-69.5 s 'Oh my God' / 'Ah, Dio, it's bad!'", "spectrogram": "68.4-69.4 s chevron glides 600-2400 Hz (a squeak, bird or voice)", "decision": "clips avoid 66-72 s; tank-idle-low starts at 55.0 s"},
+  {"file": "bsb-0831 fireworks", "where": "'I'm sorry' x3 at 177.2-181.2 s (p 0.55-0.96)", "spectrogram": "crackle and rockets only, no voiced lines seen", "decision": "inside fireworks-barrage at 31.7-35.5 s of the clip: ear-check"}
+ ],
+ "earCheckForOwner": [
+  {"clip": "crowd-parade-held.wav", "times": "whole clip (11.5 s); listen hardest at 0-6 s and 9-11.5 s", "reject_if": "any word, chant, takbir or announcement"},
+  {"clip": "crowd-applause-held.wav", "times": "whole clip (15.5 s); listen hardest at 0-6 s and 9-11 s (sustained voices)", "reject_if": "any word, chant, takbir or announcement"},
+  {"clip": "moto-group-horns.wav", "times": "7.3-8.6 s", "reject_if": "a voice or chant under the horns"},
+  {"clip": "fireworks-barrage.wav", "times": "31.0-35.5 s", "reject_if": "any voice"},
+  {"clip": "jet-close-pass.wav, jet-pass-2.wav", "times": "whole clips (airshow: crowd or PA)", "reject_if": "PA or crowd voices"}
+ ]
+}

@@ -1,0 +1,27 @@
+{
+  "asset_id": "preview3-epic-over-beds",
+  "targetLufs": -23.0,
+  "labels": {
+    "A": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/preview/epic-over-hum2-70s.wav",
+      "sha256": "b213a0c9799ad25c625efb99ad52b2884bc2b92bbffa3f5a920b80e7ed2e5479",
+      "gainDb": -3.86,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "B": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/preview/epic-over-hum2-70s.wav",
+      "sha256": "b213a0c9799ad25c625efb99ad52b2884bc2b92bbffa3f5a920b80e7ed2e5479",
+      "gainDb": -3.86,
+      "measuredLufs": -23.0,
+      "duplicateOf": "A"
+    },
+    "C": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/preview/epic-over-hum2-chant-70s.wav",
+      "sha256": "17daf55bfc91038265a5b04ed47f67eac755f88ae432fc797dc6619ca260a10e",
+      "gainDb": -3.72,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    }
+  }
+}

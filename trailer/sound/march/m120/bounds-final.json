@@ -1,0 +1,214 @@
+[
+ {
+  "file": "ost-s8.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 7.95,
+    "off": -0.05,
+    "height": 0.61
+   },
+   {
+    "plan": 24,
+    "found": 24.0,
+    "off": 0.0,
+    "height": 0.32
+   },
+   {
+    "plan": 40,
+    "found": 40.0,
+    "off": 0.0,
+    "height": 0.84
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.0,
+    "off": 0.0,
+    "height": 0.42
+   }
+  ],
+  "onGrid": 5,
+  "lufs": {
+   "intro": -36.4,
+   "verse": -19.1,
+   "build": -14.9,
+   "break": -36.4,
+   "climax": -14.5,
+   "outro": -27.9
+  },
+  "shape": {
+   "breakUnderClimax": 21.9,
+   "introUnderVerse": 17.3,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.02,
+  "pulseStrength": 3.37
+ },
+ {
+  "file": "ost-s4.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.15,
+    "off": 0.15,
+    "height": 0.54
+   },
+   {
+    "plan": 24,
+    "found": 24.0,
+    "off": 0.0,
+    "height": 0.24
+   },
+   {
+    "plan": 40,
+    "found": 40.05,
+    "off": 0.05,
+    "height": 0.73
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.55
+   }
+  ],
+  "onGrid": 5,
+  "lufs": {
+   "intro": -38.8,
+   "verse": -21.9,
+   "build": -17.5,
+   "break": -30.6,
+   "climax": -13.2,
+   "outro": -26.5
+  },
+  "shape": {
+   "breakUnderClimax": 17.4,
+   "introUnderVerse": 16.9,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.015,
+  "pulseStrength": 3.46
+ },
+ {
+  "file": "ost-s2.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 7.95,
+    "off": -0.05,
+    "height": 0.43
+   },
+   {
+    "plan": 24,
+    "found": 24.0,
+    "off": 0.0,
+    "height": 0.29
+   },
+   {
+    "plan": 40,
+    "found": 40.05,
+    "off": 0.05,
+    "height": 0.65
+   },
+   {
+    "plan": 48,
+    "found": 47.95,
+    "off": -0.05,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.0,
+    "off": 0.0,
+    "height": 0.56
+   }
+  ],
+  "onGrid": 5,
+  "lufs": {
+   "intro": -30.0,
+   "verse": -24.1,
+   "build": -14.5,
+   "break": -26.0,
+   "climax": -14.2,
+   "outro": -24.6
+  },
+  "shape": {
+   "breakUnderClimax": 11.8,
+   "introUnderVerse": 5.9,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.015,
+  "pulseStrength": 3.56
+ },
+ {
+  "file": "ost-s8-loudboots.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.05,
+    "off": 0.05,
+    "height": 0.53
+   },
+   {
+    "plan": 24,
+    "found": 24.0,
+    "off": 0.0,
+    "height": 0.3
+   },
+   {
+    "plan": 40,
+    "found": 40.0,
+    "off": 0.0,
+    "height": 0.75
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.0,
+    "off": 0.0,
+    "height": 0.47
+   }
+  ],
+  "onGrid": 5,
+  "lufs": {
+   "intro": -34.7,
+   "verse": -19.2,
+   "build": -15.1,
+   "break": -36.7,
+   "climax": -14.3,
+   "outro": -25.7
+  },
+  "shape": {
+   "breakUnderClimax": 22.4,
+   "introUnderVerse": 15.5,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.02,
+  "pulseStrength": 3.31
+ }
+]

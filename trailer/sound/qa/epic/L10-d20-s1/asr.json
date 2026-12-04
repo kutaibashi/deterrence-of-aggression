@@ -1,0 +1,98 @@
+{
+ "engine": "asr",
+ "model": "IFM/Jais-ASR-FP8",
+ "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+ "licence": "Apache-2.0",
+ "lang": "msa",
+ "seconds": 6.21,
+ "peakVramMb": 11572,
+ "results": [
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/polished3/L10-d20-s1-polished-epic.wav",
+   "text": "اثْنَا عَشَرَ يَوْمًا بَيْنَ يَدَيْكَ اخْتَرْ الْيَوْمَ وَالْمَدِينَةَ وَتَابِعِ الْمَعْرَكَةَ بِنَفْسِكَ",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "اثنا",
+     "start": 0.02,
+     "end": 0.36,
+     "score": -0.043
+    },
+    {
+     "w": "عشرَ",
+     "start": 0.4,
+     "end": 0.72,
+     "score": -0.003,
+     "gapDb": -0.1
+    },
+    {
+     "w": "يومًا...",
+     "start": 0.84,
+     "end": 1.16,
+     "score": -0.001,
+     "gapDb": -9.7
+    },
+    {
+     "w": "بين",
+     "start": 2.1,
+     "end": 2.36,
+     "score": -0.348,
+     "gapDb": -1.2
+    },
+    {
+     "w": "يديك.",
+     "start": 2.56,
+     "end": 2.9,
+     "score": -0.128,
+     "gapDb": -13.1
+    },
+    {
+     "w": "اختر",
+     "start": 3.66,
+     "end": 4.06,
+     "score": -0.001,
+     "gapDb": -0.9
+    },
+    {
+     "w": "اليوم،",
+     "start": 4.16,
+     "end": 4.48,
+     "score": -0.0,
+     "gapDb": -5.4
+    },
+    {
+     "w": "والمدينة،",
+     "start": 4.82,
+     "end": 5.46,
+     "score": -0.004,
+     "gapDb": -15.7
+    },
+    {
+     "w": "وتابع",
+     "start": 5.78,
+     "end": 6.24,
+     "score": -0.0
+    },
+    {
+     "w": "المعركة",
+     "start": 6.32,
+     "end": 6.76,
+     "score": -0.049
+    },
+    {
+     "w": "بنفسك.",
+     "start": 6.8,
+     "end": 7.32,
+     "score": -0.044
+    }
+   ],
+   "seconds": 8.799,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  }
+ ]
+}

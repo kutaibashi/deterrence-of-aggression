@@ -1,0 +1,131 @@
+{
+  "name": "b11-damascus",
+  "description": "B11 Damascus (f 1560-1710): dawn over the Umayyad Mosque (d12s3), crowds with the flag, fireworks (<= 3 flashes/s in sequence).",
+  "units": "m",
+  "subject": "Umayyad",
+  "objects": [
+    {
+      "name": "Umayyad",
+      "expectedSizeM": 0.0195
+    },
+    {
+      "name": "Relief",
+      "expectedSizeM": 1.25
+    }
+  ],
+  "look": {
+    "engine": "CYCLES",
+    "view": "AgX",
+    "agxLook": "Base Contrast",
+    "exposure": 0.0,
+    "gamma": 1.0
+  },
+  "world": {
+    "color": [
+      0.012,
+      0.014,
+      0.024
+    ],
+    "strength": 1.0
+  },
+  "lights": [
+    {
+      "name": "Dawn",
+      "type": "SUN",
+      "strength": 2.6,
+      "angleDeg": 2.0,
+      "temperatureK": 3100,
+      "location": [
+        1.0,
+        0.15,
+        0.12
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "RoomFill",
+      "type": "AREA",
+      "shape": "RECTANGLE",
+      "sizeM": [
+        0.8,
+        0.4
+      ],
+      "powerW": 0.4,
+      "temperatureK": 7000,
+      "location": [
+        -0.3,
+        -0.6,
+        0.5
+      ],
+      "target": [
+        -0.30667,
+        -0.16634,
+        0.0
+      ]
+    }
+  ],
+  "cameras": {
+    "plate": {
+      "widthPx": 2160,
+      "heightPx": 2160,
+      "lensMm": 28,
+      "fStop": 22,
+      "focusObject": "Umayyad",
+      "sensorFit": "HORIZONTAL",
+      "location": [
+        -0.315,
+        -0.189,
+        0.0215
+      ],
+      "target": [
+        -0.3065,
+        -0.166,
+        0.013
+      ],
+      "clipStartM": 0.0003,
+      "clipEndM": 5.0
+    }
+  },
+  "materials": {
+    "Walnut": {
+      "kind": "scanned",
+      "asset": "polyhaven:black_walnut_veneer_01",
+      "roughness": 0.55
+    }
+  },
+  "axes": {
+    "lighting": {
+      "key": "low dawn sun from the east 3100K",
+      "fill": "cool room area 7000K",
+      "practicals": "fireworks, mosque lights"
+    },
+    "materials": {
+      "set": "board paint d12s3, walnut frame"
+    },
+    "camera": {
+      "lens": 26,
+      "fStop": 22,
+      "height": "5 mm, south-west of the mosque"
+    },
+    "geometry": {
+      "rev": 1
+    },
+    "look": {
+      "view": "AgX",
+      "agxLook": "Base Contrast"
+    },
+    "quality": {
+      "preset": "lookdev"
+    }
+  },
+  "video": {
+    "widthPx": 2160,
+    "heightPx": 2160,
+    "fps": 30,
+    "camera": "plate"
+  }
+}

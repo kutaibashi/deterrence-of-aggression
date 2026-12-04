@@ -1,0 +1,124 @@
+{
+ "note": "spoken text = contract words unchanged; only punctuation and [pause:ms] markers differ (generate.py renders each segment and joins exact silence)",
+ "variants": [
+  {
+   "id": "m20",
+   "ref": "msa",
+   "cfg": 2.0,
+   "seeds": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "m26",
+   "ref": "msa",
+   "cfg": 2.6,
+   "seeds": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "p20",
+   "ref": "msa-phone",
+   "cfg": 2.0,
+   "seeds": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "p26",
+   "ref": "msa-phone",
+   "cfg": 2.6,
+   "seeds": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "d20",
+   "ref": "msa",
+   "cfg": 2.0,
+   "seeds": [
+    1,
+    2
+   ],
+   "describe": true
+  }
+ ],
+ "lines": [
+  {
+   "id": "L1",
+   "text": "أربعُ سنوات... والخريطةُ لا تتحرّك. خطوطٌ جامدة، ومدنٌ تنتظر.",
+   "spoken": "أربعُ سنوات...[pause:800] والخريطةُ لا تتحرّك.[pause:500] خطوطٌ جامدة، ومدنٌ تنتظر.",
+   "describe": "(quiet and heavy, like telling one old friend a long sorrow)",
+   "emotion": "quiet weight"
+  },
+  {
+   "id": "L2",
+   "text": "حتى فجرِ السابعِ والعشرين من تشرين الثاني.",
+   "spoken": "حتى فجرِ السابعِ والعشرين من تشرين الثاني.",
+   "describe": "(tense and rising, holding the breath before dawn)",
+   "emotion": "rising tension"
+  },
+  {
+   "id": "L3",
+   "text": "في ثلاثةِ أيّامٍ، عادت حلب.",
+   "spoken": "في ثلاثةِ أيّامٍ،[pause:400] عادت حلب.",
+   "describe": "(proud but restrained, a steady smile in the voice)",
+   "emotion": "controlled pride"
+  },
+  {
+   "id": "L4",
+   "text": "ثمّ حماة... المدينةُ التي لم تنسَ.",
+   "spoken": "ثمّ حماة...[pause:700] المدينةُ التي لم تنسَ.",
+   "describe": "(tender remembrance, speaking softly to someone who lost a home)",
+   "emotion": "remembrance"
+  },
+  {
+   "id": "L5",
+   "text": "ثمّ حمص، عاصمةُ الثورة.",
+   "spoken": "ثمّ حمص،[pause:300] عاصمةُ الثورة!",
+   "describe": "(strong and resolute, chest full, to a friend who stood firm)",
+   "emotion": "strength"
+  },
+  {
+   "id": "L6",
+   "text": "وفي صيدنايا، انفتحت أبوابٌ ظنّ السوريّون أنّها لن تُفتح أبدًا.",
+   "spoken": "وفي صيدنايا،[pause:600] انفتحت أبوابٌ ظنّ السوريّون أنّها لن تُفتح أبدًا.",
+   "describe": "(hushed grief, barely above a whisper, to a mother who waited)",
+   "emotion": "hushed grief"
+  },
+  {
+   "id": "L7",
+   "text": "أربعةٌ وخمسون عامًا... انتهت في اثني عشرَ يومًا.",
+   "spoken": "أربعةٌ وخمسون عامًا...[pause:800] انتهت في اثني عشرَ يومًا.",
+   "describe": "(grave and slowly building, every word weighed)",
+   "emotion": "gravity building"
+  },
+  {
+   "id": "L8",
+   "text": "وفي فجرِ الثامنِ من كانون الأوّل، أشرقت دمشق.",
+   "spoken": "وفي فجرِ الثامنِ من كانون الأوّل،[pause:400] أشرقت دمشق!",
+   "describe": "(awe and release, as if watching the sun rise after a long night)",
+   "emotion": "release/awe"
+  },
+  {
+   "id": "L9",
+   "text": "سوريا حرّة.",
+   "spoken": "سوريا حرّة!",
+   "describe": "(full of pride, open and ringing, to a whole crowd)",
+   "emotion": "full pride"
+  },
+  {
+   "id": "L10",
+   "text": "اثنا عشرَ يومًا... بين يديك. اختر اليوم، والمدينة، وتابع المعركة بنفسك.",
+   "spoken": "اثنا عشرَ يومًا...[pause:600] بين يديك.[pause:500] اختر اليوم، والمدينة، وتابع المعركة بنفسك.",
+   "describe": "(warm and inviting, a smile, to one friend beside you)",
+   "emotion": "warm invitation"
+  }
+ ]
+}

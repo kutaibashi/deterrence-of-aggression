@@ -1,0 +1,25 @@
+{
+ "picks": {
+  "L1": "L1-m20-s1",
+  "L2": "L2-p26-s1",
+  "L3": "L3-m20-s1",
+  "L4": "L4-xm26-s5",
+  "L5": "L5-m20-s1",
+  "L6": "L6-m20-s1",
+  "L7": "L7-d20-s1",
+  "L8": "L8-m26-s1",
+  "L9": "L9-m26-s1",
+  "L10": "L10-d20-s1"
+ },
+ "l9Alternates": [
+  "L9-p26-s2",
+  "L9-p20-s2",
+  "L9-xd20-s3"
+ ],
+ "notes": {
+  "L3": "L3-d20-s1 (widest f0 4.84) rejected: 3.6 s of unscripted sound after the line (Jais heard 'آه' on the epic version)",
+  "L6": "L6-p26-s2 (widest f0 10.07) rejected: after polish Jais heard صيدنايا as سيدينايا and لن as لم (raw take was right)",
+  "L8": "L8-m20-s3 (f0 9.26) and L8-p20-s2 (7.34) rejected: through the epic chain Jais lost the final ت of أشرقت (أشرقَ / أسرقَ)",
+  "L4": "only two L4 takes of 27 passed: VoxCPM misreads 'ثمّ حماة' (حماتا، حمّت، تفمّح)"
+ }
+}

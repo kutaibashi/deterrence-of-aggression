@@ -1,0 +1,137 @@
+{
+  "name": "b1-cold-open",
+  "description": "B1 cold open (f 0-240): the board frozen under grey dust in the dark; a low crawl past the regime's dug-in T-72s east of Idlib towards Idlib's stopped clock tower; one lamp, motes in its shaft.",
+  "units": "m",
+  "subject": "HeroTank",
+  "objects": [
+    {
+      "name": "HeroTank",
+      "expectedSizeM": 0.0098,
+      "restsOn": "Relief"
+    },
+    {
+      "name": "IdlibTower",
+      "expectedSizeM": 0.0105
+    },
+    {
+      "name": "Relief",
+      "expectedSizeM": 1.25
+    }
+  ],
+  "look": {
+    "engine": "CYCLES",
+    "view": "AgX",
+    "agxLook": "Base Contrast",
+    "exposure": 0.0,
+    "gamma": 1.0
+  },
+  "world": {
+    "color": [
+      0.0016,
+      0.0014,
+      0.0012
+    ],
+    "strength": 1.0
+  },
+  "lights": [
+    {
+      "name": "Lamp",
+      "type": "SPOT",
+      "sizeM": 0.06,
+      "spotSizeDeg": 32,
+      "spotBlend": 0.55,
+      "powerW": 3,
+      "temperatureK": 3900,
+      "location": [
+        -0.275,
+        0.255,
+        0.36
+      ],
+      "target": [
+        -0.245,
+        0.235,
+        0.004
+      ]
+    },
+    {
+      "name": "RoomFill",
+      "type": "AREA",
+      "shape": "RECTANGLE",
+      "sizeM": [
+        0.8,
+        0.4
+      ],
+      "powerW": 0.12,
+      "temperatureK": 4200,
+      "location": [
+        0.15,
+        0.0,
+        0.5
+      ],
+      "target": [
+        -0.24,
+        0.23,
+        0.0
+      ]
+    }
+  ],
+  "cameras": {
+    "plate": {
+      "widthPx": 2160,
+      "heightPx": 2160,
+      "lensMm": 32,
+      "fStop": 22,
+      "focusObject": "HeroTank",
+      "sensorFit": "HORIZONTAL",
+      "location": [
+        -0.1915,
+        0.2135,
+        0.0125
+      ],
+      "target": [
+        -0.242,
+        0.233,
+        0.003
+      ],
+      "clipStartM": 0.0003,
+      "clipEndM": 5.0
+    }
+  },
+  "materials": {
+    "Walnut": {
+      "kind": "scanned",
+      "asset": "polyhaven:black_walnut_veneer_01",
+      "roughness": 0.55
+    }
+  },
+  "axes": {
+    "lighting": {
+      "key": "one spot lamp 2700K over Idlib, backlighting the front",
+      "fill": "dim room area 4200K"
+    },
+    "materials": {
+      "set": "board paint d1s1 under dust 1.0, walnut frame"
+    },
+    "camera": {
+      "lens": 28,
+      "fStop": 4.0,
+      "height": "4.3 mm over the relief"
+    },
+    "geometry": {
+      "rev": 1
+    },
+    "look": {
+      "view": "AgX",
+      "agxLook": "Base Contrast"
+    },
+    "quality": {
+      "preset": "lookdev"
+    }
+  },
+  "video": {
+    "widthPx": 2160,
+    "heightPx": 2160,
+    "fps": 30,
+    "camera": "plate"
+  }
+}

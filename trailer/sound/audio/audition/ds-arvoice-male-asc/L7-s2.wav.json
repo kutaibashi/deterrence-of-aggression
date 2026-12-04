@@ -1,0 +1,26 @@
+{
+  "voiceId": "ds-arvoice-male-asc",
+  "engine": "tts-voxcpm",
+  "model": "openbmb/VoxCPM2",
+  "revision": "32279effe8c19989596f05d353d1447f51d9e915",
+  "licence": "Apache-2.0",
+  "text": "أربعةٌ وخمسون عامًا... انتهت في اثني عشرَ يومًا.",
+  "said": "أربعةٌ وخمسون عامًا... انتهت في اثني عشرَ يومًا.",
+  "lexicon": [],
+  "voice": "",
+  "seed": 2,
+  "cfg": 2.0,
+  "steps": 30,
+  "reference": {
+    "mode": "controllable",
+    "file": "/home/kutaibashi/.local/share/crafting-sound/voices/ds-arvoice-male-asc/ref.wav",
+    "sha256": "f6d81f53b86d0566cefe6e7a1f1141a30d3bdc9069b1323810affdfe8297227d",
+    "transcript": null
+  },
+  "sampleRate": 48000,
+  "seconds": 4.96,
+  "loadSeconds": 13.13,
+  "generateSeconds": 2.93,
+  "peakVramMb": 7148,
+  "sha256": "76ee6d240976e7e663ee06b2a8ffb955eac93fb306f5b8c17848b8312a59e32d"
+}

@@ -1,0 +1,190 @@
+[
+ {
+  "file": "work/owner-test-1.wav",
+  "seconds": 82.44,
+  "sampleRate": 44100,
+  "peakDbfs": -3.6,
+  "clipRuns": 0,
+  "noiseFloorDb": -56.4,
+  "loudDb": -27.1,
+  "snrDb": 29.3,
+  "lowBandShareDb": -26.9,
+  "voicedShare": 0.652,
+  "sungRange": [
+   "D♯2",
+   "G♯2"
+  ],
+  "bestPart": {
+   "part": "3-baritone-high",
+   "score": 0.385,
+   "offsetS": 2.13,
+   "pitchMatch": 0.169,
+   "activity": 0.889,
+   "octave": -1,
+   "centsMedian": -100.8,
+   "centsIqr": 290.1
+  },
+  "ranking": [
+   {
+    "part": "3-baritone-high",
+    "score": 0.385,
+    "offsetS": 2.13,
+    "pitchMatch": 0.169,
+    "activity": 0.889,
+    "octave": -1,
+    "centsMedian": -100.8,
+    "centsIqr": 290.1
+   },
+   {
+    "part": "1-bass",
+    "score": 0.374,
+    "offsetS": 2.68,
+    "pitchMatch": 0.163,
+    "activity": 0.868,
+    "octave": 0,
+    "centsMedian": -5.8,
+    "centsIqr": 340.0
+   },
+   {
+    "part": "1b-bass-octave-up",
+    "score": 0.374,
+    "offsetS": 2.68,
+    "pitchMatch": 0.163,
+    "activity": 0.868,
+    "octave": -1,
+    "centsMedian": -5.8,
+    "centsIqr": 340.0
+   },
+   {
+    "part": "2-baritone-low",
+    "score": 0.309,
+    "offsetS": 2.17,
+    "pitchMatch": 0.059,
+    "activity": 0.89,
+    "octave": -1,
+    "centsMedian": 339.2,
+    "centsIqr": 510.0
+   },
+   {
+    "part": "4-tenor-melody",
+    "score": 0.309,
+    "offsetS": -9.87,
+    "pitchMatch": 0.162,
+    "activity": 0.649,
+    "octave": -1,
+    "centsMedian": -30.8,
+    "centsIqr": 540.1
+   },
+   {
+    "part": "4b-tenor-melody-low",
+    "score": 0.309,
+    "offsetS": -9.87,
+    "pitchMatch": 0.162,
+    "activity": 0.649,
+    "octave": -1,
+    "centsMedian": -30.8,
+    "centsIqr": 540.1
+   }
+  ],
+  "driftHalvesOffsetS": [
+   1.53,
+   2.73
+  ],
+  "syncHaCandidateS": 7.8,
+  "syncHaExpectedS": 4.8
+ },
+ {
+  "file": "work/owner-test-2.wav",
+  "seconds": 75.86,
+  "sampleRate": 44100,
+  "peakDbfs": -10.7,
+  "clipRuns": 0,
+  "noiseFloorDb": -57.2,
+  "loudDb": -32.6,
+  "snrDb": 24.6,
+  "lowBandShareDb": -21.9,
+  "voicedShare": 0.674,
+  "sungRange": [
+   "E2",
+   "G♯2"
+  ],
+  "bestPart": {
+   "part": "3-baritone-high",
+   "score": 0.47,
+   "offsetS": -1.42,
+   "pitchMatch": 0.306,
+   "activity": 0.854,
+   "octave": -1,
+   "centsMedian": -10.8,
+   "centsIqr": 340.1
+  },
+  "ranking": [
+   {
+    "part": "3-baritone-high",
+    "score": 0.47,
+    "offsetS": -1.42,
+    "pitchMatch": 0.306,
+    "activity": 0.854,
+    "octave": -1,
+    "centsMedian": -10.8,
+    "centsIqr": 340.1
+   },
+   {
+    "part": "1-bass",
+    "score": 0.435,
+    "offsetS": -1.53,
+    "pitchMatch": 0.256,
+    "activity": 0.854,
+    "octave": 0,
+    "centsMedian": 79.1,
+    "centsIqr": 220.0
+   },
+   {
+    "part": "1b-bass-octave-up",
+    "score": 0.435,
+    "offsetS": -1.53,
+    "pitchMatch": 0.256,
+    "activity": 0.854,
+    "octave": -1,
+    "centsMedian": 79.1,
+    "centsIqr": 220.0
+   },
+   {
+    "part": "4-tenor-melody",
+    "score": 0.334,
+    "offsetS": 1.64,
+    "pitchMatch": 0.232,
+    "activity": 0.571,
+    "octave": -1,
+    "centsMedian": 9.2,
+    "centsIqr": 480.0
+   },
+   {
+    "part": "4b-tenor-melody-low",
+    "score": 0.334,
+    "offsetS": 1.64,
+    "pitchMatch": 0.232,
+    "activity": 0.571,
+    "octave": -1,
+    "centsMedian": 9.2,
+    "centsIqr": 480.0
+   },
+   {
+    "part": "2-baritone-low",
+    "score": 0.304,
+    "offsetS": -1.53,
+    "pitchMatch": 0.069,
+    "activity": 0.854,
+    "octave": -1,
+    "centsMedian": 369.2,
+    "centsIqr": 570.0
+   }
+  ],
+  "driftHalvesOffsetS": [
+   -0.82,
+   -1.74
+  ],
+  "syncHaCandidateS": 1.53,
+  "syncHaExpectedS": 1.25
+ }
+]

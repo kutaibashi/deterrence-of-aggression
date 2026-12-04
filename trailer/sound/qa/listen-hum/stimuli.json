@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "hum-bed-1",
+  "type": "music",
+  "lang": "ar",
+  "mode": "single",
+  "targetLufs": -23.0,
+  "checklist": [
+    "It fits the brief's emotion",
+    "Nothing is harsh, clicky or broken",
+    "The ending (or loop seam) works",
+    "No unwanted voice or vocal-like sound",
+    "It sits under speech without fighting it"
+  ],
+  "stimuli": [
+    {
+      "label": "A",
+      "src": "stim/a.wav",
+      "origSha256": "90de55a059ed6d9a4be6a94b8eb8fd395dd3d7ea1a492d6b248f203590acc000"
+    }
+  ]
+}

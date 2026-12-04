@@ -1,0 +1,2440 @@
+[
+ {
+  "file": "cov-st4-n2-s1.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.73
+   },
+   {
+    "plan": 24,
+    "found": 24.6,
+    "off": 0.6,
+    "height": 0.36
+   },
+   {
+    "plan": 40,
+    "found": 40.25,
+    "off": 0.25,
+    "height": 0.78
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.8
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -41.8,
+   "verse": -16.5,
+   "build": -14.8,
+   "break": -31.1,
+   "climax": -12.3,
+   "outro": -30.9
+  },
+  "shape": {
+   "breakUnderClimax": 18.8,
+   "introUnderVerse": 25.3,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.055,
+  "pulseStrength": 1.32
+ },
+ {
+  "file": "cov-st4-n2-s2.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.55
+   },
+   {
+    "plan": 24,
+    "found": 25.0,
+    "off": 1.0,
+    "height": 0.31
+   },
+   {
+    "plan": 40,
+    "found": 40.45,
+    "off": 0.45,
+    "height": 0.69
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.1,
+    "off": 0.1,
+    "height": 0.66
+   }
+  ],
+  "onGrid": 3,
+  "lufs": {
+   "intro": -34.0,
+   "verse": -23.1,
+   "build": -13.6,
+   "break": -29.5,
+   "climax": -13.3,
+   "outro": -26.7
+  },
+  "shape": {
+   "breakUnderClimax": 16.2,
+   "introUnderVerse": 10.9,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.03,
+  "pulseStrength": 1.61
+ },
+ {
+  "file": "cov-st4-n2-s3.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.67
+   },
+   {
+    "plan": 24,
+    "found": 23.4,
+    "off": -0.6,
+    "height": 0.36
+   },
+   {
+    "plan": 40,
+    "found": 40.1,
+    "off": 0.1,
+    "height": 0.72
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.1,
+    "off": 0.1,
+    "height": 0.92
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -34.5,
+   "verse": -17.6,
+   "build": -13.0,
+   "break": -31.9,
+   "climax": -12.1,
+   "outro": -24.1
+  },
+  "shape": {
+   "breakUnderClimax": 19.8,
+   "introUnderVerse": 16.9,
+   "climaxLoudest": true
+  },
+  "tempo": 119.95,
+  "phase": 0.02,
+  "pulseStrength": 1.3
+ },
+ {
+  "file": "cov-st4-n2-s4.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.53
+   },
+   {
+    "plan": 24,
+    "found": 25.0,
+    "off": 1.0,
+    "height": 0.37
+   },
+   {
+    "plan": 40,
+    "found": 40.15,
+    "off": 0.15,
+    "height": 0.52
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.1,
+    "off": 0.1,
+    "height": 0.73
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -43.1,
+   "verse": -21.4,
+   "build": -15.9,
+   "break": -34.3,
+   "climax": -12.1,
+   "outro": -26.8
+  },
+  "shape": {
+   "breakUnderClimax": 22.2,
+   "introUnderVerse": 21.7,
+   "climaxLoudest": true
+  },
+  "tempo": 119.95,
+  "phase": 0.5,
+  "pulseStrength": 1.5
+ },
+ {
+  "file": "cov-st4-n2-s5.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.67
+   },
+   {
+    "plan": 24,
+    "found": 25.0,
+    "off": 1.0,
+    "height": 0.35
+   },
+   {
+    "plan": 40,
+    "found": 40.2,
+    "off": 0.2,
+    "height": 0.7
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.7
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -43.5,
+   "verse": -19.1,
+   "build": -15.1,
+   "break": -30.0,
+   "climax": -11.9,
+   "outro": -29.6
+  },
+  "shape": {
+   "breakUnderClimax": 18.1,
+   "introUnderVerse": 24.4,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.5,
+  "pulseStrength": 1.44
+ },
+ {
+  "file": "cov-st4-n5-s1.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.6
+   },
+   {
+    "plan": 24,
+    "found": 24.55,
+    "off": 0.55,
+    "height": 0.17
+   },
+   {
+    "plan": 40,
+    "found": 40.2,
+    "off": 0.2,
+    "height": 0.58
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.67
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -39.1,
+   "verse": -18.0,
+   "build": -13.3,
+   "break": -34.2,
+   "climax": -11.5,
+   "outro": -24.2
+  },
+  "shape": {
+   "breakUnderClimax": 22.7,
+   "introUnderVerse": 21.1,
+   "climaxLoudest": true
+  },
+  "tempo": 120.05,
+  "phase": 0.055,
+  "pulseStrength": 1.25
+ },
+ {
+  "file": "cov-st4-n5-s2.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.64
+   },
+   {
+    "plan": 24,
+    "found": 25.05,
+    "off": 1.05,
+    "height": 0.2
+   },
+   {
+    "plan": 40,
+    "found": 40.25,
+    "off": 0.25,
+    "height": 0.59
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.67
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -38.4,
+   "verse": -21.7,
+   "build": -14.6,
+   "break": -34.0,
+   "climax": -12.7,
+   "outro": -24.4
+  },
+  "shape": {
+   "breakUnderClimax": 21.3,
+   "introUnderVerse": 16.7,
+   "climaxLoudest": true
+  },
+  "tempo": 120.1,
+  "phase": 0.055,
+  "pulseStrength": 1.27
+ },
+ {
+  "file": "cov-st4-n5-s3.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.73
+   },
+   {
+    "plan": 24,
+    "found": 25.05,
+    "off": 1.05,
+    "height": 0.18
+   },
+   {
+    "plan": 40,
+    "found": 40.2,
+    "off": 0.2,
+    "height": 0.69
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.1,
+    "off": 0.1,
+    "height": 0.82
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -37.7,
+   "verse": -18.8,
+   "build": -13.6,
+   "break": -35.0,
+   "climax": -11.6,
+   "outro": -23.9
+  },
+  "shape": {
+   "breakUnderClimax": 23.4,
+   "introUnderVerse": 18.9,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.03,
+  "pulseStrength": 1.22
+ },
+ {
+  "file": "cov-st4-n5-s4.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.67
+   },
+   {
+    "plan": 24,
+    "found": null,
+    "off": null,
+    "height": 0
+   },
+   {
+    "plan": 40,
+    "found": 40.15,
+    "off": 0.15,
+    "height": 0.62
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.72
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -39.8,
+   "verse": -19.4,
+   "build": -13.9,
+   "break": -34.8,
+   "climax": -11.1,
+   "outro": -23.8
+  },
+  "shape": {
+   "breakUnderClimax": 23.7,
+   "introUnderVerse": 20.4,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.02,
+  "pulseStrength": 1.3
+ },
+ {
+  "file": "cov-st4-n5-s5.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.74
+   },
+   {
+    "plan": 24,
+    "found": 25.05,
+    "off": 1.05,
+    "height": 0.22
+   },
+   {
+    "plan": 40,
+    "found": 40.15,
+    "off": 0.15,
+    "height": 0.59
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.74
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -40.5,
+   "verse": -18.9,
+   "build": -14.1,
+   "break": -34.0,
+   "climax": -11.6,
+   "outro": -25.2
+  },
+  "shape": {
+   "breakUnderClimax": 22.4,
+   "introUnderVerse": 21.6,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.02,
+  "pulseStrength": 1.24
+ },
+ {
+  "file": "cov-st6-n2-s1.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.69
+   },
+   {
+    "plan": 24,
+    "found": 24.6,
+    "off": 0.6,
+    "height": 0.36
+   },
+   {
+    "plan": 40,
+    "found": 40.35,
+    "off": 0.35,
+    "height": 0.78
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.78
+   }
+  ],
+  "onGrid": 3,
+  "lufs": {
+   "intro": -40.6,
+   "verse": -16.4,
+   "build": -15.0,
+   "break": -31.5,
+   "climax": -12.5,
+   "outro": -31.1
+  },
+  "shape": {
+   "breakUnderClimax": 19.0,
+   "introUnderVerse": 24.2,
+   "climaxLoudest": true
+  },
+  "tempo": 119.85,
+  "phase": 0.48,
+  "pulseStrength": 1.34
+ },
+ {
+  "file": "cov-st6-n2-s2.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.54
+   },
+   {
+    "plan": 24,
+    "found": 25.0,
+    "off": 1.0,
+    "height": 0.3
+   },
+   {
+    "plan": 40,
+    "found": 40.45,
+    "off": 0.45,
+    "height": 0.69
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.1,
+    "off": 0.1,
+    "height": 0.64
+   }
+  ],
+  "onGrid": 3,
+  "lufs": {
+   "intro": -34.4,
+   "verse": -23.0,
+   "build": -14.2,
+   "break": -28.9,
+   "climax": -13.6,
+   "outro": -26.7
+  },
+  "shape": {
+   "breakUnderClimax": 15.3,
+   "introUnderVerse": 11.4,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.03,
+  "pulseStrength": 1.65
+ },
+ {
+  "file": "cov-st6-n2-s3.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.69
+   },
+   {
+    "plan": 24,
+    "found": 23.4,
+    "off": -0.6,
+    "height": 0.36
+   },
+   {
+    "plan": 40,
+    "found": 40.1,
+    "off": 0.1,
+    "height": 0.73
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.1,
+    "off": 0.1,
+    "height": 0.82
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -33.9,
+   "verse": -17.9,
+   "build": -13.5,
+   "break": -31.9,
+   "climax": -12.7,
+   "outro": -24.2
+  },
+  "shape": {
+   "breakUnderClimax": 19.2,
+   "introUnderVerse": 16.0,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.03,
+  "pulseStrength": 1.39
+ },
+ {
+  "file": "cov-st6-n2-s4.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.53
+   },
+   {
+    "plan": 24,
+    "found": 25.0,
+    "off": 1.0,
+    "height": 0.35
+   },
+   {
+    "plan": 40,
+    "found": 40.15,
+    "off": 0.15,
+    "height": 0.51
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.1,
+    "off": 0.1,
+    "height": 0.69
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -41.6,
+   "verse": -20.9,
+   "build": -15.8,
+   "break": -34.0,
+   "climax": -12.1,
+   "outro": -26.3
+  },
+  "shape": {
+   "breakUnderClimax": 21.9,
+   "introUnderVerse": 20.7,
+   "climaxLoudest": true
+  },
+  "tempo": 119.95,
+  "phase": 0.5,
+  "pulseStrength": 1.52
+ },
+ {
+  "file": "cov-st6-n2-s5.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.68
+   },
+   {
+    "plan": 24,
+    "found": 25.0,
+    "off": 1.0,
+    "height": 0.35
+   },
+   {
+    "plan": 40,
+    "found": 40.2,
+    "off": 0.2,
+    "height": 0.69
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.73
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -41.3,
+   "verse": -18.9,
+   "build": -15.1,
+   "break": -29.2,
+   "climax": -11.9,
+   "outro": -29.3
+  },
+  "shape": {
+   "breakUnderClimax": 17.3,
+   "introUnderVerse": 22.4,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.005,
+  "pulseStrength": 1.41
+ },
+ {
+  "file": "cov-st6-n5-s1.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.61
+   },
+   {
+    "plan": 24,
+    "found": 24.55,
+    "off": 0.55,
+    "height": 0.17
+   },
+   {
+    "plan": 40,
+    "found": 40.2,
+    "off": 0.2,
+    "height": 0.58
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.67
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -38.4,
+   "verse": -17.7,
+   "build": -13.2,
+   "break": -33.8,
+   "climax": -11.3,
+   "outro": -24.2
+  },
+  "shape": {
+   "breakUnderClimax": 22.5,
+   "introUnderVerse": 20.7,
+   "climaxLoudest": true
+  },
+  "tempo": 119.9,
+  "phase": 0.005,
+  "pulseStrength": 1.29
+ },
+ {
+  "file": "cov-st6-n5-s2.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.65
+   },
+   {
+    "plan": 24,
+    "found": 25.05,
+    "off": 1.05,
+    "height": 0.2
+   },
+   {
+    "plan": 40,
+    "found": 40.25,
+    "off": 0.25,
+    "height": 0.61
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.67
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -38.0,
+   "verse": -21.2,
+   "build": -14.4,
+   "break": -33.6,
+   "climax": -12.4,
+   "outro": -24.3
+  },
+  "shape": {
+   "breakUnderClimax": 21.2,
+   "introUnderVerse": 16.8,
+   "climaxLoudest": true
+  },
+  "tempo": 120.1,
+  "phase": 0.055,
+  "pulseStrength": 1.29
+ },
+ {
+  "file": "cov-st6-n5-s3.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.75
+   },
+   {
+    "plan": 24,
+    "found": 22.55,
+    "off": -1.45,
+    "height": 0.41
+   },
+   {
+    "plan": 40,
+    "found": 40.2,
+    "off": 0.2,
+    "height": 0.69
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.1,
+    "off": 0.1,
+    "height": 0.82
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -37.8,
+   "verse": -19.0,
+   "build": -13.8,
+   "break": -35.2,
+   "climax": -11.8,
+   "outro": -24.2
+  },
+  "shape": {
+   "breakUnderClimax": 23.4,
+   "introUnderVerse": 18.8,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.03,
+  "pulseStrength": 1.25
+ },
+ {
+  "file": "cov-st6-n5-s4.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.68
+   },
+   {
+    "plan": 24,
+    "found": null,
+    "off": null,
+    "height": 0
+   },
+   {
+    "plan": 40,
+    "found": 40.15,
+    "off": 0.15,
+    "height": 0.63
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.7
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -39.2,
+   "verse": -19.1,
+   "build": -13.6,
+   "break": -34.4,
+   "climax": -10.9,
+   "outro": -24.2
+  },
+  "shape": {
+   "breakUnderClimax": 23.5,
+   "introUnderVerse": 20.1,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.025,
+  "pulseStrength": 1.3
+ },
+ {
+  "file": "cov-st6-n5-s5.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.75
+   },
+   {
+    "plan": 24,
+    "found": 25.05,
+    "off": 1.05,
+    "height": 0.22
+   },
+   {
+    "plan": 40,
+    "found": 40.1,
+    "off": 0.1,
+    "height": 0.61
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.75
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -40.2,
+   "verse": -19.0,
+   "build": -14.1,
+   "break": -34.1,
+   "climax": -11.6,
+   "outro": -25.3
+  },
+  "shape": {
+   "breakUnderClimax": 22.5,
+   "introUnderVerse": 21.2,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.02,
+  "pulseStrength": 1.28
+ },
+ {
+  "file": "cov-st8-n2-s1.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.68
+   },
+   {
+    "plan": 24,
+    "found": 24.6,
+    "off": 0.6,
+    "height": 0.34
+   },
+   {
+    "plan": 40,
+    "found": 40.4,
+    "off": 0.4,
+    "height": 0.77
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.75
+   }
+  ],
+  "onGrid": 3,
+  "lufs": {
+   "intro": -39.5,
+   "verse": -15.8,
+   "build": -14.6,
+   "break": -31.5,
+   "climax": -12.1,
+   "outro": -30.6
+  },
+  "shape": {
+   "breakUnderClimax": 19.4,
+   "introUnderVerse": 23.7,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.055,
+  "pulseStrength": 1.36
+ },
+ {
+  "file": "cov-st8-n2-s2.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.56
+   },
+   {
+    "plan": 24,
+    "found": 25.0,
+    "off": 1.0,
+    "height": 0.3
+   },
+   {
+    "plan": 40,
+    "found": 40.45,
+    "off": 0.45,
+    "height": 0.69
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.15,
+    "off": 0.15,
+    "height": 0.63
+   }
+  ],
+  "onGrid": 3,
+  "lufs": {
+   "intro": -34.0,
+   "verse": -22.5,
+   "build": -14.0,
+   "break": -28.3,
+   "climax": -13.2,
+   "outro": -26.2
+  },
+  "shape": {
+   "breakUnderClimax": 15.1,
+   "introUnderVerse": 11.5,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.03,
+  "pulseStrength": 1.66
+ },
+ {
+  "file": "cov-st8-n2-s3.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.69
+   },
+   {
+    "plan": 24,
+    "found": 23.4,
+    "off": -0.6,
+    "height": 0.36
+   },
+   {
+    "plan": 40,
+    "found": 40.1,
+    "off": 0.1,
+    "height": 0.74
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.1,
+    "off": 0.1,
+    "height": 0.81
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -34.2,
+   "verse": -18.4,
+   "build": -14.1,
+   "break": -32.4,
+   "climax": -13.2,
+   "outro": -24.8
+  },
+  "shape": {
+   "breakUnderClimax": 19.2,
+   "introUnderVerse": 15.8,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.03,
+  "pulseStrength": 1.39
+ },
+ {
+  "file": "cov-st8-n2-s4.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.54
+   },
+   {
+    "plan": 24,
+    "found": 25.0,
+    "off": 1.0,
+    "height": 0.34
+   },
+   {
+    "plan": 40,
+    "found": 40.15,
+    "off": 0.15,
+    "height": 0.5
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.1,
+    "off": 0.1,
+    "height": 0.69
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -41.1,
+   "verse": -20.4,
+   "build": -15.7,
+   "break": -33.9,
+   "climax": -12.1,
+   "outro": -26.2
+  },
+  "shape": {
+   "breakUnderClimax": 21.8,
+   "introUnderVerse": 20.7,
+   "climaxLoudest": true
+  },
+  "tempo": 119.95,
+  "phase": 0.5,
+  "pulseStrength": 1.5
+ },
+ {
+  "file": "cov-st8-n2-s5.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.69
+   },
+   {
+    "plan": 24,
+    "found": 25.0,
+    "off": 1.0,
+    "height": 0.35
+   },
+   {
+    "plan": 40,
+    "found": 40.2,
+    "off": 0.2,
+    "height": 0.7
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.76
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -40.6,
+   "verse": -19.0,
+   "build": -15.2,
+   "break": -29.1,
+   "climax": -12.0,
+   "outro": -29.4
+  },
+  "shape": {
+   "breakUnderClimax": 17.1,
+   "introUnderVerse": 21.6,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.005,
+  "pulseStrength": 1.4
+ },
+ {
+  "file": "cov-st8-n5-s1.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.61
+   },
+   {
+    "plan": 24,
+    "found": 24.55,
+    "off": 0.55,
+    "height": 0.17
+   },
+   {
+    "plan": 40,
+    "found": 40.2,
+    "off": 0.2,
+    "height": 0.58
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.67
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -38.2,
+   "verse": -17.5,
+   "build": -13.2,
+   "break": -33.8,
+   "climax": -11.2,
+   "outro": -24.3
+  },
+  "shape": {
+   "breakUnderClimax": 22.6,
+   "introUnderVerse": 20.7,
+   "climaxLoudest": true
+  },
+  "tempo": 119.95,
+  "phase": 0.025,
+  "pulseStrength": 1.31
+ },
+ {
+  "file": "cov-st8-n5-s2.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.66
+   },
+   {
+    "plan": 24,
+    "found": 25.05,
+    "off": 1.05,
+    "height": 0.2
+   },
+   {
+    "plan": 40,
+    "found": 40.1,
+    "off": 0.1,
+    "height": 0.61
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.67
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -38.0,
+   "verse": -21.2,
+   "build": -14.4,
+   "break": -33.6,
+   "climax": -12.3,
+   "outro": -24.4
+  },
+  "shape": {
+   "breakUnderClimax": 21.3,
+   "introUnderVerse": 16.8,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.03,
+  "pulseStrength": 1.28
+ },
+ {
+  "file": "cov-st8-n5-s3.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.75
+   },
+   {
+    "plan": 24,
+    "found": 22.55,
+    "off": -1.45,
+    "height": 0.43
+   },
+   {
+    "plan": 40,
+    "found": 40.2,
+    "off": 0.2,
+    "height": 0.7
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.1,
+    "off": 0.1,
+    "height": 0.82
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -37.8,
+   "verse": -19.0,
+   "build": -13.8,
+   "break": -35.2,
+   "climax": -11.8,
+   "outro": -24.4
+  },
+  "shape": {
+   "breakUnderClimax": 23.4,
+   "introUnderVerse": 18.8,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.03,
+  "pulseStrength": 1.26
+ },
+ {
+  "file": "cov-st8-n5-s4.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.69
+   },
+   {
+    "plan": 24,
+    "found": null,
+    "off": null,
+    "height": 0
+   },
+   {
+    "plan": 40,
+    "found": 40.15,
+    "off": 0.15,
+    "height": 0.64
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.7
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -39.1,
+   "verse": -19.2,
+   "build": -13.6,
+   "break": -34.6,
+   "climax": -11.0,
+   "outro": -24.5
+  },
+  "shape": {
+   "breakUnderClimax": 23.6,
+   "introUnderVerse": 19.9,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.025,
+  "pulseStrength": 1.29
+ },
+ {
+  "file": "cov-st8-n5-s5.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.74
+   },
+   {
+    "plan": 24,
+    "found": 25.0,
+    "off": 1.0,
+    "height": 0.22
+   },
+   {
+    "plan": 40,
+    "found": 40.05,
+    "off": 0.05,
+    "height": 0.63
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.75
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -40.1,
+   "verse": -19.0,
+   "build": -14.2,
+   "break": -34.2,
+   "climax": -11.7,
+   "outro": -25.6
+  },
+  "shape": {
+   "breakUnderClimax": 22.5,
+   "introUnderVerse": 21.1,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.025,
+  "pulseStrength": 1.28
+ },
+ {
+  "file": "txt-ti-s400.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.45,
+    "off": 0.45,
+    "height": 0.5
+   },
+   {
+    "plan": 24,
+    "found": 24.3,
+    "off": 0.3,
+    "height": 0.42
+   },
+   {
+    "plan": 40,
+    "found": 40.05,
+    "off": 0.05,
+    "height": 0.56
+   },
+   {
+    "plan": 48,
+    "found": 46.65,
+    "off": -1.35,
+    "height": 0.17
+   },
+   {
+    "plan": 64,
+    "found": 63.25,
+    "off": -0.75,
+    "height": 0.7
+   }
+  ],
+  "onGrid": 2,
+  "lufs": {
+   "intro": -15.7,
+   "verse": -12.6,
+   "build": -12.3,
+   "break": -12.0,
+   "climax": -13.7,
+   "outro": -13.5
+  },
+  "shape": {
+   "breakUnderClimax": -1.7,
+   "introUnderVerse": 3.1,
+   "climaxLoudest": false
+  },
+  "tempo": 121.45,
+  "phase": 0.095,
+  "pulseStrength": 5.1
+ },
+ {
+  "file": "txt-ti-s401.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.05,
+    "off": 0.05,
+    "height": 0.77
+   },
+   {
+    "plan": 24,
+    "found": 24.15,
+    "off": 0.15,
+    "height": 0.81
+   },
+   {
+    "plan": 40,
+    "found": 40.05,
+    "off": 0.05,
+    "height": 0.38
+   },
+   {
+    "plan": 48,
+    "found": 48.05,
+    "off": 0.05,
+    "height": 0.57
+   },
+   {
+    "plan": 64,
+    "found": 64.05,
+    "off": 0.05,
+    "height": 0.42
+   }
+  ],
+  "onGrid": 5,
+  "lufs": {
+   "intro": -22.2,
+   "verse": -16.0,
+   "build": -14.2,
+   "break": -13.7,
+   "climax": -13.2,
+   "outro": -13.9
+  },
+  "shape": {
+   "breakUnderClimax": 0.5,
+   "introUnderVerse": 6.2,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.045,
+  "pulseStrength": 5.74
+ },
+ {
+  "file": "txt-ti-s402.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 6.65,
+    "off": -1.35,
+    "height": 0.64
+   },
+   {
+    "plan": 24,
+    "found": 24.1,
+    "off": 0.1,
+    "height": 0.4
+   },
+   {
+    "plan": 40,
+    "found": 40.5,
+    "off": 0.5,
+    "height": 0.55
+   },
+   {
+    "plan": 48,
+    "found": 48.6,
+    "off": 0.6,
+    "height": 0.64
+   },
+   {
+    "plan": 64,
+    "found": 64.6,
+    "off": 0.6,
+    "height": 0.66
+   }
+  ],
+  "onGrid": 1,
+  "lufs": {
+   "intro": -17.5,
+   "verse": -14.6,
+   "build": -12.9,
+   "break": -13.6,
+   "climax": -12.8,
+   "outro": -12.2
+  },
+  "shape": {
+   "breakUnderClimax": 0.8,
+   "introUnderVerse": 2.9,
+   "climaxLoudest": false
+  },
+  "tempo": 120.0,
+  "phase": 0.11,
+  "pulseStrength": 5.2
+ },
+ {
+  "file": "txt-ti-s403.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 7.3,
+    "off": -0.7,
+    "height": 0.66
+   },
+   {
+    "plan": 24,
+    "found": 23.8,
+    "off": -0.2,
+    "height": 0.32
+   },
+   {
+    "plan": 40,
+    "found": 40.05,
+    "off": 0.05,
+    "height": 0.45
+   },
+   {
+    "plan": 48,
+    "found": 47.15,
+    "off": -0.85,
+    "height": 0.7
+   },
+   {
+    "plan": 64,
+    "found": 63.3,
+    "off": -0.7,
+    "height": 0.59
+   }
+  ],
+  "onGrid": 2,
+  "lufs": {
+   "intro": -15.5,
+   "verse": -14.4,
+   "build": -14.3,
+   "break": -16.7,
+   "climax": -15.6,
+   "outro": -15.2
+  },
+  "shape": {
+   "breakUnderClimax": 1.1,
+   "introUnderVerse": 1.1,
+   "climaxLoudest": false
+  },
+  "tempo": 120.0,
+  "phase": 0.065,
+  "pulseStrength": 6.15
+ },
+ {
+  "file": "txt-ti-s404.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 7.65,
+    "off": -0.35,
+    "height": 0.76
+   },
+   {
+    "plan": 24,
+    "found": 24.65,
+    "off": 0.65,
+    "height": 0.45
+   },
+   {
+    "plan": 40,
+    "found": 40.4,
+    "off": 0.4,
+    "height": 0.35
+   },
+   {
+    "plan": 48,
+    "found": 49.35,
+    "off": 1.35,
+    "height": 0.44
+   },
+   {
+    "plan": 64,
+    "found": 63.95,
+    "off": -0.05,
+    "height": 0.4
+   }
+  ],
+  "onGrid": 1,
+  "lufs": {
+   "intro": -24.4,
+   "verse": -17.0,
+   "build": -15.9,
+   "break": -14.0,
+   "climax": -14.2,
+   "outro": -18.3
+  },
+  "shape": {
+   "breakUnderClimax": -0.2,
+   "introUnderVerse": 7.4,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.38,
+  "pulseStrength": 5.47
+ },
+ {
+  "file": "txt-ti-s405.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.05,
+    "off": 0.05,
+    "height": 0.26
+   },
+   {
+    "plan": 24,
+    "found": 24.05,
+    "off": 0.05,
+    "height": 0.42
+   },
+   {
+    "plan": 40,
+    "found": 40.05,
+    "off": 0.05,
+    "height": 0.59
+   },
+   {
+    "plan": 48,
+    "found": 47.15,
+    "off": -0.85,
+    "height": 0.25
+   },
+   {
+    "plan": 64,
+    "found": 62.95,
+    "off": -1.05,
+    "height": 0.6
+   }
+  ],
+  "onGrid": 3,
+  "lufs": {
+   "intro": -22.2,
+   "verse": -14.1,
+   "build": -13.9,
+   "break": -14.0,
+   "climax": -13.8,
+   "outro": -22.9
+  },
+  "shape": {
+   "breakUnderClimax": 0.2,
+   "introUnderVerse": 8.1,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.06,
+  "pulseStrength": 8.14
+ },
+ {
+  "file": "txt-ti-s406.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 7.45,
+    "off": -0.55,
+    "height": 0.91
+   },
+   {
+    "plan": 24,
+    "found": 23.5,
+    "off": -0.5,
+    "height": 0.84
+   },
+   {
+    "plan": 40,
+    "found": 40.0,
+    "off": 0.0,
+    "height": 1.0
+   },
+   {
+    "plan": 48,
+    "found": 48.5,
+    "off": 0.5,
+    "height": 0.56
+   },
+   {
+    "plan": 64,
+    "found": 64.5,
+    "off": 0.5,
+    "height": 0.57
+   }
+  ],
+  "onGrid": 1,
+  "lufs": {
+   "intro": -18.4,
+   "verse": -13.5,
+   "build": -12.7,
+   "break": -12.7,
+   "climax": -12.6,
+   "outro": -12.6
+  },
+  "shape": {
+   "breakUnderClimax": 0.1,
+   "introUnderVerse": 4.9,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.48,
+  "pulseStrength": 4.53
+ },
+ {
+  "file": "txt-ti-s407.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 9.15,
+    "off": 1.15,
+    "height": 0.79
+   },
+   {
+    "plan": 24,
+    "found": 24.2,
+    "off": 0.2,
+    "height": 0.72
+   },
+   {
+    "plan": 40,
+    "found": 40.6,
+    "off": 0.6,
+    "height": 0.36
+   },
+   {
+    "plan": 48,
+    "found": 48.1,
+    "off": 0.1,
+    "height": 0.29
+   },
+   {
+    "plan": 64,
+    "found": 64.1,
+    "off": 0.1,
+    "height": 0.37
+   }
+  ],
+  "onGrid": 3,
+  "lufs": {
+   "intro": -20.7,
+   "verse": -17.9,
+   "build": -16.4,
+   "break": -13.3,
+   "climax": -13.1,
+   "outro": -13.4
+  },
+  "shape": {
+   "breakUnderClimax": 0.2,
+   "introUnderVerse": 2.8,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.11,
+  "pulseStrength": 5.79
+ },
+ {
+  "file": "txt-tt-s400.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.0,
+    "off": 0.0,
+    "height": 0.6
+   },
+   {
+    "plan": 24,
+    "found": 22.85,
+    "off": -1.15,
+    "height": 0.55
+   },
+   {
+    "plan": 40,
+    "found": 40.35,
+    "off": 0.35,
+    "height": 0.22
+   },
+   {
+    "plan": 48,
+    "found": 48.7,
+    "off": 0.7,
+    "height": 0.3
+   },
+   {
+    "plan": 64,
+    "found": 63.45,
+    "off": -0.55,
+    "height": 0.55
+   }
+  ],
+  "onGrid": 1,
+  "lufs": {
+   "intro": -16.9,
+   "verse": -13.8,
+   "build": -12.0,
+   "break": -12.5,
+   "climax": -10.5,
+   "outro": -12.5
+  },
+  "shape": {
+   "breakUnderClimax": 2.0,
+   "introUnderVerse": 3.1,
+   "climaxLoudest": true
+  },
+  "tempo": 120.95,
+  "phase": 0.46,
+  "pulseStrength": 5.0
+ },
+ {
+  "file": "txt-tt-s401.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.1,
+    "off": 0.1,
+    "height": 0.45
+   },
+   {
+    "plan": 24,
+    "found": 24.0,
+    "off": 0.0,
+    "height": 0.21
+   },
+   {
+    "plan": 40,
+    "found": 40.05,
+    "off": 0.05,
+    "height": 0.43
+   },
+   {
+    "plan": 48,
+    "found": 48.0,
+    "off": 0.0,
+    "height": 0.21
+   },
+   {
+    "plan": 64,
+    "found": 63.2,
+    "off": -0.8,
+    "height": 0.55
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -19.4,
+   "verse": -14.8,
+   "build": -14.7,
+   "break": -14.6,
+   "climax": -14.7,
+   "outro": -16.6
+  },
+  "shape": {
+   "breakUnderClimax": -0.1,
+   "introUnderVerse": 4.6,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.12,
+  "pulseStrength": 5.62
+ },
+ {
+  "file": "txt-tt-s402.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.05,
+    "off": 0.05,
+    "height": 0.82
+   },
+   {
+    "plan": 24,
+    "found": 24.65,
+    "off": 0.65,
+    "height": 0.55
+   },
+   {
+    "plan": 40,
+    "found": 38.8,
+    "off": -1.2,
+    "height": 0.76
+   },
+   {
+    "plan": 48,
+    "found": 47.6,
+    "off": -0.4,
+    "height": 0.35
+   },
+   {
+    "plan": 64,
+    "found": 64.15,
+    "off": 0.15,
+    "height": 0.43
+   }
+  ],
+  "onGrid": 2,
+  "lufs": {
+   "intro": -21.3,
+   "verse": -13.6,
+   "build": -13.6,
+   "break": -13.6,
+   "climax": -12.6,
+   "outro": -14.8
+  },
+  "shape": {
+   "breakUnderClimax": 1.0,
+   "introUnderVerse": 7.7,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.115,
+  "pulseStrength": 7.5
+ },
+ {
+  "file": "txt-tt-s403.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 7.6,
+    "off": -0.4,
+    "height": 0.75
+   },
+   {
+    "plan": 24,
+    "found": 24.5,
+    "off": 0.5,
+    "height": 0.35
+   },
+   {
+    "plan": 40,
+    "found": 38.55,
+    "off": -1.45,
+    "height": 1.0
+   },
+   {
+    "plan": 48,
+    "found": 47.6,
+    "off": -0.4,
+    "height": 0.26
+   },
+   {
+    "plan": 64,
+    "found": 62.7,
+    "off": -1.3,
+    "height": 0.95
+   }
+  ],
+  "onGrid": 0,
+  "lufs": {
+   "intro": -13.2,
+   "verse": -14.1,
+   "build": -13.7,
+   "break": -13.5,
+   "climax": -13.2,
+   "outro": -18.5
+  },
+  "shape": {
+   "breakUnderClimax": 0.3,
+   "introUnderVerse": -0.9,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.05,
+  "pulseStrength": 8.33
+ },
+ {
+  "file": "txt-tt-s404.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.15,
+    "off": 0.15,
+    "height": 0.56
+   },
+   {
+    "plan": 24,
+    "found": 24.15,
+    "off": 0.15,
+    "height": 0.98
+   },
+   {
+    "plan": 40,
+    "found": 41.3,
+    "off": 1.3,
+    "height": 0.86
+   },
+   {
+    "plan": 48,
+    "found": 49.15,
+    "off": 1.15,
+    "height": 0.84
+   },
+   {
+    "plan": 64,
+    "found": 65.35,
+    "off": 1.35,
+    "height": 0.9
+   }
+  ],
+  "onGrid": 2,
+  "lufs": {
+   "intro": -24.0,
+   "verse": -17.6,
+   "build": -14.8,
+   "break": -16.4,
+   "climax": -11.5,
+   "outro": -14.8
+  },
+  "shape": {
+   "breakUnderClimax": 4.9,
+   "introUnderVerse": 6.4,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.125,
+  "pulseStrength": 5.27
+ },
+ {
+  "file": "txt-tt-s405.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.1,
+    "off": 0.1,
+    "height": 0.22
+   },
+   {
+    "plan": 24,
+    "found": 24.1,
+    "off": 0.1,
+    "height": 0.43
+   },
+   {
+    "plan": 40,
+    "found": 40.1,
+    "off": 0.1,
+    "height": 0.93
+   },
+   {
+    "plan": 48,
+    "found": 48.15,
+    "off": 0.15,
+    "height": 0.44
+   },
+   {
+    "plan": 64,
+    "found": 64.15,
+    "off": 0.15,
+    "height": 0.45
+   }
+  ],
+  "onGrid": 5,
+  "lufs": {
+   "intro": -17.1,
+   "verse": -13.7,
+   "build": -12.9,
+   "break": -12.8,
+   "climax": -12.8,
+   "outro": -12.9
+  },
+  "shape": {
+   "breakUnderClimax": 0.0,
+   "introUnderVerse": 3.4,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.12,
+  "pulseStrength": 7.35
+ },
+ {
+  "file": "txt-tt-s406.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.1,
+    "off": 0.1,
+    "height": 0.74
+   },
+   {
+    "plan": 24,
+    "found": 23.85,
+    "off": -0.15,
+    "height": 0.59
+   },
+   {
+    "plan": 40,
+    "found": 39.7,
+    "off": -0.3,
+    "height": 0.82
+   },
+   {
+    "plan": 48,
+    "found": 47.8,
+    "off": -0.2,
+    "height": 0.25
+   },
+   {
+    "plan": 64,
+    "found": 63.5,
+    "off": -0.5,
+    "height": 0.66
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -17.0,
+   "verse": -14.5,
+   "build": -13.0,
+   "break": -14.4,
+   "climax": -13.3,
+   "outro": -18.5
+  },
+  "shape": {
+   "breakUnderClimax": 1.1,
+   "introUnderVerse": 2.5,
+   "climaxLoudest": true
+  },
+  "tempo": 121.0,
+  "phase": 0.06,
+  "pulseStrength": 4.47
+ },
+ {
+  "file": "txt-tt-s407.wav",
+  "dur": 72.0,
+  "boundaries": [
+   {
+    "plan": 8,
+    "found": 8.1,
+    "off": 0.1,
+    "height": 0.62
+   },
+   {
+    "plan": 24,
+    "found": 24.3,
+    "off": 0.3,
+    "height": 0.37
+   },
+   {
+    "plan": 40,
+    "found": 40.2,
+    "off": 0.2,
+    "height": 0.47
+   },
+   {
+    "plan": 48,
+    "found": 48.2,
+    "off": 0.2,
+    "height": 0.37
+   },
+   {
+    "plan": 64,
+    "found": 63.45,
+    "off": -0.55,
+    "height": 0.58
+   }
+  ],
+  "onGrid": 4,
+  "lufs": {
+   "intro": -16.8,
+   "verse": -14.9,
+   "build": -13.8,
+   "break": -14.0,
+   "climax": -14.1,
+   "outro": -13.9
+  },
+  "shape": {
+   "breakUnderClimax": -0.1,
+   "introUnderVerse": 1.9,
+   "climaxLoudest": true
+  },
+  "tempo": 120.0,
+  "phase": 0.105,
+  "pulseStrength": 6.67
+ }
+]

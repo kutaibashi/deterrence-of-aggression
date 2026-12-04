@@ -1,0 +1,27 @@
+{
+  "asset_id": "hum3-with-without-chant",
+  "targetLufs": -23.0,
+  "labels": {
+    "A": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/hum/bed2/hum2-70s.wav",
+      "sha256": "11d8b678632fd4d745b47233422f827b6e54a7274429a8bdc5017c77ae93cde7",
+      "gainDb": -2.0,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "B": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/hum/bed2/hum2-chant-70s.wav",
+      "sha256": "38da2077a90365af7ffb337d93e7bedfb76d97c58bcbf656da61a087d72f2afe",
+      "gainDb": -3.82,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "C": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/hum/bed2/hum2-70s.wav",
+      "sha256": "11d8b678632fd4d745b47233422f827b6e54a7274429a8bdc5017c77ae93cde7",
+      "gainDb": -2.0,
+      "measuredLufs": -23.0,
+      "duplicateOf": "A"
+    }
+  }
+}

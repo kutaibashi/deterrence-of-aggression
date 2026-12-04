@@ -1,0 +1,12 @@
+{
+ "take": "../acestep/takes9/cov-st30-n10p-s4.wav",
+ "measuredTempo": 119.95,
+ "measuredPhase": 0.495,
+ "tempoCorrection": 1.0004,
+ "globalShiftS": 0.005,
+ "integratedLufs": -16.36,
+ "peakTrimDb": -0.36,
+ "truePeakDb": -1.0,
+ "bootsDbUnderChoirClimax": -8.0,
+ "hall": false
+}

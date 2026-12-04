@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "choir4-routes-and-beds",
+  "type": "music",
+  "lang": "ar",
+  "mode": "pick",
+  "targetLufs": -23.0,
+  "checklist": [
+    "It fits the brief's emotion",
+    "Nothing is harsh, clicky or broken",
+    "The ending (or loop seam) works",
+    "No unwanted voice or vocal-like sound",
+    "It sits under speech without fighting it"
+  ],
+  "stimuli": [
+    {
+      "label": "A",
+      "src": "stim/a.wav",
+      "origSha256": "fa18820c49d8e9e2f016e4490314ed9c3694e30b3ff55462d66c8a05a27678ef"
+    },
+    {
+      "label": "B",
+      "src": "stim/b.wav",
+      "origSha256": "7e79d8cf93403e09ca22c63a3a4b6c97d55bc2bf49fa4c513aa2dd6cccaee02e"
+    },
+    {
+      "label": "C",
+      "src": "stim/c.wav",
+      "origSha256": "e163a46f4f8169be41fedebf6d6d02903f903e2391462f1892c1e5f1e4c91355"
+    },
+    {
+      "label": "D",
+      "src": "stim/d.wav",
+      "origSha256": "e97ff692ec94f772f26b8724f7d88cb6304d591b7be5d97abeac7c1da9488bf5"
+    },
+    {
+      "label": "E",
+      "src": "stim/e.wav",
+      "origSha256": "e163a46f4f8169be41fedebf6d6d02903f903e2391462f1892c1e5f1e4c91355"
+    },
+    {
+      "label": "F",
+      "src": "stim/f.wav",
+      "origSha256": "aad523cc9b9bfa2aa7f52cdba16102a6a1ff3eaf85b5d56655d11d78b1d7a210"
+    },
+    {
+      "label": "G",
+      "src": "stim/g.wav",
+      "origSha256": "0bbdb6a8570a22cdc58362393c653705cc76025f3dbf2d1ac83dd73fda89fec0"
+    }
+  ]
+}

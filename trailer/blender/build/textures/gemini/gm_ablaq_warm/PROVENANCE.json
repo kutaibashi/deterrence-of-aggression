@@ -1,0 +1,12 @@
+{
+  "asset": "gm_ablaq_warm",
+  "source_file": "textures/gemini/01-limestone-ablaq.jpeg",
+  "generator": "Google Gemini (image model), prompted at the owner's request, 2026-12",
+  "ai_generated": true,
+  "licence": "no third-party licence: AI output made for the owner (not a scan, not a stock asset)",
+  "processing": "prep/prep_gemini.py: low-frequency light flattened (strength 0.55); seamless by min-error cut over a 128-384 px overlap (best-matching width, default 192) on both axes, feathered 6 px, resized to 2048; roughness from luminance levels (base 0.74, range 0.22); height = luminance high-passed at 10 px",
+  "tile_m": 0.0025,
+  "graded": "graded warm in linear light to mean (0.8, 0.64, 0.42) (honey-ochre limestone, from the ablaq set; owner request 2026-12-04)",
+  "wrap_edge_ratio_before": 2.42,
+  "wrap_edge_ratio_after": 1.08
+}

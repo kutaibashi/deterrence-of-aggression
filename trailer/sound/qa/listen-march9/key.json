@@ -1,0 +1,41 @@
+{
+  "asset_id": "march-bed",
+  "targetLufs": -25.06,
+  "labels": {
+    "A": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/march/beds/march-A-70s.wav",
+      "sha256": "a1613666a7a098b8d35f303c0b30d204bef2bd2984c10552d43102f28a263ebf",
+      "gainDb": -0.8,
+      "measuredLufs": -25.062,
+      "duplicateOf": null
+    },
+    "B": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/preview/epic-over-marchA-70s.wav",
+      "sha256": "bbf567d22a327448968f35fec8c5b250bdf5abe996609ce785ed8fa75a8e3d0c",
+      "gainDb": -5.77,
+      "measuredLufs": -25.063,
+      "duplicateOf": null
+    },
+    "C": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/march/beds/march-B-70s.wav",
+      "sha256": "b036713ba1bbf8839498d77eaddd980168d3c36314dfe71cc6cbd3b7dcd54260",
+      "gainDb": -2.89,
+      "measuredLufs": -25.063,
+      "duplicateOf": null
+    },
+    "D": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/march/beds/march-B-70s.wav",
+      "sha256": "b036713ba1bbf8839498d77eaddd980168d3c36314dfe71cc6cbd3b7dcd54260",
+      "gainDb": -2.89,
+      "measuredLufs": -25.063,
+      "duplicateOf": "C"
+    },
+    "E": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/march/beds/march-C-70s.wav",
+      "sha256": "2aed1881247e52e15dbdec1b9a0bd61324b47f578821cba2c4ccf9cb6c81e8ae",
+      "gainDb": 1.1,
+      "measuredLufs": -25.063,
+      "duplicateOf": null
+    }
+  }
+}

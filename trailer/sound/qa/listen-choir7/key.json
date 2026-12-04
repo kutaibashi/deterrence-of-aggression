@@ -1,0 +1,34 @@
+{
+  "asset_id": "choir7-I-fit",
+  "targetLufs": -23.0,
+  "labels": {
+    "A": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/takes4/txt-c5-s30.wav",
+      "sha256": "000fd1efd04fd5021454a548ccffcc14a8ded861782d5ec835631040a48b8bce",
+      "gainDb": -7.23,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "B": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/takes4/txt-c5-s30.wav",
+      "sha256": "000fd1efd04fd5021454a548ccffcc14a8ded861782d5ec835631040a48b8bce",
+      "gainDb": -7.23,
+      "measuredLufs": -23.0,
+      "duplicateOf": "A"
+    },
+    "C": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/fit/I-final-70s.wav",
+      "sha256": "1142c0d5e1a0a2a05d3a77d89d58c87425bbf9f114967b2ba65a2c002d324862",
+      "gainDb": -4.0,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "D": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/preview/epic-over-Ifit-70s.wav",
+      "sha256": "fd5e1739d378b8c7c7539450c1d92ef66a0b84d76b366b293498e3b4fc24ff3d",
+      "gainDb": -3.71,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    }
+  }
+}

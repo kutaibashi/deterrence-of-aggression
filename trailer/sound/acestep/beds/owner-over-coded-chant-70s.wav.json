@@ -1,0 +1,26 @@
+{
+ "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/beds/owner-over-coded-chant-70s.wav",
+ "seconds": 70.0,
+ "parts": [
+  {
+   "part": "coded",
+   "source": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/choir/out-v2/choir-70s.wav",
+   "label": "synthesised male choir (coded, choir/choir.py v2)"
+  },
+  {
+   "part": "chant",
+   "source": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/choir/out-v2/choir-chant-70s.wav",
+   "label": "synthesised hum-ha chant and breath hits (coded)"
+  },
+  {
+   "part": "owner",
+   "source": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/recording/layered/owner-drone-70s.wav",
+   "label": "the owner's own recorded voice (owner-1), layered and pitch-corrected"
+  }
+ ],
+ "synthesised": true,
+ "aiGenerated": false,
+ "ownerVoice": true,
+ "noInstruments": true,
+ "builder": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/build_beds.py"
+}

@@ -1,0 +1,911 @@
+{
+ "outDir": "takes7",
+ "takes": [
+  {
+   "id": "m1-100-a-s200",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 200,
+   "duration": 70,
+   "bpm": 100,
+   "key": "F minor"
+  },
+  {
+   "id": "m1-100-h-s201",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 201,
+   "duration": 70,
+   "bpm": 100,
+   "key": "F minor"
+  },
+  {
+   "id": "m1-100-a-s202",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 202,
+   "duration": 70,
+   "bpm": 100,
+   "key": "F minor"
+  },
+  {
+   "id": "m1-100-h-s203",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 203,
+   "duration": 70,
+   "bpm": 100,
+   "key": "F minor"
+  },
+  {
+   "id": "m1-100-a-s204",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 204,
+   "duration": 70,
+   "bpm": 100,
+   "key": "F minor"
+  },
+  {
+   "id": "m1-100-h-s205",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 205,
+   "duration": 70,
+   "bpm": 100,
+   "key": "F minor"
+  },
+  {
+   "id": "m1-108-a-s200",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 200,
+   "duration": 70,
+   "bpm": 108,
+   "key": "F minor"
+  },
+  {
+   "id": "m1-108-h-s201",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 201,
+   "duration": 70,
+   "bpm": 108,
+   "key": "F minor"
+  },
+  {
+   "id": "m1-108-a-s202",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 202,
+   "duration": 70,
+   "bpm": 108,
+   "key": "F minor"
+  },
+  {
+   "id": "m1-108-h-s203",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 203,
+   "duration": 70,
+   "bpm": 108,
+   "key": "F minor"
+  },
+  {
+   "id": "m1-108-a-s204",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 204,
+   "duration": 70,
+   "bpm": 108,
+   "key": "F minor"
+  },
+  {
+   "id": "m1-108-h-s205",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 205,
+   "duration": 70,
+   "bpm": 108,
+   "key": "F minor"
+  },
+  {
+   "id": "m1-116-a-s200",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 200,
+   "duration": 70,
+   "bpm": 116,
+   "key": "F minor"
+  },
+  {
+   "id": "m1-116-h-s201",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 201,
+   "duration": 70,
+   "bpm": 116,
+   "key": "F minor"
+  },
+  {
+   "id": "m1-116-a-s202",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 202,
+   "duration": 70,
+   "bpm": 116,
+   "key": "F minor"
+  },
+  {
+   "id": "m1-116-h-s203",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 203,
+   "duration": 70,
+   "bpm": 116,
+   "key": "F minor"
+  },
+  {
+   "id": "m1-116-a-s204",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 204,
+   "duration": 70,
+   "bpm": 116,
+   "key": "F minor"
+  },
+  {
+   "id": "m1-116-h-s205",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 205,
+   "duration": 70,
+   "bpm": 116,
+   "key": "F minor"
+  },
+  {
+   "id": "m2-100-a-s200",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 200,
+   "duration": 70,
+   "bpm": 100,
+   "key": "F minor"
+  },
+  {
+   "id": "m2-100-h-s201",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 201,
+   "duration": 70,
+   "bpm": 100,
+   "key": "F minor"
+  },
+  {
+   "id": "m2-100-a-s202",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 202,
+   "duration": 70,
+   "bpm": 100,
+   "key": "F minor"
+  },
+  {
+   "id": "m2-100-h-s203",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 203,
+   "duration": 70,
+   "bpm": 100,
+   "key": "F minor"
+  },
+  {
+   "id": "m2-100-a-s204",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 204,
+   "duration": 70,
+   "bpm": 100,
+   "key": "F minor"
+  },
+  {
+   "id": "m2-100-h-s205",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 205,
+   "duration": 70,
+   "bpm": 100,
+   "key": "F minor"
+  },
+  {
+   "id": "m2-108-a-s200",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 200,
+   "duration": 70,
+   "bpm": 108,
+   "key": "F minor"
+  },
+  {
+   "id": "m2-108-h-s201",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 201,
+   "duration": 70,
+   "bpm": 108,
+   "key": "F minor"
+  },
+  {
+   "id": "m2-108-a-s202",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 202,
+   "duration": 70,
+   "bpm": 108,
+   "key": "F minor"
+  },
+  {
+   "id": "m2-108-h-s203",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 203,
+   "duration": 70,
+   "bpm": 108,
+   "key": "F minor"
+  },
+  {
+   "id": "m2-108-a-s204",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 204,
+   "duration": 70,
+   "bpm": 108,
+   "key": "F minor"
+  },
+  {
+   "id": "m2-108-h-s205",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 205,
+   "duration": 70,
+   "bpm": 108,
+   "key": "F minor"
+  },
+  {
+   "id": "m2-116-a-s200",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 200,
+   "duration": 70,
+   "bpm": 116,
+   "key": "F minor"
+  },
+  {
+   "id": "m2-116-h-s201",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 201,
+   "duration": 70,
+   "bpm": 116,
+   "key": "F minor"
+  },
+  {
+   "id": "m2-116-a-s202",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 202,
+   "duration": 70,
+   "bpm": 116,
+   "key": "F minor"
+  },
+  {
+   "id": "m2-116-h-s203",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 203,
+   "duration": 70,
+   "bpm": 116,
+   "key": "F minor"
+  },
+  {
+   "id": "m2-116-a-s204",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 204,
+   "duration": 70,
+   "bpm": 116,
+   "key": "F minor"
+  },
+  {
+   "id": "m2-116-h-s205",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 205,
+   "duration": 70,
+   "bpm": 116,
+   "key": "F minor"
+  },
+  {
+   "id": "m3-100-a-s200",
+   "caption": "deep a cappella soldiers' choir, martial march, unison basses and baritones, punchy staccato vocals, foot stomps on the downbeat, solemn and determined, cinematic, cathedral hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 200,
+   "duration": 70,
+   "bpm": 100,
+   "key": "F minor"
+  },
+  {
+   "id": "m3-100-h-s201",
+   "caption": "deep a cappella soldiers' choir, martial march, unison basses and baritones, punchy staccato vocals, foot stomps on the downbeat, solemn and determined, cinematic, cathedral hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 201,
+   "duration": 70,
+   "bpm": 100,
+   "key": "F minor"
+  },
+  {
+   "id": "m3-100-a-s202",
+   "caption": "deep a cappella soldiers' choir, martial march, unison basses and baritones, punchy staccato vocals, foot stomps on the downbeat, solemn and determined, cinematic, cathedral hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 202,
+   "duration": 70,
+   "bpm": 100,
+   "key": "F minor"
+  },
+  {
+   "id": "m3-100-h-s203",
+   "caption": "deep a cappella soldiers' choir, martial march, unison basses and baritones, punchy staccato vocals, foot stomps on the downbeat, solemn and determined, cinematic, cathedral hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 203,
+   "duration": 70,
+   "bpm": 100,
+   "key": "F minor"
+  },
+  {
+   "id": "m3-100-a-s204",
+   "caption": "deep a cappella soldiers' choir, martial march, unison basses and baritones, punchy staccato vocals, foot stomps on the downbeat, solemn and determined, cinematic, cathedral hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 204,
+   "duration": 70,
+   "bpm": 100,
+   "key": "F minor"
+  },
+  {
+   "id": "m3-100-h-s205",
+   "caption": "deep a cappella soldiers' choir, martial march, unison basses and baritones, punchy staccato vocals, foot stomps on the downbeat, solemn and determined, cinematic, cathedral hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 205,
+   "duration": 70,
+   "bpm": 100,
+   "key": "F minor"
+  },
+  {
+   "id": "m3-108-a-s200",
+   "caption": "deep a cappella soldiers' choir, martial march, unison basses and baritones, punchy staccato vocals, foot stomps on the downbeat, solemn and determined, cinematic, cathedral hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 200,
+   "duration": 70,
+   "bpm": 108,
+   "key": "F minor"
+  },
+  {
+   "id": "m3-108-h-s201",
+   "caption": "deep a cappella soldiers' choir, martial march, unison basses and baritones, punchy staccato vocals, foot stomps on the downbeat, solemn and determined, cinematic, cathedral hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 201,
+   "duration": 70,
+   "bpm": 108,
+   "key": "F minor"
+  },
+  {
+   "id": "m3-108-a-s202",
+   "caption": "deep a cappella soldiers' choir, martial march, unison basses and baritones, punchy staccato vocals, foot stomps on the downbeat, solemn and determined, cinematic, cathedral hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 202,
+   "duration": 70,
+   "bpm": 108,
+   "key": "F minor"
+  },
+  {
+   "id": "m3-108-h-s203",
+   "caption": "deep a cappella soldiers' choir, martial march, unison basses and baritones, punchy staccato vocals, foot stomps on the downbeat, solemn and determined, cinematic, cathedral hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 203,
+   "duration": 70,
+   "bpm": 108,
+   "key": "F minor"
+  },
+  {
+   "id": "m3-108-a-s204",
+   "caption": "deep a cappella soldiers' choir, martial march, unison basses and baritones, punchy staccato vocals, foot stomps on the downbeat, solemn and determined, cinematic, cathedral hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 204,
+   "duration": 70,
+   "bpm": 108,
+   "key": "F minor"
+  },
+  {
+   "id": "m3-108-h-s205",
+   "caption": "deep a cappella soldiers' choir, martial march, unison basses and baritones, punchy staccato vocals, foot stomps on the downbeat, solemn and determined, cinematic, cathedral hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 205,
+   "duration": 70,
+   "bpm": 108,
+   "key": "F minor"
+  },
+  {
+   "id": "m3-116-a-s200",
+   "caption": "deep a cappella soldiers' choir, martial march, unison basses and baritones, punchy staccato vocals, foot stomps on the downbeat, solemn and determined, cinematic, cathedral hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 200,
+   "duration": 70,
+   "bpm": 116,
+   "key": "F minor"
+  },
+  {
+   "id": "m3-116-h-s201",
+   "caption": "deep a cappella soldiers' choir, martial march, unison basses and baritones, punchy staccato vocals, foot stomps on the downbeat, solemn and determined, cinematic, cathedral hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 201,
+   "duration": 70,
+   "bpm": 116,
+   "key": "F minor"
+  },
+  {
+   "id": "m3-116-a-s202",
+   "caption": "deep a cappella soldiers' choir, martial march, unison basses and baritones, punchy staccato vocals, foot stomps on the downbeat, solemn and determined, cinematic, cathedral hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 202,
+   "duration": 70,
+   "bpm": 116,
+   "key": "F minor"
+  },
+  {
+   "id": "m3-116-h-s203",
+   "caption": "deep a cappella soldiers' choir, martial march, unison basses and baritones, punchy staccato vocals, foot stomps on the downbeat, solemn and determined, cinematic, cathedral hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 203,
+   "duration": 70,
+   "bpm": 116,
+   "key": "F minor"
+  },
+  {
+   "id": "m3-116-a-s204",
+   "caption": "deep a cappella soldiers' choir, martial march, unison basses and baritones, punchy staccato vocals, foot stomps on the downbeat, solemn and determined, cinematic, cathedral hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 204,
+   "duration": 70,
+   "bpm": 116,
+   "key": "F minor"
+  },
+  {
+   "id": "m3-116-h-s205",
+   "caption": "deep a cappella soldiers' choir, martial march, unison basses and baritones, punchy staccato vocals, foot stomps on the downbeat, solemn and determined, cinematic, cathedral hall",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nHa ha ha ha\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nHa ha ha ha\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nHa ha ha ha\n[Outro]\nOh mmm",
+   "seed": 205,
+   "duration": 70,
+   "bpm": 116,
+   "key": "F minor"
+  },
+  {
+   "id": "m1-108-dmin-s200",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 200,
+   "duration": 70,
+   "bpm": 108,
+   "key": "D minor"
+  },
+  {
+   "id": "m1-108-dmin-s201",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 201,
+   "duration": 70,
+   "bpm": 108,
+   "key": "D minor"
+  },
+  {
+   "id": "m1-108-dmin-s202",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 202,
+   "duration": 70,
+   "bpm": 108,
+   "key": "D minor"
+  },
+  {
+   "id": "m1-108-dmin-s203",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 203,
+   "duration": 70,
+   "bpm": 108,
+   "key": "D minor"
+  },
+  {
+   "id": "m1-108-dmin-s204",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 204,
+   "duration": 70,
+   "bpm": 108,
+   "key": "D minor"
+  },
+  {
+   "id": "m1-108-dmin-s205",
+   "caption": "male army choir, marching song, staccato unison men's voices, short hard sung notes, heroic minor key, deep basses, steady march rhythm, soldiers singing in step, large hall, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 205,
+   "duration": 70,
+   "bpm": 108,
+   "key": "D minor"
+  },
+  {
+   "id": "m2-108-dmin-s200",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 200,
+   "duration": 70,
+   "bpm": 108,
+   "key": "D minor"
+  },
+  {
+   "id": "m2-108-dmin-s201",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 201,
+   "duration": 70,
+   "bpm": 108,
+   "key": "D minor"
+  },
+  {
+   "id": "m2-108-dmin-s202",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 202,
+   "duration": 70,
+   "bpm": 108,
+   "key": "D minor"
+  },
+  {
+   "id": "m2-108-dmin-s203",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 203,
+   "duration": 70,
+   "bpm": 108,
+   "key": "D minor"
+  },
+  {
+   "id": "m2-108-dmin-s204",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 204,
+   "duration": 70,
+   "bpm": 108,
+   "key": "D minor"
+  },
+  {
+   "id": "m2-108-dmin-s205",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 205,
+   "duration": 70,
+   "bpm": 108,
+   "key": "D minor"
+  },
+  {
+   "id": "cov-i108-st3-n3-s1",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 1,
+   "duration": 60,
+   "bpm": 108,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit-108.wav",
+   "coverStrength": 0.3,
+   "coverNoise": 0.3
+  },
+  {
+   "id": "cov-i108-st3-n3-s2",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 2,
+   "duration": 60,
+   "bpm": 108,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit-108.wav",
+   "coverStrength": 0.3,
+   "coverNoise": 0.3
+  },
+  {
+   "id": "cov-i108-st3-n6-s1",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 1,
+   "duration": 60,
+   "bpm": 108,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit-108.wav",
+   "coverStrength": 0.3,
+   "coverNoise": 0.6
+  },
+  {
+   "id": "cov-i108-st3-n6-s2",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 2,
+   "duration": 60,
+   "bpm": 108,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit-108.wav",
+   "coverStrength": 0.3,
+   "coverNoise": 0.6
+  },
+  {
+   "id": "cov-i108-st5-n3-s1",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 1,
+   "duration": 60,
+   "bpm": 108,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit-108.wav",
+   "coverStrength": 0.5,
+   "coverNoise": 0.3
+  },
+  {
+   "id": "cov-i108-st5-n3-s2",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 2,
+   "duration": 60,
+   "bpm": 108,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit-108.wav",
+   "coverStrength": 0.5,
+   "coverNoise": 0.3
+  },
+  {
+   "id": "cov-i108-st5-n6-s1",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 1,
+   "duration": 60,
+   "bpm": 108,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit-108.wav",
+   "coverStrength": 0.5,
+   "coverNoise": 0.6
+  },
+  {
+   "id": "cov-i108-st5-n6-s2",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 2,
+   "duration": 60,
+   "bpm": 108,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit-108.wav",
+   "coverStrength": 0.5,
+   "coverNoise": 0.6
+  },
+  {
+   "id": "cov-i108-st7-n3-s1",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 1,
+   "duration": 60,
+   "bpm": 108,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit-108.wav",
+   "coverStrength": 0.7,
+   "coverNoise": 0.3
+  },
+  {
+   "id": "cov-i108-st7-n3-s2",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 2,
+   "duration": 60,
+   "bpm": 108,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit-108.wav",
+   "coverStrength": 0.7,
+   "coverNoise": 0.3
+  },
+  {
+   "id": "cov-i108-st7-n6-s1",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 1,
+   "duration": 60,
+   "bpm": 108,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit-108.wav",
+   "coverStrength": 0.7,
+   "coverNoise": 0.6
+  },
+  {
+   "id": "cov-i108-st7-n6-s2",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 2,
+   "duration": 60,
+   "bpm": 108,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit-108.wav",
+   "coverStrength": 0.7,
+   "coverNoise": 0.6
+  },
+  {
+   "id": "cov-i92-st3-n3-s1",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 1,
+   "duration": 70,
+   "bpm": 92,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit.wav",
+   "coverStrength": 0.3,
+   "coverNoise": 0.3
+  },
+  {
+   "id": "cov-i92-st3-n3-s2",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 2,
+   "duration": 70,
+   "bpm": 92,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit.wav",
+   "coverStrength": 0.3,
+   "coverNoise": 0.3
+  },
+  {
+   "id": "cov-i92-st3-n6-s1",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 1,
+   "duration": 70,
+   "bpm": 92,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit.wav",
+   "coverStrength": 0.3,
+   "coverNoise": 0.6
+  },
+  {
+   "id": "cov-i92-st3-n6-s2",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 2,
+   "duration": 70,
+   "bpm": 92,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit.wav",
+   "coverStrength": 0.3,
+   "coverNoise": 0.6
+  },
+  {
+   "id": "cov-i92-st5-n3-s1",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 1,
+   "duration": 70,
+   "bpm": 92,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit.wav",
+   "coverStrength": 0.5,
+   "coverNoise": 0.3
+  },
+  {
+   "id": "cov-i92-st5-n3-s2",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 2,
+   "duration": 70,
+   "bpm": 92,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit.wav",
+   "coverStrength": 0.5,
+   "coverNoise": 0.3
+  },
+  {
+   "id": "cov-i92-st5-n6-s1",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 1,
+   "duration": 70,
+   "bpm": 92,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit.wav",
+   "coverStrength": 0.5,
+   "coverNoise": 0.6
+  },
+  {
+   "id": "cov-i92-st5-n6-s2",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 2,
+   "duration": 70,
+   "bpm": 92,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit.wav",
+   "coverStrength": 0.5,
+   "coverNoise": 0.6
+  },
+  {
+   "id": "cov-i92-st7-n3-s1",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 1,
+   "duration": 70,
+   "bpm": 92,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit.wav",
+   "coverStrength": 0.7,
+   "coverNoise": 0.3
+  },
+  {
+   "id": "cov-i92-st7-n3-s2",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 2,
+   "duration": 70,
+   "bpm": 92,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit.wav",
+   "coverStrength": 0.7,
+   "coverNoise": 0.3
+  },
+  {
+   "id": "cov-i92-st7-n6-s1",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 1,
+   "duration": 70,
+   "bpm": 92,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit.wav",
+   "coverStrength": 0.7,
+   "coverNoise": 0.6
+  },
+  {
+   "id": "cov-i92-st7-n6-s2",
+   "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+   "seed": 2,
+   "duration": 70,
+   "bpm": 92,
+   "key": "F minor",
+   "task": "cover",
+   "src": "fit/I-dehit.wav",
+   "coverStrength": 0.7,
+   "coverNoise": 0.6
+  }
+ ]
+}

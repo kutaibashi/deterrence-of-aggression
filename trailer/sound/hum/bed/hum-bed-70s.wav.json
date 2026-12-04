@@ -1,0 +1,71 @@
+{
+ "synthesised": true,
+ "style": "layered",
+ "label": "synthesised hum (no instruments)",
+ "seconds": 70.0,
+ "melody": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/hum/melody.json",
+ "lead": "synth/lead-s1.wav",
+ "lower": "synth/lower-s11.wav",
+ "lowerGainDb": -6,
+ "doubles": [
+  {
+   "cents": 6.54,
+   "delayMs": 18.6,
+   "driftMs": 4.0
+  },
+  {
+   "cents": 5.48,
+   "delayMs": 35.6,
+   "driftMs": 4.0
+  }
+ ],
+ "doublesDb": -3.0,
+ "layerKnots": [
+  [
+   0,
+   0
+  ],
+  [
+   14,
+   0
+  ],
+  [
+   16,
+   1
+  ],
+  [
+   39.6,
+   1
+  ],
+  [
+   41,
+   0
+  ],
+  [
+   46.6,
+   0
+  ],
+  [
+   48,
+   1
+  ],
+  [
+   67,
+   1
+  ],
+  [
+   68,
+   0
+  ],
+  [
+   70,
+   0
+  ]
+ ],
+ "leadPitchVsScore": {
+  "notes": 41,
+  "maxAbsCents": 17.5,
+  "medianAbsCents": 7.5,
+  "over25Cents": []
+ }
+}

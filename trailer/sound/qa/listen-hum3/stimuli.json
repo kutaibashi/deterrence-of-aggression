@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "hum3-with-without-chant",
+  "type": "music",
+  "lang": "ar",
+  "mode": "pick",
+  "targetLufs": -23.0,
+  "checklist": [
+    "It fits the brief's emotion",
+    "Nothing is harsh, clicky or broken",
+    "The ending (or loop seam) works",
+    "No unwanted voice or vocal-like sound",
+    "It sits under speech without fighting it"
+  ],
+  "stimuli": [
+    {
+      "label": "A",
+      "src": "stim/a.wav",
+      "origSha256": "11d8b678632fd4d745b47233422f827b6e54a7274429a8bdc5017c77ae93cde7"
+    },
+    {
+      "label": "B",
+      "src": "stim/b.wav",
+      "origSha256": "38da2077a90365af7ffb337d93e7bedfb76d97c58bcbf656da61a087d72f2afe"
+    },
+    {
+      "label": "C",
+      "src": "stim/c.wav",
+      "origSha256": "11d8b678632fd4d745b47233422f827b6e54a7274429a8bdc5017c77ae93cde7"
+    }
+  ]
+}

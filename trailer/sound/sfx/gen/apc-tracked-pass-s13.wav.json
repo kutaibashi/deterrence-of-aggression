@@ -1,0 +1,17 @@
+{
+  "engine": "moss-sfx",
+  "licence": "Apache-2.0",
+  "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0@e35df4d82fbe87fcd5d14e5d100e349c0c3c076d",
+  "prompt": "a tracked armoured personnel carrier drives past on a dirt road outdoors, heavy diesel engine roar, clanking metal tracks, rumble approaching then receding, field recording",
+  "negative": "music, speech, voices, singing, beeps",
+  "seconds": 14.0,
+  "seed": 13,
+  "steps": 100,
+  "cfg": 4.0,
+  "shift": 5.0,
+  "rawPeak": 0.9992,
+  "genSeconds": 14.5,
+  "peakVramMb": 13314,
+  "sampleRate": 48000,
+  "sha256": "e4c1d70f4dc182530d9adb05802a9f15512d2984aef2f958694635389c947f5a"
+}

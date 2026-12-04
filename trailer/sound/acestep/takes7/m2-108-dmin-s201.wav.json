@@ -1,0 +1,24 @@
+{
+  "engine": "acestep (project-local wrapper trailer/sound/acestep/choir_gen.py)",
+  "licence": "MIT",
+  "models": {
+    "core": "ACE-Step/Ace-Step1.5@19671f406d603126926c1b7e2adc169acbcade22",
+    "planner": "ACE-Step/acestep-5Hz-lm-0.6B@148d8ea0225bdab342ee1ae3a354275ccd60ca80"
+  },
+  "synthesised": true,
+  "label": "AI-generated a cappella male choir (ACE-Step 1.5), wordless vocables",
+  "take": {
+    "id": "m2-108-dmin-s201",
+    "caption": "epic military men's choir chanting in unison, short accented sung notes on every beat, marching boots and stomps, claps, dark and heroic, war game menu theme, huge hall reverb, voices and body percussion only",
+    "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+    "seed": 201,
+    "duration": 70,
+    "bpm": 108,
+    "key": "D minor"
+  },
+  "planner": "acestep-5Hz-lm-0.6B",
+  "seconds": 5.8,
+  "peakVramMb": 9082,
+  "sampleRate": 48000,
+  "sha256": "d4e33c251277764cd3efae3bffae272963dfde3ce52f1b8acd6b5dbe71f272da"
+}

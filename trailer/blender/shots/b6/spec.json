@@ -1,0 +1,137 @@
+{
+  "name": "b6-hama",
+  "description": "B6 Hama (f 780-900): Hama's norias turning through smoke at dusk (d9s2), fighters with the flag on the near bank.",
+  "units": "m",
+  "subject": "Norias",
+  "objects": [
+    {
+      "name": "Norias",
+      "expectedSizeM": 0.018
+    },
+    {
+      "name": "Relief",
+      "expectedSizeM": 1.25
+    }
+  ],
+  "look": {
+    "engine": "CYCLES",
+    "view": "AgX",
+    "agxLook": "Base Contrast",
+    "exposure": 0.8,
+    "gamma": 1.0
+  },
+  "world": {
+    "color": [
+      0.004,
+      0.0035,
+      0.003
+    ],
+    "strength": 1.0
+  },
+  "lights": [
+    {
+      "name": "Sun",
+      "type": "SUN",
+      "strength": 3.6,
+      "angleDeg": 1.5,
+      "temperatureK": 2900,
+      "location": [
+        -1.0,
+        -0.25,
+        0.13
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "RoomFill",
+      "type": "AREA",
+      "shape": "RECTANGLE",
+      "sizeM": [
+        0.8,
+        0.4
+      ],
+      "powerW": 1.2,
+      "temperatureK": 5200,
+      "location": [
+        0.1,
+        -0.3,
+        0.5
+      ],
+      "target": [
+        -0.24194,
+        0.10964,
+        0.0
+      ]
+    }
+  ],
+  "cameras": {
+    "plate": {
+      "widthPx": 2160,
+      "heightPx": 2160,
+      "lensMm": 32,
+      "fStop": 22,
+      "focusObject": "Norias",
+      "sensorFit": "HORIZONTAL",
+      "location": [
+        -0.2479,
+        0.0836,
+        0.0098
+      ],
+      "target": [
+        -0.24194,
+        0.10964,
+        0.0055
+      ],
+      "clipStartM": 0.0003,
+      "clipEndM": 5.0
+    }
+  },
+  "materials": {
+    "Walnut": {
+      "kind": "scanned",
+      "asset": "polyhaven:black_walnut_veneer_01",
+      "roughness": 0.55
+    }
+  },
+  "axes": {
+    "lighting": {
+      "key": "low dusk sun from the west 2900K",
+      "fill": "cool room area",
+      "r06": "owner: too dark and muddy; sun 1.6 -> 3.6, room fill 0.5 -> 1.2 W"
+    },
+    "materials": {
+      "set": "board paint d9s2, walnut frame",
+      "r02": "Gemini AI texture sets (seamless, roughness + height derived) box-projected on stone, mosaic, lead, armour, wood, concrete, asphalt, canvas, basalt; farmland/mountain micro-detail and bump on the relief; scale ~1:80 miniature"
+    },
+    "camera": {
+      "lens": 32,
+      "fStop": 22,
+      "height": "5.6 mm, south bank"
+    },
+    "geometry": {
+      "rev": 4,
+      "r01": "twdetail models (vehicles, landmarks, FPV drones, crowd poses, flags), terrain seated under landmarks, miniature rock/scrub scatter, roads as ribbons",
+      "r03": "aqueduct band above the arches: coursed ashlar (5 courses, staggered joints), hood mouldings, corbels",
+      "r04": "per-arch hood mouldings (read as V-struts) replaced by a profiled string course over the crowns and a three-tier stepped cornice under the channel",
+      "r07": "owner: a room behind the board; the operations room (diorama build_room.py bake, emission-only, dim warm) and a brass bead on the frame"
+    },
+    "look": {
+      "view": "AgX",
+      "agxLook": "Base Contrast",
+      "r05": "owner: too dark and muddy; exposure 0 -> +0.8"
+    },
+    "quality": {
+      "preset": "lookdev"
+    }
+  },
+  "video": {
+    "widthPx": 2160,
+    "heightPx": 2160,
+    "fps": 30,
+    "camera": "plate"
+  }
+}

@@ -1,0 +1,38 @@
+{
+ "engine": "asr",
+ "model": "IFM/Jais-ASR-FP8",
+ "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+ "licence": "Apache-2.0",
+ "lang": "msa",
+ "seconds": 4.28,
+ "peakVramMb": 11464,
+ "results": [
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/polished3/L9-xd20-s3-polished-epic.wav",
+   "text": "سُورِيَا حُرَّة",
+   "language": "SY",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "سوريا",
+     "start": 0.1,
+     "end": 0.54,
+     "score": -0.001,
+     "gapDb": -2.3
+    },
+    {
+     "w": "حرّة.",
+     "start": 0.68,
+     "end": 1.0,
+     "score": -0.0
+    }
+   ],
+   "seconds": 2.42,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  }
+ ]
+}

@@ -1,0 +1,874 @@
+{
+ "184750": {
+  "file": "/tmp/claude-1000/s/457806733874/scratchpad/gunsrc/184750__qubodup__ak-47.flac",
+  "dur": 91.86,
+  "vadSpeech": [],
+  "vadSeconds": 0,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     0,
+     8
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     4,
+     12
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     16,
+     24
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     24,
+     32
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     28,
+     36
+    ],
+    "text": "you next time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     32,
+     40
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     40,
+     48
+    ],
+    "text": "you next time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     44,
+     52
+    ],
+    "text": "you next time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     64,
+     72
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     68,
+     76
+    ],
+    "text": "don't know.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     72,
+     80
+    ],
+    "text": "don't",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     80,
+     88
+    ],
+    "text": "I'm sorry, I'm sorry.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     84,
+     92
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     88,
+     96
+    ],
+    "text": "you time.",
+    "language": "en"
+   }
+  ]
+ },
+ "520935": {
+  "file": "/tmp/claude-1000/s/457806733874/scratchpad/gunsrc/520935__ninebilly__ak-47-burst.mp3",
+  "dur": 1.99,
+  "vadSpeech": [],
+  "vadSeconds": 0,
+  "asr": []
+ },
+ "205588": {
+  "file": "/tmp/claude-1000/s/457806733874/scratchpad/gunsrc/205588__qubodup__gunfire.flac",
+  "dur": 73.69,
+  "vadSpeech": [],
+  "vadSeconds": 0,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     4,
+     12
+    ],
+    "text": "to the",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     8,
+     16
+    ],
+    "text": "to",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     12,
+     20
+    ],
+    "text": "to going to it in the middle of the",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     16,
+     24
+    ],
+    "text": "to going to it in little bit. going to put it in a little bit.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     32,
+     40
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     36,
+     44
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     40,
+     48
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     52,
+     60
+    ],
+    "text": "I I I I I I I",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     56,
+     64
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     60,
+     68
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     64,
+     72
+    ],
+    "text": "don't know.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     68,
+     76
+    ],
+    "text": "you next time.",
+    "language": "en"
+   }
+  ]
+ },
+ "855244": {
+  "file": "/tmp/claude-1000/s/457806733874/scratchpad/gunsrc/855244__qubodup__distant-gunfire-3.flac",
+  "dur": 2.3,
+  "vadSpeech": [],
+  "vadSeconds": 0,
+  "asr": []
+ },
+ "702225": {
+  "file": "/tmp/claude-1000/s/457806733874/scratchpad/gunsrc/702225__areniporgen__fn-scar-h.wav",
+  "dur": 3.03,
+  "vadSpeech": [],
+  "vadSeconds": 0,
+  "asr": []
+ },
+ "469895": {
+  "file": "/tmp/claude-1000/s/457806733874/scratchpad/gunsrc/469895__marcelorabago__distant-gunshots-in-mexico-city.wav",
+  "dur": 324.26,
+  "vadSpeech": [],
+  "vadSeconds": 0,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     0,
+     8
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     64,
+     72
+    ],
+    "text": "information www .fema .gov",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     88,
+     96
+    ],
+    "text": "let's",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     100,
+     108
+    ],
+    "text": "let's started.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     104,
+     112
+    ],
+    "text": "to at the the",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     140,
+     148
+    ],
+    "text": "information, visit www .fema .gov",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     144,
+     152
+    ],
+    "text": "to at the the",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     148,
+     156
+    ],
+    "text": "let's",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     152,
+     160
+    ],
+    "text": "let's started.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     156,
+     164
+    ],
+    "text": "to of going to a little of water.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     164,
+     172
+    ],
+    "text": "let's",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     176,
+     184
+    ],
+    "text": "go.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     184,
+     192
+    ],
+    "text": "let's started.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     200,
+     208
+    ],
+    "text": "let's started.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     204,
+     212
+    ],
+    "text": "let's started.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     208,
+     216
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     224,
+     232
+    ],
+    "text": "let's started.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     228,
+     236
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     240,
+     248
+    ],
+    "text": "let's on the",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     244,
+     252
+    ],
+    "text": "you much.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     248,
+     256
+    ],
+    "text": "let's",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     256,
+     264
+    ],
+    "text": "right back.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     260,
+     268
+    ],
+    "text": "... ... ... ... ... ... you.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     272,
+     280
+    ],
+    "text": "let's",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     280,
+     288
+    ],
+    "text": "let's started.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     284,
+     292
+    ],
+    "text": "let's started.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     296,
+     304
+    ],
+    "text": "let's started.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     312,
+     320
+    ],
+    "text": "to the going to the top the top.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     316,
+     324
+    ],
+    "text": "let's started.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     320,
+     328
+    ],
+    "text": "let's",
+    "language": "en"
+   }
+  ]
+ },
+ "706145": {
+  "file": "/tmp/claude-1000/s/457806733874/scratchpad/gunsrc/706145__felixblume__gock-gun-cal-40-shooting-in-marines-military-range-with-resonance-in-the-mountain-and-motorcycle-far-away.wav",
+  "dur": 514.77,
+  "vadSpeech": [],
+  "vadSeconds": 0,
+  "asr": [
+   {
+    "engine": "whisper",
+    "chunk": [
+     4,
+     12
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     20,
+     28
+    ],
+    "text": "to you to",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     28,
+     36
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     32,
+     40
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     44,
+     52
+    ],
+    "text": "let's",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     48,
+     56
+    ],
+    "text": "let's",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     88,
+     96
+    ],
+    "text": "test you.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     100,
+     108
+    ],
+    "text": "right, let's",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     108,
+     116
+    ],
+    "text": "right.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     124,
+     132
+    ],
+    "text": "let's",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     148,
+     156
+    ],
+    "text": "let's",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     184,
+     192
+    ],
+    "text": "right.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     196,
+     204
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     204,
+     212
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     208,
+     216
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     220,
+     228
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     224,
+     232
+    ],
+    "text": "the the",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     228,
+     236
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     232,
+     240
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     236,
+     244
+    ],
+    "text": "to you to",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     244,
+     252
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     252,
+     260
+    ],
+    "text": "you the next",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     276,
+     284
+    ],
+    "text": "let's",
+    "language": "en"
+   },
+   {
+    "engine": "jais",
+    "chunk": [
+     304,
+     312
+    ],
+    "text": "الفلوق رقم 242 ..",
+    "language": "msa"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     336,
+     344
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     384,
+     392
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     448,
+     456
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     452,
+     460
+    ],
+    "text": "to you the two the the",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     468,
+     476
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     476,
+     484
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     480,
+     488
+    ],
+    "text": "you time.",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     484,
+     492
+    ],
+    "text": "to you to",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     496,
+     504
+    ],
+    "text": "Captioning Brandhagen. brandhagen",
+    "language": "en"
+   },
+   {
+    "engine": "whisper",
+    "chunk": [
+     504,
+     512
+    ],
+    "text": "right.",
+    "language": "en"
+   },
+   {
+    "engine": "jais",
+    "chunk": [
+     512,
+     520
+    ],
+    "text": "eee",
+    "language": "msa"
+   }
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "asset_id": "hum-bed-1",
+  "listener_id": "Kutaiba Shikhani",
+  "role": "owner",
+  "native_language": "ar",
+  "device": "unknown",
+  "iso_datetime": "2026-12-04T12:00:00Z",
+  "source": "owner in chat (relayed by the coordinator); the page itself was not submitted",
+  "words": "2. it has noise, it feels synthesised, also, some parts must have like military parade like hum ha hum ha.",
+  "sha256": {
+    "A": "90de55a059ed6d9a4be6a94b8eb8fd395dd3d7ea1a492d6b248f203590acc000"
+  },
+  "answers": {},
+  "outcome": "rejected: noise, sounds synthesised; add a parade-style 'hum-ha' chant"
+}

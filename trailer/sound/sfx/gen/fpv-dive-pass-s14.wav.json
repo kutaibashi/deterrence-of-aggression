@@ -1,0 +1,17 @@
+{
+  "engine": "moss-sfx",
+  "licence": "Apache-2.0",
+  "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0@e35df4d82fbe87fcd5d14e5d100e349c0c3c076d",
+  "prompt": "an FPV racing drone swoops down and screams past very close overhead at full throttle, sharp propeller whine with doppler shift, outdoors, field recording",
+  "negative": "music, speech, voices, singing, beeps, explosion",
+  "seconds": 8.0,
+  "seed": 14,
+  "steps": 100,
+  "cfg": 4.0,
+  "shift": 5.0,
+  "rawPeak": 0.9087,
+  "genSeconds": 15.0,
+  "peakVramMb": 12514,
+  "sampleRate": 48000,
+  "sha256": "928cf6e4beb51accb4a77c99452f19dc4ca12d33b1dd865efb9db402a8cda065"
+}

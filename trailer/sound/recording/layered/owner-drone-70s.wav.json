@@ -1,0 +1,100 @@
+{
+ "spec": {
+  "out": "recording/layered/owner-drone-70s.wav",
+  "singersPerTake": 3,
+  "seed": 1,
+  "takes": [
+   {
+    "file": "recording/work/owner-test-1.wav",
+    "pieceStart": 8.01
+   },
+   {
+    "file": "recording/work/owner-test-2.wav",
+    "pieceStart": 3.8
+   }
+  ]
+ },
+ "takes": [
+  {
+   "file": "recording/work/owner-test-1.wav",
+   "pieceStart": 8.01,
+   "medianAbsCorrectionCents": 70.7,
+   "shareOver50Cents": 0.703,
+   "voicedShare": 0.768,
+   "singers": [
+    {
+     "detuneCents": 0.0,
+     "delayMs": 0.0,
+     "eqDb": [
+      0.05,
+      1.8,
+      -1.42
+     ],
+     "pan": 0.0
+    },
+    {
+     "detuneCents": -9.7,
+     "delayMs": 18.5,
+     "eqDb": [
+      1.31,
+      -0.36,
+      0.2
+     ],
+     "pan": -0.57
+    },
+    {
+     "detuneCents": -8.8,
+     "delayMs": 20.8,
+     "eqDb": [
+      -0.68,
+      1.15,
+      -0.79
+     ],
+     "pan": -0.06
+    }
+   ]
+  },
+  {
+   "file": "recording/work/owner-test-2.wav",
+   "pieceStart": 3.8,
+   "medianAbsCorrectionCents": 48.3,
+   "shareOver50Cents": 0.463,
+   "voicedShare": 0.783,
+   "singers": [
+    {
+     "detuneCents": 0.0,
+     "delayMs": 0.0,
+     "eqDb": [
+      -1.46,
+      -0.39,
+      -1.19
+     ],
+     "pan": 0.0
+    },
+    {
+     "detuneCents": -6.3,
+     "delayMs": 15.6,
+     "eqDb": [
+      -0.06,
+      1.92,
+      1.85
+     ],
+     "pan": 0.27
+    },
+    {
+     "detuneCents": 7.7,
+     "delayMs": 15.5,
+     "eqDb": [
+      -1.36,
+      1.88,
+      0.06
+     ],
+     "pan": -0.46
+    }
+   ]
+  }
+ ],
+ "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/recording/layered/owner-drone-70s.wav",
+ "label": "the owner's own recorded voice (owner-1, consent on file), layered; pitch-corrected and doubled in code; not synthesised",
+ "synthesised": false
+}

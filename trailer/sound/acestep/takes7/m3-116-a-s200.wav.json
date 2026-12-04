@@ -1,0 +1,24 @@
+{
+  "engine": "acestep (project-local wrapper trailer/sound/acestep/choir_gen.py)",
+  "licence": "MIT",
+  "models": {
+    "core": "ACE-Step/Ace-Step1.5@19671f406d603126926c1b7e2adc169acbcade22",
+    "planner": "ACE-Step/acestep-5Hz-lm-0.6B@148d8ea0225bdab342ee1ae3a354275ccd60ca80"
+  },
+  "synthesised": true,
+  "label": "AI-generated a cappella male choir (ACE-Step 1.5), wordless vocables",
+  "take": {
+    "id": "m3-116-a-s200",
+    "caption": "deep a cappella soldiers' choir, martial march, unison basses and baritones, punchy staccato vocals, foot stomps on the downbeat, solemn and determined, cinematic, cathedral hall",
+    "lyrics": "[Intro]\nMmm\n[Verse]\nOh oh oh oh\nOh oh oh oh\n[Pre-Chorus]\nAh ah ah ah\n[Chorus]\nOh oh oh oh\nAh ah ah ah\n[Bridge]\nMmm mmm\n[Final Chorus]\nOh oh oh oh\nAh ah ah ah\n[Outro]\nOh mmm",
+    "seed": 200,
+    "duration": 70,
+    "bpm": 116,
+    "key": "F minor"
+  },
+  "planner": "acestep-5Hz-lm-0.6B",
+  "seconds": 5.8,
+  "peakVramMb": 9082,
+  "sampleRate": 48000,
+  "sha256": "0fe71956b933238994b555f1e73970237ee03a410643d6a4d4e47ae80255f850"
+}

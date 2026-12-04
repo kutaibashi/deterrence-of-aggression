@@ -1,0 +1,52 @@
+{
+ "in": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/fit/D-fit-70s.wav",
+ "out": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/acestep/fit/D-final-70s.wav",
+ "integratedLufs": -19.0,
+ "truePeakDb": -5.81,
+ "monoLufs": -22.66,
+ "sideMinusMidDb": -8.6,
+ "peakRideDb": 0.0,
+ "voDuckWindows": [
+  [
+   0.4,
+   8.184
+  ],
+  [
+   8.3,
+   11.233
+  ],
+  [
+   13.0,
+   16.455
+  ],
+  [
+   22.6,
+   26.473
+  ],
+  [
+   30.6,
+   34.388
+  ],
+  [
+   40.0,
+   46.765
+  ],
+  [
+   47.3,
+   52.08
+  ],
+  [
+   52.3,
+   56.789
+  ],
+  [
+   57.2,
+   58.498
+  ],
+  [
+   60.4,
+   67.745
+  ]
+ ],
+ "chain": "HP35, shelf -1@120, -1.5@2.5k, VO-keyed -3 dB 1-4 kHz, mono < 150 Hz"
+}

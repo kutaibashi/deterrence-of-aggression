@@ -1,0 +1,31 @@
+{
+  "asset_id": "voice-audition-1",
+  "listener_id": "Kutaiba Shikhani",
+  "role": "owner",
+  "native_language": "ar",
+  "device": "unknown",
+  "iso_datetime": "2026-12-04T12:00:00Z",
+  "source": "owner in chat (relayed by the coordinator); the page itself was not submitted",
+  "words": "1. i feel C, you can edit it a little to make the voice more epic. also, it needs mroe emotion when needed.",
+  "choice": "C",
+  "sha256": {
+    "A": "8e89aabf054c1723e682663a61eba0b6b2f5df368d32b1af67b8f37d38e9afa1",
+    "B": "5c056b9316327c5938708c1d41e61b87e955dc8944179f1e9e519818b70e3278",
+    "C": "dd4f2638d963385ba6cc6df6c35d3b852480dafdcae05460855d9605a079dfeb",
+    "D": "1a5db122fab0e9654072b60ada445da8e628a6551089a8d47659d6cb8100b171",
+    "E": "d68501f9e3a59ff66ee8e1f27140df6b711593f4428ff642dd1f8049f9d1a1b9",
+    "F": "e6fffcc3ef6ad9c3a71677edff01a91d79b8ccaa29413608150af92cfb71cf4a",
+    "G": "4300880b8fc6c3ce9fbb241964a114bb3276cabeaa2b5fd936275bba208520a9",
+    "H": "679f21e20fbf216a2af14ec04031c8f09fbb498d432b8f1bd2b89c9a61e0be18",
+    "I": "c86458772b689d3a50e511e768f6b1facf339142ceb649d840403f4a29eddb65",
+    "J": "b62b7a27503c2d832c0f50588eba67760677852c3a9b2b419540d36fc623aed4",
+    "K": "76ee6d240976e7e663ee06b2a8ffb955eac93fb306f5b8c17848b8312a59e32d",
+    "L": "4504e2fe41cbe77206d9379028e1725a97e52a0f4153bd809be5872cca158d38",
+    "M": "b62b7a27503c2d832c0f50588eba67760677852c3a9b2b419540d36fc623aed4",
+    "N": "6db13530077e6a5df44cad5eff73fb82209b33e03259fcb2a396ac09cc805ebb",
+    "O": "05075d27dcb173aa245a8cc90cd619d516c61d60fd596bad15823c054fb297a2",
+    "P": "3978954fc01f35bef52bd1e95b90f7c8031eb71763311e6fab3dfebf9251a282"
+  },
+  "answers": {},
+  "notes": "C = owner-1 L1 seed 2. Checklist items were not answered (unknown, not 'no'). Requested: a little more epic (edit) and more emotion where needed."
+}

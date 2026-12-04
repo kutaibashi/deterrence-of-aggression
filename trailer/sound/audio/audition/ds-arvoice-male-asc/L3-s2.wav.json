@@ -1,0 +1,26 @@
+{
+  "voiceId": "ds-arvoice-male-asc",
+  "engine": "tts-voxcpm",
+  "model": "openbmb/VoxCPM2",
+  "revision": "32279effe8c19989596f05d353d1447f51d9e915",
+  "licence": "Apache-2.0",
+  "text": "في ثلاثةِ أيّامٍ، عادت حلب.",
+  "said": "في ثلاثةِ أيّامٍ، عادت حلب.",
+  "lexicon": [],
+  "voice": "",
+  "seed": 2,
+  "cfg": 2.0,
+  "steps": 30,
+  "reference": {
+    "mode": "controllable",
+    "file": "/home/kutaibashi/.local/share/crafting-sound/voices/ds-arvoice-male-asc/ref.wav",
+    "sha256": "f6d81f53b86d0566cefe6e7a1f1141a30d3bdc9069b1323810affdfe8297227d",
+    "transcript": null
+  },
+  "sampleRate": 48000,
+  "seconds": 3.2,
+  "loadSeconds": 14.32,
+  "generateSeconds": 1.98,
+  "peakVramMb": 7146,
+  "sha256": "c86458772b689d3a50e511e768f6b1facf339142ceb649d840403f4a29eddb65"
+}

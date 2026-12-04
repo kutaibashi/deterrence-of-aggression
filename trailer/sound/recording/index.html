@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sing the choir: recording guide</title>
+<style>
+  :root { --night:#0B0A08; --panel:#16140F; --line:#2A261D; --ink:#F3EBDC; --mute:#A79F90; --brass:#D9B45A; --brass-deep:#8A6A26; --go:#7FB685; --warn:#E0864F; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--night); color:var(--ink); font:17px/1.55 system-ui, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--brass); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 22px 80px; }
+  header h1 { font-size: 34px; margin: 0 0 6px; letter-spacing: .2px; }
+  header p { color: var(--mute); margin: 0; max-width: 760px; }
+  nav.steps { display:flex; gap:10px; flex-wrap:wrap; margin:24px 0 10px; position:sticky; top:0; background:var(--night); padding:10px 0; z-index:5; border-bottom:1px solid var(--line); }
+  nav.steps a { text-decoration:none; color:var(--ink); background:var(--panel); border:1px solid var(--line); padding:8px 14px; border-radius:999px; font-weight:600; font-size:15px; }
+  nav.steps a b { color: var(--brass); margin-right:6px; }
+  section { margin-top: 38px; scroll-margin-top: 70px; }
+  .studio { scroll-margin-top: 70px; }
+  h2 { font-size: 24px; margin: 0 0 14px; }
+  h2 .n { display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--brass); color:#1d1608; font-size:18px; margin-right:10px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  @media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+  .check { display:flex; gap:12px; align-items:flex-start; padding:9px 0; border-bottom:1px dashed var(--line); cursor:pointer; }
+  .check:last-child { border-bottom:0; }
+  .check input { width:22px; height:22px; accent-color: var(--brass); margin-top:2px; flex:none; }
+  .check small { color: var(--mute); display:block; }
+  .note { color: var(--mute); font-size: 15px; }
+  .ar { direction: rtl; text-align: right; font-size: 18px; line-height: 1.9; background:#1b1811; border-right:4px solid var(--brass); }
+  code, .fn { font-family: ui-monospace, "SF Mono", Menlo, monospace; background:#0f0e0b; border:1px solid var(--line); padding:1px 7px; border-radius:6px; font-size: 15px; }
+
+  /* parts */
+  .parts { display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; }
+  @media (max-width: 820px) { .parts { grid-template-columns: 1fr 1fr; } }
+  .part { text-align:left; background:var(--panel); color:var(--ink); border:2px solid var(--line); border-radius:14px; padding:14px 16px; cursor:pointer; font:inherit; }
+  .part:hover { border-color: var(--brass-deep); }
+  .part.on { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(217,180,90,.15); }
+  .part .t { font-weight:700; font-size:18px; }
+  .part .r { color: var(--mute); font-size: 14px; }
+  .part .prog { margin-top:8px; height:6px; background:#0f0e0b; border-radius:6px; overflow:hidden; }
+  .part .prog i { display:block; height:100%; background: var(--go); width:0; }
+  .part .cnt { font-size: 13px; color: var(--mute); margin-top:4px; }
+
+  /* studio */
+  .studio { margin-top:16px; }
+  .studio-head { display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+  .studio-head h3 { margin:0; font-size:22px; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .seg button { background:transparent; color:var(--ink); border:0; padding:8px 12px; font:inherit; font-size:14px; cursor:pointer; }
+  .seg button.on { background: var(--brass); color:#1d1608; font-weight:700; }
+  .cue { margin-top:16px; border-radius:16px; background:#070605; border:1px solid var(--line); min-height: 260px; display:grid; place-items:center; text-align:center; padding:20px; position:relative; overflow:hidden; }
+  .cue .big { font-size: clamp(64px, 12vw, 132px); font-weight: 800; line-height:1; letter-spacing: 1px; transition: transform .08s; }
+  .cue .sub { font-size: 22px; color: var(--mute); margin-top: 10px; }
+  .cue .next { position:absolute; bottom:12px; left:0; right:0; font-size: 16px; color: var(--mute); }
+  .cue .clock { position:absolute; top:12px; right:16px; font: 600 15px ui-monospace, monospace; color: var(--mute); }
+  .cue.flash .big { color: var(--brass); transform: scale(1.08); }
+  .cue.silent .big { color: #5b554a; }
+  .cue.hum .big { color: #9EC3E6; }
+  .cue.ha .big { color: var(--brass); }
+  .tl { position:relative; height: 34px; margin-top:12px; border-radius:8px; overflow:hidden; background:#0f0e0b; border:1px solid var(--line); cursor:pointer; }
+  .tl .blk { position:absolute; top:0; bottom:0; display:grid; place-items:center; font-size:12px; font-weight:700; color:#1d1608; border-right:1px solid #0008; overflow:hidden; white-space:nowrap; }
+  .tl .head { position:absolute; top:-2px; bottom:-2px; width:3px; background:#fff; box-shadow: 0 0 8px #fff; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:14px; }
+  .btn { background: var(--brass); color:#1d1608; border:0; border-radius:12px; padding:14px 22px; font: 700 18px system-ui, sans-serif; cursor:pointer; }
+  .btn.ghost { background: transparent; color: var(--ink); border:1px solid var(--line); font-weight:600; font-size:16px; padding:12px 16px; }
+  .btn.stop { background: #3a2f1a; color: var(--ink); }
+  .takes { margin-top:18px; }
+  .takes .row { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 6px; }
+  .take { border:1px solid var(--line); background:#0f0e0b; color:var(--ink); border-radius:10px; padding:8px 12px; font: 600 15px system-ui; cursor:pointer; }
+  .take.done { background: #1f3322; border-color: var(--go); color:#cfe9d2; }
+  .take.bad { background: #3a2216; border-color: var(--warn); color:#f3cdb7; text-decoration: line-through; }
+  .take.min { box-shadow: inset 0 -3px 0 var(--brass-deep); }
+  .namebox { margin-top:10px; font-size:16px; }
+  table { width:100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align: top; }
+  th { color: var(--mute); font-weight:600; }
+  .vow { font-weight:800; color: var(--brass); }
+  .pill { display:inline-block; padding:2px 9px; border-radius:999px; background:#0f0e0b; border:1px solid var(--line); font-size:13px; color:var(--mute); }
+  .tips li { margin: 6px 0; }
+  .total { font-size: 18px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Sing the choir yourself</h1>
+  <p>You record every part alone, one at a time, with a guide track in your headphones. Then the takes get layered into a male choir for the 70-second trailer. Work through the steps in order. This page saves your ticks and takes on this computer.</p>
+</header>
+
+<nav class="steps">
+  <a href="#setup"><b>1</b>Set up</a>
+  <a href="#range"><b>2</b>Test your range</a>
+  <a href="#record"><b>3</b>Record</a>
+  <a href="#send"><b>4</b>Send</a>
+  <a href="#ar"><b>ع</b>بالعربي</a>
+</nav>
+
+<!-- 1 -->
+<section id="setup">
+  <h2><span class="n">1</span>Set up (once per session)</h2>
+  <div class="grid2">
+    <div class="card" id="setupList">
+      <label class="check"><input type="checkbox" data-k="s1"><span><b>Open this page on the computer</b>; it plays the guide into your headphones.<small>Plug closed headphones into the computer. Wired is best.</small></span></label>
+      <label class="check"><input type="checkbox" data-k="s2"><span><b>Headphone volume moderate</b>, so the guide doesn't leak into the phone's recording.</span></label>
+      <label class="check"><input type="checkbox" data-k="s3"><span><b>Phone in airplane mode</b>: no rings or buzzing.</span></label>
+      <label class="check"><input type="checkbox" data-k="s4"><span><b>Best recording quality</b><small>iPhone: Settings → Voice Memos → Audio Quality → Lossless. Android: highest quality or WAV. Switch off "noise reduction" or "enhance".</small></span></label>
+      <label class="check"><input type="checkbox" data-k="s5"><span><b>Phone 20–30 cm from your mouth</b>, chest height, slightly to the side. Same spot for every take.</span></label>
+      <label class="check"><input type="checkbox" data-k="s6"><span><b>A soft room</b>: curtains, a bed, clothes. Not the bathroom.</span></label>
+      <label class="check"><input type="checkbox" data-k="s7"><span><b>Water nearby.</b></span></label>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">How every take works</h3>
+      <ol class="tips">
+        <li>Press <b>record on the phone</b> first.</li>
+        <li>Press <b>Play</b> on this page. You hear <b>8 clicks</b>.</li>
+        <li>On <b>click 5</b>, say a short sharp <span class="vow">"HA"</span>. The screen flashes it. This lines up all your takes, so never skip it.</li>
+        <li>From click 9, sing what the <b>big word on the screen</b> says, following the tone in your headphones.</li>
+        <li>When the guide ends, stop the phone and tick the take below the player.</li>
+      </ol>
+      <p class="note">Only hums and open vowels: <span class="vow">mm</span>, <span class="vow">oh</span>, <span class="vow">ah</span>. Never words. Medium-strong is enough: layering makes it big, not shouting. Keep notes steady, no vibrato on purpose. Breathe at the end of a bar or where the tone breaks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="range">
+  <h2><span class="n">2</span>Test your range (first session only)</h2>
+  <div class="card">
+    <p style="margin-top:0">In step 3, play the first 20 seconds of each part and hum along. Then choose:</p>
+    <table>
+      <tr><th>Part</th><th>Notes</th><th>If it's hard</th></tr>
+      <tr><td><b>Bass drone</b></td><td>F2 – D♯3 (very low)</td><td>If it growls, croaks or vanishes, switch to <b>Octave up</b> (F3 – D♯4). It gets moved back down later.</td></tr>
+      <tr><td><b>Low baritone</b></td><td>C3 – G3</td><td>Normal male range, no alternative needed.</td></tr>
+      <tr><td><b>High baritone</b></td><td>F3 – A♯3</td><td>Normal male range, no alternative needed.</td></tr>
+      <tr><td><b>Tune (tenor)</b></td><td>F3 – F4</td><td>If the top notes strain, switch to <b>Low version</b> (D♯3 – C♯4).</td></tr>
+      <tr><td><b>Chant «هم–ها»</b></td><td>your lowest comfortable speaking note</td><td>—</td></tr>
+      <tr><td><b>Breath hits</b></td><td>no pitch</td><td>—</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="record">
+  <h2><span class="n">3</span>Record: pick a part</h2>
+  <div class="parts" id="parts"></div>
+
+  <div class="card studio" id="studio">
+    <div class="studio-head">
+      <h3 id="pTitle">—</h3>
+      <div id="fallback"></div>
+    </div>
+    <p class="note" id="pHow" style="margin:6px 0 0"></p>
+
+    <div class="cue" id="cue">
+      <div class="clock" id="clock">0:00</div>
+      <div>
+        <div class="big" id="big">Press Play</div>
+        <div class="sub" id="sub">Start the phone recording first</div>
+      </div>
+      <div class="next" id="next"></div>
+    </div>
+    <div class="tl" id="tl" title="Click to jump (for practice)"></div>
+
+    <div class="controls">
+      <button class="btn" id="play">▶ Play from the start</button>
+      <button class="btn stop" id="stop">■ Stop</button>
+      <button class="btn ghost" id="try20">Range test: first 20 s of the piece</button>
+      <span class="note" id="fileNote"></span>
+    </div>
+    <audio id="audio" preload="auto" controls style="width:100%;margin-top:12px;filter:invert(.9) hue-rotate(180deg)"></audio>
+    <div class="note" id="audioMsg" style="color:var(--warn)"></div>
+
+    <div class="takes">
+      <b>Your takes for this part</b> <span class="note" id="takeAdvice"></span>
+      <div class="row" id="takeRow"></div>
+      <div class="note">Click once: done ✓ · twice: bad (still send it) · three times: clear. The underlined ones are the minimum.</div>
+      <div class="namebox">Name the next file: <span class="fn" id="nextName">—</span> <button class="btn ghost" id="copyName" style="padding:4px 10px;font-size:14px">Copy</button></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <b>What to sing, by time</b> <span class="pill">parts 1–4: all change vowel together</span>
+    <table style="margin-top:8px">
+      <tr><th>Piece time</th><th>Sing</th><th>Feel</th><th>Picture</th></tr>
+      <tr><td>0 – 8 s</td><td class="vow">mm</td><td>very soft drone</td><td>the frozen map</td></tr>
+      <tr><td>8 – 9.3 s</td><td>silence</td><td></td><td>the drones break through</td></tr>
+      <tr><td>9.3 – 20 s</td><td class="vow">oh</td><td>soft → medium</td><td>the advance begins</td></tr>
+      <tr><td>20 – 22.7 s</td><td class="vow">ah</td><td>opening up</td><td>Aleppo</td></tr>
+      <tr><td>22.7 – 30.7 s</td><td class="vow">oh</td><td>medium</td><td>Hama</td></tr>
+      <tr><td>30.7 – 40 s</td><td class="vow">ah</td><td>strong</td><td>Homs</td></tr>
+      <tr><td>40 – 45.3 s</td><td class="vow">mm</td><td>almost a whisper</td><td>Saydnaya</td></tr>
+      <tr><td>45.3 – 46 s</td><td>silence, breathe in</td><td></td><td></td></tr>
+      <tr><td>46 – 52 s</td><td class="vow">ah</td><td>strong</td><td>to Damascus</td></tr>
+      <tr><td>52 – 60 s</td><td class="vow">ah</td><td>full voice</td><td>dawn, «سوريا حرّة»</td></tr>
+      <tr><td>60 – 68 s</td><td class="vow">oh</td><td>soft again</td><td>the board in your hands</td></tr>
+      <tr><td>68 – 69.7 s</td><td class="vow">mm</td><td>fade away</td><td>end card</td></tr>
+    </table>
+    <p class="note">The screen shows all of this live, so you don't have to memorise it.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="send">
+  <h2><span class="n">4</span>Send the files</h2>
+  <div class="card">
+    <ul class="tips">
+      <li>Name each file as the player shows, e.g. <span class="fn">1-bass-take3.m4a</span>. Keep whatever ending your phone gives (<code>.m4a</code>, <code>.wav</code>).</li>
+      <li>A take you didn't like: still send it, adding <code>-bad</code>, e.g. <span class="fn">4-tenor-melody-take2-bad.m4a</span>.</li>
+      <li>Don't trim, clean or edit anything. Send the raw files with the count-in.</li>
+      <li>Put them in <code>trailer/sound/recording/incoming/</code> and tell Claude in the chat.</li>
+    </ul>
+    <div class="total" id="total"></div>
+  </div>
+</section>
+
+<section id="ar">
+  <div class="card ar">
+    <b>بالعربي باختصار</b><br>
+    ستسجّل كلّ الأصوات بنفسك، صوتًا بعد صوت، وأنت تسمع ملفّ الدليل في السمّاعة من الحاسوب، والهاتف يسجّل.
+    اضغط التسجيل في الهاتف أولًا، ثمّ «Play» في هذه الصفحة. تسمع ثماني نقرات، فقل «ها» قصيرة عند النقرة الخامسة.
+    بعدها غنِّ ما تكتبه الشاشة بخطّ كبير: همهمة وحروف علّة فقط (مم، أو، آه)، ولا كلمات أبدًا.
+    سجّل من ٤ إلى ٦ محاولات لكلّ صوت (٣ على الأقل)، وسمِّ الملفّات كما تعرضها الصفحة، وضعها في المجلّد <bdi dir="ltr"><code>recording/incoming/</code></bdi>.
+    وإن كانت النغمة أخفض أو أعلى من صوتك، فاختر النسخة البديلة فوق المشغّل.
+  </div>
+</section>
+
+</div>
+
+<script>
+const COUNT_IN = 16/3;          // 8 clicks at 90 BPM = 5.333 s
+const BEAT = 2/3;
+const PIECE_END = 70;
+
+// Vowel timeline (piece time, seconds)
+const VOWELS = [
+  [0, 8, 'mm', 'very soft drone', 'the frozen map'],
+  [8, 9.333, '', 'silence', 'the drones break through'],
+  [9.333, 20, 'oh', 'soft → medium', 'the advance begins'],
+  [20, 22.667, 'ah', 'opening up', 'Aleppo'],
+  [22.667, 30.667, 'oh', 'medium', 'Hama'],
+  [30.667, 40, 'ah', 'strong', 'Homs'],
+  [40, 45.333, 'mm', 'almost a whisper', 'Saydnaya'],
+  [45.333, 46, '', 'silence: breathe in', ''],
+  [46, 52, 'ah', 'strong', 'to Damascus'],
+  [52, 60, 'ah', 'FULL VOICE', 'dawn, «سوريا حرّة»'],
+  [60, 68, 'oh', 'soft again', 'the board in your hands'],
+  [68, 69.667, 'mm', 'fade away', 'end card'],
+];
+const CHANT = [[12, 40], [46, 57.333]];
+const HITS = [9.333, 12, 30.667, 46, 52, 57.333];
+
+const PARTS = [
+  { id:'bass', title:'1 · Bass drone', range:'F2 – D♯3', takes:[6,8], min:3, how:'The floor of the choir. Hold long low notes on the vowel shown.',
+    files:[{f:'1-bass', label:'Normal'}, {f:'1b-bass-octave-up', label:'Octave up (F3 – D♯4)'}], kind:'vowel' },
+  { id:'barlo', title:'2 · Low baritone', range:'C3 – G3', takes:[4,6], min:3, how:'A middle chord note. Follow the tone; the other parts are faint underneath.',
+    files:[{f:'2-baritone-low', label:'Normal'}], kind:'vowel' },
+  { id:'barhi', title:'3 · High baritone', range:'F3 – A♯3', takes:[4,6], min:3, how:'The upper chord note. Follow the tone.',
+    files:[{f:'3-baritone-high', label:'Normal'}], kind:'vowel' },
+  { id:'tenor', title:'4 · The tune', range:'F3 – F4', takes:[4,6], min:3, how:'The melody. The heroic rising call comes in the strong parts.',
+    files:[{f:'4-tenor-melody', label:'Normal'}, {f:'4b-tenor-melody-low', label:'Low version (D♯3 – C♯4)'}], kind:'vowel' },
+  { id:'chant', title:'5 · Chant «هم–ها»', range:'your lowest speaking note', takes:[6,8], min:3, how:'March-like: a short closed HUM on the high blip, a short chest HA on the low blip, both on one low note. Silent outside the chant.',
+    files:[{f:'5-chant-hum-ha', label:'Normal'}], kind:'chant' },
+  { id:'breath', title:'6 · Breath hits', range:'no pitch', takes:[4,4], min:3, how:'One sharp, voiced "HAH!" from the belly on each beep, like a short shout with no word. Silent otherwise.',
+    files:[{f:'6-breath-hits', label:'Normal'}], kind:'breath' },
+];
+
+const LS = 'choir-rec-v1';
+const store = JSON.parse(localStorage.getItem(LS) || '{}');
+store.setup ??= {}; store.takes ??= {}; store.fb ??= {};
+const save = () => localStorage.setItem(LS, JSON.stringify(store));
+
+// setup checklist
+document.querySelectorAll('#setupList input').forEach(cb => {
+  cb.checked = !!store.setup[cb.dataset.k];
+  cb.onchange = () => { store.setup[cb.dataset.k] = cb.checked; save(); };
+});
+
+const $ = id => document.getElementById(id);
+const audio = $('audio');
+let cur = PARTS[0];
+
+function fileFor(p) { return p.files[store.fb[p.id] ?? 0].f; }
+function takeState(f) { return store.takes[f] ??= []; }
+
+function renderParts() {
+  $('parts').innerHTML = '';
+  PARTS.forEach(p => {
+    const f = fileFor(p), st = takeState(f), done = st.filter(x => x === 1 || x === 2).length;
+    const b = document.createElement('button');
+    b.className = 'part' + (p === cur ? ' on' : '');
+    b.innerHTML = `<div class="t">${p.title}</div><div class="r">${p.range}</div>
+      <div class="prog"><i style="width:${Math.min(100, done / p.takes[0] * 100)}%"></i></div>
+      <div class="cnt">${done} of ${p.takes[0]}–${p.takes[1]} takes</div>`;
+    b.onclick = () => { stop(); cur = p; renderAll(); $('studio').scrollIntoView({ block:'start' }); };
+    $('parts').appendChild(b);
+  });
+  const all = PARTS.reduce((a, p) => a + takeState(fileFor(p)).filter(x => x).length, 0);
+  $('total').textContent = `Takes recorded so far: ${all} (goal about 30–40, minimum 18).`;
+}
+
+function renderStudio() {
+  const p = cur, f = fileFor(p);
+  $('pTitle').textContent = p.title;
+  $('pHow').textContent = p.how;
+  $('fallback').innerHTML = '';
+  if (p.files.length > 1) {
+    const seg = document.createElement('div'); seg.className = 'seg';
+    p.files.forEach((x, i) => {
+      const b = document.createElement('button'); b.textContent = x.label;
+      if ((store.fb[p.id] ?? 0) === i) b.className = 'on';
+      b.onclick = () => { stop(); store.fb[p.id] = i; save(); renderAll(); };
+      seg.appendChild(b);
+    });
+    $('fallback').appendChild(seg);
+  }
+  if (!audio.src.endsWith(`guides/${f}.mp3`)) audio.src = `guides/${f}.mp3`;
+  $('fileNote').textContent = `Guide: guides/${f}.mp3`;
+  $('takeAdvice').textContent = `(aim for ${p.takes[0]}${p.takes[1] > p.takes[0] ? '–' + p.takes[1] : ''}; at least ${p.min})`;
+  // takes
+  const st = takeState(f), row = $('takeRow'); row.innerHTML = '';
+  for (let i = 0; i < p.takes[1]; i++) {
+    const b = document.createElement('button');
+    const s = st[i] || 0;
+    b.className = 'take' + (s === 1 ? ' done' : s === 2 ? ' bad' : '') + (i < p.min ? ' min' : '');
+    b.textContent = `Take ${i + 1}` + (s === 1 ? ' ✓' : s === 2 ? ' ✗' : '');
+    b.onclick = () => { st[i] = ((st[i] || 0) + 1) % 3; save(); renderAll(); };
+    row.appendChild(b);
+  }
+  const nxt = st.findIndex(x => !x); const n = (nxt < 0 ? st.length : nxt) + 1;
+  $('nextName').textContent = `${f}-take${n}.m4a`;
+  drawTimeline();
+  showIdle();
+}
+
+function renderAll() { renderParts(); renderStudio(); }
+
+// timeline blocks
+const COLORS = { mm:'#6E8FAE', oh:'#C9A55A', ah:'#E6C76E', '':'#2a261d', hum:'#9EC3E6', ha:'#D9B45A', hit:'#E0864F', count:'#555' };
+function blocksFor(p) {
+  const total = COUNT_IN + PIECE_END, out = [[0, COUNT_IN, 'count', 'count-in']];
+  if (p.kind === 'vowel') VOWELS.forEach(([a, b, v]) => out.push([COUNT_IN + a, COUNT_IN + b, v, v || '']));
+  if (p.kind === 'chant') { let t = 0; CHANT.forEach(([a, b]) => { out.push([COUNT_IN + t, COUNT_IN + a, '', '']); out.push([COUNT_IN + a, COUNT_IN + b, 'hum', 'HUM · HA']); t = b; }); out.push([COUNT_IN + t, total, '', '']); }
+  if (p.kind === 'breath') { out.push([COUNT_IN, total, '', '']); HITS.forEach(h => out.push([COUNT_IN + h - 0.3, COUNT_IN + h + 0.3, 'hit', ''])); }
+  return { out, total };
+}
+function drawTimeline() {
+  const { out, total } = blocksFor(cur), tl = $('tl'); tl.innerHTML = '';
+  out.forEach(([a, b, k, label]) => {
+    const d = document.createElement('div'); d.className = 'blk';
+    d.style.left = (a / total * 100) + '%'; d.style.width = ((b - a) / total * 100) + '%';
+    d.style.background = COLORS[k]; d.textContent = label; tl.appendChild(d);
+  });
+  const h = document.createElement('div'); h.className = 'head'; h.id = 'head'; tl.appendChild(h);
+  tl.onclick = e => { const r = tl.getBoundingClientRect(); audio.currentTime = (e.clientX - r.left) / r.width * total; if (audio.paused) audio.play(); };
+}
+
+// live cue
+function set(big, sub, next, cls) {
+  $('big').textContent = big; $('sub').textContent = sub; $('next').textContent = next || '';
+  $('cue').className = 'cue ' + (cls || '');
+}
+function showIdle() { set('Press Play', 'Start the phone recording first', '', 'silent'); $('clock').textContent = '0:00'; const h = $('head'); if (h) h.style.left = '0%'; }
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+function tick() {
+  if (audio.paused) return;
+  const t = audio.currentTime, total = COUNT_IN + PIECE_END;
+  $('head').style.left = Math.min(100, t / total * 100) + '%';
+  if (t < COUNT_IN) {
+    const click = Math.floor(t / BEAT) + 1;
+    $('clock').textContent = 'count-in';
+    if (click === 5) set('HA!', 'say it now: the sync mark', '', 'flash');
+    else set(String(click), click < 5 ? `say "HA" on click 5` : 'get ready: the piece starts on click 9', `the piece starts in ${9 - click} click${9 - click > 1 ? 's' : ''}`, click < 5 ? '' : 'silent');
+    return requestAnimationFrame(tick);
+  }
+  const pt = t - COUNT_IN;
+  $('clock').textContent = fmt(pt) + ' / 1:10';
+  if (pt >= PIECE_END) { set('Done', 'Stop the phone, then tick the take below', '', 'silent'); return requestAnimationFrame(tick); }
+
+  if (cur.kind === 'vowel') {
+    const i = VOWELS.findIndex(([a, b]) => pt >= a && pt < b);
+    const [a, b, v, feel, pic] = VOWELS[i] ?? [0, 0, '', '', ''];
+    const nx = VOWELS[i + 1];
+    const left = Math.max(0, b - pt);
+    const nextTxt = nx ? `next: ${nx[2] ? nx[2].toUpperCase() : 'silence'} (${nx[3]}) in ${left.toFixed(1)} s` : '';
+    set(v ? v.toUpperCase() : '·', `${feel}${pic ? ' · ' + pic : ''}`, nextTxt, v ? '' : 'silent');
+  } else if (cur.kind === 'chant') {
+    const sec = CHANT.find(([a, b]) => pt >= a - 0.05 && pt < b);
+    if (sec) {
+      const k = Math.floor((pt - sec[0] + 0.05) / BEAT);
+      const hum = k % 2 === 0;
+      set(hum ? 'HUM' : 'HA', hum ? 'short, closed (high blip)' : 'short, chest voice (low blip)', '', hum ? 'hum' : 'ha');
+    } else {
+      const up = CHANT.find(([a]) => a > pt);
+      set('·', 'silent', up ? `chant starts in ${(up[0] - pt).toFixed(1)} s` : '', 'silent');
+    }
+  } else {
+    const near = HITS.find(h => Math.abs(pt - h) < 0.18);
+    const up = HITS.find(h => h > pt + 0.18);
+    if (near !== undefined) set('HAH!', 'now', '', 'flash');
+    else if (up !== undefined && up - pt < 1.4) set('ready…', `hit in ${(up - pt).toFixed(1)} s`, '', '');
+    else set('·', 'silent', up !== undefined ? `next hit in ${(up - pt).toFixed(1)} s` : 'no more hits', 'silent');
+  }
+  requestAnimationFrame(tick);
+}
+
+let stopAt = null;
+function stop() { audio.pause(); audio.currentTime = 0; stopAt = null; showIdle(); }
+const go = () => audio.play().then(() => { $('audioMsg').textContent = ''; }).catch(e => { $('audioMsg').textContent = 'The guide could not play: ' + e.message + '. Click Play again.'; });
+$('play').onclick = () => { stopAt = null; audio.currentTime = 0; go(); };
+$('stop').onclick = stop;
+$('try20').onclick = () => { stopAt = COUNT_IN + 20; audio.currentTime = COUNT_IN; go(); };
+audio.onplay = () => requestAnimationFrame(tick);
+audio.ontimeupdate = () => { if (stopAt && audio.currentTime >= stopAt) stop(); };
+audio.onerror = () => { $('audioMsg').textContent = 'The guide file did not load: open the page through the link Claude gave (http://127.0.0.1:8742/).'; };
+audio.onended = () => set('Done', 'Stop the phone, then tick the take below', '', 'silent');
+$('copyName').onclick = () => navigator.clipboard?.writeText($('nextName').textContent);
+document.addEventListener('keydown', e => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); audio.paused ? $('play').click() : stop(); } });
+
+renderAll();
+</script>
+</body>
+</html>

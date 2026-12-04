@@ -1,0 +1,26 @@
+{
+  "voiceId": "ds-arvoice-male-asc",
+  "engine": "tts-voxcpm",
+  "model": "openbmb/VoxCPM2",
+  "revision": "32279effe8c19989596f05d353d1447f51d9e915",
+  "licence": "Apache-2.0",
+  "text": "سوريا حرّة.",
+  "said": "سوريا حرّة.",
+  "lexicon": [],
+  "voice": "",
+  "seed": 2,
+  "cfg": 2.0,
+  "steps": 30,
+  "reference": {
+    "mode": "controllable",
+    "file": "/home/kutaibashi/.local/share/crafting-sound/voices/ds-arvoice-male-asc/ref.wav",
+    "sha256": "f6d81f53b86d0566cefe6e7a1f1141a30d3bdc9069b1323810affdfe8297227d",
+    "transcript": null
+  },
+  "sampleRate": 48000,
+  "seconds": 1.28,
+  "loadSeconds": 13.56,
+  "generateSeconds": 0.87,
+  "peakVramMb": 7146,
+  "sha256": "4300880b8fc6c3ce9fbb241964a114bb3276cabeaa2b5fd936275bba208520a9"
+}

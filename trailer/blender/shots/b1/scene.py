@@ -1,0 +1,63 @@
+"""B1 cold open: the whole board frozen under grey dust in the dark. A low crawl over the dusty relief east of
+Idlib, past the regime's dug-in tanks on the frozen front (d1s1, before the battle) towards Idlib's clock tower,
+stopped, under the one lamp. Geometry only; look, world, lights and camera are spec.json's.
+
+r01 geometry: the vehicles' detail (twdetail), the relief levelled under Idlib's tower, scrub and stones.
+r02 materials: TEXTURED (Gemini armour on the armour, the relief's micro-detail)."""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'lib'))
+import twlib as tw  # noqa: E402
+import twdetail as td  # noqa: E402
+
+TEXTURED = True
+
+# regime armour dug in along the frozen front east of Idlib (d1s1), in a staggered line running north
+LINE = ['t72', 'bmp1', 't55', 'artillery', 't72', 't72', 'bmp1', 't72', 't55', 'artillery']
+
+
+def front_line():
+    out = []
+    for i, m in enumerate(LINE):
+        lat = 35.69 + i * 0.05
+        lon = 36.935 + (0.03 if i % 2 else 0.0) + 0.012 * ((i * 7) % 3)
+        out.append((m, lon, lat, 278 + (i * 37) % 24))
+    return out
+
+
+def build(spec, ctx):
+    td.enable(detail=True, textures=TEXTURED, terrain=TEXTURED)
+    td.T72_PLUS2['on'] = True   # r12 geometry: the T-72's second detail pass (owner: simple and blocky)
+    # r06 materials: dust 0.85 -> 0.35 (the coat greyed every surface to one beige)
+    tw.DUST.update(amount=0.35, cut=None)
+    # r11 materials: the board alone takes a heavier neutral grey coat (the frozen years; the pink coat read
+    # muddy), so the regime paint on the armour stands off the ground
+    tw.DUST['board'] = 0.3
+    tw.BOARD_PAINT.update(crisp=0.3, sat=1.2)
+    ix, iy = tw.ll(36.633, 35.931)
+    tw.seat('idlib', ix, iy, 120, margin=0.004)
+    frame = ctx.material('Walnut')
+    tw.build_board(ctx, 'local:wash_d1s1', stride=1, frame_mat=frame, table_mat=frame)
+    # r15 geometry (owner: a room behind the board, no black void): the operations room, dim, and a brass bead
+    tw.room(ctx)
+    tw.brass_trim()
+    minis = tw.collection('Minis')
+    hx, hy = tw.ll(36.958, 35.812)
+    tw.place(tw.model_mesh('t72', 'regime'), 'HeroTank', hx, hy, 287, coll=minis, sink=0.0004)
+    for i, (m, lo, la, hd) in enumerate(front_line()):
+        x, y = tw.ll(lo, la)
+        tw.place(tw.model_mesh(m, 'regime'), 'Front_%02d_%s' % (i, m), x, y, hd, coll=minis, sink=0.0004)
+    mx, my = tw.ll(36.99, 35.93)
+    tw.place(tw.model_mesh('mi8', 'regime'), 'Mi8', mx, my, 250, coll=minis)
+    tw.place(tw.landmark_mesh('idlib'), 'IdlibTower', ix, iy, 120, coll=minis)
+    # dusty scrub and stones on the frozen plain round the dug-in armour (greyed by the same dust coat)
+    units = [(hx, hy)] + [tw.ll(lo, la) for _, lo, la, _ in front_line()]
+    tw.scatter('Scrub', (-0.27, -0.185, 0.19, 0.26), 2200, 1600, seed=41,
+               exclude=lambda x, y: any((x - a) ** 2 + (y - b) ** 2 < 0.0045 ** 2 for a, b in units) or
+               (x - ix) ** 2 + (y - iy) ** 2 < 0.007 ** 2, coll=minis)
+    # room dust: haze for the lamp's shaft and motes hanging in it
+    # r07: haze 0.12 -> 0.03 (owner: no haze veil); the lamp shaft keeps a trace
+    tw.atmosphere('Haze', (0.22, 0.14, 0.1), (-0.25, 0.225, 0.052), density=0.03)
+    # r10: motes 400 -> 60 and kept low over the board (against the black room they read as a starfield)
+    tw.motes('Motes', (-0.222, 0.224, 0.011), (0.04, 0.03, 0.008), 60, radius=0.00005, seed=3)

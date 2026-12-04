@@ -1,0 +1,236 @@
+{
+  "version": 2,
+  "round": "r12",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "4ad49f9ea169d311acc3d93bc98beb1063a8e19d1d2ac6ead4c65f31a809e85c"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [
+    {
+      "id": "t79b63207476d",
+      "image": "plate",
+      "x": 0,
+      "y": 0.33,
+      "w": 1,
+      "h": 0.67,
+      "what": "uniform beige and grey-green ground with only a cream line; no control coats, no table, no room",
+      "why": "contract: the board, a relief map of Syria on a wooden war table, carrying the live board's control coats",
+      "severity": "blocking",
+      "confirmed": true,
+      "roles": [
+        "blind",
+        "informed"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "unconfirmed": [
+    {
+      "id": "t835cfae05ba6",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.35,
+      "what": "the whole top third is a flat, featureless pure-black void with no gradient, noise or room detail",
+      "why": "a real photo of a tabletop scene shows a wall, falloff or at least sensor noise in the dark; this is an empty render background",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t09ae1669dfa5",
+      "image": "plate",
+      "x": 0.14,
+      "y": 0.18,
+      "w": 0.72,
+      "h": 0.25,
+      "what": "perfectly round, evenly bright specks hang in the black sky and in front of the far figure",
+      "why": "they are lit like dust but nothing lights the black around them, and every one is the same clean disc, like scattered particles or fireflies",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t21a78404d6e6",
+      "image": "plate",
+      "x": 0,
+      "y": 0.3,
+      "w": 1,
+      "h": 0.15,
+      "what": "the far terrain fades into soft dark blobs against the black void with no horizon or backdrop",
+      "why": "the scene ends in nothing; there is no room or setting behind it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t3568f2079450",
+      "image": "plate",
+      "x": 0,
+      "y": 0.3,
+      "w": 1,
+      "h": 0.7,
+      "what": "very strong tilt-shift style blur: only a thin band around the vehicles is sharp, foreground and background melt into heavy blur",
+      "why": "the focus falloff is extremely shallow for the apparent scale of the scene and perfectly smooth, like a synthetic depth-of-field pass",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t5af06c47189f",
+      "image": "plate",
+      "x": 0.47,
+      "y": 0.3,
+      "w": 0.1,
+      "h": 0.14,
+      "what": "the clock tower is a soft blurred column standing alone on featureless terrain against the black",
+      "why": "an isolated vertical prop in an empty void with no surrounding context",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t35e2ddd5bdb0",
+      "image": "plate",
+      "x": 0,
+      "y": 0.42,
+      "w": 0.96,
+      "h": 0.1,
+      "what": "a continuous, evenly bright white band follows the boundary between the two terrain zones",
+      "why": "it reads as a hard edge between two flat material regions, not a real change in the ground",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t58c4480a546f",
+      "image": "plate",
+      "x": 0.78,
+      "y": 0.46,
+      "w": 0.22,
+      "h": 0.04,
+      "what": "the helicopter rotor blade is a perfectly straight, uniform thin line",
+      "why": "it has no droop, no thickness change and no motion or edge softening",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tab6f10f97411",
+      "image": "plate",
+      "x": 0.25,
+      "y": 0.52,
+      "w": 0.66,
+      "h": 0.22,
+      "what": "all the vehicles share one identical matte terracotta material with even roughness and no wear, paint chips, dirt or edge rubbing",
+      "why": "painted metal or plastic models always vary in sheen and pick up handling marks; this surface is uniform everywhere",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t84219c5fde43",
+      "image": "plate",
+      "x": 0.25,
+      "y": 0.56,
+      "w": 0.65,
+      "h": 0.19,
+      "what": "every vehicle is made of boxy primitives with knife-sharp edges and no bevel highlights",
+      "why": "real models, even simple ones, catch a thin highlight on rounded edges; here the box faces meet with no rounding at all",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "td277cc6476cd",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.56,
+      "w": 0.48,
+      "h": 0.18,
+      "what": "two tanks sit exactly side by side and the gun sits squarely in line with them, with a perfect arc of small blocks around it",
+      "why": "the placement is too neat and regular to look like a staged real scene",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t28f86ee5cc1e",
+      "image": "plate",
+      "x": 0.88,
+      "y": 0.67,
+      "w": 0.12,
+      "h": 0.1,
+      "what": "a dark blurred streak, the rotor blade's shadow, lies on the ground detached from anything visible",
+      "why": "an isolated soft bar floating on the sand with no clear connection reads as an artefact",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 31,
+  "biggest": {
+    "blind-AB-plate": "B: the terrain stops at a flat pale strip on the left horizon, and the brightly lit land sits under a pure-black void, so the scene has no world beyond the model and no believable light source.",
+    "blind-BA-plate": "A: tack-sharp faceted spheres hang in mid-air in front of the mountains under a pure black sky, with the ground ending in a ruler-straight edge."
+  }
+}

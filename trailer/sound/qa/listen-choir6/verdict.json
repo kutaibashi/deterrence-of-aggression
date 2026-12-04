@@ -1,0 +1,25 @@
+{
+  "asset_id": "choir6-acestep-owner",
+  "listener_id": "Kutaiba Shikhani",
+  "role": "owner",
+  "native_language": "ar",
+  "device": "unknown",
+  "iso_datetime": "2026-12-04T15:30:00Z",
+  "source": "owner in chat (relayed by the coordinator); the page itself was not submitted",
+  "words": "the sound of him ha him ha is bad. I is the only one that feel like a real ost",
+  "choice": "I",
+  "sha256": {
+    "A": "44a5b939d9cae24dc788437069f554a3868da95418e52af497e51dac75d241d1",
+    "B": "dc02d5035fbfa0be0ac2df3c045dd01b254b95ea863637aaa121c44629a40d17",
+    "C": "ce7ca865be7dfb38ab11db8c13a69821bb8123ca9afd179e2c05891c292a4db9",
+    "D": "c56503de44548694eb21b54fca1c9ba2258046bbbed01fe497fa984fe64c2d1b",
+    "E": "3471c387d56ea1e944439c26284483104e27197fb713187125bb0ac3ebbf7a85",
+    "F": "abb9b22a771d71aa3754fc9ab9306b0b77f9779856e63ca77a325bd078b8e89c",
+    "G": "6810e58d670a0c35d76b0b7b17ca26658165e659da7d254c7bf610cde6d751e2",
+    "H": "dc02d5035fbfa0be0ac2df3c045dd01b254b95ea863637aaa121c44629a40d17",
+    "I": "c7766c31e8b0111591c346b3023d4692089e9db22db6168e490e93a892440136"
+  },
+  "answers": {},
+  "notes": "I = acestep/beds/ace-text-70s.wav (ACE-Step text-only take txt-c5-s30). Rejected: the hum-ha chant layer in every bed that had it (B/H coded reference, C, D, A, G). Checklist items not answered (unknown, not 'no').",
+  "outcome": "chosen: I (ACE text-only); rejected: the hum-ha chant"
+}

@@ -1,0 +1,3422 @@
+{
+ "rows": [
+  {
+   "line": "L1",
+   "take": "L1-d20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-d20-s1.wav",
+   "cer": 0.1905,
+   "wer": 0.2222,
+   "wpm": 67.2,
+   "speechS": 8.04,
+   "f0RangeSt": 4.04,
+   "dropped": [],
+   "inserted": [
+    "لجاتي ملك"
+   ],
+   "protectedMissing": null,
+   "blocked": [
+    "vo_cer",
+    "vo_word_runs",
+    "word_runs"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_word_runs",
+    "vo_language",
+    "vo_rate",
+    "vo_duration",
+    "edge",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L1",
+   "take": "L1-d20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-d20-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 67.0,
+   "speechS": 8.06,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": null,
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "vo_duration",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L1",
+   "take": "L1-m20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-m20-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 76.5,
+   "speechS": 7.06,
+   "f0RangeSt": 8.39,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": null,
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L1",
+   "take": "L1-m20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-m20-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 74.6,
+   "speechS": 7.24,
+   "f0RangeSt": 4.62,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": null,
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L1",
+   "take": "L1-m20-s3",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-m20-s3.wav",
+   "cer": 0.0476,
+   "wer": 0.2222,
+   "wpm": 80.6,
+   "speechS": 6.7,
+   "f0RangeSt": 3.8,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": null,
+   "blocked": [
+    "vo_cer"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L1",
+   "take": "L1-m26-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-m26-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 78.5,
+   "speechS": 6.88,
+   "f0RangeSt": 6.61,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": null,
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L1",
+   "take": "L1-m26-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-m26-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 84.9,
+   "speechS": 6.36,
+   "f0RangeSt": 3.94,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": null,
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L1",
+   "take": "L1-p20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-p20-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 66.2,
+   "speechS": 8.16,
+   "f0RangeSt": 6.8,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": null,
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "vo_duration",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L1",
+   "take": "L1-p20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-p20-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 64.9,
+   "speechS": 8.32,
+   "f0RangeSt": 7.22,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": null,
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "vo_duration",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L1",
+   "take": "L1-p26-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-p26-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 65.9,
+   "speechS": 8.2,
+   "f0RangeSt": 4.2,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": null,
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "vo_duration",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L1",
+   "take": "L1-p26-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-p26-s2.wav",
+   "cer": 0.0238,
+   "wer": 0.1111,
+   "wpm": 67.8,
+   "speechS": 7.96,
+   "f0RangeSt": 5.04,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": null,
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "vo_duration",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L2",
+   "take": "L2-d20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L2/L2-d20-s1.wav",
+   "cer": 4.0606,
+   "wer": 4.8571,
+   "wpm": 155.6,
+   "speechS": 2.7,
+   "f0RangeSt": 4.28,
+   "dropped": [],
+   "inserted": [
+    "نيك ميس روالا اوف ڤايب الله انا الماني فيلين نف ميك فينو الجاورو هو فالقم دافنا شبي امنه ام بومونه تون خوتا بالمروا بيسبك منو ما هو موتنها بونامو انطيخ مولا ما اوف ماي"
+   ],
+   "protectedMissing": [],
+   "blocked": [
+    "vo_cer",
+    "vo_word_runs",
+    "word_runs"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_word_runs",
+    "vo_language",
+    "vo_rate",
+    "clicks",
+    "noise_floor"
+   ]
+  },
+  {
+   "line": "L2",
+   "take": "L2-d20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L2/L2-d20-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 144.8,
+   "speechS": 2.9,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_rate"
+   ]
+  },
+  {
+   "line": "L2",
+   "take": "L2-m20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L2/L2-m20-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 155.6,
+   "speechS": 2.7,
+   "f0RangeSt": 1.58,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [
+    "truncation"
+   ],
+   "warnings": [
+    "vo_rate",
+    "vo_f0_range",
+    "edge",
+    "truncation",
+    "noise_floor"
+   ]
+  },
+  {
+   "line": "L2",
+   "take": "L2-m20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L2/L2-m20-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 128.8,
+   "speechS": 3.26,
+   "f0RangeSt": 4.54,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L2",
+   "take": "L2-m20-s3",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L2/L2-m20-s3.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 128.0,
+   "speechS": 3.28,
+   "f0RangeSt": 1.86,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "vo_f0_range",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L2",
+   "take": "L2-m26-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L2/L2-m26-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 121.4,
+   "speechS": 3.46,
+   "f0RangeSt": 2.77,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "vo_f0_range",
+    "noise_floor"
+   ]
+  },
+  {
+   "line": "L2",
+   "take": "L2-m26-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L2/L2-m26-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 132.9,
+   "speechS": 3.16,
+   "f0RangeSt": 3.64,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L2",
+   "take": "L2-p20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L2/L2-p20-s1.wav",
+   "cer": 0.0303,
+   "wer": 0.1429,
+   "wpm": 160.3,
+   "speechS": 2.62,
+   "f0RangeSt": 7.03,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [
+    "vo_cer"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_rate",
+    "noise_floor"
+   ]
+  },
+  {
+   "line": "L2",
+   "take": "L2-p20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L2/L2-p20-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 153.3,
+   "speechS": 2.74,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate"
+   ]
+  },
+  {
+   "line": "L2",
+   "take": "L2-p26-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L2/L2-p26-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 172.1,
+   "speechS": 2.44,
+   "f0RangeSt": 7.52,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate"
+   ]
+  },
+  {
+   "line": "L2",
+   "take": "L2-p26-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L2/L2-p26-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 154.4,
+   "speechS": 2.72,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate"
+   ]
+  },
+  {
+   "line": "L3",
+   "take": "L3-d20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-d20-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 106.4,
+   "speechS": 2.82,
+   "f0RangeSt": 4.84,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "edge",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L3",
+   "take": "L3-d20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-d20-s2.wav",
+   "cer": 0.2778,
+   "wer": 0.4,
+   "wpm": 100.7,
+   "speechS": 2.98,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حلب"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language"
+   ]
+  },
+  {
+   "line": "L3",
+   "take": "L3-m20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-m20-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 89.8,
+   "speechS": 3.34,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L3",
+   "take": "L3-m20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-m20-s2.wav",
+   "cer": 0.1111,
+   "wer": 0.2,
+   "wpm": 125.0,
+   "speechS": 2.4,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [
+    "vo_cer"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L3",
+   "take": "L3-m20-s3",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-m20-s3.wav",
+   "cer": 0.0556,
+   "wer": 0.2,
+   "wpm": 130.4,
+   "speechS": 2.3,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [
+    "vo_cer"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L3",
+   "take": "L3-m26-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-m26-s1.wav",
+   "cer": 0.0556,
+   "wer": 0.2,
+   "wpm": 91.5,
+   "speechS": 3.28,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حلب"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L3",
+   "take": "L3-m26-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-m26-s2.wav",
+   "cer": 0.1111,
+   "wer": 0.2,
+   "wpm": 125.0,
+   "speechS": 2.4,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [
+    "vo_cer"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_language",
+    "vo_rate"
+   ]
+  },
+  {
+   "line": "L3",
+   "take": "L3-p20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-p20-s1.wav",
+   "cer": 0.0556,
+   "wer": 0.2,
+   "wpm": 107.9,
+   "speechS": 2.78,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [
+    "vo_cer"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L3",
+   "take": "L3-p20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-p20-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 112.8,
+   "speechS": 2.66,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L3",
+   "take": "L3-p26-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-p26-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 105.6,
+   "speechS": 2.84,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L3",
+   "take": "L3-p26-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-p26-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 113.6,
+   "speechS": 2.64,
+   "f0RangeSt": 0.86,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "vo_f0_range",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-d20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-d20-s1.wav",
+   "cer": 1.4545,
+   "wer": 1.1667,
+   "wpm": 59.4,
+   "speechS": 6.06,
+   "f0RangeSt": 5.89,
+   "dropped": [],
+   "inserted": [
+    "كان التدورات مساحه متناسقه مره اخري"
+   ],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "truncation",
+    "vo_cer",
+    "vo_protected",
+    "vo_word_runs",
+    "word_runs"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_word_runs",
+    "vo_protected",
+    "vo_rate",
+    "vo_duration",
+    "edge",
+    "clicks",
+    "truncation"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-d20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-d20-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 76.3,
+   "speechS": 4.72,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-m20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-m20-s1.wav",
+   "cer": 0.0909,
+   "wer": 0.1667,
+   "wpm": 91.8,
+   "speechS": 3.92,
+   "f0RangeSt": 4.68,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "truncation",
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language",
+    "clicks",
+    "truncation"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-m20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-m20-s2.wav",
+   "cer": 0.0909,
+   "wer": 0.1667,
+   "wpm": 104.0,
+   "speechS": 3.46,
+   "f0RangeSt": 4.7,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-m20-s3",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-m20-s3.wav",
+   "cer": 0.0909,
+   "wer": 0.1667,
+   "wpm": 113.9,
+   "speechS": 3.16,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-m26-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-m26-s1.wav",
+   "cer": 0.0909,
+   "wer": 0.1667,
+   "wpm": 98.9,
+   "speechS": 3.64,
+   "f0RangeSt": 5.18,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "truncation",
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language",
+    "edge",
+    "truncation"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-m26-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-m26-s2.wav",
+   "cer": 0.1364,
+   "wer": 0.3333,
+   "wpm": 96.8,
+   "speechS": 3.72,
+   "f0RangeSt": 2.0,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language",
+    "vo_f0_range",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-p20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-p20-s1.wav",
+   "cer": 0.0909,
+   "wer": 0.3333,
+   "wpm": 111.1,
+   "speechS": 3.24,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-p20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-p20-s2.wav",
+   "cer": 0.1364,
+   "wer": 0.3333,
+   "wpm": 106.5,
+   "speechS": 3.38,
+   "f0RangeSt": 9.32,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-p26-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-p26-s1.wav",
+   "cer": 0.0909,
+   "wer": 0.3333,
+   "wpm": 94.2,
+   "speechS": 3.82,
+   "f0RangeSt": 4.6,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-p26-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-p26-s2.wav",
+   "cer": 0.1364,
+   "wer": 0.3333,
+   "wpm": 102.3,
+   "speechS": 3.52,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-xd20-s3",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-xd20-s3.wav",
+   "cer": 0.0455,
+   "wer": 0.1667,
+   "wpm": 106.5,
+   "speechS": 3.38,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-xd20-s4",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-xd20-s4.wav",
+   "cer": 0.0909,
+   "wer": 0.1667,
+   "wpm": 96.3,
+   "speechS": 3.74,
+   "f0RangeSt": 5.92,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-xm20-s4",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-xm20-s4.wav",
+   "cer": 0.1364,
+   "wer": 0.3333,
+   "wpm": 52.6,
+   "speechS": 6.84,
+   "f0RangeSt": 2.3,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language",
+    "vo_rate",
+    "vo_duration",
+    "vo_f0_range"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-xm20-s5",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-xm20-s5.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 92.3,
+   "speechS": 3.9,
+   "f0RangeSt": 3.7,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [
+    "truncation"
+   ],
+   "warnings": [
+    "edge",
+    "clicks",
+    "truncation"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-xm20-s6",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-xm20-s6.wav",
+   "cer": 0.0455,
+   "wer": 0.1667,
+   "wpm": 89.6,
+   "speechS": 4.02,
+   "f0RangeSt": 7.5,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-xm26-s3",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-xm26-s3.wav",
+   "cer": 0.0909,
+   "wer": 0.1667,
+   "wpm": 105.9,
+   "speechS": 3.4,
+   "f0RangeSt": 4.66,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-xm26-s4",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-xm26-s4.wav",
+   "cer": 0.0455,
+   "wer": 0.1667,
+   "wpm": 84.1,
+   "speechS": 4.28,
+   "f0RangeSt": 3.73,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-xm26-s5",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-xm26-s5.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 99.4,
+   "speechS": 3.62,
+   "f0RangeSt": 3.67,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-yd20-s3",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-yd20-s3.wav",
+   "cer": 1.1818,
+   "wer": 1.1667,
+   "wpm": 45.9,
+   "speechS": 7.84,
+   "f0RangeSt": 6.88,
+   "dropped": [],
+   "inserted": [
+    "ركه الله",
+    "اوكي اي مواطننا وتكلم"
+   ],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected",
+    "vo_word_runs",
+    "word_runs"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_word_runs",
+    "vo_protected",
+    "vo_language",
+    "vo_rate",
+    "vo_duration",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-yd20-s4",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-yd20-s4.wav",
+   "cer": 0.3182,
+   "wer": 0.3333,
+   "wpm": 75.6,
+   "speechS": 4.76,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-ym20-s4",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-ym20-s4.wav",
+   "cer": 0.1364,
+   "wer": 0.3333,
+   "wpm": 68.7,
+   "speechS": 5.24,
+   "f0RangeSt": 8.9,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language",
+    "vo_rate",
+    "vo_pause",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-ym20-s5",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-ym20-s5.wav",
+   "cer": 0.0455,
+   "wer": 0.1667,
+   "wpm": 56.2,
+   "speechS": 6.4,
+   "f0RangeSt": 5.06,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language",
+    "vo_rate",
+    "vo_duration",
+    "vo_pause",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-ym20-s6",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-ym20-s6.wav",
+   "cer": 0.0455,
+   "wer": 0.1667,
+   "wpm": 82.2,
+   "speechS": 4.38,
+   "f0RangeSt": 5.4,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "truncation",
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language",
+    "vo_rate",
+    "edge",
+    "clicks",
+    "truncation"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-ym26-s3",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-ym26-s3.wav",
+   "cer": 0.0909,
+   "wer": 0.1667,
+   "wpm": 75.9,
+   "speechS": 4.74,
+   "f0RangeSt": 4.95,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-ym26-s4",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-ym26-s4.wav",
+   "cer": 0.1364,
+   "wer": 0.1667,
+   "wpm": 82.9,
+   "speechS": 4.34,
+   "f0RangeSt": 8.22,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "truncation",
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_rate",
+    "vo_pause",
+    "edge",
+    "clicks",
+    "truncation"
+   ]
+  },
+  {
+   "line": "L4",
+   "take": "L4-ym26-s5",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-ym26-s5.wav",
+   "cer": 0.0909,
+   "wer": 0.1667,
+   "wpm": 72.0,
+   "speechS": 5.0,
+   "f0RangeSt": 5.56,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "حماة"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L5",
+   "take": "L5-d20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-d20-s1.wav",
+   "cer": 0.3125,
+   "wer": 0.5,
+   "wpm": 28.4,
+   "speechS": 8.46,
+   "f0RangeSt": null,
+   "dropped": [
+    "ثم حمص"
+   ],
+   "inserted": [],
+   "protectedMissing": [
+    "حمص"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected",
+    "vo_word_runs",
+    "word_runs"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_word_runs",
+    "vo_protected",
+    "vo_rate",
+    "vo_duration",
+    "edge",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L5",
+   "take": "L5-d20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-d20-s2.wav",
+   "cer": 0.5625,
+   "wer": 0.75,
+   "wpm": 53.8,
+   "speechS": 4.46,
+   "f0RangeSt": 6.9,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [
+    "vo_cer"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_language",
+    "vo_rate",
+    "vo_duration",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L5",
+   "take": "L5-m20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-m20-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 61.5,
+   "speechS": 3.9,
+   "f0RangeSt": 5.4,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_rate",
+    "vo_duration",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L5",
+   "take": "L5-m20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-m20-s2.wav",
+   "cer": 0.1875,
+   "wer": 0.25,
+   "wpm": 85.7,
+   "speechS": 2.8,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [
+    "vo_cer"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_language",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L5",
+   "take": "L5-m20-s3",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-m20-s3.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 98.4,
+   "speechS": 2.44,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "clicks"
+   ]
+  },
+  {
+   "line": "L5",
+   "take": "L5-m26-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-m26-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 59.1,
+   "speechS": 4.06,
+   "f0RangeSt": 2.3,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "vo_duration",
+    "vo_f0_range",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L5",
+   "take": "L5-m26-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-m26-s2.wav",
+   "cer": 0.1875,
+   "wer": 0.25,
+   "wpm": 66.7,
+   "speechS": 3.6,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [
+    "vo_cer"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_language",
+    "vo_rate",
+    "vo_duration",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L5",
+   "take": "L5-p20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-p20-s1.wav",
+   "cer": 0.0625,
+   "wer": 0.25,
+   "wpm": 74.1,
+   "speechS": 3.24,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [
+    "vo_cer"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L5",
+   "take": "L5-p20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-p20-s2.wav",
+   "cer": 0.125,
+   "wer": 0.25,
+   "wpm": 78.4,
+   "speechS": 3.06,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [
+    "vo_cer"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L5",
+   "take": "L5-p26-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-p26-s1.wav",
+   "cer": 0.0625,
+   "wer": 0.25,
+   "wpm": 77.9,
+   "speechS": 3.08,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [
+    "vo_cer"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L5",
+   "take": "L5-p26-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-p26-s2.wav",
+   "cer": 0.0625,
+   "wer": 0.25,
+   "wpm": 87.0,
+   "speechS": 2.76,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [
+    "vo_cer"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_language",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L6",
+   "take": "L6-d20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-d20-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 99.0,
+   "speechS": 6.06,
+   "f0RangeSt": 4.5,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language"
+   ]
+  },
+  {
+   "line": "L6",
+   "take": "L6-d20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-d20-s2.wav",
+   "cer": 0.0444,
+   "wer": 0.2,
+   "wpm": 99.0,
+   "speechS": 6.06,
+   "f0RangeSt": 5.78,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "صيدنايا"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L6",
+   "take": "L6-m20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-m20-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 98.4,
+   "speechS": 6.1,
+   "f0RangeSt": 4.6,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L6",
+   "take": "L6-m20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-m20-s2.wav",
+   "cer": 0.1111,
+   "wer": 0.3,
+   "wpm": 110.3,
+   "speechS": 5.44,
+   "f0RangeSt": 2.8,
+   "dropped": [],
+   "inserted": [
+    "سيدنا نايا"
+   ],
+   "protectedMissing": [
+    "صيدنايا"
+   ],
+   "blocked": [
+    "truncation",
+    "vo_cer",
+    "vo_protected",
+    "vo_word_runs",
+    "word_runs"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_word_runs",
+    "vo_protected",
+    "vo_language",
+    "vo_rate",
+    "vo_f0_range",
+    "edge",
+    "clicks",
+    "truncation"
+   ]
+  },
+  {
+   "line": "L6",
+   "take": "L6-m20-s3",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-m20-s3.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 102.4,
+   "speechS": 5.86,
+   "f0RangeSt": 6.81,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [
+    "truncation"
+   ],
+   "warnings": [
+    "vo_language",
+    "edge",
+    "clicks",
+    "truncation"
+   ]
+  },
+  {
+   "line": "L6",
+   "take": "L6-m26-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-m26-s1.wav",
+   "cer": 0.0,
+   "wer": 0.2,
+   "wpm": 103.8,
+   "speechS": 5.78,
+   "f0RangeSt": 5.82,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "صيدنايا"
+   ],
+   "blocked": [
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_protected",
+    "vo_language",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L6",
+   "take": "L6-m26-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-m26-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 110.3,
+   "speechS": 5.44,
+   "f0RangeSt": 2.5,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "vo_f0_range",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L6",
+   "take": "L6-p20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-p20-s1.wav",
+   "cer": 0.0222,
+   "wer": 0.1,
+   "wpm": 82.4,
+   "speechS": 7.28,
+   "f0RangeSt": 8.51,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "صيدنايا"
+   ],
+   "blocked": [
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_protected",
+    "vo_language",
+    "vo_rate",
+    "vo_pause",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L6",
+   "take": "L6-p20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-p20-s2.wav",
+   "cer": 0.0222,
+   "wer": 0.1,
+   "wpm": 101.7,
+   "speechS": 5.9,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "صيدنايا"
+   ],
+   "blocked": [
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_protected",
+    "vo_language",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L6",
+   "take": "L6-p26-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-p26-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 105.3,
+   "speechS": 5.7,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L6",
+   "take": "L6-p26-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-p26-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 97.4,
+   "speechS": 6.16,
+   "f0RangeSt": 10.07,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L7",
+   "take": "L7-d20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L7/L7-d20-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 105.3,
+   "speechS": 4.56,
+   "f0RangeSt": 6.14,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L7",
+   "take": "L7-d20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L7/L7-d20-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 99.6,
+   "speechS": 4.82,
+   "f0RangeSt": 4.84,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": []
+  },
+  {
+   "line": "L7",
+   "take": "L7-m20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L7/L7-m20-s1.wav",
+   "cer": 0.0303,
+   "wer": 0.125,
+   "wpm": 96.4,
+   "speechS": 4.98,
+   "f0RangeSt": 2.64,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [
+    "truncation",
+    "vo_cer"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_language",
+    "vo_f0_range",
+    "edge",
+    "clicks",
+    "truncation"
+   ]
+  },
+  {
+   "line": "L7",
+   "take": "L7-m20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L7/L7-m20-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 100.8,
+   "speechS": 4.76,
+   "f0RangeSt": 5.66,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "clicks"
+   ]
+  },
+  {
+   "line": "L7",
+   "take": "L7-m20-s3",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L7/L7-m20-s3.wav",
+   "cer": 0.1212,
+   "wer": 0.25,
+   "wpm": 88.2,
+   "speechS": 5.44,
+   "f0RangeSt": 10.5,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "أربعة وخمسون"
+   ],
+   "blocked": [
+    "truncation",
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language",
+    "vo_pause",
+    "edge",
+    "clicks",
+    "truncation"
+   ]
+  },
+  {
+   "line": "L7",
+   "take": "L7-m26-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L7/L7-m26-s1.wav",
+   "cer": 0.0303,
+   "wer": 0.125,
+   "wpm": 119.4,
+   "speechS": 4.02,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [
+    "truncation",
+    "vo_cer"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_rate",
+    "edge",
+    "clicks",
+    "truncation"
+   ]
+  },
+  {
+   "line": "L7",
+   "take": "L7-m26-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L7/L7-m26-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 105.3,
+   "speechS": 4.56,
+   "f0RangeSt": 5.83,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_rate"
+   ]
+  },
+  {
+   "line": "L7",
+   "take": "L7-p20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L7/L7-p20-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 79.2,
+   "speechS": 6.06,
+   "f0RangeSt": 3.6,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L7",
+   "take": "L7-p20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L7/L7-p20-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 114.8,
+   "speechS": 4.18,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L7",
+   "take": "L7-p26-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L7/L7-p26-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 119.4,
+   "speechS": 4.02,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L7",
+   "take": "L7-p26-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L7/L7-p26-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 109.1,
+   "speechS": 4.4,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L8",
+   "take": "L8-d20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-d20-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 112.7,
+   "speechS": 4.26,
+   "f0RangeSt": 5.92,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L8",
+   "take": "L8-d20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-d20-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 112.7,
+   "speechS": 4.26,
+   "f0RangeSt": 5.11,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L8",
+   "take": "L8-m20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-m20-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 108.6,
+   "speechS": 4.42,
+   "f0RangeSt": 6.38,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L8",
+   "take": "L8-m20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-m20-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 111.6,
+   "speechS": 4.3,
+   "f0RangeSt": 4.14,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L8",
+   "take": "L8-m20-s3",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-m20-s3.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 117.6,
+   "speechS": 4.08,
+   "f0RangeSt": 9.26,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L8",
+   "take": "L8-m26-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-m26-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 110.1,
+   "speechS": 4.36,
+   "f0RangeSt": 6.3,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_rate"
+   ]
+  },
+  {
+   "line": "L8",
+   "take": "L8-m26-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-m26-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 118.8,
+   "speechS": 4.04,
+   "f0RangeSt": 4.48,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate"
+   ]
+  },
+  {
+   "line": "L8",
+   "take": "L8-p20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-p20-s1.wav",
+   "cer": 0.0606,
+   "wer": 0.25,
+   "wpm": 115.4,
+   "speechS": 4.16,
+   "f0RangeSt": 2.5,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "الثامن"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language",
+    "vo_rate",
+    "vo_f0_range",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L8",
+   "take": "L8-p20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-p20-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 112.1,
+   "speechS": 4.28,
+   "f0RangeSt": 7.34,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L8",
+   "take": "L8-p26-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-p26-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 114.8,
+   "speechS": 4.18,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L8",
+   "take": "L8-p26-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-p26-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 114.8,
+   "speechS": 4.18,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-d20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-d20-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 111.1,
+   "speechS": 1.08,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "edge"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-d20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-d20-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 130.4,
+   "speechS": 0.92,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-m20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-m20-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 125.0,
+   "speechS": 0.96,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-m20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-m20-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 51.7,
+   "speechS": 2.32,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "vo_duration"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-m20-s3",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-m20-s3.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 101.7,
+   "speechS": 1.18,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "clicks"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-m26-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-m26-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 125.0,
+   "speechS": 0.96,
+   "f0RangeSt": 2.3,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "vo_f0_range",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-m26-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-m26-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 109.1,
+   "speechS": 1.1,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "noise_floor"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-p20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-p20-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 157.9,
+   "speechS": 0.76,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-p20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-p20-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 82.2,
+   "speechS": 1.46,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_rate"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-p26-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-p26-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 153.8,
+   "speechS": 0.78,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-p26-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-p26-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 89.6,
+   "speechS": 1.34,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": []
+  },
+  {
+   "line": "L9",
+   "take": "L9-xd20-s3",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-xd20-s3.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 133.3,
+   "speechS": 0.9,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "noise_floor"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-xd20-s4",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-xd20-s4.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 139.5,
+   "speechS": 0.86,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_rate"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-xm20-s4",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-xm20-s4.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 70.6,
+   "speechS": 1.7,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_rate",
+    "vo_pause"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-xm20-s5",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-xm20-s5.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 133.3,
+   "speechS": 0.9,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_rate"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-xm20-s6",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-xm20-s6.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 73.2,
+   "speechS": 1.64,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_rate",
+    "vo_pause"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-xm26-s3",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-xm26-s3.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 101.7,
+   "speechS": 1.18,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "clicks"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-xm26-s4",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-xm26-s4.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 96.8,
+   "speechS": 1.24,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "clicks"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-xm26-s5",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-xm26-s5.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 82.2,
+   "speechS": 1.46,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-yd20-s3",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-yd20-s3.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 44.8,
+   "speechS": 2.68,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "vo_duration",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-yd20-s4",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-yd20-s4.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 39.0,
+   "speechS": 3.08,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "vo_duration",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-ym20-s4",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-ym20-s4.wav",
+   "cer": 0.125,
+   "wer": 0.5,
+   "wpm": 22.5,
+   "speechS": 5.34,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [
+    "vo_cer"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_language",
+    "vo_rate",
+    "vo_duration",
+    "vo_pause",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-ym20-s5",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-ym20-s5.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 44.1,
+   "speechS": 2.72,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "vo_duration",
+    "vo_pause",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-ym20-s6",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-ym20-s6.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 43.8,
+   "speechS": 2.74,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "vo_duration",
+    "vo_pause",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-ym26-s3",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-ym26-s3.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 65.9,
+   "speechS": 1.82,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "vo_duration",
+    "vo_pause"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-ym26-s4",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-ym26-s4.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 24.2,
+   "speechS": 4.96,
+   "f0RangeSt": 2.28,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "vo_duration",
+    "vo_f0_range",
+    "vo_pause",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L9",
+   "take": "L9-ym26-s5",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-ym26-s5.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 58.8,
+   "speechS": 2.04,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_rate",
+    "vo_duration",
+    "vo_pause",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L10",
+   "take": "L10-d20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L10/L10-d20-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 90.4,
+   "speechS": 7.3,
+   "f0RangeSt": 12.67,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L10",
+   "take": "L10-d20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L10/L10-d20-s2.wav",
+   "cer": 0.0385,
+   "wer": 0.0909,
+   "wpm": 90.9,
+   "speechS": 7.26,
+   "f0RangeSt": 2.56,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [
+    "vo_cer"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_language",
+    "vo_f0_range",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L10",
+   "take": "L10-m20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L10/L10-m20-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 88.7,
+   "speechS": 7.44,
+   "f0RangeSt": 6.54,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L10",
+   "take": "L10-m20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L10/L10-m20-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 89.9,
+   "speechS": 7.34,
+   "f0RangeSt": 2.45,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_f0_range",
+    "edge",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L10",
+   "take": "L10-m20-s3",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L10/L10-m20-s3.wav",
+   "cer": 0.0962,
+   "wer": 0.2727,
+   "wpm": 76.9,
+   "speechS": 8.58,
+   "f0RangeSt": 7.68,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [
+    "اثنا عشر"
+   ],
+   "blocked": [
+    "vo_cer",
+    "vo_protected"
+   ],
+   "warnings": [
+    "vo_cer",
+    "vo_protected",
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L10",
+   "take": "L10-m26-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L10/L10-m26-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 96.8,
+   "speechS": 6.82,
+   "f0RangeSt": 3.08,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "clicks"
+   ]
+  },
+  {
+   "line": "L10",
+   "take": "L10-m26-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L10/L10-m26-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 90.7,
+   "speechS": 7.28,
+   "f0RangeSt": 5.18,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L10",
+   "take": "L10-p20-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L10/L10-p20-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 92.7,
+   "speechS": 7.12,
+   "f0RangeSt": null,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L10",
+   "take": "L10-p20-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L10/L10-p20-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 84.4,
+   "speechS": 7.82,
+   "f0RangeSt": 5.2,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L10",
+   "take": "L10-p26-s1",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L10/L10-p26-s1.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 100.6,
+   "speechS": 6.56,
+   "f0RangeSt": 3.18,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "clicks"
+   ]
+  },
+  {
+   "line": "L10",
+   "take": "L10-p26-s2",
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L10/L10-p26-s2.wav",
+   "cer": 0.0,
+   "wer": 0.0,
+   "wpm": 78.9,
+   "speechS": 8.36,
+   "f0RangeSt": 2.63,
+   "dropped": [],
+   "inserted": [],
+   "protectedMissing": [],
+   "blocked": [],
+   "warnings": [
+    "vo_language",
+    "vo_rate",
+    "vo_f0_range",
+    "clicks"
+   ]
+  }
+ ],
+ "chosen": {
+  "L1": [
+   {
+    "line": "L1",
+    "take": "L1-m20-s1",
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-m20-s1.wav",
+    "cer": 0.0,
+    "wer": 0.0,
+    "wpm": 76.5,
+    "speechS": 7.06,
+    "f0RangeSt": 8.39,
+    "dropped": [],
+    "inserted": [],
+    "protectedMissing": null,
+    "blocked": [],
+    "warnings": [
+     "vo_language",
+     "vo_rate",
+     "clicks"
+    ]
+   },
+   {
+    "line": "L1",
+    "take": "L1-p20-s2",
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L1/L1-p20-s2.wav",
+    "cer": 0.0,
+    "wer": 0.0,
+    "wpm": 64.9,
+    "speechS": 8.32,
+    "f0RangeSt": 7.22,
+    "dropped": [],
+    "inserted": [],
+    "protectedMissing": null,
+    "blocked": [],
+    "warnings": [
+     "vo_language",
+     "vo_rate",
+     "vo_duration",
+     "clicks"
+    ]
+   }
+  ],
+  "L2": [
+   {
+    "line": "L2",
+    "take": "L2-p26-s1",
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L2/L2-p26-s1.wav",
+    "cer": 0.0,
+    "wer": 0.0,
+    "wpm": 172.1,
+    "speechS": 2.44,
+    "f0RangeSt": 7.52,
+    "dropped": [],
+    "inserted": [],
+    "protectedMissing": [],
+    "blocked": [],
+    "warnings": [
+     "vo_language",
+     "vo_rate"
+    ]
+   },
+   {
+    "line": "L2",
+    "take": "L2-m20-s2",
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L2/L2-m20-s2.wav",
+    "cer": 0.0,
+    "wer": 0.0,
+    "wpm": 128.8,
+    "speechS": 3.26,
+    "f0RangeSt": 4.54,
+    "dropped": [],
+    "inserted": [],
+    "protectedMissing": [],
+    "blocked": [],
+    "warnings": [
+     "vo_language",
+     "vo_rate",
+     "clicks"
+    ]
+   }
+  ],
+  "L3": [
+   {
+    "line": "L3",
+    "take": "L3-d20-s1",
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-d20-s1.wav",
+    "cer": 0.0,
+    "wer": 0.0,
+    "wpm": 106.4,
+    "speechS": 2.82,
+    "f0RangeSt": 4.84,
+    "dropped": [],
+    "inserted": [],
+    "protectedMissing": [],
+    "blocked": [],
+    "warnings": [
+     "vo_language",
+     "vo_rate",
+     "edge",
+     "clicks"
+    ]
+   },
+   {
+    "line": "L3",
+    "take": "L3-p26-s2",
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L3/L3-p26-s2.wav",
+    "cer": 0.0,
+    "wer": 0.0,
+    "wpm": 113.6,
+    "speechS": 2.64,
+    "f0RangeSt": 0.86,
+    "dropped": [],
+    "inserted": [],
+    "protectedMissing": [],
+    "blocked": [],
+    "warnings": [
+     "vo_language",
+     "vo_rate",
+     "vo_f0_range",
+     "clicks"
+    ]
+   }
+  ],
+  "L4": [
+   {
+    "line": "L4",
+    "take": "L4-xm26-s5",
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-xm26-s5.wav",
+    "cer": 0.0,
+    "wer": 0.0,
+    "wpm": 99.4,
+    "speechS": 3.62,
+    "f0RangeSt": 3.67,
+    "dropped": [],
+    "inserted": [],
+    "protectedMissing": [],
+    "blocked": [],
+    "warnings": [
+     "vo_language",
+     "clicks"
+    ]
+   },
+   {
+    "line": "L4",
+    "take": "L4-d20-s2",
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-d20-s2.wav",
+    "cer": 0.0,
+    "wer": 0.0,
+    "wpm": 76.3,
+    "speechS": 4.72,
+    "f0RangeSt": null,
+    "dropped": [],
+    "inserted": [],
+    "protectedMissing": [],
+    "blocked": [],
+    "warnings": [
+     "vo_language",
+     "vo_rate",
+     "clicks"
+    ]
+   }
+  ],
+  "L5": [
+   {
+    "line": "L5",
+    "take": "L5-m20-s1",
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-m20-s1.wav",
+    "cer": 0.0,
+    "wer": 0.0,
+    "wpm": 61.5,
+    "speechS": 3.9,
+    "f0RangeSt": 5.4,
+    "dropped": [],
+    "inserted": [],
+    "protectedMissing": [],
+    "blocked": [],
+    "warnings": [
+     "vo_rate",
+     "vo_duration",
+     "clicks"
+    ]
+   },
+   {
+    "line": "L5",
+    "take": "L5-m26-s1",
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-m26-s1.wav",
+    "cer": 0.0,
+    "wer": 0.0,
+    "wpm": 59.1,
+    "speechS": 4.06,
+    "f0RangeSt": 2.3,
+    "dropped": [],
+    "inserted": [],
+    "protectedMissing": [],
+    "blocked": [],
+    "warnings": [
+     "vo_language",
+     "vo_rate",
+     "vo_duration",
+     "vo_f0_range",
+     "clicks"
+    ]
+   }
+  ],
+  "L6": [
+   {
+    "line": "L6",
+    "take": "L6-p26-s2",
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-p26-s2.wav",
+    "cer": 0.0,
+    "wer": 0.0,
+    "wpm": 97.4,
+    "speechS": 6.16,
+    "f0RangeSt": 10.07,
+    "dropped": [],
+    "inserted": [],
+    "protectedMissing": [],
+    "blocked": [],
+    "warnings": [
+     "vo_language",
+     "clicks"
+    ]
+   },
+   {
+    "line": "L6",
+    "take": "L6-m20-s1",
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L6/L6-m20-s1.wav",
+    "cer": 0.0,
+    "wer": 0.0,
+    "wpm": 98.4,
+    "speechS": 6.1,
+    "f0RangeSt": 4.6,
+    "dropped": [],
+    "inserted": [],
+    "protectedMissing": [],
+    "blocked": [],
+    "warnings": [
+     "vo_language",
+     "clicks"
+    ]
+   }
+  ],
+  "L7": [
+   {
+    "line": "L7",
+    "take": "L7-d20-s1",
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L7/L7-d20-s1.wav",
+    "cer": 0.0,
+    "wer": 0.0,
+    "wpm": 105.3,
+    "speechS": 4.56,
+    "f0RangeSt": 6.14,
+    "dropped": [],
+    "inserted": [],
+    "protectedMissing": [],
+    "blocked": [],
+    "warnings": [
+     "vo_language",
+     "vo_rate",
+     "clicks"
+    ]
+   },
+   {
+    "line": "L7",
+    "take": "L7-m26-s2",
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L7/L7-m26-s2.wav",
+    "cer": 0.0,
+    "wer": 0.0,
+    "wpm": 105.3,
+    "speechS": 4.56,
+    "f0RangeSt": 5.83,
+    "dropped": [],
+    "inserted": [],
+    "protectedMissing": [],
+    "blocked": [],
+    "warnings": [
+     "vo_rate"
+    ]
+   }
+  ],
+  "L8": [
+   {
+    "line": "L8",
+    "take": "L8-m20-s3",
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-m20-s3.wav",
+    "cer": 0.0,
+    "wer": 0.0,
+    "wpm": 117.6,
+    "speechS": 4.08,
+    "f0RangeSt": 9.26,
+    "dropped": [],
+    "inserted": [],
+    "protectedMissing": [],
+    "blocked": [],
+    "warnings": [
+     "vo_rate",
+     "clicks"
+    ]
+   },
+   {
+    "line": "L8",
+    "take": "L8-p20-s2",
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-p20-s2.wav",
+    "cer": 0.0,
+    "wer": 0.0,
+    "wpm": 112.1,
+    "speechS": 4.28,
+    "f0RangeSt": 7.34,
+    "dropped": [],
+    "inserted": [],
+    "protectedMissing": [],
+    "blocked": [],
+    "warnings": [
+     "vo_language",
+     "vo_rate",
+     "clicks"
+    ]
+   }
+  ],
+  "L9": [
+   {
+    "line": "L9",
+    "take": "L9-m26-s1",
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-m26-s1.wav",
+    "cer": 0.0,
+    "wer": 0.0,
+    "wpm": 125.0,
+    "speechS": 0.96,
+    "f0RangeSt": 2.3,
+    "dropped": [],
+    "inserted": [],
+    "protectedMissing": [],
+    "blocked": [],
+    "warnings": [
+     "vo_language",
+     "vo_rate",
+     "vo_f0_range",
+     "clicks"
+    ]
+   },
+   {
+    "line": "L9",
+    "take": "L9-ym26-s4",
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L9/L9-ym26-s4.wav",
+    "cer": 0.0,
+    "wer": 0.0,
+    "wpm": 24.2,
+    "speechS": 4.96,
+    "f0RangeSt": 2.28,
+    "dropped": [],
+    "inserted": [],
+    "protectedMissing": [],
+    "blocked": [],
+    "warnings": [
+     "vo_language",
+     "vo_rate",
+     "vo_duration",
+     "vo_f0_range",
+     "vo_pause",
+     "clicks"
+    ]
+   }
+  ],
+  "L10": [
+   {
+    "line": "L10",
+    "take": "L10-d20-s1",
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L10/L10-d20-s1.wav",
+    "cer": 0.0,
+    "wer": 0.0,
+    "wpm": 90.4,
+    "speechS": 7.3,
+    "f0RangeSt": 12.67,
+    "dropped": [],
+    "inserted": [],
+    "protectedMissing": [],
+    "blocked": [],
+    "warnings": [
+     "vo_language",
+     "clicks"
+    ]
+   },
+   {
+    "line": "L10",
+    "take": "L10-m20-s1",
+    "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L10/L10-m20-s1.wav",
+    "cer": 0.0,
+    "wer": 0.0,
+    "wpm": 88.7,
+    "speechS": 7.44,
+    "f0RangeSt": 6.54,
+    "dropped": [],
+    "inserted": [],
+    "protectedMissing": [],
+    "blocked": [],
+    "warnings": [
+     "vo_language",
+     "clicks"
+    ]
+   }
+  ]
+ }
+}

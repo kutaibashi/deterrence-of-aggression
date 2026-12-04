@@ -1,0 +1,17 @@
+{
+  "engine": "moss-sfx",
+  "licence": "Apache-2.0",
+  "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0@e35df4d82fbe87fcd5d14e5d100e349c0c3c076d",
+  "prompt": "close tank tracks squealing and clanking as a heavy tank slowly turns on concrete, metal track links grinding, engine low in the background, outdoors",
+  "negative": "music, speech, voices, singing, beeps",
+  "seconds": 10.0,
+  "seed": 12,
+  "steps": 100,
+  "cfg": 4.0,
+  "shift": 5.0,
+  "rawPeak": 0.334,
+  "genSeconds": 15.1,
+  "peakVramMb": 12750,
+  "sampleRate": 48000,
+  "sha256": "385a6cf31fbcd90f9d2add625abf3e58fcea269c85be9e278bba14d1e5a3828e"
+}

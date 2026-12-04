@@ -1,0 +1,65 @@
+{
+ "engine": "asr",
+ "model": "IFM/Jais-ASR-FP8",
+ "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+ "licence": "Apache-2.0",
+ "lang": "msa",
+ "seconds": 4.48,
+ "peakVramMb": 11522,
+ "results": [
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/polished3/L4-xm26-s5-polished-epic.wav",
+   "text": "ثمّ حماة المدينة الّتي لم تنس.",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "ثمّ",
+     "start": 0.04,
+     "end": 0.22,
+     "score": -0.002,
+     "gapDb": -0.5
+    },
+    {
+     "w": "حماة...",
+     "start": 0.38,
+     "end": 0.78,
+     "score": -0.037,
+     "gapDb": -11.3
+    },
+    {
+     "w": "المدينةُ",
+     "start": 1.88,
+     "end": 2.52,
+     "score": -0.039,
+     "gapDb": -0.0
+    },
+    {
+     "w": "التي",
+     "start": 2.84,
+     "end": 3.2,
+     "score": -0.008,
+     "gapDb": -0.4
+    },
+    {
+     "w": "لم",
+     "start": 3.32,
+     "end": 3.42,
+     "score": -0.0
+    },
+    {
+     "w": "تنسَ.",
+     "start": 3.5,
+     "end": 3.74,
+     "score": -0.056
+    }
+   ],
+   "seconds": 5.199,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  }
+ ]
+}

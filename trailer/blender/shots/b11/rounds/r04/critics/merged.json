@@ -1,0 +1,251 @@
+{
+  "version": 2,
+  "round": "r04",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "28848f84824396599d0500630098ec027f0a4dbe46276287d867cc28a5e32c52"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t14ea2ea6e1a0",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.2,
+      "what": "the night sky is a perfectly smooth, empty gradient with no stars, cloud or grain",
+      "why": "a real low-light sky shows sensor noise and some texture; this one is a clean void",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t08a14c9268e0",
+      "image": "plate",
+      "x": 0.3,
+      "y": 0.08,
+      "w": 0.4,
+      "h": 0.3,
+      "what": "the fireworks are in sharp focus, but the mountains right behind them are soft",
+      "why": "objects at about the same distance should be equally sharp; the bursts look pasted onto the focal plane",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t2193c5e28fc7",
+      "image": "plate",
+      "x": 0.31,
+      "y": 0.08,
+      "w": 0.38,
+      "h": 0.29,
+      "what": "the three firework bursts are made of identical straight strokes of the same thickness, radiating evenly, with no smoke, no trails curving under gravity and no glow halo",
+      "why": "real bursts are made of streaks of different lengths and brightness that droop and fade into smoke; these look like stamped star shapes",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t1d4712db6e79",
+      "image": "plate",
+      "x": 0,
+      "y": 0.15,
+      "w": 0.12,
+      "h": 0.1,
+      "what": "at the upper left the terrain ends in a beige edge against the empty dark sky",
+      "why": "the landscape stops like a model board floating in a void",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t7d9402a66afe",
+      "image": "plate",
+      "x": 0.22,
+      "y": 0.2,
+      "w": 0.56,
+      "h": 0.3,
+      "what": "the hills right under the green, white and pink bursts get no coloured light from them",
+      "why": "bright bursts this close to the terrain would tint and light the slopes below; here the light on the hills is the same as anywhere else",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t5135b1bffd35",
+      "image": "plate",
+      "x": 0.2,
+      "y": 0.42,
+      "w": 0.61,
+      "h": 0.4,
+      "what": "the mosque's base and outer walls are perfectly straight, knife-sharp silhouettes with no bevel highlight",
+      "why": "a built model or a real building shows softened, chipped or highlighted edges; these are ideal geometric edges",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tbc781ec8f01a",
+      "image": "plate",
+      "x": 0.65,
+      "y": 0.42,
+      "w": 0.35,
+      "h": 0.25,
+      "what": "the plain has an even, fine grass-like noise with dark specks scattered at a constant density",
+      "why": "the same micro-pattern and the same scatter density cover the whole surface; nothing like a path, a patch or wear breaks it up",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tfae47c0ea286",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.49,
+      "w": 0.1,
+      "h": 0.07,
+      "what": "the lit windows under the dome glow white, but no light spills onto the stone around them",
+      "why": "emitting windows in a dark scene would brighten their frames and the wall nearby",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tde3ab9ae460b",
+      "image": "plate",
+      "x": 0,
+      "y": 0.5,
+      "w": 0.17,
+      "h": 0.3,
+      "what": "the left crowd repeats the same figure and the same small flag again and again",
+      "why": "copies of one model; a real crowd or a hand-made set of figures varies in pose, colour and size",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "taff42fe6ea6f",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.58,
+      "w": 0.44,
+      "h": 0.12,
+      "what": "the courtyard floor is one perfectly even pale tone from end to end",
+      "why": "no paving joints, staining, dust or tonal variation across a large flat surface",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.6,
+      "w": 1,
+      "h": 0.4,
+      "what": "very shallow focus: a thin sharp band at the mosque, with the foreground crowd and the far horizon smeared into smooth blur",
+      "why": "the blur rises smoothly and evenly from the focal band with no lens character, no bokeh shapes and no noise in the blurred areas",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "ta95a49675357",
+      "image": "plate",
+      "x": 0,
+      "y": 0.72,
+      "w": 0.6,
+      "h": 0.28,
+      "what": "long, perfectly straight, parallel shadow bands cross the foreground ground from something out of frame",
+      "why": "they run as clean, uniform strips with no penumbra variation and no visible cause, like shadows cast by a single distant point light",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t8c5ad034b7a5",
+      "image": "plate",
+      "x": 0,
+      "y": 0.75,
+      "w": 0.65,
+      "h": 0.25,
+      "what": "the clay shows sharp parallel stripes of light across the foreground",
+      "why": "the light pattern comes from the geometry/lighting, not material, and has no visible source or occluder in frame",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 29,
+  "biggest": {
+    "blind-AB-plate": "B: the pink firework burst sits inside the hillside at ground level, its spokes running into the slope (clear in B-clay), so it cannot be a real firework in open sky.",
+    "blind-BA-plate": "B: the miniature-style depth of field, sharp only in a thin band around the mosque while the foreground crowd and the hills melt into blur, is not possible for a real aerial view of this scale."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "asset_id": "choir4-routes-and-beds",
+  "targetLufs": -23.0,
+  "labels": {
+    "A": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/choir/out/choir-chant-70s.wav",
+      "sha256": "fa18820c49d8e9e2f016e4490314ed9c3694e30b3ff55462d66c8a05a27678ef",
+      "gainDb": -4.27,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "B": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/preview/epic-over-choir-chant-70s.wav",
+      "sha256": "7e79d8cf93403e09ca22c63a3a4b6c97d55bc2bf49fa4c513aa2dd6cccaee02e",
+      "gainDb": -3.47,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "C": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/choir/tests/synth-choir16/choir-chant.wav",
+      "sha256": "e163a46f4f8169be41fedebf6d6d02903f903e2391462f1892c1e5f1e4c91355",
+      "gainDb": -4.94,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "D": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/choir/out/choir-70s.wav",
+      "sha256": "e97ff692ec94f772f26b8724f7d88cb6304d591b7be5d97abeac7c1da9488bf5",
+      "gainDb": -2.74,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "E": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/choir/tests/synth-choir16/choir-chant.wav",
+      "sha256": "e163a46f4f8169be41fedebf6d6d02903f903e2391462f1892c1e5f1e4c91355",
+      "gainDb": -4.94,
+      "measuredLufs": -23.0,
+      "duplicateOf": "C"
+    },
+    "F": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/choir/tests/synth-choir32/choir-chant.wav",
+      "sha256": "aad523cc9b9bfa2aa7f52cdba16102a6a1ff3eaf85b5d56655d11d78b1d7a210",
+      "gainDb": -4.17,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "G": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/choir/tests/clone-vowel/oo-s2.wav",
+      "sha256": "0bbdb6a8570a22cdc58362393c653705cc76025f3dbf2d1ac83dd73fda89fec0",
+      "gainDb": 10.65,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "1.0",
+  "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L4/L4-yd20-s3.wav",
+  "type": "vo",
+  "sha256": "09b882c082680a84ff0911621ede0257d433478aa17a17b8acf05146d51d5769",
+  "sampleRate": 48000,
+  "channels": 1,
+  "seconds": 10.87,
+  "checks": [
+    {
+      "id": "decode",
+      "stage": 0,
+      "value": true,
+      "limit": "decodes",
+      "verdict": "pass",
+      "tag": "S",
+      "wouldFail": false,
+      "at": [],
+      "note": ""
+    },
+    {
+      "id": "spec",
+      "stage": 0,
+      "value": {
+        "sha256": "09b882c082680a84ff0911621ede0257d433478aa17a17b8acf05146d51d5769",
+        "sampleRate": 48000,
+        "channels": 1,
+        "seconds": 10.87
+      },
+      "limit": "as briefed",
+      "verdict": "pass",
+      "tag": "S",
+      "wouldFail": false,
+      "at": [],
+      "note": ""
+    },
+    {
+      "id": "clipping",
+      "stage": 1,
+      "value": 0,
+      "limit": "0 runs of ≥3 at ≥0.999",
+      "verdict": "pass",
+      "tag": "H",
+      "wouldFail": false,
+      "at": [],
+      "note": ""
+    },
+    {
+      "id": "dc_offset",
+      "stage": 1,
+      "value": [
+        8e-06
+      ],
+      "limit": "≤ 0.001",
+      "verdict": "pass",
+      "tag": "H",
+      "wouldFail": false,
+      "at": [],
+      "note": "auto-fixable with a 20 Hz high-pass; re-check after"
+    },
+    {
+      "id": "edge",
+      "stage": 1,
+      "value": [
+        9e-05,
+        1e-05
+      ],
+      "limit": "≤ 0.001",
+      "verdict": "pass",
+      "tag": "H",
+      "wouldFail": false,
+      "at": [],
+      "note": "auto-fixable with a 5 ms fade"
+    },
+    {
+      "id": "clicks",
+      "stage": 1,
+      "value": 9,
+      "limit": "0 in quiet context (detection floor ≈ -30 dBFS)",
+      "verdict": "warn",
+      "tag": "H",
+      "wouldFail": false,
+      "at": [
+        7.5544,
+        2.6463,
+        4.0,
+        0.6463,
+        9.5192,
+        10.6703,
+        6.23,
+        0.8263,
+        1.5313
+      ],
+      "note": "strongest first; a pointer for the critic and the listener, not a verdict"
+    },
+    {
+      "id": "dropouts",
+      "stage": 1,
+      "value": 0,
+      "limit": "0",
+      "verdict": "pass",
+      "tag": "H",
+      "wouldFail": false,
+      "at": [],
+      "note": ""
+    },
+    {
+      "id": "truncation",
+      "stage": 1,
+      "value": {
+        "tailDbfs": -100.4,
+        "decayDb": 81.1
+      },
+      "limit": "last 10 ms ≤ -45 dBFS or ≥ 30 dB below the loudest 50 ms",
+      "verdict": "pass",
+      "tag": "H",
+      "wouldFail": false,
+      "at": [],
+      "note": ""
+    },
+    {
+      "id": "bandwidth",
+      "stage": 1,
+      "value": {
+        "edgeHz": 16055,
+        "cliffAtHz": null
+      },
+      "limit": "no > 40 dB cliff",
+      "verdict": "pass",
+      "tag": "H",
+      "wouldFail": false,
+      "at": [],
+      "note": "a cliff suggests upsampled or codec-limited source"
+    },
+    {
+      "id": "noise_floor",
+      "stage": 1,
+      "value": -228.7,
+      "limit": "≤ -60 dBFS at -16 LUFS",
+      "verdict": "pass",
+      "tag": "H",
+      "wouldFail": false,
+      "at": [],
+      "note": "raw -240.0 dBFS; take at -27.3 LUFS, +11.3 dB to reference"
+    },
+    {
+      "id": "true_peak_decoded",
+      "stage": 1,
+      "value": {
+        "pcm": -7.6
+      },
+      "limit": null,
+      "verdict": "pass",
+      "tag": "M",
+      "wouldFail": false,
+      "at": [],
+      "note": "raw candidate: no ceiling applies until delivery (pass --ceiling/--codecs to judge)"
+    },
+    {
+      "id": "loudness",
+      "stage": 1,
+      "value": {
+        "I": -27.3,
+        "LRA": 3.9,
+        "TP": -7.6
+      },
+      "limit": null,
+      "verdict": "pass",
+      "tag": "S",
+      "wouldFail": false,
+      "at": [],
+      "note": "measurement of record (ebur128); targets are applied at delivery"
+    }
+  ],
+  "verdict": "warn"
+}

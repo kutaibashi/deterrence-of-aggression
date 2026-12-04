@@ -1,0 +1,28 @@
+{
+  "engine": "acestep (project-local wrapper trailer/sound/acestep/choir_gen.py)",
+  "licence": "MIT",
+  "models": {
+    "core": "ACE-Step/Ace-Step1.5@19671f406d603126926c1b7e2adc169acbcade22",
+    "planner": "ACE-Step/acestep-5Hz-lm-0.6B@148d8ea0225bdab342ee1ae3a354275ccd60ca80"
+  },
+  "synthesised": true,
+  "label": "AI-generated a cappella male choir (ACE-Step 1.5), wordless vocables",
+  "take": {
+    "id": "cov-choir-st10-n5-c5-s3",
+    "caption": "a cappella men's choir, unaccompanied vocal harmony, deep basses, sustained ooh and aah and humming, slow and solemn, warm hall",
+    "lyrics": "[Intro]\nMmm\n[Verse]\nOoh ooh ooh ooh\nOoh ooh ooh ooh\n[Pre-Chorus]\nAah aah aah\n[Chorus]\nAah aah aah aah\nAah aah aah aah\n[Bridge]\nMmm mmm\n[Final Chorus]\nAah aah aah aah\nAah aah aah aah\n[Outro]\nOoh mmm",
+    "seed": 3,
+    "duration": 70,
+    "bpm": 90,
+    "key": "F minor",
+    "task": "cover",
+    "src": "../choir/out-v2/choir-70s.wav",
+    "coverStrength": 1.0,
+    "coverNoise": 0.5
+  },
+  "planner": null,
+  "seconds": 2.1,
+  "peakVramMb": 11844,
+  "sampleRate": 48000,
+  "sha256": "49d1e2e09e9e040ec29d7fcc82eb9148e3a56f7d302aa2a53f9f49d4c21297a5"
+}

@@ -1,0 +1,79 @@
+{
+ "engine": "asr",
+ "model": "IFM/Jais-ASR-FP8",
+ "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+ "licence": "Apache-2.0",
+ "lang": "msa",
+ "seconds": 4.37,
+ "peakVramMb": 11524,
+ "results": [
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/polished3/L7-d20-s1-polished-epic.wav",
+   "text": "أربعة وخمسون عاما انتهت في اثني عشر يوما",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "أربعةٌ",
+     "start": 0.02,
+     "end": 0.56,
+     "score": -0.063,
+     "gapDb": 1.1
+    },
+    {
+     "w": "وخمسون",
+     "start": 0.74,
+     "end": 1.28,
+     "score": -0.005,
+     "gapDb": -0.2
+    },
+    {
+     "w": "عامًا...",
+     "start": 1.4,
+     "end": 1.72,
+     "score": -0.001,
+     "gapDb": -9.3
+    },
+    {
+     "w": "انتهت",
+     "start": 2.88,
+     "end": 3.36,
+     "score": -0.001,
+     "gapDb": 1.3
+    },
+    {
+     "w": "في",
+     "start": 3.52,
+     "end": 3.62,
+     "score": -0.001,
+     "gapDb": -6.9
+    },
+    {
+     "w": "اثني",
+     "start": 3.76,
+     "end": 3.88,
+     "score": -0.148
+    },
+    {
+     "w": "عشرَ",
+     "start": 3.9,
+     "end": 4.18,
+     "score": -0.0,
+     "gapDb": 0.3
+    },
+    {
+     "w": "يومًا.",
+     "start": 4.32,
+     "end": 4.58,
+     "score": -0.0
+    }
+   ],
+   "seconds": 6.1,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  }
+ ]
+}

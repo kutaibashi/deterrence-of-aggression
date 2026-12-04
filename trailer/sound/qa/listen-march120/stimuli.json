@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "march-120",
+  "type": "music",
+  "lang": "ar",
+  "mode": "pick",
+  "targetLufs": -23.0,
+  "checklist": [
+    "It fits the brief's emotion",
+    "Nothing is harsh, clicky or broken",
+    "The ending (or loop seam) works",
+    "No unwanted voice or vocal-like sound",
+    "It sits under speech without fighting it"
+  ],
+  "stimuli": [
+    {
+      "label": "A",
+      "src": "stim/a.wav",
+      "origSha256": "fedf2b9d5e09d3cbc897b5e205c1a341f1787535b066eab15ca2912b71e8f3be"
+    },
+    {
+      "label": "B",
+      "src": "stim/b.wav",
+      "origSha256": "1b19b8dfda9c8068ffafe6bd69c9e65d5d9a30d1436b576e222e9db0405a11fc"
+    },
+    {
+      "label": "C",
+      "src": "stim/c.wav",
+      "origSha256": "1d84c8aaeea966d7592380b76116458ebdf64a6fe10a492bdda18fb6286c076d"
+    },
+    {
+      "label": "D",
+      "src": "stim/d.wav",
+      "origSha256": "1b19b8dfda9c8068ffafe6bd69c9e65d5d9a30d1436b576e222e9db0405a11fc"
+    },
+    {
+      "label": "E",
+      "src": "stim/e.wav",
+      "origSha256": "93409d8e5de34b16ce89e3f457d8481d4ef5818b315062602ea1de08a5191acc"
+    }
+  ]
+}

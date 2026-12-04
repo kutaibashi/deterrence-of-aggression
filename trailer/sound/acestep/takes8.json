@@ -1,0 +1,131 @@
+{
+ "outDir": "takes8",
+ "takes": [
+  {
+   "id": "h1-a-s300",
+   "caption": "deep male humming choir, closed-mouth mm, sustained long notes, no rhythm, dark minor key, large hall, a cappella, slow",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nMmm mmm\nMmm mmm\n[Chorus]\nMmm mmm mmm\n[Bridge]\nMmm\n[Outro]\nMmm",
+   "seed": 300,
+   "duration": 70,
+   "bpm": 60,
+   "key": "F minor"
+  },
+  {
+   "id": "h1-b-s301",
+   "caption": "deep male humming choir, closed-mouth mm, sustained long notes, no rhythm, dark minor key, large hall, a cappella, slow",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nMmm\nMmm\n[Chorus]\nMmm mmm\nMmm mmm\n[Outro]\nMm",
+   "seed": 301,
+   "duration": 70,
+   "bpm": 60,
+   "key": "F minor"
+  },
+  {
+   "id": "h1-a-s302",
+   "caption": "deep male humming choir, closed-mouth mm, sustained long notes, no rhythm, dark minor key, large hall, a cappella, slow",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nMmm mmm\nMmm mmm\n[Chorus]\nMmm mmm mmm\n[Bridge]\nMmm\n[Outro]\nMmm",
+   "seed": 302,
+   "duration": 70,
+   "bpm": 60,
+   "key": "F minor"
+  },
+  {
+   "id": "h1-b-s303",
+   "caption": "deep male humming choir, closed-mouth mm, sustained long notes, no rhythm, dark minor key, large hall, a cappella, slow",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nMmm\nMmm\n[Chorus]\nMmm mmm\nMmm mmm\n[Outro]\nMm",
+   "seed": 303,
+   "duration": 70,
+   "bpm": 60,
+   "key": "F minor"
+  },
+  {
+   "id": "h1-a-s304",
+   "caption": "deep male humming choir, closed-mouth mm, sustained long notes, no rhythm, dark minor key, large hall, a cappella, slow",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nMmm mmm\nMmm mmm\n[Chorus]\nMmm mmm mmm\n[Bridge]\nMmm\n[Outro]\nMmm",
+   "seed": 304,
+   "duration": 70,
+   "bpm": 60,
+   "key": "F minor"
+  },
+  {
+   "id": "h1-b-s305",
+   "caption": "deep male humming choir, closed-mouth mm, sustained long notes, no rhythm, dark minor key, large hall, a cappella, slow",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nMmm\nMmm\n[Chorus]\nMmm mmm\nMmm mmm\n[Outro]\nMm",
+   "seed": 305,
+   "duration": 70,
+   "bpm": 60,
+   "key": "F minor"
+  },
+  {
+   "id": "h1-a-s306",
+   "caption": "deep male humming choir, closed-mouth mm, sustained long notes, no rhythm, dark minor key, large hall, a cappella, slow",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nMmm mmm\nMmm mmm\n[Chorus]\nMmm mmm mmm\n[Bridge]\nMmm\n[Outro]\nMmm",
+   "seed": 306,
+   "duration": 70,
+   "bpm": 60,
+   "key": "F minor"
+  },
+  {
+   "id": "h2-a-s300",
+   "caption": "low men's choir humming softly, mouth closed, long held drone chords, basses and baritones, solemn, no percussion, cinematic hall reverb, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nMmm mmm\nMmm mmm\n[Chorus]\nMmm mmm mmm\n[Bridge]\nMmm\n[Outro]\nMmm",
+   "seed": 300,
+   "duration": 70,
+   "bpm": 60,
+   "key": "F minor"
+  },
+  {
+   "id": "h2-b-s301",
+   "caption": "low men's choir humming softly, mouth closed, long held drone chords, basses and baritones, solemn, no percussion, cinematic hall reverb, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nMmm\nMmm\n[Chorus]\nMmm mmm\nMmm mmm\n[Outro]\nMm",
+   "seed": 301,
+   "duration": 70,
+   "bpm": 60,
+   "key": "F minor"
+  },
+  {
+   "id": "h2-a-s302",
+   "caption": "low men's choir humming softly, mouth closed, long held drone chords, basses and baritones, solemn, no percussion, cinematic hall reverb, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nMmm mmm\nMmm mmm\n[Chorus]\nMmm mmm mmm\n[Bridge]\nMmm\n[Outro]\nMmm",
+   "seed": 302,
+   "duration": 70,
+   "bpm": 60,
+   "key": "F minor"
+  },
+  {
+   "id": "h2-b-s303",
+   "caption": "low men's choir humming softly, mouth closed, long held drone chords, basses and baritones, solemn, no percussion, cinematic hall reverb, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nMmm\nMmm\n[Chorus]\nMmm mmm\nMmm mmm\n[Outro]\nMm",
+   "seed": 303,
+   "duration": 70,
+   "bpm": 60,
+   "key": "F minor"
+  },
+  {
+   "id": "h2-a-s304",
+   "caption": "low men's choir humming softly, mouth closed, long held drone chords, basses and baritones, solemn, no percussion, cinematic hall reverb, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nMmm mmm\nMmm mmm\n[Chorus]\nMmm mmm mmm\n[Bridge]\nMmm\n[Outro]\nMmm",
+   "seed": 304,
+   "duration": 70,
+   "bpm": 60,
+   "key": "F minor"
+  },
+  {
+   "id": "h2-b-s305",
+   "caption": "low men's choir humming softly, mouth closed, long held drone chords, basses and baritones, solemn, no percussion, cinematic hall reverb, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nMmm\nMmm\n[Chorus]\nMmm mmm\nMmm mmm\n[Outro]\nMm",
+   "seed": 305,
+   "duration": 70,
+   "bpm": 60,
+   "key": "F minor"
+  },
+  {
+   "id": "h2-a-s306",
+   "caption": "low men's choir humming softly, mouth closed, long held drone chords, basses and baritones, solemn, no percussion, cinematic hall reverb, a cappella",
+   "lyrics": "[Intro]\nMmm\n[Verse]\nMmm mmm\nMmm mmm\n[Chorus]\nMmm mmm mmm\n[Bridge]\nMmm\n[Outro]\nMmm",
+   "seed": 306,
+   "duration": 70,
+   "bpm": 60,
+   "key": "F minor"
+  }
+ ]
+}

@@ -1,0 +1,234 @@
+[
+ {
+  "file": "fpv-dive-s11.wav",
+  "dur": 7.0,
+  "peakDb": -1.0,
+  "clipped": 0,
+  "peakAt": 4.8,
+  "levelPerSec": [
+   -23.6,
+   -19.4,
+   -16.0,
+   -14.3,
+   -14.1,
+   -15.6,
+   -16.2
+  ],
+  "centroidPerSec": [
+   8909,
+   8821,
+   8564,
+   8550,
+   8511,
+   8360,
+   8510
+  ],
+  "tonalShare": 0.674,
+  "harmVsPercDb": 2.5,
+  "below120Db": -25.8
+ },
+ {
+  "file": "fpv-dive-s12.wav",
+  "dur": 7.0,
+  "peakDb": -1.0,
+  "clipped": 0,
+  "peakAt": 5.3,
+  "levelPerSec": [
+   -41.1,
+   -22.5,
+   -16.3,
+   -15.5,
+   -15.9,
+   -15.8,
+   -17.2
+  ],
+  "centroidPerSec": [
+   8985,
+   8445,
+   7517,
+   7449,
+   7913,
+   7735,
+   8102
+  ],
+  "tonalShare": 0.688,
+  "harmVsPercDb": 3.7,
+  "below120Db": -41.1
+ },
+ {
+  "file": "fpv-dive-s13.wav",
+  "dur": 7.0,
+  "peakDb": -1.0,
+  "clipped": 0,
+  "peakAt": 6.85,
+  "levelPerSec": [
+   -17.4,
+   -16.5,
+   -16.1,
+   -15.7,
+   -15.2,
+   -15.8,
+   -14.8
+  ],
+  "centroidPerSec": [
+   8842,
+   8327,
+   8379,
+   8185,
+   8050,
+   8201,
+   8256
+  ],
+  "tonalShare": 0.972,
+  "harmVsPercDb": 3.9,
+  "below120Db": -32.3
+ },
+ {
+  "file": "fpv-dive-s14.wav",
+  "dur": 7.0,
+  "peakDb": -1.0,
+  "clipped": 0,
+  "peakAt": 5.6,
+  "levelPerSec": [
+   -18.8,
+   -17.6,
+   -16.3,
+   -15.2,
+   -14.7,
+   -14.1,
+   -14.8
+  ],
+  "centroidPerSec": [
+   7570,
+   7775,
+   7634,
+   7309,
+   7342,
+   7269,
+   7438
+  ],
+  "tonalShare": 0.979,
+  "harmVsPercDb": 4.4,
+  "below120Db": -15.7
+ },
+ {
+  "file": "fpv-dive-pass-s11.wav",
+  "dur": 8.0,
+  "peakDb": -1.0,
+  "clipped": 0,
+  "peakAt": 4.3,
+  "levelPerSec": [
+   -60.0,
+   -51.7,
+   -36.3,
+   -14.9,
+   -14.3,
+   -29.9,
+   -40.4,
+   -56.4
+  ],
+  "centroidPerSec": [
+   1839,
+   2933,
+   4024,
+   5547,
+   6400,
+   4924,
+   3898,
+   2760
+  ],
+  "tonalShare": 0.963,
+  "harmVsPercDb": 2.8,
+  "below120Db": -32.6
+ },
+ {
+  "file": "fpv-dive-pass-s12.wav",
+  "dur": 8.0,
+  "peakDb": -1.0,
+  "clipped": 0,
+  "peakAt": 3.95,
+  "levelPerSec": [
+   -62.7,
+   -44.7,
+   -29.3,
+   -16.9,
+   -14.1,
+   -25.5,
+   -37.9,
+   -49.5
+  ],
+  "centroidPerSec": [
+   2135,
+   2581,
+   4199,
+   6054,
+   5203,
+   3177,
+   2589,
+   2457
+  ],
+  "tonalShare": 0.988,
+  "harmVsPercDb": 3.7,
+  "below120Db": -32.5
+ },
+ {
+  "file": "fpv-dive-pass-s13.wav",
+  "dur": 8.0,
+  "peakDb": -1.0,
+  "clipped": 0,
+  "peakAt": 3.85,
+  "levelPerSec": [
+   -47.2,
+   -35.2,
+   -24.6,
+   -11.9,
+   -11.9,
+   -24.5,
+   -35.2,
+   -41.7
+  ],
+  "centroidPerSec": [
+   2016,
+   2682,
+   3423,
+   4027,
+   3525,
+   2638,
+   2715,
+   2335
+  ],
+  "tonalShare": 1.0,
+  "harmVsPercDb": 8.9,
+  "below120Db": -21.7
+ },
+ {
+  "file": "fpv-dive-pass-s14.wav",
+  "dur": 8.0,
+  "peakDb": -1.0,
+  "clipped": 0,
+  "peakAt": 5.2,
+  "levelPerSec": [
+   -41.6,
+   -33.4,
+   -34.8,
+   -33.8,
+   -24.8,
+   -15.3,
+   -30.4,
+   -35.9
+  ],
+  "centroidPerSec": [
+   941,
+   1563,
+   2949,
+   4042,
+   4699,
+   5365,
+   4384,
+   2870
+  ],
+  "tonalShare": 0.925,
+  "harmVsPercDb": -2.9,
+  "below120Db": -9.8
+ }
+]

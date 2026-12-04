@@ -1,0 +1,454 @@
+{
+ "engine": "asr",
+ "model": "IFM/Jais-ASR-FP8",
+ "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+ "licence": "Apache-2.0",
+ "lang": "msa",
+ "seconds": 16.21,
+ "peakVramMb": 11524,
+ "results": [
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-d20-s1.wav",
+   "text": "عَاصِمَةُ الثَّوْرَةِ",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "ثمّ",
+     "start": 2.78,
+     "end": 3.28,
+     "score": -0.101,
+     "gapDb": -4.3
+    },
+    {
+     "w": "حمص،",
+     "start": 4.54,
+     "end": 5.12,
+     "score": -0.331,
+     "gapDb": -7.8
+    },
+    {
+     "w": "عاصمةُ",
+     "start": 10.18,
+     "end": 10.7,
+     "score": -0.004
+    },
+    {
+     "w": "الثورة.",
+     "start": 10.78,
+     "end": 11.24,
+     "score": -0.003
+    }
+   ],
+   "seconds": 11.5,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-d20-s2.wav",
+   "text": "ثم حمص يَدَا بَانَا كُوتُورَا",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "ثمّ",
+     "start": 0.36,
+     "end": 0.54,
+     "score": -0.001,
+     "gapDb": -6.3
+    },
+    {
+     "w": "حمص،",
+     "start": 0.72,
+     "end": 1.1,
+     "score": -0.0,
+     "gapDb": -2.5
+    },
+    {
+     "w": "عاصمةُ",
+     "start": 2.84,
+     "end": 3.74,
+     "score": -0.084,
+     "gapDb": -2.4
+    },
+    {
+     "w": "الثورة.",
+     "start": 4.14,
+     "end": 4.82,
+     "score": -0.0
+    }
+   ],
+   "seconds": 5.1,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-m20-s1.wav",
+   "text": "ثمّ حمص، عاصمة الثّورة.",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "ثمّ",
+     "start": 0.22,
+     "end": 0.42,
+     "score": -0.008,
+     "gapDb": 1.8
+    },
+    {
+     "w": "حمص،",
+     "start": 0.58,
+     "end": 0.98,
+     "score": -0.0,
+     "gapDb": -21.3
+    },
+    {
+     "w": "عاصمةُ",
+     "start": 2.76,
+     "end": 3.26,
+     "score": -0.001
+    },
+    {
+     "w": "الثورة.",
+     "start": 3.34,
+     "end": 4.12,
+     "score": -0.094
+    }
+   ],
+   "seconds": 4.14,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-m20-s2.wav",
+   "text": "تَفَمَّحْ حِمْصُ عَاصِمَةُ الثَّوْرَةِ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "ثمّ",
+     "start": 1.16,
+     "end": 1.36,
+     "score": -0.0,
+     "gapDb": 0.2
+    },
+    {
+     "w": "حمص،",
+     "start": 1.5,
+     "end": 1.84,
+     "score": -0.0,
+     "gapDb": -14.7
+    },
+    {
+     "w": "عاصمةُ",
+     "start": 3.02,
+     "end": 3.48,
+     "score": -0.0
+    },
+    {
+     "w": "الثورة.",
+     "start": 3.56,
+     "end": 3.96,
+     "score": -0.086
+    }
+   ],
+   "seconds": 5.42,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-m20-s3.wav",
+   "text": "ثمّ حمص، عاصمة الثّورة.",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "ثمّ",
+     "start": 0.08,
+     "end": 0.2,
+     "score": -0.0,
+     "gapDb": 0.5
+    },
+    {
+     "w": "حمص،",
+     "start": 0.34,
+     "end": 0.72,
+     "score": -0.004,
+     "gapDb": -7.5
+    },
+    {
+     "w": "عاصمةُ",
+     "start": 1.34,
+     "end": 1.86,
+     "score": -0.036,
+     "gapDb": 1.2
+    },
+    {
+     "w": "الثورة.",
+     "start": 2.14,
+     "end": 2.52,
+     "score": -0.296
+    }
+   ],
+   "seconds": 2.54,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-m26-s1.wav",
+   "text": "ثُمَّ حِمْصُ، عَاصِمَةُ الثَّوْرَةِ.",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "ثمّ",
+     "start": 0.22,
+     "end": 0.42,
+     "score": -0.018,
+     "gapDb": 2.5
+    },
+    {
+     "w": "حمص،",
+     "start": 0.56,
+     "end": 0.94,
+     "score": -0.0,
+     "gapDb": -10.0
+    },
+    {
+     "w": "عاصمةُ",
+     "start": 2.48,
+     "end": 3.04,
+     "score": -0.029,
+     "gapDb": 1.3
+    },
+    {
+     "w": "الثورة.",
+     "start": 3.14,
+     "end": 4.28,
+     "score": -0.054
+    }
+   ],
+   "seconds": 4.3,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-m26-s2.wav",
+   "text": "تَفَمَّحْ حِمْصُ عَاصِمَةُ الثَّوْرَةِ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "ثمّ",
+     "start": 1.16,
+     "end": 1.36,
+     "score": -0.0,
+     "gapDb": 1.2
+    },
+    {
+     "w": "حمص،",
+     "start": 1.5,
+     "end": 1.84,
+     "score": -0.133,
+     "gapDb": -14.0
+    },
+    {
+     "w": "عاصمةُ",
+     "start": 3.14,
+     "end": 3.66,
+     "score": -0.004
+    },
+    {
+     "w": "الثورة.",
+     "start": 3.72,
+     "end": 4.76,
+     "score": -0.017
+    }
+   ],
+   "seconds": 4.78,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-p20-s1.wav",
+   "text": "تَمَّ حِمْصُ عَاصِمَةُ الثَّوْرَةِ",
+   "language": "EG",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "ثمّ",
+     "start": 0.72,
+     "end": 0.84,
+     "score": -0.351,
+     "gapDb": -2.7
+    },
+    {
+     "w": "حمص،",
+     "start": 0.98,
+     "end": 1.3,
+     "score": -0.005,
+     "gapDb": -11.6
+    },
+    {
+     "w": "عاصمةُ",
+     "start": 2.86,
+     "end": 3.3,
+     "score": -0.0
+    },
+    {
+     "w": "الثورة.",
+     "start": 3.36,
+     "end": 3.96,
+     "score": -0.009
+    }
+   ],
+   "seconds": 3.98,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-p20-s2.wav",
+   "text": "هَيْثَمُ حِمْصُ عَاصِمَةُ الثَّوْرَةِ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "ثمّ",
+     "start": 0.9,
+     "end": 1.16,
+     "score": -0.414,
+     "gapDb": 0.6
+    },
+    {
+     "w": "حمص،",
+     "start": 1.38,
+     "end": 1.8,
+     "score": -0.141,
+     "gapDb": -15.8
+    },
+    {
+     "w": "عاصمةُ",
+     "start": 2.82,
+     "end": 3.24,
+     "score": -0.0
+    },
+    {
+     "w": "الثورة.",
+     "start": 3.32,
+     "end": 3.96,
+     "score": -0.03
+    }
+   ],
+   "seconds": 3.98,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-p26-s1.wav",
+   "text": "تَمَّ حِمْصُ عَاصِمَةُ الثَّوْرَةِ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "ثمّ",
+     "start": 0.72,
+     "end": 0.84,
+     "score": -0.039,
+     "gapDb": -2.7
+    },
+    {
+     "w": "حمص،",
+     "start": 0.98,
+     "end": 1.32,
+     "score": -0.0,
+     "gapDb": -11.2
+    },
+    {
+     "w": "عاصمةُ",
+     "start": 2.68,
+     "end": 3.1,
+     "score": -0.002
+    },
+    {
+     "w": "الثورة.",
+     "start": 3.18,
+     "end": 3.8,
+     "score": -0.015
+    }
+   ],
+   "seconds": 3.82,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L5/L5-p26-s2.wav",
+   "text": "تَمَّ حِمْصُ عَاصِمَةُ الثَّوْرَةِ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "ثمّ",
+     "start": 0.88,
+     "end": 1.06,
+     "score": -0.0,
+     "gapDb": 0.1
+    },
+    {
+     "w": "حمص،",
+     "start": 1.2,
+     "end": 1.52,
+     "score": -0.0,
+     "gapDb": -13.5
+    },
+    {
+     "w": "عاصمةُ",
+     "start": 2.48,
+     "end": 2.92,
+     "score": -0.0
+    },
+    {
+     "w": "الثورة.",
+     "start": 3.0,
+     "end": 3.64,
+     "score": -0.0
+    }
+   ],
+   "seconds": 3.66,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "k5",
+  "pass": 1,
+  "items": {
+    "R1": {"verdict": "pass", "at": [0.0], "note": "The first 50 ms crop starts at zero and ramps over about 5 ms to a peak of -25 dBFS. That is a short ramp, but row 3 shows the reference also opens with sound (about -23 LUFS at 0 s, louder than the candidate's about -32), so I do not count it against the candidate."},
+    "R2": {"verdict": "pass", "at": [66.0, 70.0], "note": "The last 50 ms peak at -88 dBFS and decay to zero. Row 3 fades smoothly from about -25 to below -40 over the last 4 s, like the reference."},
+    "R3": {"verdict": "fail", "at": [24.0, 45.7], "note": "Hard-edged black stripes cut across 2b with grey spans in row 1, and momentary loudness drops to -60 LUFS. The about 0.3 s hole at about 24 s sits inside the build, and the brief calls for no silence there. The stripe at about 45.5-46 s just before the entry may be an intended breath. The 9-10 s gap is the scripted silence. All three gaps have vertical edges (sound stops dead and restarts) rather than a decay. The reference has none of these."},
+    "R4": {"verdict": "fail", "at": [36.0, 37.0], "note": "Thin full-height vertical lines in 2b at about 36-37 s, matching a narrow excursion in row 1. No red ticks. Low confidence from the image alone; worth checking in pass 2. The reference shows no lines like this."},
+    "R5": {"verdict": "pass", "at": [], "note": "In 2a the candidate reaches about 17-18 kHz in its loud sections, at least as high as the reference. Above 5 kHz the 1/3-octave curve sits on or above the reference, and both fall off together above 15 kHz."},
+    "R6": {"verdict": "fail", "at": [47.0, 58.0], "note": "Through the peak, momentary loudness swings repeatedly from about -17 to about -30 LUFS, about once a second, inside continuous sustained sound. That looks like pumping or gating. The reference's momentary curve stays within about 3-4 LU through its loud section. The step at 46 s is the scripted entry and is not counted."},
+    "R7": {"verdict": "cannot_judge", "at": [], "note": "No F0 line is drawn in either column (polyphonic choir)."},
+    "R8": {"verdict": "cannot_judge", "at": [], "note": "Wordless cue: no word boxes in either column."},
+    "R9": {"verdict": "pass", "at": [], "note": "No red pause spans in row 6 (empty for both, wordless)."},
+    "R10": {"verdict": "pass", "at": [], "note": "The gaps are black in 2b and marked grey in row 1. I see no haze between phrases beyond what the reference shows."},
+    "R11": {"verdict": "fail", "at": [47.0, 58.0, 24.0], "note": "From 47 to 58 s, 2b shows evenly spaced bright vertical bars across the full height that line up with the loudness swings. They read as a pulsed or chopped texture, possibly percussive-like, which the reference does not show. The brief asks for sustained voices only. The candidate's arc does follow the brief better: quiet opening at about -30 LUFS, a gap at about 9-10 s, a hush at about 38-45 s, the entry at 46 s, the peak and a settled fade. The reference sits at about -22 LUFS almost throughout. Preference: REFERENCE on cleanliness and sustained, score-like texture; the candidate wins only on arc shape. The candidate is not at least as clean as the reference."}
+  },
+  "changes": [],
+  "conflicts": [],
+  "overall": "defects_seen",
+  "disclaimer": "Judged from images and numbers only; not listened."
+}

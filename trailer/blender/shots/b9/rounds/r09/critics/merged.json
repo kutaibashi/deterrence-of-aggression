@@ -1,0 +1,302 @@
+{
+  "version": 2,
+  "round": "r09",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "a59532df3d1a26f64e747f7b07ae22c1564e552f3639c51d36af199ec6e10732"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t33c0e3caa4ee",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "what": "the focus falloff blurs the foreground grass and the background hills in a smooth even band, leaving only a thin strip of the compound sharp",
+      "why": "at this apparent distance a real lens would not blur this much; a uniform falloff like this reads as an effect added to the image, not real optics",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tac3fd37e187f",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.12,
+      "what": "the night sky is a clean, flat black void",
+      "why": "no stars, cloud or light pollution, and no sensor noise despite the very low light",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t1860c3db4713",
+      "image": "plate",
+      "x": 0,
+      "y": 0.13,
+      "w": 1,
+      "h": 0.82,
+      "what": "dozens of perfectly round, evenly soft bokeh discs float across the whole frame, from the sky to the grass in the foreground",
+      "why": "real out-of-focus specks vary in shape, edge and brightness with distance and the optics; these are identical uniform circles scattered evenly through the air, like particles placed by hand",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t00ea8ca503e7",
+      "image": "plate",
+      "x": 0.49,
+      "y": 0.13,
+      "w": 0.095,
+      "h": 0.09,
+      "what": "large, perfectly round bokeh disc floating in the sky",
+      "why": "an even, hard-edged disc with no cat-eye shape or onion rings, paired with many smaller identical discs",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tf4b9eda901e9",
+      "image": "plate",
+      "x": 0,
+      "y": 0.2,
+      "w": 1,
+      "h": 0.2,
+      "what": "the hillside behind glows a flat even orange-red in the dark, with nothing that could light it",
+      "why": "there is no city glow, moon or lamp that could light the slope this way; it looks like a coloured backdrop, not terrain lit at night",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t27ce418ecc4a",
+      "image": "plate",
+      "x": 0.05,
+      "y": 0.2,
+      "w": 0.4,
+      "h": 0.1,
+      "what": "isolated tiny bright dots in the dark background",
+      "why": "sharp single specks in an otherwise defocused region, like stray fireflies rather than real lights",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tb4e189e68d84",
+      "image": "plate",
+      "x": 0.36,
+      "y": 0.33,
+      "w": 0.55,
+      "h": 0.12,
+      "what": "the lit windows are identical flat squares of clipped white, set on a regular grid, with no glow, frame or interior detail",
+      "why": "real lit windows vary in colour temperature and brightness, show frames, curtains or rooms, and bloom slightly; these look like glowing tiles stuck on the wall",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t1362f62a9728",
+      "image": "plate",
+      "x": 0.6,
+      "y": 0.4,
+      "w": 0.4,
+      "h": 0.12,
+      "what": "a bright pool of warm light lies on the courtyard floor behind the wall, and no visible lamp could be throwing it",
+      "why": "the streetlights in frame are too far off and too dim; the light seems to come from nowhere",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "ta96a560f7dc2",
+      "image": "plate",
+      "x": 0,
+      "y": 0.42,
+      "w": 0.3,
+      "h": 0.06,
+      "what": "the left courtyard is uniformly flat beige",
+      "why": "no texture, stains or variation across the paving",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t1dbd50abf69f",
+      "image": "plate",
+      "x": 0.33,
+      "y": 0.44,
+      "w": 0.22,
+      "h": 0.12,
+      "what": "inside the gate, dark blotchy shadows have shapes that match no geometry around them, including a black blob above the right gatepost",
+      "why": "shadow shapes should follow the objects casting them; these irregular dark patches show the lighting does not match the geometry",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tf901538b3878",
+      "image": "plate",
+      "x": 0.5,
+      "y": 0.44,
+      "w": 0.05,
+      "h": 0.05,
+      "what": "a dark blob sits against the gate pier",
+      "why": "an out-of-place dark shape with no geometry or shadow logic to explain it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "ta9e56556b976",
+      "image": "plate",
+      "x": 0.09,
+      "y": 0.56,
+      "w": 0.35,
+      "h": 0.21,
+      "what": "the ramp is a plain flat slab laid over the grass, with a dark gap under its upper end and no join to the bank or the gate",
+      "why": "a real footbridge or ramp has supports, kerbs and visible footings; this one floats as a single board with nothing holding it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t16278c85e11f",
+      "image": "plate",
+      "x": 0.62,
+      "y": 0.6,
+      "w": 0.38,
+      "h": 0.25,
+      "what": "lawn ends in a smooth curved boundary against the plaza",
+      "why": "no kerb, worn edge or mixed transition; the grass stops along a clean mathematical curve",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6933eba9fffb",
+      "image": "plate",
+      "x": 0.25,
+      "y": 0.64,
+      "w": 0.62,
+      "h": 0.3,
+      "what": "dozens of evenly sized round bokeh blobs scattered over the lawn",
+      "why": "they are uniform, evenly spaced and do not light the grass behind them",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t9b85248047c1",
+      "image": "plate",
+      "x": 0,
+      "y": 0.78,
+      "w": 0.13,
+      "h": 0.15,
+      "what": "small dark dimples and pits are scattered across an otherwise perfectly flat ground plane",
+      "why": "these are isolated bumps on a featureless plane rather than ground with continuous natural relief",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tf98b08afd341",
+      "image": "plate",
+      "x": 0.03,
+      "y": 0.86,
+      "w": 0.09,
+      "h": 0.06,
+      "what": "dark smudges float in the foreground of the clay view",
+      "why": "defocused foreground particles show up as dark blobs that do not belong to the ground",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 33,
+  "biggest": {
+    "blind-AB-plate": "B: large white low-poly polyhedra hang frozen in the air across the whole frame, plainly geometric primitives rather than any real snow or debris.",
+    "blind-BA-plate": "A: crisp white low-poly polyhedra hang in the air all over the frame, sharp even right in front of the lens, so they read as geometric primitives, not snow or dust."
+  }
+}

@@ -1,0 +1,67 @@
+{
+ "engine": "asr",
+ "model": "IFM/Jais-ASR-FP8",
+ "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+ "licence": "Apache-2.0",
+ "lang": "msa",
+ "seconds": 4.56,
+ "peakVramMb": 11520,
+ "results": [
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/polished3/L2-p26-s1-polished-epic.wav",
+   "text": "حتى فجر السابع والعشرين من تشرين الثاني",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "حتى",
+     "start": 0.48,
+     "end": 0.78,
+     "score": -0.005
+    },
+    {
+     "w": "فجرِ",
+     "start": 0.84,
+     "end": 1.1,
+     "score": -0.0
+    },
+    {
+     "w": "السابعِ",
+     "start": 1.18,
+     "end": 1.56,
+     "score": -0.014
+    },
+    {
+     "w": "والعشرين",
+     "start": 1.6,
+     "end": 2.04,
+     "score": -0.025
+    },
+    {
+     "w": "من",
+     "start": 2.06,
+     "end": 2.16,
+     "score": -0.229
+    },
+    {
+     "w": "تشرين",
+     "start": 2.2,
+     "end": 2.5,
+     "score": -0.063
+    },
+    {
+     "w": "الثاني.",
+     "start": 2.56,
+     "end": 4.48,
+     "score": -0.023
+    }
+   ],
+   "seconds": 4.5,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  }
+ ]
+}

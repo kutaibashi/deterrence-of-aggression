@@ -1,0 +1,17 @@
+{
+  "engine": "moss-sfx",
+  "licence": "Apache-2.0",
+  "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0@e35df4d82fbe87fcd5d14e5d100e349c0c3c076d",
+  "prompt": "a small FPV racing quadcopter drone dives fast toward the microphone, high-pitched propeller buzz rising in pitch and getting louder, motors screaming at full throttle, outdoors",
+  "negative": "music, speech, voices, singing, beeps, explosion",
+  "seconds": 7.0,
+  "seed": 13,
+  "steps": 100,
+  "cfg": 4.0,
+  "shift": 5.0,
+  "rawPeak": 0.992,
+  "genSeconds": 15.3,
+  "peakVramMb": 12344,
+  "sampleRate": 48000,
+  "sha256": "5529514a2f65873244b39f91fbfee2b587440d206ff8d05a02e1a2ff69b582d8"
+}

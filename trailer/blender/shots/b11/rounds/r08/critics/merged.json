@@ -1,0 +1,254 @@
+{
+  "version": 2,
+  "round": "r08",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "3e1f2573c0455fa7e0f05f2e46aa13fb8221e5a3a00fec773bb660466ba8e358"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [
+    {
+      "id": "t4e996aa8b288",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.49,
+      "w": 0.1,
+      "h": 0.07,
+      "what": "the lit windows of the dome glow flat white but throw no light onto the dome, roof or courtyard around them",
+      "why": "an emissive patch with no spill or falloff is a texture, not a light source",
+      "severity": "minor",
+      "confirmed": true,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [
+        "plate.fireflies"
+      ],
+      "bothOrders": true
+    }
+  ],
+  "unconfirmed": [
+    {
+      "id": "t14ea2ea6e1a0",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.2,
+      "what": "the sky is a flat, noise-free brown-black void with no stars, haze or gradient structure",
+      "why": "a night sky photographed at the exposure that holds the lit terrain would show noise, sky glow or atmospheric falloff; this is an empty backdrop",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t33c0e3caa4ee",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "what": "evenly spaced pebble-like bumps scattered over the whole plain, all about the same size, each with its own little dark crescent",
+      "why": "a uniform random scatter with one rock shape and one size is a procedural distribution, not natural ground",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t2193c5e28fc7",
+      "image": "plate",
+      "x": 0.31,
+      "y": 0.08,
+      "w": 0.39,
+      "h": 0.29,
+      "what": "the three firework bursts are clean bundles of identical straight sticks radiating from a point, with no glow, smoke, trails or bloom",
+      "why": "real fireworks photograph as curved, fading streaks with halation and smoke; uniform rods of even width and brightness read as modelled geometry",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t7968abb641d6",
+      "image": "plate",
+      "x": 0.31,
+      "y": 0.09,
+      "w": 0.39,
+      "h": 0.27,
+      "what": "in the clay pass the fireworks remain as dark solid sticks against the sky",
+      "why": "the bursts are physical rod geometry in the scene, not light",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t26e4051e648d",
+      "image": "plate",
+      "x": 0,
+      "y": 0.15,
+      "w": 1,
+      "h": 0.6,
+      "what": "the bright bursts cast no coloured light on the hills or the mosque below them",
+      "why": "fireworks this bright would tint the terrain green, white and pink; the ground is lit only by a warm raking key that has no visible source in a night sky",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t1a91c638bcb1",
+      "image": "plate",
+      "x": 0.67,
+      "y": 0.3,
+      "w": 0.11,
+      "h": 0.12,
+      "what": "a hill rises as a perfect sharp-tipped cone",
+      "why": "eroded terrain does not form clean geometric pyramids; this is a displacement spike",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tc214cc08e7de",
+      "image": "plate",
+      "x": 0.68,
+      "y": 0.4,
+      "w": 0.32,
+      "h": 0.25,
+      "what": "the terrain to the right has one streaky, scratch-like grain repeated evenly across the flat ground",
+      "why": "a single procedural texture with no change in vegetation, paths or soil",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tbec7ddd0fdbd",
+      "image": "plate",
+      "x": 0,
+      "y": 0.5,
+      "w": 0.18,
+      "h": 0.32,
+      "what": "the left crowd is identical peg figures holding identical flat flags",
+      "why": "copies of one figure with no variety in pose, scale or clothing",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t8ad1974ec2c5",
+      "image": "plate",
+      "x": 0.2,
+      "y": 0.58,
+      "w": 0.6,
+      "h": 0.22,
+      "what": "the courtyard floor is one perfectly even pale grey with no paving, stains or wear",
+      "why": "a large real paved surface shows joints, dirt and tonal variation; this is an untextured plane",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "td93beb9eb6f0",
+      "image": "plate",
+      "x": 0,
+      "y": 0.6,
+      "w": 1,
+      "h": 0.4,
+      "what": "extreme tilt-shift blur: foreground crowd and far hills smeared while the mosque band is razor sharp",
+      "why": "the focus band is a narrow horizontal slab that does not follow the depth of the scene the way a real lens at this framing would",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t4b05b674bb63",
+      "image": "plate",
+      "x": 0.55,
+      "y": 0.6,
+      "w": 0.45,
+      "h": 0.4,
+      "what": "the crowd is made of the same peg-doll figure repeated, each with the same sphere head, same raised arm and same flag",
+      "why": "real people vary in pose, size and clothing; cloned figures in neat rows are instanced models",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t35d9d7cac6d4",
+      "image": "plate",
+      "x": 0,
+      "y": 0.75,
+      "w": 0.6,
+      "h": 0.25,
+      "what": "the foreground grass is a fuzzy green surface with parallel horizontal streaks",
+      "why": "the directional banding is a stretched noise texture, not blades of grass or real terrain",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 32,
+  "biggest": {
+    "blind-AB-plate": "B: in the clay view the pink firework's rays are solid sticks stuck into the hillside, so the explosion is geometry embedded in the terrain.",
+    "blind-BA-plate": "A: the fireworks are flat bundles of straight sticks that, as the clay view shows, sit against the mountains as solid rods under daylight-strength hard lighting, so they cannot be real light in a night sky"
+  }
+}

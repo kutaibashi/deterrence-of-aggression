@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0",
+  "voice": "vo/read-epic-70s.wav",
+  "voiceSha256": "756fe976ee780d9ae799c2b5bb0e253ab036f68376843245d06e6b8933fb2421",
+  "timeline": [
+    {
+      "id": "L1",
+      "start": 0.4,
+      "end": 8.184
+    },
+    {
+      "id": "L2",
+      "start": 8.3,
+      "end": 11.233
+    },
+    {
+      "id": "L3",
+      "start": 13.0,
+      "end": 16.455
+    },
+    {
+      "id": "L4",
+      "start": 22.6,
+      "end": 26.473
+    },
+    {
+      "id": "L5",
+      "start": 30.6,
+      "end": 34.388
+    },
+    {
+      "id": "L6",
+      "start": 40.0,
+      "end": 46.765
+    },
+    {
+      "id": "L7",
+      "start": 47.3,
+      "end": 52.08
+    },
+    {
+      "id": "L8",
+      "start": 52.3,
+      "end": 56.789
+    },
+    {
+      "id": "L9",
+      "start": 57.2,
+      "end": 58.498
+    },
+    {
+      "id": "L10",
+      "start": 60.4,
+      "end": 67.745
+    }
+  ],
+  "seconds": 70.0,
+  "voStemLufs": -20.0,
+  "bed": {
+    "file": "acestep/fit/M3-final-70s.wav",
+    "stagedLufs": -23.0,
+    "voOverBedLu": 13.5,
+    "floorLu": 10,
+    "ok": true
+  },
+  "ambience": [],
+  "under": {
+    "voOverUnderLu": 13.5,
+    "floorLu": 10,
+    "ok": true
+  },
+  "file": "audio/preview/epic-over-M3-70s.wav",
+  "sha256": "248fc00412c48f919e368c97d9ac8dd3a8bd167afd7d584299473821b0634712",
+  "integratedLufs": -19.4,
+  "channels": 2,
+  "status": "PASS"
+}

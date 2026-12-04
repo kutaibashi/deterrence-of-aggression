@@ -1,0 +1,285 @@
+{
+  "version": 2,
+  "round": "r13",
+  "includeControl": false,
+  "hero": false,
+  "inputs": {
+    "plate": "0663b8ec42926526f67b47c0eb07075708a2a4084c64ae4271a74a9b04b2aaa3"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t835cfae05ba6",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.34,
+      "what": "flat black void fills the top of the frame",
+      "why": "no set wall, horizon or light falloff; the diorama hangs in emptiness",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t3cdabd97026e",
+      "image": "plate",
+      "x": 0.1,
+      "y": 0.18,
+      "w": 0.78,
+      "h": 0.25,
+      "what": "the same identical glowing discs hang in the black void above the terrain",
+      "why": "uniform soft orbs with no source and no motion read as particles placed in a scene",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t3568f2079450",
+      "image": "plate",
+      "x": 0,
+      "y": 0.3,
+      "w": 1,
+      "h": 0.7,
+      "what": "the focus falloff is a smooth, symmetric band: sharp across the vehicle row, then evenly blurred toward the top and bottom with no blur in the cleanly black sky",
+      "why": "the blur is so even and smooth that it looks applied rather than caused by a lens and a sensor; there is no grain anywhere in the blurred areas",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t88d352d1d365",
+      "image": "plate",
+      "x": 0.5,
+      "y": 0.32,
+      "w": 0.05,
+      "h": 0.12,
+      "what": "the standing figure on the hill is a simple blocky shape with no limbs or detail, and it is the same in A-clay",
+      "why": "primitive placeholder geometry with no sculpted detail or paint variation",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t11a38ddb7b3a",
+      "image": "plate",
+      "x": 0,
+      "y": 0.35,
+      "w": 1,
+      "h": 0.21,
+      "what": "the plateau band is a flat, evenly saturated sage green, edged by a uniform white rim",
+      "why": "the band has the same colour and texture across its whole length and has no geometry under it (see clay), so it reads as a painted texture region",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t04e76430fdcf",
+      "image": "plate",
+      "x": 0,
+      "y": 0.38,
+      "w": 0.95,
+      "h": 0.16,
+      "what": "clay ground is continuous where B shows a green raised band with a white edge",
+      "why": "the band and rim are only colour, with no relief or edge shadow to support them",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t9f0b2ae8ba66",
+      "image": "plate",
+      "x": 0,
+      "y": 0.42,
+      "w": 1,
+      "h": 0.58,
+      "what": "the whole ground carries one even pink-salmon tint from foreground to horizon",
+      "why": "a painted base or real soil changes in hue and value across this much area; here the colour is uniform apart from blur",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "ta082b45f187d",
+      "image": "plate",
+      "x": 0,
+      "y": 0.45,
+      "w": 1,
+      "h": 0.55,
+      "what": "even random pebble scatter with repeating sizes across the board",
+      "why": "no clustering, drift or size variety as real scenic gravel would have",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t3ab4d6027c7d",
+      "image": "plate",
+      "x": 0.78,
+      "y": 0.46,
+      "w": 0.22,
+      "h": 0.03,
+      "what": "the helicopter rotor blade is a perfectly straight, hair-thin line running out of frame",
+      "why": "it has no droop, thickness or edge highlight and reads as a ruled line rather than a physical blade",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "taa59d988e5f0",
+      "image": "plate",
+      "x": 0,
+      "y": 0.55,
+      "w": 1,
+      "h": 0.25,
+      "what": "the vehicles share one smooth reddish-brown material with sharp box edges and no wear, dust or decals",
+      "why": "identical clean surfaces with right-angle corners across every model read as untextured CG primitives",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t84219c5fde43",
+      "image": "plate",
+      "x": 0.25,
+      "y": 0.56,
+      "w": 0.65,
+      "h": 0.21,
+      "what": "clay shows the same primitive box-and-cylinder vehicles with hard unbevelled edges",
+      "why": "silhouettes are perfectly straight and every corner is a crisp right angle",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t0b5692c5d008",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.59,
+      "w": 0.28,
+      "h": 0.18,
+      "what": "both tanks are built from stacked rectangular boxes and plain cylinders, with knife-sharp corners and no bevel highlights",
+      "why": "even a crude physical model has rounded or chipped edges that catch a thin line of light; here every hull, track box and turret slab meets at a perfect hard corner and the roadwheels and track links are simply missing",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tb92fe0cd79b7",
+      "image": "plate",
+      "x": 0.52,
+      "y": 0.61,
+      "w": 0.22,
+      "h": 0.11,
+      "what": "an exact semicircle of identical markers around the gun",
+      "why": "repeated element on a perfect arc, too regular to be hand-placed",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t28f86ee5cc1e",
+      "image": "plate",
+      "x": 0.91,
+      "y": 0.67,
+      "w": 0.09,
+      "h": 0.08,
+      "what": "a dark, heavily blurred diagonal streak at the right edge has no visible object casting or making it",
+      "why": "an unexplained smear of dark with no source in frame, the same in A-clay",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tc042f2949ae1",
+      "image": "plate",
+      "x": 0.5,
+      "y": 0.68,
+      "w": 0.26,
+      "h": 0.32,
+      "what": "faint curved road and track lines on the ground have no depth, no shadow side and no raised edges",
+      "why": "in A-clay the same region is smooth with no grooves, so the roads are flat lines on the colour, not impressed into the ground",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 23,
+  "biggest": {
+    "blind-AB-plate": "A (and identically B): the tanks and other vehicles are bare boxes and cylinders with knife-sharp unbevelled corners and one clean, unweathered brown material, sitting under identical glowing particles in a flat black void.",
+    "blind-BA-plate": "A (and B equally): the box-primitive tanks with knife-sharp unbevelled edges, sitting on a perfectly even ground under a noise-free black void full of identical round glowing specks."
+  }
+}

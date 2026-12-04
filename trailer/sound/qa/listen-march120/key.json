@@ -1,0 +1,41 @@
+{
+  "asset_id": "march-120",
+  "targetLufs": -23.0,
+  "labels": {
+    "A": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/march/m120/ost-s2.wav",
+      "sha256": "fedf2b9d5e09d3cbc897b5e205c1a341f1787535b066eab15ca2912b71e8f3be",
+      "gainDb": -6.83,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "B": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/march/m120/ost-s4.wav",
+      "sha256": "1b19b8dfda9c8068ffafe6bd69c9e65d5d9a30d1436b576e222e9db0405a11fc",
+      "gainDb": -6.64,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "C": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/march/m120/ost-s8-loudboots.wav",
+      "sha256": "1d84c8aaeea966d7592380b76116458ebdf64a6fe10a492bdda18fb6286c076d",
+      "gainDb": -7.0,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    },
+    "D": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/march/m120/ost-s4.wav",
+      "sha256": "1b19b8dfda9c8068ffafe6bd69c9e65d5d9a30d1436b576e222e9db0405a11fc",
+      "gainDb": -6.64,
+      "measuredLufs": -23.0,
+      "duplicateOf": "B"
+    },
+    "E": {
+      "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/march/m120/ost-s8.wav",
+      "sha256": "93409d8e5de34b16ce89e3f457d8481d4ef5818b315062602ea1de08a5191acc",
+      "gainDb": -7.0,
+      "measuredLufs": -23.0,
+      "duplicateOf": null
+    }
+  }
+}

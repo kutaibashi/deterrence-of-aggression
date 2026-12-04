@@ -1,0 +1,25 @@
+node_modules/
+out/
+qa/master.mov
+qa/mix_master.wav
+qa/determinism/
+qa/evidence/.cells-*
+
+# Media stays on disk, not in git (20 GB). Code, specs, JSON logs and pages are tracked.
+public/
+sound/refs/
+*.wav
+*.flac
+*.mp3
+*.exr
+*.npy
+*.jpeg
+*.jpg
+*.png
+!blender/previews/*.png
+*.ttf
+*.pyc
+__pycache__/
+*.log
+*.blend
+*.blend1

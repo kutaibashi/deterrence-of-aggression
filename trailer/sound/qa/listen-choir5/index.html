@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening test</title>
+<link rel="icon" href="data:,">
+<style>
+/* crafting-sound listen.html — macrostructure: workbench (one transport strip, one form).
+   World: a mixing console. Palette: graphite ground, amber = the take you are hearing (one accent, one meaning).
+   Self-critique P4 H4 E4 S4 R4 V3 — choices stamped here so the next tool page can diverge. */
+:root {
+  color-scheme: light dark;
+  --graphite-0: oklch(0.17 0.008 260); --graphite-1: oklch(0.21 0.009 260); --graphite-2: oklch(0.28 0.01 260);
+  --graphite-3: oklch(0.42 0.012 260); --chalk-0: oklch(0.96 0.005 90); --chalk-1: oklch(0.80 0.008 90);
+  --amber: oklch(0.80 0.15 75); --amber-ink: oklch(0.25 0.06 75); --red: oklch(0.70 0.17 25); --green: oklch(0.78 0.13 150);
+  --ground: var(--graphite-0); --panel: var(--graphite-1); --line: var(--graphite-2); --muted: var(--chalk-1);
+  --ink: var(--chalk-0); --accent: var(--amber); --on-accent: var(--amber-ink); --wave: var(--graphite-3);
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s6: 24px; --s8: 32px; --radius: 6px;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  font: 17px/1.5 ui-sans-serif, "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: light) {
+  :root { --ground: oklch(0.97 0.004 90); --panel: oklch(1 0 0); --line: oklch(0.88 0.006 90); --muted: oklch(0.42 0.01 260);
+          --ink: oklch(0.20 0.01 260); --accent: oklch(0.62 0.15 65); --on-accent: oklch(0.99 0 0); --wave: oklch(0.80 0.008 260); }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); }
+.skip { position: absolute; inset-inline-start: var(--s4); inset-block-start: -100px; }
+.skip:focus { inset-block-start: var(--s4); background: var(--accent); color: var(--on-accent); padding: var(--s2) var(--s3); }
+main { max-inline-size: 960px; margin-inline: auto; padding: var(--s8) var(--s4) 96px; display: grid; gap: var(--s6); }
+h1 { font-size: 1.35rem; margin: 0; text-wrap: balance; }
+h2 { font-size: 1rem; margin: 0 0 var(--s3); }
+p { margin: 0; }
+.muted { color: var(--muted); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); }
+
+/* transport */
+.takes { display: flex; flex-wrap: wrap; gap: var(--s2); margin-block-end: var(--s3); }
+.take { min-inline-size: 56px; min-block-size: 48px; border-radius: var(--radius); border: 1px solid var(--line);
+  background: transparent; color: var(--ink); font-family: inherit; font-weight: 600; font-size: 1.1rem; line-height: 1;
+  font-variant-numeric: tabular-nums; cursor: pointer;
+  transition: background-color 120ms var(--ease), transform 120ms var(--ease); }
+.take[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.take:active, .btn:active { transform: scale(0.97); }
+.wave { position: relative; }
+canvas { display: block; inline-size: 100%; block-size: 120px; cursor: crosshair; touch-action: none; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-block-start: var(--s3); }
+.btn { min-block-size: 44px; padding: 0 var(--s4); border-radius: var(--radius); border: 1px solid var(--line);
+  background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+.btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
+.btn[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.time { font-variant-numeric: tabular-nums; color: var(--muted); }
+.keys { font-size: 0.95rem; color: var(--muted); }
+kbd { font: 600 0.85rem ui-monospace, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 0 var(--s1); }
+@media (hover: hover) and (pointer: fine) { .take:hover, .btn:hover { border-color: var(--accent); } }
+
+/* form */
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--s3); }
+legend { font-weight: 600; margin-block-end: var(--s2); }
+.grid { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+label { display: grid; gap: var(--s1); }
+input[type=text], select, textarea { font: inherit; color: var(--ink); background: var(--ground); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: var(--s2) var(--s3); min-block-size: 44px; inline-size: 100%; min-inline-size: 0; }
+textarea { min-block-size: 88px; resize: vertical; }
+.item { display: grid; grid-template-columns: 1fr auto auto; gap: var(--s3); align-items: center;
+  padding-block: var(--s2); border-block-end: 1px solid var(--line); }
+.item:last-child { border-block-end: 0; }
+.yn { display: flex; gap: var(--s2); }
+.yn label { display: flex; align-items: center; gap: var(--s1); min-block-size: 44px; }
+.pick { display: flex; flex-wrap: wrap; gap: var(--s3); }
+.pick label { display: flex; align-items: center; gap: var(--s2); min-block-size: 44px; font-weight: 600; white-space: nowrap; }
+.pick select { inline-size: auto; }
+fieldset + fieldset { margin-block-start: var(--s6); }
+ul.marks { margin: 0; padding-inline-start: var(--s4); font-variant-numeric: tabular-nums; }
+.status { min-block-size: 1.5em; }
+.status[data-kind=error] { color: var(--red); } .status[data-kind=ok] { color: var(--green); }
+.loading { color: var(--muted); }
+@media (max-width: 560px) { .item { grid-template-columns: 1fr auto; } .item > span { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#form">Skip to the questions</a>
+<main>
+  <header>
+    <h1 id="title">Listening test</h1>
+    <p class="muted" id="intro">The takes are level-matched and labelled at random. Listen as many times as you like.</p>
+  </header>
+
+  <section aria-labelledby="h-transport">
+    <h2 id="h-transport">Listen</h2>
+    <p class="loading" id="loading" role="status">Loading audio…</p>
+    <div id="transport" hidden>
+      <div class="takes" role="group" aria-label="Takes" id="takes"></div>
+      <div class="wave"><canvas id="wave" aria-label="Waveform of the selected take; click to jump there" role="img"></canvas></div>
+      <div class="row">
+        <button class="btn primary" id="play" type="button">Play</button>
+        <button class="btn" id="phone" type="button" aria-pressed="false">Phone speaker</button>
+        <button class="btn" id="mark" type="button">Mark this moment</button>
+        <span class="time" id="time" aria-live="off">0.00 / 0.00 s</span>
+      </div>
+      <p class="keys row"><span><kbd>Space</kbd> play/pause</span><span><kbd>1</kbd>/<kbd>2</kbd> previous/next take, same moment</span>
+        <span>letter = that take</span><span><kbd>3</kbd> phone speaker</span><span><kbd>M</kbd> mark</span></p>
+    </div>
+  </section>
+
+  <form id="form" novalidate>
+    <section aria-labelledby="h-q">
+      <h2 id="h-q">Your verdict</h2>
+      <fieldset id="pick-set" hidden><legend>Which take is best?</legend><div class="pick" id="pick"></div></fieldset>
+      <fieldset id="approve-set" hidden><legend>Approve this for delivery?</legend>
+        <div class="pick"><label><input type="radio" name="approve" value="yes"> Yes, ship it</label>
+        <label><input type="radio" name="approve" value="no"> No, it needs work (say why in Notes)</label></div></fieldset>
+      <fieldset id="rate-set"><legend>Does each take sound like a person? (one answer per take)</legend><div class="pick" id="rate"></div></fieldset>
+      <fieldset id="check-set"><legend id="check-legend">For the take you are hearing</legend><div id="checklist"></div></fieldset>
+      <fieldset><legend>Moments you marked</legend><ul class="marks" id="marks"><li class="muted">None yet. Press M or a Mark button while listening.</li></ul></fieldset>
+      <label>Notes <textarea name="notes" id="notes" placeholder="What did you hear? e.g. robotic tone on “winter”, rushed second sentence"></textarea></label>
+    </section>
+    <section aria-labelledby="h-who">
+      <h2 id="h-who">About you and your setup</h2>
+      <div class="grid">
+        <label>Name or initials <input type="text" name="listener_id" id="listener_id" autocomplete="name" required></label>
+        <label>Role <select name="role" id="role"><option>owner</option><option>native reviewer</option><option>producer</option><option>other</option></select></label>
+        <label>Native language <input type="text" name="native_language" id="native_language" autocomplete="language"></label>
+        <label>Listening on <select name="device" id="device"><option>headphones</option><option>speakers</option><option>laptop speakers</option><option>phone</option></select></label>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="submit">Save verdict</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </form>
+</main>
+<script>
+const DATA = {"schema_version": "1.0", "asset_id": "choir5-v1-vs-v2", "type": "music", "lang": "ar", "mode": "pick", "targetLufs": -23.0, "checklist": ["It fits the brief's emotion", "Nothing is harsh, clicky or broken", "The ending (or loop seam) works", "No unwanted voice or vocal-like sound", "It sits under speech without fighting it"], "stimuli": [{"label": "A", "src": "stim/a.wav", "origSha256": "6030c89085ca05f0d35d65487310debc9e0b754f8e6a7ea2cd5ef32e6c0bb8cd"}, {"label": "B", "src": "stim/b.wav", "origSha256": "7e79d8cf93403e09ca22c63a3a4b6c97d55bc2bf49fa4c513aa2dd6cccaee02e"}, {"label": "C", "src": "stim/c.wav", "origSha256": "dc02d5035fbfa0be0ac2df3c045dd01b254b95ea863637aaa121c44629a40d17"}, {"label": "D", "src": "stim/d.wav", "origSha256": "60e1b884de88aaf668bac8106ae12ef49459867fc8ad59aa27a2152b98e2e1b4"}, {"label": "E", "src": "stim/e.wav", "origSha256": "6030c89085ca05f0d35d65487310debc9e0b754f8e6a7ea2cd5ef32e6c0bb8cd"}, {"label": "F", "src": "stim/f.wav", "origSha256": "fa18820c49d8e9e2f016e4490314ed9c3694e30b3ff55462d66c8a05a27678ef"}]};
+const $ = (id) => document.getElementById(id);
+const fmt = (t) => t.toFixed(2);
+const state = { buffers: {}, sel: 0, playing: false, startedAt: 0, offset: 0, src: null, phone: false, marks: [], answers: {} };
+let ctx, chainIn;
+
+function buildChain() {
+  // Phone-speaker simulation (report 07): mono, band-limited ~350 Hz–7 kHz, a small presence bump. A simulation, not a measurement.
+  ctx = new AudioContext();
+  const dry = ctx.createGain(), wet = ctx.createGain();
+  const mono = ctx.createGain(); mono.channelCount = 1; mono.channelCountMode = "explicit"; mono.channelInterpretation = "speakers";
+  const hp = new BiquadFilterNode(ctx, { type: "highpass", frequency: 350, Q: 0.9 });
+  const lp = new BiquadFilterNode(ctx, { type: "lowpass", frequency: 7000, Q: 0.8 });
+  const bump = new BiquadFilterNode(ctx, { type: "peaking", frequency: 2200, Q: 1.2, gain: 4 });
+  chainIn = ctx.createGain();
+  chainIn.connect(dry).connect(ctx.destination);
+  chainIn.connect(mono).connect(hp).connect(lp).connect(bump).connect(wet).connect(ctx.destination);
+  state.dry = dry; state.wet = wet; setPhone(false);
+}
+function setPhone(on) {
+  state.phone = on; $("phone").setAttribute("aria-pressed", String(on));
+  state.dry.gain.value = on ? 0 : 1; state.wet.gain.value = on ? 1 : 0;
+  if (on) state.phoneUsed = true;
+}
+const cur = () => DATA.stimuli[state.sel];
+const buf = () => state.buffers[cur().label];
+const now = () => state.playing ? state.offset + (ctx.currentTime - state.startedAt) : state.offset;
+
+function start(at) {
+  stopSrc();
+  const b = buf(); state.offset = Math.min(Math.max(0, at), b.duration);
+  const s = ctx.createBufferSource(); s.buffer = b; s.connect(chainIn);
+  s.onended = () => { if (state.src === s) { state.playing = false; state.offset = 0; $("play").textContent = "Play"; draw(); } };
+  s.start(0, state.offset); state.src = s; state.startedAt = ctx.currentTime; state.playing = true; $("play").textContent = "Pause";
+}
+function stopSrc() { if (state.src) { const s = state.src; state.src = null; try { s.stop(); } catch {} } }
+function toggle() { ctx.resume(); if (state.playing) { state.offset = now(); stopSrc(); state.playing = false; $("play").textContent = "Play"; } else start(state.offset); }
+function select(i) {
+  const t = now(); state.sel = (i + DATA.stimuli.length) % DATA.stimuli.length;
+  document.querySelectorAll(".take").forEach((b, j) => b.setAttribute("aria-pressed", String(j === state.sel)));
+  $("check-legend").textContent = `For take ${cur().label}`;
+  renderChecklist();
+  if (state.playing) start(t); else { state.offset = Math.min(t, buf().duration); draw(); }
+}
+function mark(t) {
+  state.marks.push({ label: cur().label, t: +fmt(t) });
+  const ul = $("marks"); ul.innerHTML = "";
+  for (const m of state.marks) { const li = document.createElement("li"); li.textContent = `Take ${m.label} at ${fmt(m.t)} s`; ul.append(li); }
+  draw();
+}
+
+function draw() {
+  const c = $("wave"), dpr = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+  c.width = w * dpr; c.height = h * dpr; const g = c.getContext("2d"); g.scale(dpr, dpr); g.clearRect(0, 0, w, h);
+  const css = getComputedStyle(document.documentElement);
+  const b = buf(); if (!b) return; const d = b.getChannelData(0), step = Math.max(1, Math.floor(d.length / w));
+  g.fillStyle = css.getPropertyValue("--wave");
+  for (let x = 0; x < w; x++) { let mx = 0; for (let i = x * step, e = i + step; i < e && i < d.length; i++) mx = Math.max(mx, Math.abs(d[i]));
+    const y = mx * h * 0.48; g.fillRect(x, h / 2 - y, 1, Math.max(1, y * 2)); }
+  g.fillStyle = css.getPropertyValue("--ink");
+  for (const m of state.marks.filter((m) => m.label === cur().label)) g.fillRect(m.t / b.duration * w - 1, 0, 2, h);
+  g.fillStyle = css.getPropertyValue("--accent"); g.fillRect(now() / b.duration * w - 1, 0, 3, h);
+  $("time").textContent = `${fmt(now())} / ${fmt(b.duration)} s`;
+}
+function tick() { if (state.playing) draw(); requestAnimationFrame(tick); }
+
+function renderChecklist() {
+  const lab = cur().label, box = $("checklist"); box.innerHTML = "";
+  state.answers[lab] ??= {};
+  DATA.checklist.forEach((q, i) => {
+    const row = document.createElement("div"); row.className = "item";
+    const name = `q-${lab}-${i}`, v = state.answers[lab][q];
+    row.innerHTML = `<span id="${name}-t"></span><div class="yn" role="radiogroup" aria-labelledby="${name}-t">
+      <label><input type="radio" name="${name}" value="yes"${v === "yes" ? " checked" : ""}> Yes</label>
+      <label><input type="radio" name="${name}" value="no"${v === "no" ? " checked" : ""}> No</label></div>
+      <button type="button" class="btn" data-q="${i}">Mark</button>`;
+    row.querySelector("span").textContent = q;
+    row.querySelectorAll("input").forEach((inp) => inp.addEventListener("change", () => { state.answers[lab][q] = inp.value; }));
+    row.querySelector("button").addEventListener("click", () => { mark(now()); state.marks.at(-1).item = q; });
+    box.append(row);
+  });
+}
+
+async function load() {
+  if (!DATA) { $("loading").textContent = "No stimuli: build this page with scripts/audition.py."; return; }
+  if (location.protocol === "file:") {
+    $("loading").textContent = "Open this page through the local player so the audio can load: run  crafting-sound listen <this folder>.";
+    return;
+  }
+  const noun = { vo: "voice take", music: "music take", sfx: "sound", logo: "sound logo" }[DATA.type] ?? "take";
+  $("title").textContent = DATA.mode === "pick" ? `Pick the best ${noun}` : `Is anything wrong with this ${noun}?`;
+  document.title = $("title").textContent;
+  buildChain();
+  try {
+    await Promise.all(DATA.stimuli.map(async (s) => {
+      const r = await fetch(s.src); if (!r.ok) throw new Error(`${s.src}: HTTP ${r.status}`);
+      state.buffers[s.label] = await ctx.decodeAudioData(await r.arrayBuffer());
+    }));
+  } catch (e) { $("loading").textContent = `Could not load the audio (${e.message}).`; return; }
+  const takes = $("takes");
+  DATA.stimuli.forEach((s, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "take";
+    b.textContent = s.label; b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", `Take ${s.label}`);
+    b.addEventListener("click", () => select(i)); takes.append(b); });
+  if (DATA.mode === "single") $("approve-set").hidden = false;
+  if (DATA.mode === "pick") {
+    $("pick-set").hidden = false;
+    DATA.stimuli.forEach((s) => { const l = document.createElement("label");
+      l.innerHTML = `<input type="radio" name="choice" value="${s.label}"> Take ${s.label}`; $("pick").append(l); });
+  }
+  DATA.stimuli.forEach((s) => { const l = document.createElement("label");
+    l.innerHTML = `Take ${s.label} <select data-take="${s.label}"><option value="">–</option><option value="yes">yes</option><option value="no">no</option><option value="unsure">unsure</option></select>`;
+    l.querySelector("select").addEventListener("change", (e) => { (state.answers[s.label] ??= {}).human = e.target.value || undefined; });
+    $("rate").append(l); });
+  $("loading").hidden = true; $("transport").hidden = false;
+  select(0); requestAnimationFrame(tick);
+}
+
+$("play").addEventListener("click", toggle);
+$("phone").addEventListener("click", () => setPhone(!state.phone));
+$("mark").addEventListener("click", () => mark(now()));
+$("wave").addEventListener("pointerdown", (e) => {
+  const r = e.currentTarget.getBoundingClientRect(), t = (e.clientX - r.left) / r.width * buf().duration;
+  if (state.playing) start(t); else { state.offset = t; draw(); }   // click = jump only; marking is M or a Mark button
+});
+addEventListener("resize", () => buf() && draw());
+addEventListener("keydown", (e) => {
+  if (e.target.closest("input[type=text], textarea, select") || e.metaKey || e.ctrlKey || e.altKey || !ctx) return;
+  const k = e.key.toUpperCase(), i = DATA.stimuli.findIndex((s) => s.label === k);
+  if (e.key === " ") { e.preventDefault(); toggle(); }
+  else if (e.key === "1") select(state.sel - 1); else if (e.key === "2") select(state.sel + 1);
+  else if (e.key === "3") setPhone(!state.phone); else if (k === "M") mark(now());
+  else if (i >= 0) select(i);
+});
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const st = $("status"), id = $("listener_id");
+  if (!id.value.trim()) { st.dataset.kind = "error"; st.textContent = "Add your name or initials first."; id.focus(); return; }
+  const choice = document.querySelector("input[name=choice]:checked")?.value ?? null;
+  const approve = document.querySelector("input[name=approve]:checked")?.value ?? null;
+  if (DATA.mode === "single" && !approve) { st.dataset.kind = "error"; st.textContent = "Say whether to approve it for delivery."; document.querySelector("input[name=approve]").focus(); return; }
+  const unrated = DATA.stimuli.filter((s) => !state.answers[s.label]?.human).map((s) => s.label);
+  if (unrated.length) { st.dataset.kind = "error"; st.textContent = `Answer “sounds like a person?” for take ${unrated.join(", ")} first.`; document.querySelector(`[data-take="${unrated[0]}"]`).focus(); return; }
+  if (DATA.mode === "pick" && !choice) { st.dataset.kind = "error"; st.textContent = "Pick a take first."; document.querySelector("input[name=choice]").focus(); return; }
+  const verdict = { schema_version: "1.0", asset_id: DATA.asset_id, sha256: Object.fromEntries(DATA.stimuli.map((s) => [s.label, s.origSha256])),
+    listener_id: id.value.trim(), role: $("role").value, native_language: $("native_language").value.trim(), device: $("device").value,
+    mode: DATA.mode, choice, approve, answers: state.answers, timestamps: state.marks, phone_simulation_used: !!state.phoneUsed,
+    notes: $("notes").value.trim(), iso_datetime: new Date().toISOString() };
+  st.dataset.kind = ""; st.textContent = "Saving…";
+  try {
+    const r = await fetch("verdict", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(verdict) });
+    if (!r.ok) throw new Error(await r.text());
+    st.dataset.kind = "ok"; st.textContent = "Saved. You can close this page.";
+  } catch (err) { st.dataset.kind = "error"; st.textContent = `Not saved: ${err.message}. Your answers are still here; try again.`; }
+});
+load();
+</script>
+</body>
+</html>

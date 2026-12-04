@@ -1,0 +1,10 @@
+{
+ "synthesised": true,
+ "style": "layered",
+ "label": "synthesised hum and chant (wordless male voices; no instruments)",
+ "melody": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/hum/melody.json",
+ "seed": 1,
+ "renderer": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/hum/synth2.py",
+ "file": "hum2-70s.wav",
+ "seconds": 70.0
+}

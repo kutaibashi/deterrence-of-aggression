@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.0",
+  "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/hum/bed/hum-bed-70s.wav",
+  "type": "music",
+  "sha256": "90de55a059ed6d9a4be6a94b8eb8fd395dd3d7ea1a492d6b248f203590acc000",
+  "sampleRate": 48000,
+  "channels": 2,
+  "seconds": 70.0,
+  "checks": [
+    {
+      "id": "decode",
+      "stage": 0,
+      "value": true,
+      "limit": "decodes",
+      "verdict": "pass",
+      "tag": "S",
+      "wouldFail": false,
+      "at": [],
+      "note": ""
+    },
+    {
+      "id": "spec",
+      "stage": 0,
+      "value": {
+        "sha256": "90de55a059ed6d9a4be6a94b8eb8fd395dd3d7ea1a492d6b248f203590acc000",
+        "sampleRate": 48000,
+        "channels": 2,
+        "seconds": 70.0
+      },
+      "limit": "as briefed",
+      "verdict": "pass",
+      "tag": "S",
+      "wouldFail": false,
+      "at": [],
+      "note": ""
+    },
+    {
+      "id": "clipping",
+      "stage": 1,
+      "value": 0,
+      "limit": "0 runs of ≥3 at ≥0.999",
+      "verdict": "pass",
+      "tag": "H",
+      "wouldFail": false,
+      "at": [],
+      "note": ""
+    },
+    {
+      "id": "dc_offset",
+      "stage": 1,
+      "value": [
+        0.0,
+        0.0
+      ],
+      "limit": "≤ 0.001",
+      "verdict": "pass",
+      "tag": "H",
+      "wouldFail": false,
+      "at": [],
+      "note": "auto-fixable with a 20 Hz high-pass; re-check after"
+    },
+    {
+      "id": "edge",
+      "stage": 1,
+      "value": [
+        0.0,
+        0.0
+      ],
+      "limit": "≤ 0.001",
+      "verdict": "pass",
+      "tag": "H",
+      "wouldFail": false,
+      "at": [],
+      "note": "auto-fixable with a 5 ms fade"
+    },
+    {
+      "id": "clicks",
+      "stage": 1,
+      "value": 0,
+      "limit": "0 in quiet context (detection floor ≈ -30 dBFS)",
+      "verdict": "pass",
+      "tag": "H",
+      "wouldFail": false,
+      "at": [],
+      "note": "strongest first; a pointer for the critic and the listener, not a verdict"
+    },
+    {
+      "id": "dropouts",
+      "stage": 1,
+      "value": 0,
+      "limit": "0",
+      "verdict": "pass",
+      "tag": "H",
+      "wouldFail": false,
+      "at": [],
+      "note": ""
+    },
+    {
+      "id": "truncation",
+      "stage": 1,
+      "value": {
+        "tailDbfs": -106.4,
+        "decayDb": 99.4
+      },
+      "limit": "last 10 ms ≤ -45 dBFS or ≥ 30 dB below the loudest 50 ms",
+      "verdict": "pass",
+      "tag": "H",
+      "wouldFail": false,
+      "at": [],
+      "note": ""
+    },
+    {
+      "id": "mono_fold",
+      "stage": 1,
+      "value": 0.3,
+      "limit": "≤ 1.5 LU",
+      "verdict": "pass",
+      "tag": "H",
+      "wouldFail": false,
+      "at": [],
+      "note": ""
+    },
+    {
+      "id": "phase",
+      "stage": 1,
+      "value": {
+        "mean": 0.906,
+        "minWindow": 0.458
+      },
+      "limit": "mean ≥ 0.3, no 400 ms window < -0.2",
+      "verdict": "pass",
+      "tag": "H",
+      "wouldFail": false,
+      "at": [],
+      "note": ""
+    },
+    {
+      "id": "bandwidth",
+      "stage": 1,
+      "value": {
+        "edgeHz": 4441,
+        "cliffAtHz": null
+      },
+      "limit": "no > 40 dB cliff",
+      "verdict": "pass",
+      "tag": "H",
+      "wouldFail": false,
+      "at": [],
+      "note": "a cliff suggests upsampled or codec-limited source"
+    },
+    {
+      "id": "density",
+      "stage": 1,
+      "value": 19.7,
+      "limit": "LRA ≥ 5 LU",
+      "verdict": "pass",
+      "tag": "M",
+      "wouldFail": false,
+      "at": [],
+      "note": ""
+    },
+    {
+      "id": "true_peak_decoded",
+      "stage": 1,
+      "value": {
+        "pcm": -2.0
+      },
+      "limit": null,
+      "verdict": "pass",
+      "tag": "M",
+      "wouldFail": false,
+      "at": [],
+      "note": "raw candidate: no ceiling applies until delivery (pass --ceiling/--codecs to judge)"
+    },
+    {
+      "id": "loudness",
+      "stage": 1,
+      "value": {
+        "I": -12.9,
+        "LRA": 19.7,
+        "TP": -2.0
+      },
+      "limit": null,
+      "verdict": "pass",
+      "tag": "S",
+      "wouldFail": false,
+      "at": [],
+      "note": "measurement of record (ebur128); targets are applied at delivery"
+    }
+  ],
+  "verdict": "pass"
+}

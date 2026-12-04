@@ -1,0 +1,732 @@
+{
+ "engine": "asr",
+ "model": "IFM/Jais-ASR-FP8",
+ "revision": "72b5b09052555f051d5e5fcdc26cfe94ae19128a",
+ "licence": "Apache-2.0",
+ "lang": "msa",
+ "seconds": 27.91,
+ "peakVramMb": 11524,
+ "results": [
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-d20-s1.wav",
+   "text": "وَفِي فَجْرِ الثَّامِنِ مِنْ كَانُونِ الْأَوَّلِ أَشْرَقَتْ دِمَشْقُ",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.04,
+     "end": 0.24,
+     "score": -0.0
+    },
+    {
+     "w": "فجرِ",
+     "start": 0.32,
+     "end": 0.6,
+     "score": -0.0
+    },
+    {
+     "w": "الثامنِ",
+     "start": 0.68,
+     "end": 1.14,
+     "score": -0.117,
+     "gapDb": -4.0
+    },
+    {
+     "w": "من",
+     "start": 1.48,
+     "end": 1.58,
+     "score": -0.0
+    },
+    {
+     "w": "كانون",
+     "start": 1.66,
+     "end": 2.0,
+     "score": -0.162
+    },
+    {
+     "w": "الأوّل،",
+     "start": 2.08,
+     "end": 2.52,
+     "score": -0.001,
+     "gapDb": -15.9
+    },
+    {
+     "w": "أشرقت",
+     "start": 3.16,
+     "end": 3.76,
+     "score": -0.007,
+     "gapDb": -1.3
+    },
+    {
+     "w": "دمشق.",
+     "start": 3.88,
+     "end": 4.3,
+     "score": -0.0
+    }
+   ],
+   "seconds": 4.56,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-d20-s2.wav",
+   "text": "وَفِي فَجْرِ الثَّامِنِ مِنْ كَانُونِ الْأَوَّلِ، أَشْرَقَتْ دِمَشْقُ.",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.02,
+     "end": 0.22,
+     "score": -0.198,
+     "gapDb": -4.6
+    },
+    {
+     "w": "فجرِ",
+     "start": 0.32,
+     "end": 0.6,
+     "score": -0.017
+    },
+    {
+     "w": "الثامنِ",
+     "start": 0.68,
+     "end": 1.14,
+     "score": -0.119,
+     "gapDb": 0.8
+    },
+    {
+     "w": "من",
+     "start": 1.26,
+     "end": 1.36,
+     "score": -0.0
+    },
+    {
+     "w": "كانون",
+     "start": 1.46,
+     "end": 1.82,
+     "score": -0.046
+    },
+    {
+     "w": "الأوّل،",
+     "start": 1.92,
+     "end": 2.4,
+     "score": -0.044,
+     "gapDb": -11.6
+    },
+    {
+     "w": "أشرقت",
+     "start": 3.04,
+     "end": 3.66,
+     "score": -0.015,
+     "gapDb": 0.7
+    },
+    {
+     "w": "دمشق.",
+     "start": 3.78,
+     "end": 4.28,
+     "score": -0.129
+    }
+   ],
+   "seconds": 4.56,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-m20-s1.wav",
+   "text": "وفي فجر الثَّامِنِ من كانون الأول أشرقت دمشق",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.04,
+     "end": 0.24,
+     "score": -0.0,
+     "gapDb": -4.1
+    },
+    {
+     "w": "فجرِ",
+     "start": 0.34,
+     "end": 0.6,
+     "score": -0.0
+    },
+    {
+     "w": "الثامنِ",
+     "start": 0.68,
+     "end": 1.14,
+     "score": -0.104,
+     "gapDb": -7.0
+    },
+    {
+     "w": "من",
+     "start": 1.5,
+     "end": 1.58,
+     "score": -0.0
+    },
+    {
+     "w": "كانون",
+     "start": 1.66,
+     "end": 2.0,
+     "score": -0.0
+    },
+    {
+     "w": "الأوّل،",
+     "start": 2.08,
+     "end": 2.52,
+     "score": -0.02,
+     "gapDb": -18.8
+    },
+    {
+     "w": "أشرقت",
+     "start": 3.3,
+     "end": 3.8,
+     "score": -0.109,
+     "gapDb": -0.9
+    },
+    {
+     "w": "دمشق.",
+     "start": 3.9,
+     "end": 4.46,
+     "score": -0.036
+    }
+   ],
+   "seconds": 5.36,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-m20-s2.wav",
+   "text": "وَفِي فَجْرِ الثَّامِنِ مِنْ كَانُونِ الْأَوَّلِ أَشْرَقَتْ دِمَشْقُ",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 1.06,
+     "end": 1.28,
+     "score": -0.0
+    },
+    {
+     "w": "فجرِ",
+     "start": 1.38,
+     "end": 1.64,
+     "score": -0.0
+    },
+    {
+     "w": "الثامنِ",
+     "start": 1.7,
+     "end": 2.14,
+     "score": -0.033,
+     "gapDb": 0.4
+    },
+    {
+     "w": "من",
+     "start": 2.32,
+     "end": 2.42,
+     "score": -0.0
+    },
+    {
+     "w": "كانون",
+     "start": 2.5,
+     "end": 2.86,
+     "score": -0.0
+    },
+    {
+     "w": "الأوّل،",
+     "start": 2.94,
+     "end": 3.36,
+     "score": -0.045,
+     "gapDb": -30.6
+    },
+    {
+     "w": "أشرقت",
+     "start": 4.38,
+     "end": 4.8,
+     "score": -0.011,
+     "gapDb": 0.3
+    },
+    {
+     "w": "دمشق.",
+     "start": 4.94,
+     "end": 5.36,
+     "score": -0.023
+    }
+   ],
+   "seconds": 5.52,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-m20-s3.wav",
+   "text": "وَفِي فَجْرِ الثَّامِنِ مِنْ كَانُونِ الْأَوَّلِ أَشْرَقَتْ دِمَشْقُ",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.48,
+     "end": 0.72,
+     "score": -0.0
+    },
+    {
+     "w": "فجرِ",
+     "start": 0.82,
+     "end": 1.12,
+     "score": -0.0
+    },
+    {
+     "w": "الثامنِ",
+     "start": 1.2,
+     "end": 1.66,
+     "score": -0.0,
+     "gapDb": 0.3
+    },
+    {
+     "w": "من",
+     "start": 1.8,
+     "end": 1.9,
+     "score": -0.0,
+     "gapDb": -7.4
+    },
+    {
+     "w": "كانون",
+     "start": 2.0,
+     "end": 2.36,
+     "score": -0.0,
+     "gapDb": -0.2
+    },
+    {
+     "w": "الأوّل،",
+     "start": 2.46,
+     "end": 2.88,
+     "score": -0.0,
+     "gapDb": -30.4
+    },
+    {
+     "w": "أشرقت",
+     "start": 3.6,
+     "end": 3.98,
+     "score": -0.001,
+     "gapDb": -0.5
+    },
+    {
+     "w": "دمشق.",
+     "start": 4.08,
+     "end": 4.56,
+     "score": -0.0
+    }
+   ],
+   "seconds": 4.88,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-m26-s1.wav",
+   "text": "وَفِي فَجْرِ الثَّامِنِ مِنْ كَانُونِ الْأَوَّلِ أَشْرَقَتْ دِمَشْقُ",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.04,
+     "end": 0.26,
+     "score": -0.159
+    },
+    {
+     "w": "فجرِ",
+     "start": 0.34,
+     "end": 0.6,
+     "score": -0.0
+    },
+    {
+     "w": "الثامنِ",
+     "start": 0.68,
+     "end": 1.16,
+     "score": -0.003,
+     "gapDb": -5.6
+    },
+    {
+     "w": "من",
+     "start": 1.48,
+     "end": 1.58,
+     "score": -0.0
+    },
+    {
+     "w": "كانون",
+     "start": 1.66,
+     "end": 2.02,
+     "score": -0.002
+    },
+    {
+     "w": "الأوّل،",
+     "start": 2.1,
+     "end": 2.56,
+     "score": -0.003,
+     "gapDb": -21.8
+    },
+    {
+     "w": "أشرقت",
+     "start": 3.28,
+     "end": 3.8,
+     "score": -0.039,
+     "gapDb": -1.7
+    },
+    {
+     "w": "دمشق.",
+     "start": 3.9,
+     "end": 4.4,
+     "score": -0.001
+    }
+   ],
+   "seconds": 5.2,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-m26-s2.wav",
+   "text": "وَفِي فَجْرِ الثَّامِنِ مِنْ كَانُونِ الْأَوَّلِ أَشْرَقَتْ دِمَشْقُ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.66,
+     "end": 0.9,
+     "score": -0.096
+    },
+    {
+     "w": "فجرِ",
+     "start": 1.0,
+     "end": 1.26,
+     "score": -0.0
+    },
+    {
+     "w": "الثامنِ",
+     "start": 1.34,
+     "end": 1.78,
+     "score": -0.03,
+     "gapDb": 1.1
+    },
+    {
+     "w": "من",
+     "start": 1.96,
+     "end": 2.06,
+     "score": -0.229,
+     "gapDb": -10.2
+    },
+    {
+     "w": "كانون",
+     "start": 2.16,
+     "end": 2.5,
+     "score": -0.018
+    },
+    {
+     "w": "الأوّل،",
+     "start": 2.58,
+     "end": 2.98,
+     "score": -0.013,
+     "gapDb": -19.9
+    },
+    {
+     "w": "أشرقت",
+     "start": 3.74,
+     "end": 4.18,
+     "score": -0.071,
+     "gapDb": -4.1
+    },
+    {
+     "w": "دمشق.",
+     "start": 4.28,
+     "end": 4.7,
+     "score": -0.0
+    }
+   ],
+   "seconds": 4.88,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-p20-s1.wav",
+   "text": "وَفِي فَجْرِ الثَّامِنَةِ مِنْ كَانُونِ الْأَوَّلِ أَشْرَقَ دِمَشْقُ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.72,
+     "end": 0.92,
+     "score": -0.001
+    },
+    {
+     "w": "فجرِ",
+     "start": 1.0,
+     "end": 1.22,
+     "score": -0.0
+    },
+    {
+     "w": "الثامنِ",
+     "start": 1.3,
+     "end": 1.7,
+     "score": -0.005,
+     "gapDb": 0.8
+    },
+    {
+     "w": "من",
+     "start": 1.84,
+     "end": 1.92,
+     "score": -0.0,
+     "gapDb": -9.3
+    },
+    {
+     "w": "كانون",
+     "start": 2.02,
+     "end": 2.36,
+     "score": -0.025
+    },
+    {
+     "w": "الأوّل،",
+     "start": 2.44,
+     "end": 2.86,
+     "score": -0.0,
+     "gapDb": -42.5
+    },
+    {
+     "w": "أشرقت",
+     "start": 3.94,
+     "end": 4.42,
+     "score": -0.012
+    },
+    {
+     "w": "دمشق.",
+     "start": 4.48,
+     "end": 4.88,
+     "score": -0.0
+    }
+   ],
+   "seconds": 5.04,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-p20-s2.wav",
+   "text": "وَفِي فَجْرِ الثَّامِنِ مِنْ كَانُونِ الْأَوَّلِ أَشْرَقَتْ دِمَشْقُ",
+   "language": "OM",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.92,
+     "end": 1.18,
+     "score": -0.234,
+     "gapDb": 2.3
+    },
+    {
+     "w": "فجرِ",
+     "start": 1.52,
+     "end": 1.78,
+     "score": -0.0
+    },
+    {
+     "w": "الثامنِ",
+     "start": 1.84,
+     "end": 2.22,
+     "score": -0.0
+    },
+    {
+     "w": "من",
+     "start": 2.32,
+     "end": 2.42,
+     "score": -0.0
+    },
+    {
+     "w": "كانون",
+     "start": 2.5,
+     "end": 2.8,
+     "score": -0.015
+    },
+    {
+     "w": "الأوّل،",
+     "start": 2.86,
+     "end": 3.22,
+     "score": -0.0,
+     "gapDb": -40.2
+    },
+    {
+     "w": "أشرقت",
+     "start": 4.2,
+     "end": 4.66,
+     "score": -0.001,
+     "gapDb": -4.8
+    },
+    {
+     "w": "دمشق.",
+     "start": 4.78,
+     "end": 5.2,
+     "score": -0.0
+    }
+   ],
+   "seconds": 5.36,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-p26-s1.wav",
+   "text": "وَفِي فَجْرِ الثَّامِنِ مِنْ كَانُونِ الْأَوَّلِ أَشْرَقَتْ دِمَشْقُ",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.7,
+     "end": 0.92,
+     "score": -0.019
+    },
+    {
+     "w": "فجرِ",
+     "start": 1.0,
+     "end": 1.26,
+     "score": -0.0
+    },
+    {
+     "w": "الثامنِ",
+     "start": 1.32,
+     "end": 1.72,
+     "score": -0.064,
+     "gapDb": 1.9
+    },
+    {
+     "w": "من",
+     "start": 1.84,
+     "end": 1.92,
+     "score": -0.0,
+     "gapDb": -10.2
+    },
+    {
+     "w": "كانون",
+     "start": 2.02,
+     "end": 2.34,
+     "score": -0.0
+    },
+    {
+     "w": "الأوّل،",
+     "start": 2.4,
+     "end": 2.8,
+     "score": -0.104,
+     "gapDb": -20.2
+    },
+    {
+     "w": "أشرقت",
+     "start": 3.94,
+     "end": 4.38,
+     "score": -0.0,
+     "gapDb": -1.5
+    },
+    {
+     "w": "دمشق.",
+     "start": 4.48,
+     "end": 4.88,
+     "score": -0.0
+    }
+   ],
+   "seconds": 5.04,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  },
+  {
+   "file": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/sound/audio/takes3/L8/L8-p26-s2.wav",
+   "text": "وَفِي فَجْرِ الثَّامِنِ مِنْ كَانُونِ الْأَوَّلِ أَشْرَقَتْ دِمَشْقُ",
+   "language": "msa",
+   "refused": false,
+   "truncated": false,
+   "words": [
+    {
+     "w": "وفي",
+     "start": 0.38,
+     "end": 0.58,
+     "score": -0.004
+    },
+    {
+     "w": "فجرِ",
+     "start": 0.66,
+     "end": 0.9,
+     "score": -0.009
+    },
+    {
+     "w": "الثامنِ",
+     "start": 0.98,
+     "end": 1.38,
+     "score": -0.0,
+     "gapDb": -4.6
+    },
+    {
+     "w": "من",
+     "start": 1.48,
+     "end": 1.58,
+     "score": -0.0
+    },
+    {
+     "w": "كانون",
+     "start": 1.66,
+     "end": 1.96,
+     "score": -0.0
+    },
+    {
+     "w": "الأوّل،",
+     "start": 2.04,
+     "end": 2.42,
+     "score": -0.0,
+     "gapDb": -31.5
+    },
+    {
+     "w": "أشرقت",
+     "start": 3.56,
+     "end": 4.02,
+     "score": -0.0,
+     "gapDb": -3.5
+    },
+    {
+     "w": "دمشق.",
+     "start": 4.14,
+     "end": 4.56,
+     "score": -0.0
+    }
+   ],
+   "seconds": 4.72,
+   "wordsSource": "align",
+   "alignModel": "parseh/aligner-ar@088bb8afed49b11e2a29a7a9b947b479e9ef3eaa",
+   "unknownChars": [],
+   "digits": 0
+  }
+ ]
+}

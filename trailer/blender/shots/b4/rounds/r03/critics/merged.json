@@ -1,0 +1,251 @@
+{
+  "version": 2,
+  "round": "r03",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "d4461cece431e42bf06d1ee7033c25657811f9ae9243b7367be878c10b806dfa"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t7185426d6d66",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "what": "very shallow depth of field turns the whole scene into a miniature, with a narrow sharp band at the castle and smooth blur before and behind",
+      "why": "the blur reads as a synthetic falloff applied to a small model; the large landscape scale and razor-thin focus do not agree",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t125cdc865c14",
+      "image": "plate",
+      "x": 0.05,
+      "y": 0,
+      "w": 0.13,
+      "h": 0.42,
+      "what": "vertical light streaks in the dark backdrop on the left",
+      "why": "the bands of light have no visible source, and the clay view shows no matching geometry or light there",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "ted41d399b02a",
+      "image": "plate",
+      "x": 0.86,
+      "y": 0,
+      "w": 0.12,
+      "h": 0.42,
+      "what": "matching vertical light streaks on the right side of the backdrop",
+      "why": "the streaks are symmetric with the left ones and have no plausible source",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "ta123019acfba",
+      "image": "plate",
+      "x": 0,
+      "y": 0.33,
+      "w": 1,
+      "h": 0.1,
+      "what": "the distant ridge is pale and cottony, and in the clay view it glows as if lit from behind",
+      "why": "the horizon is lit more strongly than anything in the foreground, with no visible light to explain it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tfe0c0c762d39",
+      "image": "plate",
+      "x": 0.52,
+      "y": 0.37,
+      "w": 0.06,
+      "h": 0.04,
+      "what": "the castle windows are flat clipped white shapes",
+      "why": "no interior detail and no glow falloff onto the wall; they look like emissive cut-outs",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t1162f064e1dd",
+      "image": "plate",
+      "x": 0.31,
+      "y": 0.42,
+      "w": 0.17,
+      "h": 0.1,
+      "what": "the castle mound is a perfectly smooth cone in one even orange tone",
+      "why": "no erosion, stone courses, dirt or tonal variation across a large surface; it looks like a primitive with a flat colour",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t422a2662f419",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.47,
+      "w": 0.44,
+      "h": 0.07,
+      "what": "the castle sits on a perfectly circular flat plinth with a crisp, even rim",
+      "why": "a geometric disc with no wear and no blending into the terrain around it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "te3ebb7bcd0e3",
+      "image": "plate",
+      "x": 0.85,
+      "y": 0.47,
+      "w": 0.1,
+      "h": 0.07,
+      "what": "the right fire is the same clipped white glow blob as the left one",
+      "why": "two fires with identical shape and clipping, and no flame structure or smoke",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t178c877a7c72",
+      "image": "plate",
+      "x": 0.09,
+      "y": 0.48,
+      "w": 0.1,
+      "h": 0.06,
+      "what": "the left fire is a white blob, clipped flat, with smooth round edges",
+      "why": "a real small flame shows flicker shape, orange core gradients and smoke; this is a uniform clipped glow, and it barely lights the ground around it",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t2dd198450ade",
+      "image": "plate",
+      "x": 0,
+      "y": 0.52,
+      "w": 1,
+      "h": 0.4,
+      "what": "the terrain is scattered with dark tree dots that are all the same size and spaced evenly, over smooth contour-like ripples",
+      "why": "the spacing looks statistically uniform and the ripple pattern repeats like procedural noise, with no clustering, paths or variation in the vegetation",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t521044c9c7ea",
+      "image": "plate",
+      "x": 0.49,
+      "y": 0.53,
+      "w": 0.23,
+      "h": 0.26,
+      "what": "the road behind the lead truck is lit as a bright, even white ribbon, but the truck's headlights face the camera",
+      "why": "the brightest light on the road sits where no headlight points; the strip has no falloff or texture and reads as a glowing surface with no light source",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t8daa807547f5",
+      "image": "plate",
+      "x": 0.62,
+      "y": 0.74,
+      "w": 0.38,
+      "h": 0.26,
+      "what": "the foreground vehicle headlights are pure white discs and extra bright discs float at the bottom edge",
+      "why": "clipped round highlights with no lens structure, and lights with no object attached",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t91200c0233f4",
+      "image": "plate",
+      "x": 0.86,
+      "y": 0.91,
+      "w": 0.13,
+      "h": 0.08,
+      "what": "clean round white bokeh discs at the bottom right edge",
+      "why": "the discs are perfectly smooth and uniform, with no onion-ring, cat-eye or noise texture",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 29,
+  "biggest": {
+    "blind-AB-plate": "B: the lower left ground is a grey, mirror-like plane full of stretched, smeared dark streaks that no real terrain would produce.",
+    "blind-BA-plate": "A: the left foreground is filled with stretched dark vertical streaks on a mirror-like surface that match nothing in the scene."
+  }
+}

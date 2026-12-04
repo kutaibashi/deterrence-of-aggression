@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0",
+  "voice": "vo/read-epic-70s.wav",
+  "voiceSha256": "756fe976ee780d9ae799c2b5bb0e253ab036f68376843245d06e6b8933fb2421",
+  "timeline": [
+    {
+      "id": "L1",
+      "start": 0.4,
+      "end": 8.184
+    },
+    {
+      "id": "L2",
+      "start": 8.3,
+      "end": 11.233
+    },
+    {
+      "id": "L3",
+      "start": 13.0,
+      "end": 19.484
+    },
+    {
+      "id": "L4",
+      "start": 22.6,
+      "end": 26.473
+    },
+    {
+      "id": "L5",
+      "start": 30.6,
+      "end": 34.388
+    },
+    {
+      "id": "L6",
+      "start": 40.0,
+      "end": 47.197
+    },
+    {
+      "id": "L7",
+      "start": 47.3,
+      "end": 52.08
+    },
+    {
+      "id": "L8",
+      "start": 52.3,
+      "end": 56.839
+    },
+    {
+      "id": "L9",
+      "start": 57.2,
+      "end": 58.498
+    },
+    {
+      "id": "L10",
+      "start": 60.4,
+      "end": 67.745
+    }
+  ],
+  "seconds": 70.0,
+  "voStemLufs": -20.0,
+  "bed": {
+    "file": "hum/bed2/hum2-70s.wav",
+    "stagedLufs": -23.0,
+    "synthesised": true,
+    "voOverBedLu": 11.1,
+    "floorLu": 10,
+    "ok": true
+  },
+  "ambience": [],
+  "under": {
+    "voOverUnderLu": 11.1,
+    "floorLu": 10,
+    "ok": true
+  },
+  "file": "audio/preview/epic-over-hum2-70s.wav",
+  "sha256": "b213a0c9799ad25c625efb99ad52b2884bc2b92bbffa3f5a920b80e7ed2e5479",
+  "integratedLufs": -19.1,
+  "channels": 2,
+  "synthesisedVoice": true,
+  "status": "PASS"
+}
