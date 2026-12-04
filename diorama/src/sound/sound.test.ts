@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { GeoStep } from '../data/types';
 import type { Action } from '../story/choreograph';
 import { soundBus, type SoundEvent } from './bus';
-import { cueSounds, GAIN, movingCount, rumbleGain, stepCues, thudsOf } from './cues';
+import { bikeGain, bikesMoving, cueSounds, GAIN, movingCount, rumbleGain, stepCues, thudsOf } from './cues';
 import { loadSoundOn, saveSoundOn, SOUND_KEY } from './prefs';
 
 const memory = (init: Record<string, string> = {}) => {
@@ -104,6 +104,38 @@ describe('the engine rumble under moving columns', () => {
         expect(rumbleGain(2)).toBeGreaterThan(rumbleGain(1));
         expect(rumbleGain(40)).toBeCloseTo(GAIN.rumble, 9);
         expect(rumbleGain(8)).toBeLessThanOrEqual(GAIN.rumble);
+    });
+});
+
+describe('the motorcycles at the head of the liberating columns', () => {
+    const col = (at: number, dur: number, models: string[], appearAt?: number) => ({ at, dur, models, appearAt });
+    it('counts only the moving columns that ride with bikes', () => {
+        const cols = [col(0, 3000, ['motorcycle', 'motorcycle', 'walker', 'technical']), col(0, 3000, ['t72']), col(500, 500, ['motorcycle'], 400), col(2000, 3000, ['motorcycle', 'bmp1'])];
+        expect(bikesMoving(cols, 100)).toBe(1);
+        expect(bikesMoving(cols, 2500)).toBe(2);
+        expect(bikesMoving(cols, 6000)).toBe(0);
+    });
+    it('silent with none, growing with more, never past its ceiling, and under the rumble', () => {
+        expect(bikeGain(0)).toBe(0);
+        expect(bikeGain(3)).toBeGreaterThan(bikeGain(1));
+        expect(bikeGain(40)).toBeCloseTo(GAIN.moto, 9);
+        expect(GAIN.moto).toBeLessThan(GAIN.rumble);
+    });
+});
+
+describe('Saydnaya prison opened', () => {
+    const prison = { nameAr: 'سجن صيدنايا', kind: 'base', actor: 'liberated', lon: 36.33, lat: 33.666 } as Partial<GeoStep['places'][number]>;
+    it('a cell door is heard once, when the step frees the prison, at its switch cue (as its gate starts to swing)', () => {
+        const cue = { type: 'lightsOut', at: 4100, dur: 800, at_: [36.33, 33.666] } as unknown as Action;
+        const doors = stepCues({ actions: [cue], step: step([prison]) }).filter((c) => c.kind === 'door');
+        expect(doors).toEqual([{ kind: 'door', at: 4100 }]);
+        expect(stepCues({ actions: [], step: step([prison]) }).filter((c) => c.kind === 'door')).toEqual([{ kind: 'door', at: 3600 }]);
+    });
+    it('not for another base, nor a prison held by the regime; and it reaches the bus as a door', () => {
+        expect(stepCues({ actions: [], step: step([{ ...prison, nameAr: 'مطار حماة' }]) }).some((c) => c.kind === 'door')).toBe(false);
+        expect(stepCues({ actions: [], step: step([{ ...prison, actor: 'regime' }]) }).some((c) => c.kind === 'door')).toBe(false);
+        const fired = new Set<number>();
+        expect(cueSounds([{ kind: 'door', at: 1000 }], 990, 1010, fired)).toEqual([{ type: 'door' }]);
     });
 });
 

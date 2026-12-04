@@ -115,3 +115,16 @@ export type FinalePhase = 'waiting' | 'playing' | 'done';
 export function finalePlays({ live, reduced, seen }: { live: boolean; reduced: boolean; seen: boolean }): boolean {
     return live && !reduced && !seen;
 }
+
+/** Idlib's name in the data: its clock tower is the finale tour's first stop (free before the battle). */
+const IDLIB = 'إدلب';
+
+/**
+ * When the finale's camera reaches Idlib's clock tower (s from the finale's start), for its bell to strike once; null
+ * when Idlib is not on the tour.
+ */
+export function idlibBellAt(stops: string[]): number | null {
+    const i = stops.indexOf(IDLIB);
+    if (i < 0) return null;
+    return finaleSchedule(stops.length).stops[i].arriveAt / 1000;
+}

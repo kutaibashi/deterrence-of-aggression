@@ -10,6 +10,7 @@ import {
     droneEar,
     droneGain,
     finalePlan,
+    idlibBellAt,
     firingLanes,
     limiter,
     MIN_BURST_GAP_S,
@@ -181,6 +182,26 @@ describe('celebrations', () => {
     it('the same seed plays the same scene', () => {
         expect(finalePlan(5)).toEqual(finalePlan(5));
         expect(celebrationPlan('city', 5)).not.toEqual(celebrationPlan('city', 6));
+    });
+});
+
+describe('fireworks and the bell of Idlib', () => {
+    it('every celebration sends up fireworks while its shells fly (within the first seconds), the capital more', () => {
+        const city = celebrationPlan('city', 3);
+        const cap = celebrationPlan('capital', 3);
+        expect(n(city, 'fireworks')).toBeGreaterThan(0);
+        expect(n(cap, 'fireworks')).toBeGreaterThan(n(city, 'fireworks'));
+        for (const i of city.filter((x) => x.voice === 'fireworks')) expect(i.at).toBeLessThan(5);
+        expect(n(finalePlan(1), 'fireworks')).toBeGreaterThan(0);
+    });
+    it('the bell rings once as the camera of the finale reaches Idlib (its first stop), and not when Idlib is not on the tour', () => {
+        const stops = ['إدلب', 'حلب', 'حماة', 'درعا', 'حمص', 'سجن صيدنايا'];
+        const at = idlibBellAt(stops);
+        // Six stops share the 10 s window from 5.2 s: the first flight takes 1 s.
+        expect(at).toBeCloseTo(6.2, 9);
+        expect(idlibBellAt(['حلب', 'إدلب'])).toBeGreaterThan(at!);
+        expect(idlibBellAt(['حلب'])).toBeNull();
+        expect(idlibBellAt([])).toBeNull();
     });
 });
 

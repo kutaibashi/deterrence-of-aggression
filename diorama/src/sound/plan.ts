@@ -141,11 +141,11 @@ export function burstsBetween(lanes: number, from: number, to: number, rand: () 
 export interface PlanItem {
     /** Start, s from the scene's start. */
     at: number;
-    voice: 'crowd' | 'ulul' | 'horn' | 'shots' | 'bell' | 'peal';
+    voice: 'crowd' | 'ulul' | 'horn' | 'shots' | 'bell' | 'peal' | 'fireworks' | 'clock';
     /** 0..1 of the voice's own GAIN. */
     level: number;
     pan: number;
-    /** Length (s) where the voice has one: a crowd swell, an ululation, a peal. */
+    /** Length (s) where the voice has one: a crowd swell, an ululation, a peal, a spell of fireworks. */
     dur?: number;
     /** A crowd that stays on (a quiet bed) until the page changes. */
     hold?: boolean;
@@ -181,6 +181,8 @@ export function celebrationPlan(size: 'city' | 'capital', seed: number): PlanIte
             ...scatter(r, 'ulul', 3, 1.5, 10, 0.6, 1, [1.8, 3]),
             ...scatter(r, 'horn', 4, 2, 11.5, 0.5, 0.9),
             ...scatter(r, 'shots', 3, 2.5, 11, 0.5, 0.85),
+            // Fireworks while the city's shells fly (celebrate.ts PARTY.shells: from 0.5 s to 5.6 s of the party).
+            { at: 0.1, voice: 'fireworks', level: 0.8, pan: (r() * 2 - 1) * 0.3, dur: 5.5, v: Math.floor(r() * 1000) },
         ]);
     }
     return sorted([
@@ -190,6 +192,8 @@ export function celebrationPlan(size: 'city' | 'capital', seed: number): PlanIte
         ...scatter(r, 'ulul', 7, 1, 18, 0.6, 1, [1.8, 3.2]),
         ...scatter(r, 'horn', 8, 1.5, 19, 0.5, 1),
         ...scatter(r, 'shots', 5, 2, 18, 0.5, 0.9),
+        { at: 0.1, voice: 'fireworks', level: 1, pan: -0.15, dur: 5.5, v: Math.floor(r() * 1000) },
+        { at: 2.2, voice: 'fireworks', level: 0.7, pan: 0.35, dur: 6, v: Math.floor(r() * 1000) },
     ]);
 }
 
@@ -213,5 +217,11 @@ export function finalePlan(seed: number): PlanItem[] {
         ...scatter(r, 'horn', 14, 5, S - 5, 0.45, 1, undefined, true),
         ...scatter(r, 'shots', 6, 8, S - 8, 0.5, 0.9, undefined, true),
         { at: S - 6, voice: 'crowd', level: 0.4, pan: 0, dur: 12, hold: true, v: 7 },
+        // Fireworks over the cities the camera passes, then over Damascus (story/finale.ts: the tour and the capital).
+        { at: 7, voice: 'fireworks', level: 0.6, pan: 0.3, dur: 7, v: Math.floor(r() * 1000) },
+        { at: 15.5, voice: 'fireworks', level: 1, pan: -0.1, dur: 9, v: Math.floor(r() * 1000) },
     ]);
 }
+
+/** When the finale's camera reaches Idlib's clock tower, for its bell (story/finale.ts, light enough for the page shell). */
+export { idlibBellAt } from '../story/finale';

@@ -23,8 +23,15 @@ export type SoundEvent =
     | { type: 'firefight'; count: number }
     /** A whole city is freed and its people come out: 'city' (Aleppo, Hama, Homs, Daraa), 'capital' (Damascus). */
     | { type: 'celebrate'; city: string; size: 'city' | 'capital' }
-    /** The final page opens: the climax of the whole board. */
-    | { type: 'finale' };
+    /** Columns riding with motorcycles on the move now (0 when none). */
+    | { type: 'bikes'; count: number }
+    /** Saydnaya prison's cell door unlocks (the step that frees it). */
+    | { type: 'door' }
+    /**
+     * The final page opens: the climax of the whole board. `bellAt` (s from now): the camera reaches Idlib's clock
+     * tower on the finale's tour and its bell strikes once (absent when the tour does not play).
+     */
+    | { type: 'finale'; bellAt?: number };
 
 type Listener = (e: SoundEvent) => void;
 let listener: Listener | null = null;
