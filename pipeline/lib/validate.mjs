@@ -7,7 +7,7 @@ export const ARROW_KINDS = ['strike'];
 const BBOX = { minLat: 32.3, maxLat: 37.4, minLon: 35.6, maxLon: 42.4 };
 const LATIN = /[A-Za-z]/;
 export const HOW = ['fought', 'withdrawal', 'entered'];
-export const EVENT_KINDS = ['airstrike', 'shelling', 'drone'];
+export const EVENT_KINDS = ['airstrike', 'shelling', 'drone', 'raid'];
 export const EVENT_BY = ['regime', 'russia', 'liberated'];
 const EVENT_BOX = { minLat: 32, maxLat: 37.5, minLon: 35.5, maxLon: 42.5 };
 /** A retreat shorter than this would not read as a column pulling back. */

@@ -197,11 +197,11 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
     const halts = useMemo(() => [...slots, ...sites], [slots, sites]);
     // Where an effect lands: the position there (aimAt), never on a landmark: a burning place and its smoke column
     // (which spreads as it rises) are kept BURN_REACH clear of it, and BURN_FRONT off its viewer side, where a column
-    // would stand in front of it; an impact's flash is kept IMPACT_REACH clear.
+    // would stand in front of it; an impact's flash is kept IMPACT_REACH clear, on its target's side of the landmark.
     const aim = useMemo(
         () =>
             (lonlat: [number, number], reach = BURN_REACH) =>
-                clearOfLandmarks(...aimAt(lonlat, slots, meta), sites, reach, reach === BURN_REACH ? BURN_FRONT : 0),
+                clearOfLandmarks(...aimAt(lonlat, slots, meta), sites, reach, reach === BURN_REACH ? BURN_FRONT : 0, reach === IMPACT_REACH),
         [slots, meta, sites],
     );
 

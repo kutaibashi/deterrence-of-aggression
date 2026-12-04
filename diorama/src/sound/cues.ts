@@ -49,6 +49,7 @@ const THUDS: Record<EventKind, { n: number; gap: number; weight: number }> = {
     drone: { n: 1, gap: 0, weight: 0.55 },
     airstrike: { n: 2, gap: 180, weight: 0.9 },
     shelling: { n: 3, gap: 260, weight: 0.7 },
+    raid: { n: 1, gap: 0, weight: 0.4 },
 };
 
 export function thudsOf(kind: EventKind, at: number): { at: number; weight: number }[] {
@@ -109,7 +110,7 @@ export function cueSounds(cues: SoundCue[], from: number, to: number, fired: Set
 function cueEvent(c: SoundCue): SoundEvent {
     switch (c.kind) {
         case 'thud':
-            return c.strike ? { type: 'impact', kind: c.strike, weight: c.weight } : { type: 'thud', weight: c.weight };
+            return c.strike ? { type: 'impact', kind: c.strike === 'raid' ? 'drone' : c.strike, weight: c.weight } : { type: 'thud', weight: c.weight };
         case 'chime':
             return { type: 'chime' };
         case 'launch':

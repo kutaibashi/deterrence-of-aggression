@@ -117,6 +117,10 @@ test('rejects quiet other than true', () => {
     for (const quiet of [false, 'true', 1]) assert.match(validate(withPlace({ quiet }), sources).join('\n'), /d1s1.*quiet/);
 });
 
+test('accepts a raid, an operation behind the lines', () => {
+    assert.deepEqual(validate(withEvents([event({ kind: 'raid', by: 'liberated' })]), sources), []);
+});
+
 test('accepts a well-formed event', () => {
     assert.deepEqual(validate(withEvents([event(), event({ kind: 'drone', by: 'liberated' })]), sources), []);
 });

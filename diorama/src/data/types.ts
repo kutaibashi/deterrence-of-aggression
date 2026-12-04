@@ -29,7 +29,8 @@ export interface GeoPlace {
     sources?: string[];
 }
 
-export type EventKind = 'airstrike' | 'shelling' | 'drone';
+/** raid: an operation behind the lines (fighters storming a building), drawn as one small blast at it. */
+export type EventKind = 'airstrike' | 'shelling' | 'drone' | 'raid';
 
 export interface GeoEvent {
     kind: EventKind;

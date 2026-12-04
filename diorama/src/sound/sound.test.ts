@@ -132,6 +132,11 @@ describe('cueSounds', () => {
         // A jump straight to the step's end (paused stepping): nothing from the past is played.
         expect(cueSounds(cues, 1100, 6000, fired)).toEqual([]);
     });
+    it('a raid behind the lines is heard as one small blast', () => {
+        const fired = new Set<number>();
+        expect(cueSounds([{ kind: 'thud' as const, at: 1000, weight: 0.4, strike: 'raid' as const }], 900, 1016, fired)).toEqual([{ type: 'impact', kind: 'drone', weight: 0.4 }]);
+        expect(thudsOf('raid', 2400)).toHaveLength(1);
+    });
 });
 
 describe('the sound bus', () => {
