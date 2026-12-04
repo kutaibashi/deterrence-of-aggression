@@ -26,6 +26,8 @@ import { placeIndex, slipData, type PlaceEntry } from './ui/places';
 import { PlaceSearch } from './ui/PlaceSearch';
 import { scenePort } from './ui/scenePort';
 import { SharePanel } from './ui/SharePanel';
+import { SoundToggle } from './ui/SoundToggle';
+import { soundBus } from './sound/bus';
 import { TextRecord } from './ui/TextRecord';
 import { Timeline } from './ui/Timeline';
 import { hasWebGL } from './ui/webgl';
@@ -214,6 +216,14 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
         [jumpTo],
     );
 
+    // The optional sound's tick on each new step (nothing when sound is off: nobody listens).
+    const soundIndex = useRef(state.index);
+    useEffect(() => {
+        if (soundIndex.current === state.index) return;
+        soundIndex.current = state.index;
+        soundBus.emit({ type: 'step' });
+    }, [state.index]);
+
     // ---------- camera stops ----------
     const stops = useMemo(() => cameraStops(days), [days]);
     const [motion] = useState(() => {
@@ -379,6 +389,7 @@ function Page({ days, sources, scene, webgl, initialTier, onDrawn, onSceneFail =
                             <button ref={shareButton} type="button" className="btn btn--dark" aria-expanded={shareOpen} onClick={() => (shareOpen ? closeShare() : (setAboutOpen(false), setSearchOpen(false), setShareOpen(true)))}>
                                 مشاركة
                             </button>
+                            <SoundToggle />
                             </>
                             )}
                             {webgl && !scene && <p className="hud__loading">جارٍ تحميل الطاولة…</p>}

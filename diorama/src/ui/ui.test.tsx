@@ -69,6 +69,22 @@ vi.mock('../data/loadScene', () => ({
     },
 }));
 
+/** The sound engine (its own chunk): how often it was fetched, started and stopped. */
+const sound = vi.hoisted(() => ({ loaded: 0, starts: 0, stops: 0 }));
+vi.mock('../sound/engine', () => {
+    sound.loaded++;
+    return {
+        soundEngine: () => ({
+            start: async () => {
+                sound.starts++;
+            },
+            stop: () => {
+                sound.stops++;
+            },
+        }),
+    };
+});
+
 const { App } = await import('../App');
 const { BrassPlate } = await import('./BrassPlate');
 const { PaperCard } = await import('./PaperCard');
@@ -941,5 +957,47 @@ describe('a scene asset that fails to load', () => {
         await mount('?day=1&step=1');
         quiet.mockRestore();
         expectFallback();
+    });
+});
+
+describe('the sound toggle', () => {
+    beforeEach(() => {
+        window.localStorage.clear();
+        sound.starts = 0;
+        sound.stops = 0;
+    });
+
+    it('is off by default: «الصوت», not pressed, and no sound is started', async () => {
+        await mount('?day=1&step=1');
+        const b = screen.getByRole('button', { name: /الصوت/ });
+        expect(b.getAttribute('aria-pressed')).toBe('false');
+        await settle();
+        expect(sound.starts).toBe(0);
+    });
+
+    it('turns on with a press, is remembered, and turns off again', async () => {
+        await mount('?day=1&step=1');
+        const b = screen.getByRole('button', { name: /الصوت/ });
+        fireEvent.click(b);
+        await settle();
+        expect(b.getAttribute('aria-pressed')).toBe('true');
+        expect(window.localStorage.getItem('diorama:sound')).toBe('1');
+        expect(sound.starts).toBe(1);
+        fireEvent.click(b);
+        await settle();
+        expect(b.getAttribute('aria-pressed')).toBe('false');
+        expect(window.localStorage.getItem('diorama:sound')).toBe('0');
+        expect(sound.stops).toBe(1);
+    });
+
+    it('a choice remembered from an earlier visit shows pressed but plays nothing before the first gesture on the page', async () => {
+        window.localStorage.setItem('diorama:sound', '1');
+        await mount('?day=1&step=1');
+        expect(screen.getByRole('button', { name: /الصوت/ }).getAttribute('aria-pressed')).toBe('true');
+        await settle();
+        expect(sound.starts).toBe(0);
+        fireEvent.pointerDown(document.body);
+        await settle();
+        expect(sound.starts).toBe(1);
     });
 });

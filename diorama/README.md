@@ -47,6 +47,12 @@ Anniversary: from 27 November to 8 December an address without `?day=` opens on 
   by hand, with reduced motion or on a frozen `?t=` clock.
 - **Find a town** (`src/ui/PlaceSearch.tsx`): «ابحث عن بلدة» lists up to 8 places by name (Arabic-normalised), each
   with its day; choosing one goes to its step, flies the camera to it and opens its slip.
+- **Sound** (`src/ui/SoundToggle.tsx`, `src/sound/`): «الصوت» among the page buttons, off unless the visitor turns it on
+  (remembered in localStorage; a remembered choice waits for the first tap or key). All of it is synthesised with the
+  Web Audio API (`engine.ts`, its own 1.4 KB chunk fetched only once sound is on; no audio files): a very low room
+  tone, a soft tick on each step, distant thuds for the sourced strikes, one engine rumble under the columns on the
+  move, a short warm chime when a city is freed. The scene says what happens on `sound/bus.ts`; the timing and gains
+  are in `cues.ts`. The audio pauses while the tab is hidden.
 - **Lean while zooming** (`src/scene/tilt.ts`): zooming in flattens the pitch a few degrees, zooming out restores it;
   off with reduced motion.
 

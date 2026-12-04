@@ -28,6 +28,8 @@ import { Tracers, type TracerPlan } from '../fx/Tracers';
 import type { Tier } from './Room';
 import { terrainSegments } from './Terrain';
 import { GLOW_MS, glowEnvelope, Wash, type WashPainter } from './Wash';
+import { soundBus } from '../sound/bus';
+import { cueSounds, movingCount, stepCues } from '../sound/cues';
 
 /** The miniatures (models, flags, columns, aircraft): their own chunk, fetched once the first frame is drawn. */
 const Miniatures = lazy(() => import('./Miniatures'));
@@ -215,6 +217,33 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
             : smokes;
         return glowSites(fx.fires, cols);
     }, [reduced, days, index, meta, control, slots, smokes, fx]);
+
+    // ---------- the optional sound ----------
+    // Strikes, a freed city and the columns on the move, said to the sound bus on the step clock. Sound is separate from
+    // motion: with reduced motion the strikes are still heard (from the step's full plan), though not drawn.
+    const soundCues = useMemo(() => {
+        const full = reduced && step ? choreograph(step, prev, { reduced: false, meta, snapshot: control[step.control], ground: startGround(days.flatMap((d) => d.steps), index, control) }) : actions;
+        return stepCues({ actions: full, step });
+    }, [actions, reduced, step, prev, meta, control, days, index]);
+    const heard = useRef({ index, fired: new Set<number>(), last: clock.current, moving: -1 });
+    useFrame(() => {
+        const h = heard.current;
+        if (h.index !== index) {
+            h.index = index;
+            h.fired = new Set();
+            h.last = clock.current;
+        }
+        const now = clock.current;
+        if (soundBus.on) {
+            for (const e of cueSounds(soundCues, h.last, now, h.fired)) soundBus.emit(e);
+            const moving = reduced ? 0 : movingCount(columns, now);
+            if (moving !== h.moving) {
+                h.moving = moving;
+                soundBus.emit({ type: 'moving', count: moving });
+            }
+        } else h.moving = -1;
+        h.last = now;
+    });
 
     useEffect(() => {
         document.body.dataset.director = JSON.stringify({
