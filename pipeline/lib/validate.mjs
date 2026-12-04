@@ -1,5 +1,5 @@
 // Validates resolved day content (places already carry lat/lon). Returns a list of error strings; empty means valid.
-import { ACTORS } from './control.mjs';
+import { ACTORS, inGeometry } from './control.mjs';
 
 export const KINDS = ['city', 'town', 'base', 'airport', 'crossing', 'road', 'area'];
 /** Arrow kinds: none is an advance; `strike` is a drone strike's flight path (from the front, not a known launch site). */
@@ -18,6 +18,24 @@ function arabicOnly(text, where, errs) {
     if (LATIN.test(text.replace(/\bM[45]\b/g, ''))) errs.push(`${where}: Latin letters in an Arabic field`);
 }
 
+/** Checks a lon/lat MultiPolygon (closed rings of at least 4 points, inside the map box); true when it is sound. */
+function checkArea(polys, where, errs) {
+    const before = errs.length;
+    if (!Array.isArray(polys) || !polys.length) return void errs.push(`${where}: area missing`), false;
+    for (const poly of polys) {
+        for (const ring of Array.isArray(poly) ? poly : [null]) {
+            if (!Array.isArray(ring) || ring.length < 4) {
+                errs.push(`${where}: a ring needs at least 4 points`);
+                continue;
+            }
+            const [a, b] = [ring[0], ring[ring.length - 1]];
+            if (a[0] !== b[0] || a[1] !== b[1]) errs.push(`${where}: ring not closed`);
+            if (ring.some(([lon, lat]) => !(lat >= BBOX.minLat && lat <= BBOX.maxLat && lon >= BBOX.minLon && lon <= BBOX.maxLon))) errs.push(`${where}: point outside Syria`);
+        }
+    }
+    return errs.length === before;
+}
+
 /**
  * @param dioramaSources optional list from content/sources-diorama.json (diorama-only sources; assemble.mjs never
  *   reads it). When given, event and place source ids must exist in sources ∪ dioramaSources. When omitted (the
@@ -30,6 +48,7 @@ export function validate(days, sources, dioramaSources) {
     for (const id of extraIds ?? []) if (sourceIds.has(id)) errs.push(`source id "${id}" in both sources.json and sources-diorama.json`);
     const knownExtra = (id) => !extraIds || sourceIds.has(id) || extraIds.has(id);
     const seen = new Set();
+    const stepOrder = new Map(days.flatMap((d) => d.steps ?? []).map((s, i) => [s.id, i]));
 
     if (days.length !== 12) errs.push(`expected 12 days, found ${days.length}`);
     days.forEach((day, i) => {
@@ -79,6 +98,23 @@ export function validate(days, sources, dioramaSources) {
                 else arabicOnly(e.nameAr, `${where} name`, errs);
                 if (!e.sources?.length) errs.push(`${where}: no sources`);
                 for (const s of e.sources ?? []) if (!knownExtra(s)) errs.push(`${where}: unknown source "${s}"`);
+            });
+            (step.holds ?? []).forEach((h, i) => {
+                const where = `step ${step.id} hold ${i + 1}`;
+                const actor = h?.actor ?? 'regime';
+                if (!ACTORS.includes(actor) || actor === 'liberated') errs.push(`${where}: actor "${actor}"`);
+                const at = stepOrder.get(step.id);
+                if (!(stepOrder.get(h?.until) > at)) errs.push(`${where}: until "${h?.until}" is not a later step`);
+                checkArea(h?.area, where, errs);
+            });
+            (step.flips ?? []).forEach((f, i) => {
+                if (!f?.stamp) return;
+                const where = `step ${step.id} flip ${i + 1}`;
+                const g = f.stamp;
+                const polys = g?.type === 'Polygon' ? [g.coordinates] : g?.type === 'MultiPolygon' ? g.coordinates : null;
+                if (!polys) return void errs.push(`${where}: stamp must be a Polygon or MultiPolygon`);
+                if (!ACTORS.includes(f.actor)) errs.push(`${where}: actor "${f.actor}"`);
+                if (checkArea(polys, where, errs) && !inGeometry(f.lon, f.lat, g)) errs.push(`${where}: stamp anchor outside its area`);
             });
             for (const p of step.places ?? []) {
                 arabicOnly(p.nameAr, `step ${step.id} place`, errs);

@@ -1,5 +1,7 @@
 // buildSnapshots (lib/snapshots.mjs) is shared by assemble.mjs and export-diorama.mjs. Its shares must match what the
 // first board shipped, step for step: the guard that moving the snapshot loop out of assemble.mjs changed nothing.
+// It reads the content as it stood when the first board shipped (test/fixtures/days-first-board.json): the diorama's
+// content has since been corrected against the army's episode maps, and this test guards the code, not the content.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -8,7 +10,7 @@ import { buildSnapshots, loadContext } from '../lib/snapshots.mjs';
 const read = async (p) => JSON.parse(await readFile(new URL(`../${p}`, import.meta.url), 'utf8'));
 
 test('buildSnapshots gives the shipped share for every step', async () => {
-    const days = await read('content/days.json');
+    const days = await read('test/fixtures/days-first-board.json');
     const shipped = await read('../syrianzone/resources/data/war-room/days.json');
     // Steps were later reordered within their day to follow their real local times; the first board keeps the order
     // it shipped with, so rebuild in that order (same ids, same days) before comparing.

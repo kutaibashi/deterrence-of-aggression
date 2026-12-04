@@ -4,7 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { parseModule } from './parseModule.mjs';
-import { applyFlips, controlAreas, gainedArea, shareOf } from './control.mjs';
+import polygonClipping from 'polygon-clipping';
+import { applyFlips, controlAreas, gainedArea, shareOf, snap } from './control.mjs';
 import { simplifyGeometry, OUTLINE_TOLERANCE } from './simplify.mjs';
 import { planStamps } from './stamps.mjs';
 
@@ -33,6 +34,26 @@ export async function loadContext(pointsFile) {
         // Subdistricts (ADM3), simplified like the outline: a capture that closes a subdistrict paints it whole (lib/stamps.mjs).
         subdistricts: adm3.features.map((f) => ({ name: f.properties.shapeName, geometry: simplifyGeometry(f.geometry, OUTLINE_TOLERANCE) })),
     };
+}
+
+/**
+ * Holds (step.holds: [{ area, actor?, until }]): from the step that declares a hold up to (not including) step `until`,
+ * the liberated ground inside `area` (a lon/lat MultiPolygon) goes to `actor` (default regime). A hold keeps ground the
+ * episode maps still show in the regime's hands off the liberated side while the control points around it have already
+ * flipped; it never touches another actor's ground, and it moves no control point.
+ * @returns the areas with the holds applied (input untouched)
+ */
+export function applyHolds(areas, holds) {
+    let out = areas;
+    for (const h of holds) {
+        if (!out.liberated?.length) break;
+        const taken = snap(polygonClipping.intersection(out.liberated, h.area));
+        if (!taken.length) continue;
+        const actor = h.actor ?? 'regime';
+        const rest = snap(polygonClipping.difference(out.liberated, h.area));
+        out = { ...out, liberated: rest.length ? rest : null, [actor]: snap(polygonClipping.union(...(out[actor]?.length ? [out[actor]] : []), taken)) };
+    }
+    return out;
 }
 
 /**
@@ -71,6 +92,8 @@ export function buildSnapshots(days, { baseline, country, adm1, subdistricts }) 
     }
 
     let points = baseline;
+    let pointAreas = null;
+    let active = [];
     let lastControlKey = null;
     // The ground held before the first step, so day 1 knows its starting share.
     let lastAreas = controlAreas(baseline, country);
@@ -80,11 +103,17 @@ export function buildSnapshots(days, { baseline, country, adm1, subdistricts }) 
         for (const step of day.steps) {
             const shareBefore = lastShare;
             const flips = stepFlips(step);
+            const ending = active.filter((h) => h.until === step.id);
+            const starting = step.holds ?? [];
+            active = [...active.filter((h) => h.until !== step.id), ...starting];
             let gain = null;
-            const fresh = Boolean(flips.length || lastControlKey === null);
+            const fresh = Boolean(flips.length || ending.length || starting.length || lastControlKey === null);
             if (fresh) {
-                points = applyFlips(points, flips);
-                const areas = controlAreas(points, country);
+                if (flips.length || !pointAreas) {
+                    points = applyFlips(points, flips);
+                    pointAreas = controlAreas(points, country);
+                }
+                const areas = applyHolds(pointAreas, active);
                 // The opening map is the baseline, not a capture: no gain on the first snapshot.
                 gain = lastControlKey === null ? null : gainedArea(lastAreas, areas, 'liberated');
                 lastControlKey = step.id;
