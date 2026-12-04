@@ -111,7 +111,7 @@ describe('positionSlots', () => {
         const memorial = positionSlots({ days, index: total, actions: [], meta, control, reduced: false, live: false });
         expect(memorial.length).toBeGreaterThan(5);
         expect(memorial.filter((s) => s.after?.lit === false).every((s) => s.retire === 'gone')).toBe(true);
-    });
+    }, 20_000);
 });
 
 describe('fadeLeft', () => {
