@@ -7,8 +7,10 @@ import type { Vector3 } from 'three';
 import { Aircraft, type DronePlan, type JetPlan } from './Aircraft';
 import { Columns, type ColumnPlan } from './Columns';
 import { Dust } from './Dust';
+import type { Action } from '../story/choreograph';
 import { Flags } from './Flags';
 import type { Ground } from './ground';
+import { Landmarks, type LandmarkStand } from './Landmarks';
 import type { TownLeftover } from './plans';
 import { Positions, type PositionSlot } from './Positions';
 import type { Tier } from './tier';
@@ -25,11 +27,16 @@ export interface MiniaturesProps {
     clock: RefObject<number>;
     focus?: Vector3;
     reduced: boolean;
+    landmarks: LandmarkStand[];
+    cities: Set<string>;
+    index: number;
+    actions: Action[];
 }
 
-export default function Miniatures({ slots, leftovers, columns, drones, jets, ground, lod, tier, clock, focus, reduced }: MiniaturesProps) {
+export default function Miniatures({ slots, leftovers, columns, drones, jets, ground, lod, tier, clock, focus, reduced, landmarks, cities, index, actions }: MiniaturesProps) {
     return (
         <>
+            <Landmarks stands={landmarks} cities={cities} ground={ground} lod={lod} index={index} actions={actions} reduced={reduced} clock={clock} />
             <Positions slots={slots} leftovers={leftovers} ground={ground} lod={lod} clock={clock} />
             <Flags slots={slots} ground={ground} clock={clock} focus={focus} reduced={reduced} />
             <Columns columns={columns} ground={ground} lod={lod} clock={clock} />

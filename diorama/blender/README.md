@@ -84,6 +84,31 @@ paint, metal and cloth. Figures are built from joint positions (`figure()`, `*_j
 forward, feet on z = 0, 1.8 m tall with a big head and a thick rifle so a 6-pixel figure still reads.
 Never name anything like a body or a casualty (the check rejects such words).
 
+# The landmarks (Blender → GLB)
+
+`build_landmarks.py` builds six landmarks that stand in place of the brass pins (the page's `src/scene/landmarks.ts`
+says where and when they light): the Citadel of Aleppo (`citadel`), the norias of Hama (`norias`), the new clock tower
+of Homs (`clock`), the Umayyad Mosque (`umayyad`), the Omari Mosque of Daraa (`omari`) and Saydnaya prison
+(`saydnaya`: the Y-shaped red building in its walled compound, the white L building, and the gate's two leaves
+`gate_l` / `gate_r`, separate nodes hinged at their origins). It imports `build_models.py`'s Builder, so the look,
+the wear bake and the LOD rules are the same.
+
+```sh
+~/.local/bin/blender -b --factory-startup --python-exit-code 2 -P blender/build_landmarks.py -- \
+  --out blender/build/raw [--only citadel,umayyad]
+node scripts/optimize-models.mjs && node scripts/check-models.mjs     # each landmark at most 60 KB
+~/.local/bin/blender -b --factory-startup --python-exit-code 2 -P blender/render_landmarks.py -- \
+  --in blender/build/raw --out blender/renders/landmarks               # 3/4, board, top and LOD1 stills
+```
+
+- Scene units, origin at the ground centre, the front (gate, courtyard) at +Y, exported facing +Z (the viewer).
+  Each stands on a low tapered plinth that reaches 0.16 below its origin, so it never floats on the relief.
+- Materials: `stone` (white, matte; every colour is in COLOR_0, from limestone and basalt to the river and the lead
+  domes; the page mutes it before the place is liberated) and `light` (warm emissive windows, lamps, clock faces;
+  the page keeps it dark, then lights it). No textures.
+- The Umayyad Mosque is turned half round from its true bearing so its courtyard and golden transept front face
+  the board's viewer (who looks north); the minarets keep their places relative to the building.
+
 # The operations room (Blender → baked GLB)
 
 `build_room.py` builds the room around the table (walls with a painted dado, map and status

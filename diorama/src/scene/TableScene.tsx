@@ -12,6 +12,9 @@ import { openingPlays, ROOM_WAIT_MS, STILL_FADE_MS } from './rigPlan';
 import { CameraRig, ORBIT_LIMITS, type CameraAction, type CloseUp } from './CameraRig';
 import { Director } from './Director';
 import type { ModelName } from './fleet';
+import { groundHeight } from './ground';
+import { landmarkBaseY, landmarkSites, LANDMARKS } from './landmarks';
+import type { LandmarkStand } from './Landmarks';
 import { Room, type Tier } from './Room';
 import { TabLayer, TabPlacer } from './TabLayer';
 import { PlacePicker } from './PlacePicker';
@@ -121,6 +124,12 @@ function Scene({ data, tier, assetTier, playback, onReady, onShown, onOpened }: 
     }, [meta, assets.field]);
     const places = useMemo(() => placeIndex(data.days), [data.days]);
     const ground = useMemo(() => ({ field: assets.field, meta, segments: terrainSegments(assetTier) }), [assets.field, meta, assetTier]);
+    // The landmarks standing in place of pins (landmarks.ts), each on the highest ground under it.
+    const landmarks = useMemo<LandmarkStand[]>(
+        () => landmarkSites(data.days, basemap.cities, meta).map((site) => ({ site, y: landmarkBaseY(site, (x, z) => groundHeight(ground, x, z)) })),
+        [data.days, basemap, meta, ground],
+    );
+    const cityNames = useMemo(() => new Set(basemap.cities.map((c) => c.nameAr.trim())), [basemap]);
     const board = useMemo(() => ({ width: WORLD_WIDTH, depth: boardDepth(meta), base: BLOCK_BASE }), [meta]);
     const prefersReduced = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
     const reducedMotion = playback.reduced ?? prefersReduced;
@@ -152,7 +161,9 @@ function Scene({ data, tier, assetTier, playback, onReady, onShown, onOpened }: 
         onReady?.();
     }, [onReady]);
     useEffect(() => {
-        if (drawn) import('./models').then((m) => m.preloadModels(ALL_MODELS), () => undefined);
+        if (!drawn) return;
+        import('./models').then((m) => m.preloadModels(ALL_MODELS), () => undefined);
+        import('./Landmarks').then((m) => m.preloadLandmarks(LANDMARKS.map((l) => l.model)), () => undefined);
     }, [drawn]);
     // The opening shot (CameraRig), decided once: it stands at its pose until the table is drawn and the room is in
     // (or ROOM_WAIT_MS after the first frame at most), when the page fades its loading picture out; once that fade is
@@ -240,10 +251,12 @@ function Scene({ data, tier, assetTier, playback, onReady, onShown, onOpened }: 
                     warm={warm}
                     models={drawn}
                     focus={focus}
+                    landmarks={landmarks}
+                    cities={cityNames}
                 />
             </Terrain>
             <FrontHistory days={data.days} index={index} control={data.control} ground={ground} />
-            <CityPins basemap={basemap} field={assets.field} meta={meta} tier={tier} focus={focus} />
+            <CityPins basemap={basemap} field={assets.field} meta={meta} tier={tier} focus={focus} landmarks={landmarks} />
             {tier === 'high' && (
                 <Suspense fallback={null}>
                     <PostFx focus={focus} />

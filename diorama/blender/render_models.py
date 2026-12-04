@@ -145,4 +145,5 @@ def main():
         render(glb, os.path.abspath(os.path.join(out, f'{name}-lod1.png')), 1, tint, 384, angle, az)
 
 
-main()
+if __name__ == '__main__':  # render_landmarks.py imports render() without rendering the fleet
+    main()

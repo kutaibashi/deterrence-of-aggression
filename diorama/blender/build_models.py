@@ -1151,4 +1151,5 @@ def main():
             build_model(name, out)
 
 
-main()
+if __name__ == '__main__':  # build_landmarks.py imports the Builder without building the fleet
+    main()

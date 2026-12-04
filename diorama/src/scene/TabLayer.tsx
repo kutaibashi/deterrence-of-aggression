@@ -39,6 +39,8 @@ export interface TabSpec {
  * on the table, as its eight world corners; `host` marks the pad a base's own name tab hangs from.
  */
 export const modelFootprints: { current: { owner: string; host?: boolean; corners: [number, number, number][] }[] } = { current: [] };
+/** The landmarks' boxes (Landmarks.tsx writes them): the declutter keeps names off them too; each hosts its own name. */
+export const landmarkFootprints: typeof modelFootprints = { current: [] };
 
 interface Node {
     anchorEl: HTMLDivElement;
@@ -169,6 +171,8 @@ const EDGE = 40;
 const _vp = new Matrix4();
 const _pt: ScreenPoint = { x: 0, y: 0, on: false };
 
+const FOOTPRINTS = [modelFootprints, landmarkFootprints];
+
 /** One frame of placement: project, measure what is new, declutter, write. */
 function placeTabs(camera: Camera, width: number, height: number, dt: number, reduced: boolean) {
     const m = _vp.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).elements;
@@ -204,7 +208,7 @@ function placeTabs(camera: Camera, width: number, height: number, dt: number, re
     }
     const labels: LabelIn[] = live.map(({ node, spec, x, y }) => ({ box: tabBox(x, y, node.rel!), rank: spec.rank, push: spec.push, owner: spec.owner, last: node.last }));
     const obstacles: Obstacle[] = [];
-    for (const f of modelFootprints.current) {
+    for (const list of FOOTPRINTS) for (const f of list.current) {
         const pts: [number, number][] = [];
         for (const [x, y, z] of f.corners) {
             projectAnchor(m, x, y, z, width, height, Infinity, _pt);

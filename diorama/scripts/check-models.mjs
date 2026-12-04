@@ -2,7 +2,7 @@
 // Run from diorama/: node scripts/check-models.mjs
 // Asserts per file: exists, has LOD0 and LOD1 nodes, LOD1 has clearly fewer triangles than LOD0,
 // LOD0 carries the baked wear (COLOR_0), the materials paint, metal, glass and light exist (light
-// is emissive; the figures carry paint, metal and cloth instead). People are allowed since 2026-12-03 (spec 6.1
+// is emissive; the figures carry paint, metal and cloth instead; the landmarks stone and light, at most 60 KB each). People are allowed since 2026-12-03 (spec 6.1
 // item 5); nothing may be named like a body or a casualty. Asserts the total size is at most 3 MB. Exits 1 on any failure.
 import { existsSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -15,10 +15,18 @@ const DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'model
 export const MODELS = [
   'motorcycle', 'technical', 'bmp1', 't55', 'shaheen', 'rocket-pickup', 't72',
   'artillery', 'base', 'airbase', 'jet', 'armoured-car', 'walker', 'guard',
+  // The landmarks (blender/build_landmarks.py): painted stone with lit windows, no faction paint.
+  'citadel', 'norias', 'clock', 'umayyad', 'omari', 'saydnaya',
 ];
 /** Figures on foot: no glass, no lamps; their skin, boots and wraps are cloth. */
 const FIGURES = new Set(['walker', 'guard']);
 const MATERIALS = ['paint', 'metal', 'glass', 'light'];
+/** Landmarks: every colour is in COLOR_0 on `stone`; `light` is their windows and lamps. Each stays small. */
+const LANDMARKS = new Set(['citadel', 'norias', 'clock', 'umayyad', 'omari', 'saydnaya']);
+const LANDMARK_MATERIALS = ['stone', 'light'];
+const MAX_LANDMARK = 60 * 1024;
+/** Landmarks whose gate leaves the page swings open (nodes hinged at their origins). */
+const GATES = { saydnaya: ['gate_l', 'gate_r'] };
 const MAX_TOTAL = 3 * 1024 * 1024;
 /** No bodies, blood or casualties (spec 6.1 item 5). */
 const CASUALTY_WORDS = new Set(['body', 'bodies', 'corpse', 'dead', 'blood', 'casualty', 'wounded', 'killed']);
@@ -76,7 +84,10 @@ for (const name of MODELS) {
     failures.push(`${name}.glb: LOD0 has no COLOR_0 (baked wear)`);
   }
   const mats = new Map(root.listMaterials().map((m) => [m.getName(), m]));
-  for (const m of FIGURES.has(name) ? ["paint", "metal", "cloth"] : MATERIALS) if (!mats.has(m)) failures.push(`${name}.glb: no "${m}" material`);
+  const wanted = LANDMARKS.has(name) ? LANDMARK_MATERIALS : FIGURES.has(name) ? ['paint', 'metal', 'cloth'] : MATERIALS;
+  for (const m of wanted) if (!mats.has(m)) failures.push(`${name}.glb: no "${m}" material`);
+  if (LANDMARKS.has(name) && bytes > MAX_LANDMARK) failures.push(`${name}.glb: ${bytes} bytes > ${MAX_LANDMARK} (a landmark)`);
+  for (const g of GATES[name] ?? []) if (!nodes.some((n) => n.getName() === g)) failures.push(`${name}.glb: no "${g}" node`);
   const light = mats.get('light');
   if (light && Math.max(...light.getEmissiveFactor()) <= 0) {
     failures.push(`${name}.glb: "light" material is not emissive`);

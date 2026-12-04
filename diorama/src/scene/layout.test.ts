@@ -9,7 +9,7 @@ import terrainJson from '../../public/terrain/terrain.json';
 import { hillAt, hillLift, summitLift } from '../geo/hills';
 import { fromWorld, toWorld } from '../geo/world';
 import { snapshotHolder } from '../story/positions';
-import { fitPad, guarded, PAD_SCALES, padInside, padRect, separate, UNIT, type Rect, type Stand } from './layout';
+import { fitPad, guarded, PAD_SCALES, padInside, padRect, penetration, separate, UNIT, type Rect, type Stand } from './layout';
 import { positionSlots } from './plans';
 import type { PositionSlot } from './Positions';
 import { unpackControl, type PackedControl } from '../data/controlPack';
@@ -258,10 +258,10 @@ describe('pads off the front', () => {
 });
 
 describe('camps on named hills', () => {
-    it('separate leaves a fixed footprint where it is and pushes its neighbour the whole way', () => {
+    it('separate leaves a pinned footprint where it is and pushes its neighbour the whole way', () => {
         const box = (x: number) => ({ x, z: 0, yaw: 0, rect: { minX: -0.5, maxX: 0.5, minZ: -0.5, maxZ: 0.5 } });
         const anywhere = () => true;
-        const [a, b] = separate([box(0), box(0.6)], [anywhere, anywhere], [true, false]);
+        const [a, b] = separate([box(0), box(0.6)], [anywhere, anywhere], [], [true, false]);
         expect(a).toEqual([0, 0]);
         expect(b[0]).toBeGreaterThanOrEqual(1);
         // Without it, the push is shared.
@@ -294,5 +294,15 @@ describe('camps on named hills', () => {
             }
         expect(seen).toBeGreaterThan(0);
         expect(bad).toEqual([]);
+    });
+});
+
+describe('separate: fixed footprints (the landmarks)', () => {
+    const sq = (x: number, z: number, h = 0.5) => ({ x, z, yaw: 0, rect: { minX: -h, maxX: h, minZ: -h, maxZ: h } });
+    it('a pad on a fixed footprint is pushed wholly off it, and the fixed one does not move', () => {
+        const fixed = sq(0, 0);
+        const [[x, z]] = separate([sq(0.3, 0.1)], [() => true], [fixed]);
+        expect(penetration(fixed, sq(x, z))).toBeNull();
+        expect(Math.hypot(x - 0.3, z - 0.1)).toBeLessThan(1);
     });
 });
