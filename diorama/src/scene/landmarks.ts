@@ -342,10 +342,11 @@ function queueClear(pts: Pt[], sites: LandmarkSite[]): Pt[] {
  * footprint (COLUMN_REACH clear); ending on one, it stops short; setting off from one, it starts outside. The same
  * array when it already keeps clear.
  */
-export function routeAroundLandmarks(pts: Pt[], sites: LandmarkSite[]): Pt[] {
+export function routeAroundLandmarks(pts: Pt[], sites: LandmarkSite[], { queue = true }: { queue?: boolean } = {}): Pt[] {
     let out = pts;
     for (const s of sites) out = aroundOne(out, s);
-    out = queueClear(out, sites);
+    // A column with a tail waits along it, not on its first leg: no waiting place is put in front.
+    if (queue) out = queueClear(out, sites);
     return out;
 }
 

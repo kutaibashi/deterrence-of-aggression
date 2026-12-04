@@ -85,6 +85,8 @@ const pick = (s: PositionSlot, list: [number, number][], better: (z: number, bes
 /** Declutter rank of a base tab: after every city (ranks 1-3); a captured base's quiet name gives way first. */
 const TAB_RANK = 10;
 const QUIET_RANK = 20;
+/** A base that changes hands this step (the step's card names it): its name is placed before every other base's. */
+const SUBJECT_RANK = 5;
 /**
  * A captured base that is only its flag (design 6.1 item 10): a smaller flag on the spot itself, and its name a little
  * nearer the viewer, below the flag.
@@ -201,7 +203,7 @@ export function Flags({ slots, ground, clock, focus, reduced }: { slots: Positio
                 id: `base:${slots[i].id}`,
                 text: tabLabel(slots[i].after ?? slots[i].before),
                 className: f.lone ? 'city-tab city-tab--base city-tab--quiet' : 'city-tab city-tab--base',
-                rank: f.lone ? QUIET_RANK : TAB_RANK,
+                rank: f.lone ? QUIET_RANK : slots[i].before !== slots[i].after ? SUBJECT_RANK : TAB_RANK,
                 push: 1,
                 owner: slots[i].id,
                 anchor: new Vector3(...f.tab),

@@ -303,6 +303,33 @@ function cut(pts: LonLat[], atKm: number): [LonLat[], LonLat[]] {
  * target as `tailKm` allows. Returned start first (leading back). Empty when the start is not on own ground.
  */
 function tailOf(start: LonLat, target: LonLat, own: (i: number, j: number) => boolean, isOwn: (p: LonLat) => boolean, tailKm: number, cell?: [number, number]): LonLat[] {
+    const flooded = floodTail(start, target, own, isOwn, tailKm, cell);
+    return flooded.length || tailKm <= 0 || !isOwn(start) ? flooded : straightTail(start, target, isOwn, tailKm);
+}
+
+/**
+ * A straight way back from the start on own ground, for a start on a strip too thin for the grid's cells (west of Jubb
+ * Kas at d3s2): the direction with the longest run on own ground, away from the target where runs tie. Without it the
+ * column has no tail and its units wait on the line of its first leg, run on backwards into the other side's ground.
+ */
+function straightTail(start: LonLat, target: LonLat, isOwn: (p: LonLat) => boolean, tailKm: number): LonLat[] {
+    const away = Math.atan2(start[1] - target[1], (start[0] - target[0]) * COS_REF);
+    let best: { run: number; end: LonLat; score: number } | null = null;
+    for (let k = 0; k < STRAIGHT_TURNS; k++) {
+        const a = away + (k * 2 * Math.PI) / STRAIGHT_TURNS;
+        const dir: LonLat = [Math.cos(a) / (KM_PER_DEG * COS_REF), Math.sin(a) / KM_PER_DEG];
+        let run = 0;
+        while (run + STRAIGHT_STEP_KM <= tailKm && isOwn([start[0] + dir[0] * (run + STRAIGHT_STEP_KM), start[1] + dir[1] * (run + STRAIGHT_STEP_KM)])) run += STRAIGHT_STEP_KM;
+        const score = run + Math.cos(a - away) * 0.25;
+        if (!best || score > best.score) best = { run, end: [start[0] + dir[0] * run, start[1] + dir[1] * run], score };
+    }
+    return best && best.run >= STRAIGHT_MIN_KM ? [start, best.end] : [];
+}
+const STRAIGHT_TURNS = 32;
+const STRAIGHT_MIN_KM = 1;
+const STRAIGHT_STEP_KM = 0.25;
+
+function floodTail(start: LonLat, target: LonLat, own: (i: number, j: number) => boolean, isOwn: (p: LonLat) => boolean, tailKm: number, cell?: [number, number]): LonLat[] {
     if (tailKm <= 0 || !isOwn(start)) return [];
     const c0 = cell ?? cellOf(start);
     if (!own(...c0)) return [];

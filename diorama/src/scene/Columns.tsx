@@ -24,6 +24,11 @@ export interface ColumnPlan {
     spacing?: number;
     /** Where the fighters of its 'walker' slot walk around it (fleet.footFormation): [along, aside]. */
     foot?: [number, number][];
+    /**
+     * Each model's place in the queue (0 the leader), when some places are left empty: a unit that would wait or park
+     * deep in the other side's ground is not drawn (plans.columnPlan). Default: the model's index.
+     */
+    order?: number[];
 }
 
 const CAPACITY = 40;
@@ -47,7 +52,7 @@ const tintFor = (actor: Actor) => factionTint((actor === 'isis' ? 'regime' : act
 
 /** Where unit `i` of a column is at clock `t` (path distance and direction), written into `out` when given. */
 export function unitPose(c: ColumnPlan, i: number, t: number, out: Pose2 = { x: 0, z: 0, dx: 0, dz: 0 }): Pose2 {
-    return alongInto(c.path, unitDistance(c.path, i, leaderProgress(t, c.at, c.dur), c.start, c.spacing), out);
+    return alongInto(c.path, unitDistance(c.path, c.order?.[i] ?? i, leaderProgress(t, c.at, c.dur), c.start, c.spacing), out);
 }
 
 export function Columns({ columns, ground, lod, clock }: { columns: ColumnPlan[]; ground: Ground; lod: 0 | 1; clock: RefObject<number> }) {
@@ -93,7 +98,7 @@ export function Columns({ columns, ground, lod, clock }: { columns: ColumnPlan[]
                 if (model === 'walker') {
                     // The group on foot: each fighter at its place in the block, along the path and to its side.
                     const progress = leaderProgress(t, c.at, c.dur);
-                    const d = unitDistance(c.path, i, progress, c.start, c.spacing);
+                    const d = unitDistance(c.path, c.order?.[i] ?? i, progress, c.start, c.spacing);
                     for (const [a, side] of c.foot ?? []) {
                         alongInto(c.path, d + a, fig);
                         const x = fig.x - fig.dz * side;

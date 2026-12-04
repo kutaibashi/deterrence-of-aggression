@@ -17,7 +17,7 @@ import type { DronePlan } from './Aircraft';
 import type { ColumnPlan } from './Columns';
 import { along, columnModels, makePath, SNA_STEPS } from './fleet';
 import { groundHeight, type Ground } from './ground';
-import { columnPlan, displayedKey, impactCues, jetPlans, positionSlots, STEP_END_MS, stepStartClock, switchAt, townLeftovers } from './plans';
+import { columnPlan, columnSides, displayedKey, impactCues, jetPlans, leftoverSpot, positionSlots, STEP_END_MS, stepStartClock, switchAt, townLeftovers } from './plans';
 import { aimAt, glowSites, smokeColumns, tracerLanes } from '../fx/fxPlans';
 import { Fire, type FirePlan } from '../fx/Fire';
 import { FireGlow } from '../fx/FireGlow';
@@ -170,14 +170,14 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
     const sites = useMemo(() => landmarks.map((l) => l.site), [landmarks]);
     const keepOff = useMemo(() => sites.map(landmarkPlaced), [sites]);
     const slots = useMemo(() => positionSlots({ days, index, actions, meta, control, reduced, live: step !== null, keepOff }), [days, index, actions, meta, control, reduced, step, keepOff]);
-    // Equipment left in a city with a landmark stands beside it, not on it (the pieces reach about LEFT_REACH round).
+    // Equipment left in a city with a landmark stands beside it, not on it nor on a pad (the pieces reach about LEFT_REACH round).
     const leftovers = useMemo(
         () =>
             townLeftovers({ days, index, actions, meta, reduced, live: step !== null }).map((t) => {
-                const [x, z] = clearOfLandmarks(t.x, t.z, sites, LEFT_REACH);
+                const [x, z] = leftoverSpot(t.x, t.z, sites, slots, LEFT_REACH);
                 return x === t.x && z === t.z ? t : { ...t, x, z };
             }),
-        [days, index, actions, meta, reduced, step, sites],
+        [days, index, actions, meta, reduced, step, sites, slots],
     );
     // Columns halt short of a position or a landmark rather than drive into it.
     const halts = useMemo(() => [...slots, ...sites], [slots, sites]);
@@ -197,9 +197,9 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
                 if (a.type !== 'column') return [];
                 const models = columnModels(a.actor, a.units, day, { sna: !!step && SNA_STEPS.has(step.id), retreat: !!a.retreat });
                 if (!models.length) return [];
-                return [columnPlan(a, models, meta, halts, sites)];
+                return [columnPlan(a, models, meta, halts, sites, step ? columnSides(days.flatMap((d) => d.steps), index, control, a.actor, meta) : undefined)];
             }),
-        [actions, day, meta, halts, sites, step],
+        [actions, day, meta, halts, sites, step, days, index, control],
     );
     const drones = useMemo<DronePlan[]>(
         () => actions.flatMap((a) => (a.type === 'drone' ? [{ at: a.at, dur: a.dur, path: makePath(a.path.map(([lon, lat]) => toWorld(lon, lat, meta))) }] : [])),

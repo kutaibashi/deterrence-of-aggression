@@ -65,7 +65,7 @@ describe('positionSlots', () => {
     });
     // Owner, 2026-12-05: on its capture step (d4s1) Nayrab airbase jumped from east of Aleppo to south-west of it: its
     // own green near its true place has no room for the pad, and the nearest that does lies across the city.
-    it('Nayrab airbase is never carried across Aleppo: east of the city before, on and after its capture step, and near its true place on it', () => {
+    it('Nayrab airbase is never carried across Aleppo: east of the city before, on and after its capture step, and near its true place and readable on it', () => {
         const flat = days.flatMap((d) => d.steps);
         const at = flat.findIndex((st) => st.id === 'd4s1');
         const keepOff = landmarkSites(days, (basemapJson as unknown as Basemap).cities, meta).map(landmarkPlaced);
@@ -74,7 +74,12 @@ describe('positionSlots', () => {
             const s = positionSlots({ days, index: i, actions: [], meta, control, reduced: false, live: true, keepOff }).find((x) => Math.abs(x.lon - 37.235) < 0.01 && Math.abs(x.lat - 36.185) < 0.01)!;
             expect(s.x, flat[i].id).toBeGreaterThan(ax);
             const [ox, oz] = toWorld(s.lon, s.lat, meta);
-            if (i === at) expect(Math.hypot(s.x - ox, s.z - oz)).toBeLessThanOrEqual(0.6);
+            if (i !== at) continue;
+            // Owner, 2026-12-05: the step that frees it (its whole card) shows it: near its true place, never west of
+            // it (towards the city), and large enough to read.
+            expect(Math.hypot(s.x - ox, s.z - oz)).toBeLessThanOrEqual(1);
+            expect(s.x).toBeGreaterThanOrEqual(ox - 0.05);
+            expect(s.scale).toBeGreaterThanOrEqual(0.7);
         }
     });
     // Overlap and how far pads move: layout.test.ts (real footprints, every step).
