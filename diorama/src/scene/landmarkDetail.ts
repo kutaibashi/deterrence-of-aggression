@@ -33,9 +33,9 @@ export function detailMode({ tier, saveData = false, search = '' }: { tier: Tier
 // ---------- when ----------
 
 /**
- * Camera nearer than this to a landmark's centre wants the detailed model (world units). The step views stand 25-120
- * from their target: a landmark (about 1.7 wide) at 45 is some 70 px tall on a 1080 px screen, where the detail starts
- * to tell; at 120 it is a 25 px mark.
+ * Camera nearer than this to a landmark's centre (and the landmark in view) wants the detailed model (world units). The
+ * step views stand 25-120 from their target: a landmark (about 1.7 wide) at 45 is some 70 px tall on a 1080 px screen,
+ * where the detail starts to tell; at 120 it is a 25 px mark.
  */
 export const NEAR_DISTANCE = 45;
 /** A close stop (a camera stop, the finale's tour, a searched place) comes this near... */
@@ -77,11 +77,15 @@ export function touredByStep(actions: Action[], s: LandmarkSite, toWorld: (lon: 
     return Math.hypot(tx - s.x, tz - s.z) < Math.max(TOUR_RADIUS, STEP_TARGET_SHARE * cam.distance);
 }
 
-/** Whether to fetch and show the detailed model now. */
-export function wantsDetail(mode: DetailMode, { near, toured }: { near: boolean; toured: boolean }): boolean {
+/**
+ * Whether to fetch and show the detailed model now. `near` counts only while the landmark is `seen` (in the camera's
+ * frustum): the whole country is about 40 units across, so a camera framing Aleppo at 25 is within reach of Hama too,
+ * out of the frame below it.
+ */
+export function wantsDetail(mode: DetailMode, { near, seen, toured }: { near: boolean; seen: boolean; toured: boolean }): boolean {
     if (mode === 'off') return false;
     if (mode === 'toured') return toured;
-    return near || toured;
+    return (near && seen) || toured;
 }
 
 // ---------- the swap ----------

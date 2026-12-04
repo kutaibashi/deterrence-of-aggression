@@ -94,12 +94,16 @@ describe('the distance trigger', () => {
         expect(touredByStep([], here, at)).toBe(false);
     });
     it('wantsDetail by mode', () => {
-        expect(wantsDetail('approach', { near: true, toured: false })).toBe(true);
-        expect(wantsDetail('approach', { near: false, toured: true })).toBe(true);
-        expect(wantsDetail('approach', { near: false, toured: false })).toBe(false);
-        expect(wantsDetail('toured', { near: true, toured: false })).toBe(false);
-        expect(wantsDetail('toured', { near: false, toured: true })).toBe(true);
-        expect(wantsDetail('off', { near: true, toured: true })).toBe(false);
+        expect(wantsDetail('approach', { near: true, seen: true, toured: false })).toBe(true);
+        expect(wantsDetail('approach', { near: false, seen: true, toured: true })).toBe(true);
+        expect(wantsDetail('approach', { near: false, seen: true, toured: false })).toBe(false);
+        expect(wantsDetail('toured', { near: true, seen: true, toured: false })).toBe(false);
+        expect(wantsDetail('toured', { near: false, seen: true, toured: true })).toBe(true);
+        expect(wantsDetail('off', { near: true, seen: true, toured: true })).toBe(false);
+    });
+    it('near counts only while the landmark is in view: the whole country spans about 40 units, so a camera over Aleppo is within reach of Hama, under the frame', () => {
+        expect(wantsDetail('approach', { near: true, seen: false, toured: false })).toBe(false);
+        expect(wantsDetail('approach', { near: false, seen: false, toured: true })).toBe(true);
     });
 });
 
