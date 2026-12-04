@@ -3,7 +3,7 @@
 
 import { useTexture } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     AdditiveBlending,
     BufferAttribute,
@@ -18,7 +18,6 @@ import {
 } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Daylight, PENDANT_WEST } from './Daylight';
-import { OpsRoom } from './OpsRoom';
 import { PALETTE } from './palette';
 
 export type { Tier } from './tier';
@@ -88,12 +87,6 @@ function ShadowBaker({ tier }: { tier: Tier }) {
 const woodUrl = (k: string, tier: Tier) => `./textures/black_walnut_veneer_02_${k}_${tier === 'high' ? '1k' : '512'}.webp`;
 const WOOD_MAPS = ['diff', 'rough', 'nor_gl'];
 
-/** Starts the walnut maps downloading as soon as the scene code is in, instead of when the table first renders (after
- * the heightmap is decoded and the terrain painted): they are part of the first frame. */
-export function preloadWood(tier: Tier) {
-    useTexture.preload(WOOD_MAPS.map((k) => woodUrl(k, tier)));
-}
-
 /**
  * The walnut maps with their own repeat. useTexture caches by URL, so each use gets clones: setting repeat on the
  * shared textures would let the last caller's repeat win everywhere.
@@ -116,12 +109,36 @@ function useWood(repeatX: number, repeatY: number, tier: Tier) {
     return maps;
 }
 
+/** The baked operations room: its own chunk (with the glTF loader), loaded after the table's first frame. */
+const OpsRoom = lazy(() => import('./OpsRoom').then((m) => ({ default: m.OpsRoom })));
+
+type WoodMaps = ReturnType<typeof useWood>;
+const tableSize = (board: BoardSize) => ({ w: board.width + MARGIN_X * 2, d: board.depth + MARGIN_Z * 2 });
+
+/**
+ * The table does not hold up the first frame: until its walnut maps are in (requested when the table first renders, so
+ * they never take the line from the terrain and the scene code) it is drawn in the same stained colours without them, then swapped for the textured one.
+ */
 function Table({ board, tier }: { board: BoardSize; tier: Tier }) {
-    const w = board.width + MARGIN_X * 2;
-    const d = board.depth + MARGIN_Z * 2;
-    const top = board.base - PLINTH;
+    return (
+        <Suspense fallback={<TableBody board={board} wood={null} edgeWood={null} />}>
+            <WoodenTable board={board} tier={tier} />
+        </Suspense>
+    );
+}
+
+function WoodenTable({ board, tier }: { board: BoardSize; tier: Tier }) {
+    const { w, d } = tableSize(board);
     const wood = useWood(w / 26, d / 26, tier);
     const edgeWood = useWood(w / 26, 0.25, tier);
+    return <TableBody board={board} wood={wood} edgeWood={edgeWood} />;
+}
+
+function TableBody({ board, wood: woodMaps, edgeWood: edgeMaps }: { board: BoardSize; wood: WoodMaps | null; edgeWood: WoodMaps | null }) {
+    const { w, d } = tableSize(board);
+    const top = board.base - PLINTH;
+    const wood = woodMaps ?? {};
+    const edgeWood = edgeMaps ?? {};
     const rails = useMemo(() => {
         const y = top + RAIL_R * 0.55;
         const hx = w / 2 - RAIL_R * 1.4;

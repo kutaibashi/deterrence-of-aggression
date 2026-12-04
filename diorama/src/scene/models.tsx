@@ -26,8 +26,7 @@ import {
     type Object3D,
 } from 'three';
 import type { GLTF } from 'three-stdlib';
-import type { HeightField, TerrainMeta } from '../data/types';
-import { surfaceAt } from '../geo/world';
+import { groundHeight, type Ground } from './ground';
 import { modelUrl, type ModelName } from './fleet';
 import { FACTIONS, type Faction } from './palette';
 
@@ -266,13 +265,7 @@ export function useBlobs(capacity: number): { fleet: FleetWriter; element: React
 
 // ---------- standing on the terrain ----------
 
-export interface Ground {
-    field: HeightField;
-    meta: TerrainMeta;
-    segments: number;
-}
-
-export const groundHeight = (g: Ground, x: number, z: number) => surfaceAt(x, z, g.field, g.meta, g.segments);
+export { groundHeight, type Ground } from './ground';
 
 const _n = new Vector3();
 const _f = new Vector3();

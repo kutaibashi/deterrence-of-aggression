@@ -19,6 +19,7 @@ import {
     Vector3,
 } from 'three';
 import type { Basemap, HeightField, TerrainMeta } from '../data/types';
+import { raiseHills } from '../geo/hills';
 import { heightAt, toWorld, VERTICAL_EXAGGERATION, WORLD_WIDTH } from '../geo/world';
 import { clampSea, paintBase, paintRegions, waterMasks } from './basePaint';
 import { PALETTE } from './palette';
@@ -73,11 +74,14 @@ function buildNormalTexture(field: HeightField, meta: TerrainMeta): Texture {
     return t;
 }
 
-/** Everything the terrain needs that is derived from the data once: the sea-clamped field and the paint textures. */
+/**
+ * Everything the terrain needs that is derived from the data once: the sea-clamped field with the named hills raised on
+ * it (geo/hills.ts; everything standing on the terrain samples this field) and the paint textures.
+ */
 export function useTerrainAssets(basemap: Basemap, field: HeightField, meta: TerrainMeta, tier: Tier) {
     const assets = useMemo(() => {
         const masks = waterMasks(field, meta);
-        const clamped = clampSea(field, masks);
+        const clamped = raiseHills(clampSea(field, masks), meta);
         const size = tier === 'high' ? 2048 : 1024;
         const base = new CanvasTexture(paintBase(basemap, meta, size, domCanvas, masks));
         base.colorSpace = SRGBColorSpace;

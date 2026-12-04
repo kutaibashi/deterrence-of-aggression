@@ -3,7 +3,7 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ACESFilmicToneMapping, Vector3 } from 'three';
-import type { Loaded } from '../data/load';
+import type { Loaded } from '../data/loadScene';
 import { heightAt, toWorld, WORLD_WIDTH } from '../geo/world';
 import { positionOf } from '../playback/playback';
 import { choreograph } from '../story/choreograph';
@@ -12,12 +12,10 @@ import { openingPlays, ROOM_WAIT_MS, STILL_FADE_MS } from './rigPlan';
 import { CameraRig, ORBIT_LIMITS, type CameraAction, type CloseUp } from './CameraRig';
 import { Director } from './Director';
 import type { ModelName } from './fleet';
-import { preloadModels } from './models';
 import { Room, type Tier } from './Room';
 import { TabLayer, TabPlacer } from './TabLayer';
 import { PlacePicker } from './PlacePicker';
 import { placeIndex } from '../ui/places';
-export { preloadWood } from './Room';
 import { BLOCK_BASE, boardDepth, CityPins, Terrain, terrainSegments, useTerrainAssets } from './Terrain';
 import { FrontHistory } from './FrontHistory';
 import { useTierDowngrade } from './tier';
@@ -154,7 +152,7 @@ function Scene({ data, tier, assetTier, playback, onReady, onShown, onOpened }: 
         onReady?.();
     }, [onReady]);
     useEffect(() => {
-        if (drawn) preloadModels(ALL_MODELS);
+        if (drawn) import('./models').then((m) => m.preloadModels(ALL_MODELS), () => undefined);
     }, [drawn]);
     // The opening shot (CameraRig), decided once: it stands at its pose until the table is drawn and the room is in
     // (or ROOM_WAIT_MS after the first frame at most), when the page fades its loading picture out; once that fade is

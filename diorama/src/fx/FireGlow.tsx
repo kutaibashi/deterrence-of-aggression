@@ -7,7 +7,7 @@ import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, type RefObject } from 'react';
 import { AdditiveBlending, DynamicDrawUsage, InstancedBufferAttribute, InstancedMesh, Matrix4, PlaneGeometry, ShaderMaterial } from 'three';
 import { glowLevel, type GlowSite } from './fxPlans';
-import { groundHeight, type Ground } from '../scene/models';
+import { groundHeight, type Ground } from '../scene/ground';
 import { sky } from '../scene/sky';
 
 /** Radius of the glow on the ground (world units; a base's pad is about 1.4 across), by tier. */

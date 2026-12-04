@@ -8,7 +8,7 @@ import type { ControlFile, GeoDay } from '../data/types';
 import { toWorld } from '../geo/world';
 import { formatDayMonthAr } from '../ui/format';
 import { keptFronts, labelPoint, resample } from './fronts';
-import { groundHeight, type Ground } from './models';
+import { groundHeight, type Ground } from './ground';
 import { useTabs, type TabSpec } from './TabLayer';
 import { FRONT_COLOUR } from './wash';
 

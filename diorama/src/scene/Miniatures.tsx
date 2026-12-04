@@ -1,0 +1,40 @@
+// Everything on the table drawn from the miniature models: the positions with their flags, the columns with their dust,
+// drones and jets. A chunk of its own (with the glTF loader), loaded once the table has drawn its first frame, so the
+// first frame waits for none of it (the Director plans it all; this only draws it).
+
+import type { RefObject } from 'react';
+import type { Vector3 } from 'three';
+import { Aircraft, type DronePlan, type JetPlan } from './Aircraft';
+import { Columns, type ColumnPlan } from './Columns';
+import { Dust } from './Dust';
+import { Flags } from './Flags';
+import type { Ground } from './ground';
+import type { TownLeftover } from './plans';
+import { Positions, type PositionSlot } from './Positions';
+import type { Tier } from './tier';
+
+export interface MiniaturesProps {
+    slots: PositionSlot[];
+    leftovers: TownLeftover[];
+    columns: ColumnPlan[];
+    drones: DronePlan[];
+    jets: JetPlan[];
+    ground: Ground;
+    lod: 0 | 1;
+    tier: Tier;
+    clock: RefObject<number>;
+    focus?: Vector3;
+    reduced: boolean;
+}
+
+export default function Miniatures({ slots, leftovers, columns, drones, jets, ground, lod, tier, clock, focus, reduced }: MiniaturesProps) {
+    return (
+        <>
+            <Positions slots={slots} leftovers={leftovers} ground={ground} lod={lod} clock={clock} />
+            <Flags slots={slots} ground={ground} clock={clock} focus={focus} reduced={reduced} />
+            <Columns columns={columns} ground={ground} lod={lod} clock={clock} />
+            {!reduced && <Dust columns={columns} ground={ground} tier={tier} clock={clock} />}
+            {!reduced && <Aircraft drones={drones} jets={jets} ground={ground} lod={lod} clock={clock} />}
+        </>
+    );
+}

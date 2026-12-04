@@ -1,9 +1,49 @@
 import react from '@vitejs/plugin-react';
+import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+
+/**
+ * The table's first frame needs three (190 KB gzip), R3F and the scene's code, which the page shell would only ask
+ * for once it has run: on slow 4G the line then sits half idle while the shell loads. This asks for them from the
+ * start (modulepreload, after the shell and the fonts in the queue), unless the address is the text page (?text=1),
+ * which never draws the table. Build only: the chunk names are known once the bundle is written.
+ */
+function preloadScene(): Plugin {
+    return {
+        name: 'diorama-preload-scene',
+        apply: 'build',
+        transformIndexHtml: {
+            order: 'post',
+            handler(html, ctx) {
+                const bundle = ctx.bundle;
+                if (!bundle) return html;
+                const chunks = Object.values(bundle).filter((c) => c.type === 'chunk');
+                const entry = chunks.find((c) => c.isEntry);
+                const scene = chunks.find((c) => c.facadeModuleId?.endsWith('/scene/TableScene.tsx'));
+                const data = chunks.find((c) => c.facadeModuleId?.endsWith('/data/loadScene.ts'));
+                if (!entry || !scene) return html;
+                const shell = new Set([entry.fileName, ...entry.imports]);
+                const files = new Set<string>();
+                const walk = (name: string) => {
+                    if (files.has(name) || shell.has(name)) return;
+                    files.add(name);
+                    const c = bundle[name];
+                    if (c?.type === 'chunk') c.imports.forEach(walk);
+                };
+                walk(scene.fileName);
+                if (data) walk(data.fileName);
+                // three first: it is the largest and the last to arrive.
+                const list = [...files].filter((f) => /three/.test(f)).map((f) => `./${f}`);
+                const script = `<script>/[?&]text=1(&|$)/.test(location.search)||${JSON.stringify(list)}.forEach(function(h){var l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href=h;document.head.appendChild(l)})</script>`;
+                return html.replace('</head>', `    ${script}\n  </head>`);
+            },
+        },
+    };
+}
 
 export default defineConfig({
     base: './',
-    plugins: [react()],
+    plugins: [react(), preloadScene()],
     build: {
         rolldownOptions: {
             output: {

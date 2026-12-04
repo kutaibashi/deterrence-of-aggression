@@ -389,10 +389,10 @@ const SEPARATE_PASSES = 400;
 /**
  * Moves overlapping footprints apart until none overlap (or SEPARATE_PASSES sweeps). Each overlapping pair is pushed
  * apart along its least-overlap axis, half each; when one side's half would carry its centre off its holder's own
- * ground and the other's would not, the other takes the whole push. Returns the new centres, in order; true places
- * are the starting ones.
+ * ground and the other's would not, the other takes the whole push; a `fixed` one (a camp on a hill's summit) never
+ * moves while its neighbour can. Returns the new centres, in order; true places are the starting ones.
  */
-export function separate(boxes: Placed[], inside: ((x: number, z: number) => boolean)[]): [number, number][] {
+export function separate(boxes: Placed[], inside: ((x: number, z: number) => boolean)[], fixed: boolean[] = []): [number, number][] {
     const at = boxes.map((b) => ({ ...b }));
     for (let pass = 0; pass < SEPARATE_PASSES; pass++) {
         let moved = false;
@@ -404,7 +404,9 @@ export function separate(boxes: Placed[], inside: ((x: number, z: number) => boo
                 let wi = 0.5;
                 const iOk = inside[i](at[i].x - p.nx * d * 0.5, at[i].z - p.nz * d * 0.5);
                 const jOk = inside[j](at[j].x + p.nx * d * 0.5, at[j].z + p.nz * d * 0.5);
-                if (!iOk && jOk) wi = 0;
+                if (fixed[i] && !fixed[j]) wi = 0;
+                else if (fixed[j] && !fixed[i]) wi = 1;
+                else if (!iOk && jOk) wi = 0;
                 else if (iOk && !jOk) wi = 1;
                 at[i].x -= p.nx * d * wi;
                 at[i].z -= p.nz * d * wi;

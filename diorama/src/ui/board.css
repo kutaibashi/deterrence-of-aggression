@@ -456,3 +456,20 @@
         width: auto;
     }
 }
+
+/* «الصوت»: the optional sound (SoundToggle.tsx). On, its frame turns brass. */
+.btn--sound {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+.btn--sound svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2.2;
+}
+.btn--sound[aria-pressed='true'] {
+    border-color: var(--brass-lo);
+    color: var(--brass-hi);
+}

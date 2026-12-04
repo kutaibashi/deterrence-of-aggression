@@ -23,7 +23,6 @@ const sceneFields: unknown[] = [];
 const sceneTiers: { tier?: string; assetTier?: string }[] = [];
 const fps: { onLowFps?: () => void } = {};
 /** The tiers the page asked the scene module to preload the table's wood for. */
-const woodPreloads: string[] = [];
 
 /** The mocked table module; the asset-failure tests swap it out and put it back. */
 function mockTableSceneModule() {
@@ -45,7 +44,6 @@ function mockTableSceneModule() {
         if (table.throwOnRender) throw new Error('asset failed to load');
         return <canvas data-testid="scene" />;
     },
-    preloadWood: (tier: string) => woodPreloads.push(tier),
     };
 }
 vi.mock('../scene/TableScene', () => mockTableSceneModule());
@@ -59,6 +57,8 @@ const loads = vi.hoisted(() => ({
 
 vi.mock('../data/load', () => ({
     loadText: () => loads.text ?? Promise.resolve({ days: DAYS, sources: SOURCES }),
+}));
+vi.mock('../data/loadScene', () => ({
     loadAll: (heightFile: string) => {
         loads.all.push(heightFile);
         return Promise.resolve({ days: DAYS, control: {}, basemap: {}, terrain: { meta: {}, field: { file: heightFile } } });
@@ -68,6 +68,22 @@ vi.mock('../data/load', () => ({
         return Promise.resolve({ file: heightFile });
     },
 }));
+
+/** The sound engine (its own chunk): how often it was fetched, started and stopped. */
+const sound = vi.hoisted(() => ({ loaded: 0, starts: 0, stops: 0 }));
+vi.mock('../sound/engine', () => {
+    sound.loaded++;
+    return {
+        soundEngine: () => ({
+            start: async () => {
+                sound.starts++;
+            },
+            stop: () => {
+                sound.stops++;
+            },
+        }),
+    };
+});
 
 const { App } = await import('../App');
 const { BrassPlate } = await import('./BrassPlate');
@@ -611,7 +627,7 @@ describe('App', () => {
         expect(screen.getByRole('button', { name: /من البداية/ })).toBeTruthy();
     });
 
-    it('the scene data waits for the text: the card comes first on a slow line', async () => {
+    it('the scene data starts beside the text (the line is never idle), and the card shows as soon as the text is in', async () => {
         let release!: (v: unknown) => void;
         loads.text = new Promise((r) => {
             release = r;
@@ -619,16 +635,17 @@ describe('App', () => {
         go('?day=1&step=1');
         render(<App tier="low" />);
         await settle();
-        expect(loads.all).toEqual([]);
+        expect(loads.all).toEqual(['height-256.png']);
+        expect(screen.queryByTestId('card')).toBeNull();
         release({ days: DAYS, sources: SOURCES });
         await settle();
         expect(screen.getByTestId('card')).toBeTruthy();
-        expect(loads.all).toEqual(['height-512.png']);
+        expect(loads.all).toEqual(['height-256.png']);
     });
 
-    it('the high tier starts from the 512 heightmap and swaps in the 2k one after the first frame', async () => {
+    it('the high tier starts from the 256 heightmap too and swaps in the 2k one after the first frame', async () => {
         await mount('?day=1&step=1', 'high');
-        expect(loads.all).toEqual(['height-512.png']);
+        expect(loads.all).toEqual(['height-256.png']);
         expect(loads.fields).toEqual([]);
         sceneDrawn();
         await settle();
@@ -636,18 +653,12 @@ describe('App', () => {
         expect(sceneFields.at(-1)).toEqual({ file: 'height-2k.png' });
     });
 
-    it('starts the table wood of the tier downloading as soon as the scene code is in', async () => {
-        woodPreloads.length = 0;
-        await mount('?day=1&step=1', 'low');
-        expect(woodPreloads).toEqual(['low']);
-    });
-
-    it('the low tier starts from the 512 heightmap, swaps in the 1k one after the first frame and never loads the 2k', async () => {
+    it('the low tier starts from the 256 heightmap (its mesh is 256 quads a side), swaps in the 1k one after the first frame and never loads the 2k', async () => {
         await mount('?day=1&step=1', 'low');
         expect(loads.fields).toEqual([]);
         sceneDrawn();
         await settle();
-        expect(loads.all).toEqual(['height-512.png']);
+        expect(loads.all).toEqual(['height-256.png']);
         expect(loads.fields).toEqual(['height-1k.png']);
         expect(sceneFields.at(-1)).toEqual({ file: 'height-1k.png' });
     });
@@ -946,5 +957,47 @@ describe('a scene asset that fails to load', () => {
         await mount('?day=1&step=1');
         quiet.mockRestore();
         expectFallback();
+    });
+});
+
+describe('the sound toggle', () => {
+    beforeEach(() => {
+        window.localStorage.clear();
+        sound.starts = 0;
+        sound.stops = 0;
+    });
+
+    it('is off by default: «الصوت», not pressed, and no sound is started', async () => {
+        await mount('?day=1&step=1');
+        const b = screen.getByRole('button', { name: /الصوت/ });
+        expect(b.getAttribute('aria-pressed')).toBe('false');
+        await settle();
+        expect(sound.starts).toBe(0);
+    });
+
+    it('turns on with a press, is remembered, and turns off again', async () => {
+        await mount('?day=1&step=1');
+        const b = screen.getByRole('button', { name: /الصوت/ });
+        fireEvent.click(b);
+        await settle();
+        expect(b.getAttribute('aria-pressed')).toBe('true');
+        expect(window.localStorage.getItem('diorama:sound')).toBe('1');
+        expect(sound.starts).toBe(1);
+        fireEvent.click(b);
+        await settle();
+        expect(b.getAttribute('aria-pressed')).toBe('false');
+        expect(window.localStorage.getItem('diorama:sound')).toBe('0');
+        expect(sound.stops).toBe(1);
+    });
+
+    it('a choice remembered from an earlier visit shows pressed but plays nothing before the first gesture on the page', async () => {
+        window.localStorage.setItem('diorama:sound', '1');
+        await mount('?day=1&step=1');
+        expect(screen.getByRole('button', { name: /الصوت/ }).getAttribute('aria-pressed')).toBe('true');
+        await settle();
+        expect(sound.starts).toBe(0);
+        fireEvent.pointerDown(document.body);
+        await settle();
+        expect(sound.starts).toBe(1);
     });
 });

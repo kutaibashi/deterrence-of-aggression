@@ -7,7 +7,7 @@ import type { TerrainMeta } from './types';
 
 const meta = JSON.parse(readFileSync('public/terrain/terrain.json', 'utf8')) as TerrainMeta;
 
-describe.each(['height-512.png', 'height-1k.png', 'height-2k.png'])('%s', (file) => {
+describe.each(['height-256.png', 'height-512.png', 'height-1k.png', 'height-2k.png'])('%s', (file) => {
     it('decodes to heights between the Mediterranean floor and Mount Hermon', () => {
         const png = decode(readFileSync(`public/terrain/${file}`));
         expect([png.depth, png.channels]).toEqual([16, 1]);
