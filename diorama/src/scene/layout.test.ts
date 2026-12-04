@@ -6,7 +6,7 @@ import type { GeoDay, LonLat, Snapshot, TerrainMeta } from '../data/types';
 import daysJson from '../../public/data/days.json';
 import controlJson from '../../public/data/control.json';
 import terrainJson from '../../public/terrain/terrain.json';
-import { hillAt, hillLift, summitLift } from '../geo/hills';
+import { HILLS, hillAt, hillLift, summitLift } from '../geo/hills';
 import { fromWorld, toWorld } from '../geo/world';
 import { snapshotHolder } from '../story/positions';
 import basemapJson from '../../public/data/basemap.json';
@@ -324,6 +324,29 @@ describe('the camp on the hill beside the norias of Hama', () => {
             }
         }
         expect(seen).toBeGreaterThan(0);
+        expect(bad).toEqual([]);
+    });
+});
+
+describe('the hill keeps to its own camp', () => {
+    const sites = landmarkSites(days, (basemapJson as unknown as Basemap).cities, meta);
+    const keepOff = sites.map(landmarkPlaced);
+    it('no other pad is pushed up onto a named hill (its centre and corners stay on the plain)', () => {
+        const bad: string[] = [];
+        for (const i of INDICES) {
+            for (const s of positionSlots({ days, index: i, actions: [], meta, control, reduced: false, live: i < steps.length, keepOff })) {
+                if (s.retire === 'gone' || hillAt(s.lon, s.lat)) continue;
+                const r = padRect(s.kind, s.scale);
+                const c = Math.cos(s.yaw);
+                const n = Math.sin(s.yaw);
+                const pts = [[0, 0], [r.minX, r.minZ], [r.maxX, r.minZ], [r.maxX, r.maxZ], [r.minX, r.maxZ]].map(([u, v]) => [s.x + u * c + v * n, s.z - u * n + v * c]);
+                // A pad already on the hill at its true place (none today) would be the data's, not the layout's.
+                const [tx, tz] = toWorld(s.lon, s.lat, meta);
+                if (hillLift(tx, tz, meta) > 0) continue;
+                const top = Math.max(...pts.map(([x, z]) => hillLift(x, z, meta)));
+                if (top > 0.1 * summitLift(HILLS[0], meta)) bad.push(`step ${i} ${s.id}: ${(top / summitLift(HILLS[0], meta)).toFixed(2)} up the hill`);
+            }
+        }
         expect(bad).toEqual([]);
     });
 });
