@@ -90,3 +90,16 @@ _build_still = build
 def build(spec, ctx):
     _build_still(spec, ctx)
     camera_move.apply(spec, 179, forward=0.12, right=0.03)
+
+
+# r-motion (owner 2026-12-05: "make the norias turn and the flags wave too"): frames 0-179; frame 0 is the
+# still as built. Flag builders are wrapped at import so each flag can be rebuilt with its phase moved on.
+import animate  # noqa: E402
+
+animate.record_flags(tw, td)
+_build_camera = build
+
+
+def build(spec, ctx):
+    _build_camera(spec, ctx)
+    animate.wave_flags(179)

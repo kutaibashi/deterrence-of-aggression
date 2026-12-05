@@ -126,7 +126,8 @@
       "rev": 2,
       "r01": "twdetail models (vehicles, landmarks, FPV drones, crowd poses, flags), terrain seated under landmarks, miniature rock/scrub scatter, roads as ribbons",
       "r09": "owner: a room behind the board; the operations room (diorama build_room.py bake, emission-only, dim warm) and a brass bead on the frame",
-      "r11": "owner: crowd variety (as B8); real fireworks (ballistic star trails with drag and gravity, white-hot heads cooling to embers, glitter, a hidden coloured emitter per burst keyed to its frame); warm hidden emitters at the 11 Umayyad windows so their light falls on the masonry"
+      "r11": "owner: crowd variety (as B8); real fireworks (ballistic star trails with drag and gravity, white-hot heads cooling to embers, glitter, a hidden coloured emitter per burst keyed to its frame); warm hidden emitters at the 11 Umayyad windows so their light falls on the masonry",
+      "r19": "owner 2026-12-05 'flags wave too': every crowd flag waves over frames 0-149 as shape keys a tenth of a wave apart (lib animate.py); frame 0 is the r18 still"
     },
     "look": {
       "view": "AgX",
