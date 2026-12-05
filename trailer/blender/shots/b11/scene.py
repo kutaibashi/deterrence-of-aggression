@@ -19,7 +19,7 @@ import twdetail as td  # noqa: E402
 
 TEXTURED = True
 
-# burst centres picked on the plate (x 0.39 / 0.61 / 0.50 of the width, all inside the central 1215 px column) and
+# burst centres picked on the plate (x 0.39 / 0.61 / 0.50 of the width, all inside the central 1080 px column) and
 # set at the mosque's focus distance (0.030-0.032 m from the lens), so the depth of field keeps the sparks streaks
 BURSTS = [((-0.30756, -0.15621, 0.02302), 0.0031, (0.35, 1.0, 0.45)),
           ((-0.29886, -0.15829, 0.02458), 0.0032, (1.0, 0.95, 0.85)),

@@ -27,8 +27,8 @@ each shot's `shots/<shot>/contract.md` repeats it with the shot's own lines.
 | Dust | grey, matte, patchy (noise as mask only) |
 
 ## Format
-2160 x 2160 PNG sequences, 30 fps, AgX Base Contrast, sRGB display. Subject inside the central
-1215 px column AND the central 1215 px band (so 9:16, 16:9 and 1:1 all crop from one plate).
+1920 x 1920 PNG sequences (owner 2026-12-05: Full HD at most, for YouTube and social), 30 fps, AgX Base Contrast, sRGB display. Subject inside the central
+1080 px column AND the central 1080 px band (so 9:16, 16:9 and 1:1 all crop from one plate).
 
 ## Blender fields
 - **credits_shown:** no (only CC0 scans and own-work textures are used)

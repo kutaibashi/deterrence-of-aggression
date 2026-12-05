@@ -61,7 +61,7 @@ S = 1.0 / 80.0                     # metres per board unit
 VEH = 0.075                        # board units per real metre (vehicles), as on the live board
 FIG = 0.075 * 1.5                  # figures and motorcycles are drawn 1.5x
 
-# finer cylinders and domes than the web's LOD0 (the plates see them at 2160 px)
+# finer cylinders and domes than the web's LOD0 (the plates see them at 1920 px)
 _seg0 = Builder.seg
 Builder.seg = lambda self, n: int(round(n * 1.6)) if self.lod == 0 else _seg0(self, n)
 

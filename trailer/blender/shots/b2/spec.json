@@ -72,8 +72,8 @@
   ],
   "cameras": {
     "plate": {
-      "widthPx": 2160,
-      "heightPx": 2160,
+      "widthPx": 1920,
+      "heightPx": 1920,
       "lensMm": 28,
       "fStop": 22,
       "focusObject": "LeadDrone",
@@ -130,8 +130,8 @@
     }
   },
   "video": {
-    "widthPx": 2160,
-    "heightPx": 2160,
+    "widthPx": 1920,
+    "heightPx": 1920,
     "fps": 30,
     "camera": "plate"
   }

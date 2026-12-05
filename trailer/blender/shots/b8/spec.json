@@ -68,8 +68,8 @@
   ],
   "cameras": {
     "plate": {
-      "widthPx": 2160,
-      "heightPx": 2160,
+      "widthPx": 1920,
+      "heightPx": 1920,
       "lensMm": 30,
       "fStop": 80,
       "focusObject": "ClockTower",
@@ -132,8 +132,8 @@
     }
   },
   "video": {
-    "widthPx": 2160,
-    "heightPx": 2160,
+    "widthPx": 1920,
+    "heightPx": 1920,
     "fps": 30,
     "camera": "plate"
   }

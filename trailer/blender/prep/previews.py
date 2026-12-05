@@ -1,5 +1,5 @@
 """Copy each shot's beauty of a round into previews/<shot>.png (8-bit) and build previews/sheet.png with the
-central 1215/2160 safe box drawn on each tile.
+central 1080/1920 safe box drawn on each tile.
 
     python3 prep/previews.py r01                 every shot from round r01
     python3 prep/previews.py r02 b1=r03 b9=r03   a default round and per-shot overrides
@@ -39,7 +39,7 @@ for i, (s, label) in enumerate(SHOTS):
     im.save(os.path.join(out_dir, s + '.png'))
     t = im.resize((T, T), Image.LANCZOS)
     td = ImageDraw.Draw(t)
-    a, b = T * (1 - 1215 / 2160) / 2, T * (1 + 1215 / 2160) / 2
+    a, b = T * (1 - 1080 / 1920) / 2, T * (1 + 1080 / 1920) / 2
     for xy in [(a, 0, a, T), (b, 0, b, T), (0, a, T, a), (0, b, T, b)]:
         td.line(xy, fill=(217, 180, 90), width=1)
     x = PAD + (i % 4) * (T + PAD)
@@ -50,7 +50,7 @@ rounds = sorted(set([default] + list(override.values())))
 note = 'lookdev previews (960 px), round %s' % default
 if override:
     note += '\n(%s)' % ', '.join('%s %s' % (k.upper(), v) for k, v in override.items())
-note += '\nbrass lines: central 1215 px column and band'
+note += '\nbrass lines: central 1080 px column and band'
 d.text((PAD + 3 * (T + PAD), PAD + T + PAD + 34 + 40), note, fill=(217, 180, 90), font=font)
 sheet.save(os.path.join(out_dir, 'sheet.png'))
 print('wrote', out_dir, '·', ', '.join(used))
