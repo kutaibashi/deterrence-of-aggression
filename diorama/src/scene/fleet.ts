@@ -19,7 +19,11 @@ export type ModelName =
     | 'walker'
     | 'guard';
 
-export const modelUrl = (name: ModelName) => `./models/${name}.glb`;
+/**
+ * The file a model's LOD is drawn from. The high tier (LOD0) draws the T-55 from t55-detail.glb, the trailer's detailed
+ * tank (blender/build_detailed_t55.py, same size and the board's own LOD1); the low tier keeps the lighter t55.glb.
+ */
+export const modelUrl = (name: ModelName, lod: 0 | 1 = 1) => `./models/${name === 't55' && lod === 0 ? 't55-detail' : name}.glb`;
 
 /** Centre-to-centre distance between the units of a column (scene units). */
 export const UNIT_SPACING = 0.8;

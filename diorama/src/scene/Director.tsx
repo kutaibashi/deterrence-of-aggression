@@ -377,7 +377,7 @@ export function Director({ days, index, step, prev, day, control, meta, field, t
             )}
             {models && (
                 <Suspense fallback={null}>
-                    <Miniatures slots={slots} leftovers={leftovers} columns={columns} drones={drones} jets={jets} ground={ground} lod={lod} tier={tier} clock={clock} focus={focus} reduced={reduced} landmarks={landmarks} cities={cities} index={index} actions={actions} />
+                    <Miniatures slots={slots} leftovers={leftovers} columns={columns} drones={drones} jets={jets} ground={ground} lod={lod} tier={tier} clock={clock} focus={focus} reduced={reduced} landmarks={landmarks} cities={cities} index={index} actions={actions} meta={meta} />
                 </Suspense>
             )}
         </>

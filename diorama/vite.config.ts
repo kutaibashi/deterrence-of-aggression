@@ -51,8 +51,10 @@ export default defineConfig({
                 // its own), then R3F, drei's loaders and the scene. The high tier's post effects are a third
                 // (TableScene's lazy PostFx). Grouping R3F too pulls react-dom out of the page shell, and grouping it
                 // without its dependencies breaks the chunks' start-up order: leave it with the scene.
+                // three's own GLTFLoader and meshopt decoder (the detailed landmarks, detailGltf.ts) stay out of it:
+                // they load in their own chunk on the first approach to a landmark, never with the first view.
                 codeSplitting: {
-                    groups: [{ name: 'three', test: /node_modules[\\/]three[\\/]/ }],
+                    groups: [{ name: 'three', test: /node_modules[\\/]three[\\/](?!examples[\\/]jsm[\\/](loaders[\\/]GLTFLoader|libs[\\/]meshopt_decoder))/ }],
                 },
             },
         },

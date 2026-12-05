@@ -4,6 +4,7 @@
 
 import type { RefObject } from 'react';
 import type { Vector3 } from 'three';
+import type { TerrainMeta } from '../data/types';
 import { Aircraft, type DronePlan, type JetPlan } from './Aircraft';
 import { Columns, type ColumnPlan } from './Columns';
 import { Dust } from './Dust';
@@ -31,12 +32,14 @@ export interface MiniaturesProps {
     cities: Set<string>;
     index: number;
     actions: Action[];
+    /** For the landmarks: where the step's camera framing lands on the table (their detailed models, landmarkDetail.ts). */
+    meta?: TerrainMeta;
 }
 
-export default function Miniatures({ slots, leftovers, columns, drones, jets, ground, lod, tier, clock, focus, reduced, landmarks, cities, index, actions }: MiniaturesProps) {
+export default function Miniatures({ slots, leftovers, columns, drones, jets, ground, lod, tier, clock, focus, reduced, landmarks, cities, index, actions, meta }: MiniaturesProps) {
     return (
         <>
-            <Landmarks stands={landmarks} cities={cities} ground={ground} lod={lod} index={index} actions={actions} reduced={reduced} clock={clock} />
+            <Landmarks stands={landmarks} cities={cities} ground={ground} lod={lod} index={index} actions={actions} reduced={reduced} clock={clock} tier={tier} focus={focus} meta={meta} />
             <Positions slots={slots} leftovers={leftovers} ground={ground} lod={lod} clock={clock} />
             <Flags slots={slots} ground={ground} clock={clock} focus={focus} reduced={reduced} />
             <Columns columns={columns} ground={ground} lod={lod} clock={clock} />

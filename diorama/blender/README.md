@@ -111,6 +111,39 @@ node scripts/optimize-models.mjs && node scripts/check-models.mjs     # each lan
 - The Umayyad Mosque is turned half round from its true bearing so its courtyard and golden transept front face
   the board's viewer (who looks north); the minarets keep their places relative to the building.
 
+# The detailed landmarks and T-55 (the trailer's models on the board)
+
+The trailer must not show a better board than the one at the link, so the board swaps in the trailer's detailed
+models as the camera comes close. `build_detailed_landmarks.py` builds five of them (citadel, norias, clock, umayyad,
+saydnaya; Idlib's tower and the Omari mosque have no detailed builder) with the trailer's own builders
+(`trailer/blender/lib/twdetail.py`, `twlib.py`), on this folder's Builder (same wear bake, materials `stone` and
+`light`, colour in COLOR_0, no textures). Each is fitted per axis onto the simple model's LOD0 bounds (the citadel
+shrinks about 0.82, the norias' wheels are cut to 0.755 of the trailer's radius to keep the height), metal and glass
+fold into `stone` with a tint, Saydnaya's road is dropped and its razor wire thinned, and the gate leaves stay
+separate `gate_l` / `gate_r` nodes. `build_detailed_t55.py` writes the trailer's T-55 (LOD0) with the board's own
+LOD1.
+
+```sh
+~/.local/bin/blender -b --factory-startup --python-exit-code 2 -P blender/build_detailed_landmarks.py -- \
+  --out blender/build/landmarks [--only citadel]
+node scripts/optimize-landmarks.mjs          # meshopt, into public/landmarks/<name>.glb
+~/.local/bin/blender -b --factory-startup --python-exit-code 2 -P blender/build_detailed_t55.py -- \
+  --out blender/build/raw-detail
+node scripts/optimize-models.mjs --src blender/build/raw-detail && node scripts/check-models.mjs   # models/t55-detail.glb
+```
+
+- Budget (`src/scene/landmarkAssets.test.ts`): each landmark at most 150 KB gzipped, 1 MB together; one LOD0 node,
+  the two materials, COLOR_0, the same bounds as the simple model to 0.01, Saydnaya's gates where the simple model
+  has them. Now about 54-208 KB on disk, 25-106 KB gzipped, 794 KB / 322 KB in all.
+- At run time (`src/scene/landmarkDetail.ts`, `Landmarks.tsx`): the simple model is the first view and the
+  fallback. The high tier fetches a landmark's detail when the step's camera framing is on it, or once a near view
+  (camera within 45, the landmark in the frustum) or a close stop has held 1 s; the low tier (phones) only at a close
+  stop that has held 1.5 s; Save-Data never. `?detail=off|toured|approach` overrides. The file loads with three's
+  GLTFLoader and meshopt decoder in a lazy chunk (`detailGltf.ts`), its shaders compile off the frame
+  (`compileAsync`), then the two crossfade over 600 ms with a screen-door dither (at once with reduced motion). A
+  failed fetch keeps the simple model. The light, celebration, flag and gate logic paint both models.
+- The T-55: the high tier draws `t55-detail.glb`, the low tier keeps `t55.glb` (`modelUrl` in `src/scene/fleet.ts`).
+
 # The operations room (Blender → baked GLB)
 
 `build_room.py` builds the room around the table (walls with a painted dado, map and status

@@ -116,7 +116,7 @@ function buildParts(gltf: GLTF, lod: 0 | 1): Part[] {
 
 /** The parts (geometry with node transforms baked, material, role) of a model's LOD. Suspends while it loads. */
 export function useModelParts(name: ModelName, lod: 0 | 1): Part[] {
-    const gltf = useGLTF(modelUrl(name), false, true) as unknown as GLTF;
+    const gltf = useGLTF(modelUrl(name, lod), false, true) as unknown as GLTF;
     return useMemo(() => buildParts(gltf, lod), [gltf, lod]);
 }
 
@@ -199,8 +199,8 @@ export function useFleet(name: ModelName, lod: 0 | 1, capacity: number, { castSh
     return { fleet, element };
 }
 
-export function preloadModels(names: ModelName[]) {
-    for (const n of names) useGLTF.preload(modelUrl(n), false, true);
+export function preloadModels(names: ModelName[], lod: 0 | 1 = 1) {
+    for (const n of names) useGLTF.preload(modelUrl(n, lod), false, true);
 }
 
 // ---------- contact blobs ----------
