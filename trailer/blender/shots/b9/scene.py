@@ -76,3 +76,21 @@ _build_still = build
 def build(spec, ctx):
     _build_still(spec, ctx)
     camera_move.apply(spec, 179, forward=0.10)
+
+
+# r-motion2 (owner 2026-12-05, on the camera-move plates: "the peoples dont move, the firework dont move, the pickups
+# dont move!"): a living diorama, frames 0-179, on top of the camera move. The gate's two leaves swing open on their hinges (closed at frame 0, standing open
+# as in the still from frame 135); the motes drift.
+import animate2  # noqa: E402
+
+_build_motion = build
+
+
+def build(spec, ctx):
+    _build_motion(spec, ctx)
+    for side, s in (('GateL', -1), ('GateR', 1)):
+        ob = bpy.data.objects[side]
+        z_open = ob.rotation_euler.z
+        animate2.swing(ob, z_open + s * math.radians(100), z_open, 15, 135, 179)
+    if 'Motes' in bpy.data.objects:
+        animate2.drift(bpy.data.objects['Motes'], 179, (0.0015, 0.001, 0.0004))

@@ -26,3 +26,4 @@ __pycache__/
 blender/build/movecheck/
 blender/build/mc-*/
 previews/camera-moves/
+previews/motion-drafts/

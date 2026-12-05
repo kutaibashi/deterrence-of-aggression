@@ -80,3 +80,17 @@ def build(spec, ctx):
     _build_camera(spec, ctx)
     animate.wave_flags(119)
     animate.turn_norias(119, sign=-1.0)   # bottoms move west, with the Orontes through Hama
+
+
+# r-motion2 (owner 2026-12-05, on the camera-move plates: "the peoples dont move, the firework dont move, the pickups
+# dont move!"): a living diorama, frames 0-119, on top of the camera move, the norias and the flags. The fighters on the bank move on their own phases (the flag carriers rock
+# their poles, the walker strides); the smoke billows and rises.
+import animate2  # noqa: E402
+
+_build_motion = build
+
+
+def build(spec, ctx):
+    _build_motion(spec, ctx)
+    animate2.crowd(119, energy=0.7)
+    animate2.drift_smoke([o for o in bpy.data.objects if o.name.startswith('Smoke_')], 119)

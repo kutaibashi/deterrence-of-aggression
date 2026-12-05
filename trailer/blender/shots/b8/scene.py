@@ -85,3 +85,16 @@ _build_camera = build
 def build(spec, ctx):
     _build_camera(spec, ctx)
     animate.wave_flags(179)
+
+
+# r-motion2 (owner 2026-12-05, on the camera-move plates: "the peoples dont move, the firework dont move, the pickups
+# dont move!"): a living diorama, frames 0-179, on top of the camera move, the flags. Every figure in the square cheers on its own phase (hops, arms pumping, waving,
+# clapping, sway and turn); flag carriers rock their poles; walkers stride.
+import animate2  # noqa: E402
+
+_build_motion = build
+
+
+def build(spec, ctx):
+    _build_motion(spec, ctx)
+    animate2.crowd(179)

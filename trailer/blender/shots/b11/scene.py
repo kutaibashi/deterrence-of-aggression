@@ -98,3 +98,30 @@ _build_camera = build
 def build(spec, ctx):
     _build_camera(spec, ctx)
     animate.wave_flags(149)
+
+
+# (start frame, BURSTS index, seed, radius scale, colour or None for the burst's own, centre offset)
+FIREWORKS = [(-22, 0, 120, 1.0, None, (0.0, 0.0, 0.0)),
+             (4, 2, 121, 0.95, None, (0.0006, 0.0, 0.0008)),
+             (24, 1, 122, 1.0, None, (0.0, 0.0, 0.0)),
+             (44, 0, 123, 0.9, (1.0, 0.95, 0.85), (-0.0008, 0.0004, 0.0016)),
+             (64, 2, 124, 1.05, (0.35, 1.0, 0.45), (0.0, 0.0, 0.0)),
+             (84, 1, 125, 0.9, (1.0, 0.25, 0.2), (0.001, -0.0005, -0.001)),
+             (104, 0, 126, 1.0, None, (0.0, 0.0, -0.0006)),
+             (124, 2, 127, 1.0, (1.0, 0.95, 0.85), (0.0, 0.0, 0.001))]
+
+
+# r-motion2 (owner 2026-12-05, on the camera-move plates: "the peoples dont move, the firework dont move, the pickups
+# dont move!"): a living diorama, frames 0-149, on top of the camera move, the flags. Every figure cheers on its own phase (hops, arms, sway, turn; flag carriers rock
+# their poles); the three frozen bursts give way to eight live ones, launched and blooming at staggered frames
+# (never more than two shells breaking in a second, inside the central column).
+import animate2  # noqa: E402
+
+_build_motion = build
+
+
+def build(spec, ctx):
+    _build_motion(spec, ctx)
+    animate2.remove_objects(['Burst_%d' % k for k in range(3)] + ['Burst_%d_light' % k for k in range(3)])
+    animate2.fireworks(BURSTS, 149, FIREWORKS, coll=tw.collection('Fireworks'))
+    animate2.crowd(149)

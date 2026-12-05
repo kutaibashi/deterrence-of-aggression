@@ -103,3 +103,25 @@ _build_camera = build
 def build(spec, ctx):
     _build_camera(spec, ctx)
     animate.wave_flags(179)
+
+
+# r-motion2 (owner 2026-12-05, on the camera-move plates: "the peoples dont move, the firework dont move, the pickups
+# dont move!"): a living diorama, frames 0-179, on top of the camera move and the flag. The column drives on up the M5 towards the citadel (headlight beams with each
+# vehicle); the wreck's fire and the far fires flicker; the smoke billows and rises.
+import animate2  # noqa: E402
+
+_build_motion = build
+
+
+def build(spec, ctx):
+    _build_motion(spec, ctx)
+    obs = bpy.data.objects
+    m5 = next(h['line'] for h in tw.basemap()['highways'] if h['id'] == 'M5')
+    vehicles = []
+    for i, m in enumerate(COLUMN):
+        ob = obs.get('Lead' if i == 1 else 'Col_%02d_%s' % (i, m))
+        if ob:
+            vehicles.append((ob, [b for b in [obs.get('Beam_%02d' % i)] if b]))
+    animate2.drive_road(vehicles, tw.polyline_xy(m5), 179, 0.010)
+    animate2.flicker([obs[n] for n in ('Fire', 'FarFire_0', 'FarFire_1') if n in obs], 179)
+    animate2.drift_smoke([obs[n] for n in ('Smoke', 'FarSmoke_0', 'FarSmoke_1') if n in obs], 179)

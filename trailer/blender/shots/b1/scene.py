@@ -77,3 +77,21 @@ _build_still = build
 def build(spec, ctx):
     _build_still(spec, ctx)
     camera_move.apply(spec, 239, forward=0.12, right=0.03)
+
+
+# r-motion2 (owner 2026-12-05, on the camera-move plates: "the peoples dont move, the firework dont move, the pickups
+# dont move!"): a living diorama, frames 0-239, on top of the camera move. The dug-in armour rolls forward along its headings (the towed guns stay); the Mi-8
+# lifts and flies on along its heading, its main rotor spinning; the motes drift.
+import animate2  # noqa: E402
+
+_build_motion = build
+
+
+def build(spec, ctx):
+    _build_motion(spec, ctx)
+    obs = bpy.data.objects
+    armour = [o for o in obs if o.name == 'HeroTank' or (o.name.startswith('Front_') and 'artillery' not in o.name)]
+    animate2.roll(armour, 239, 0.004)
+    animate2.fly_helicopter('Mi8', 239, 0.035, 0.006)
+    if 'Motes' in obs:
+        animate2.drift(obs['Motes'], 239, (0.002, 0.001, 0.0006))
