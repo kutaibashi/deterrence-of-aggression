@@ -1,0 +1,234 @@
+{
+  "version": 2,
+  "round": "r10",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "2320b2c67cb4bb81ec18321a682f071d4e58f03cdbd1994c2f3c4b93437ffd56"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t2401021cce62",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.45,
+      "what": "evenly spaced, parallel diagonal light shafts across a featureless dark brown backdrop",
+      "why": "the rays all share one angle and softness and fall on nothing; there is no window, haze edge or source, and the backdrop behind them has no detail, depth or horizon",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t835cfae05ba6",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.36,
+      "what": "the background is a flat, uniform orange void with a blurred vertical pole and a pale rectangle hanging in it",
+      "why": "with materials removed the scene sits in an empty colour field, not a room or landscape; the shafts seen in A have no geometry making them",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t7de7e6bea78a",
+      "image": "plate",
+      "x": 0.56,
+      "y": 0,
+      "w": 0.44,
+      "h": 0.6,
+      "what": "large blurred shapes float in the flat orange background: a vertical pillar, a disc at top right and a bright slab on the right edge",
+      "why": "objects hanging in an empty void with nothing under them",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "td69c63e5640f",
+      "image": "plate",
+      "x": 0.19,
+      "y": 0.31,
+      "w": 0.62,
+      "h": 0.34,
+      "what": "a single amber tone covers stone, wood, ground and base alike; the aqueduct texture repeats the same dark mottling block after block",
+      "why": "the materials do not separate in colour or roughness, and the stone is a tiled map",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t1fc82a5323b5",
+      "image": "plate",
+      "x": 0.27,
+      "y": 0.31,
+      "w": 0.43,
+      "h": 0.022,
+      "what": "small white cubes spaced exactly evenly along the top of the wall",
+      "why": "identical blocks at equal spacing and the same brightness read as copied placeholders, not masonry",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tfd689c67efdd",
+      "image": "plate",
+      "x": 0.19,
+      "y": 0.32,
+      "w": 0.61,
+      "h": 0.27,
+      "what": "brick courses with dark blotchy weathering spread evenly over the whole wall",
+      "why": "the stains have the same density and contrast everywhere and no runs below the coping or the arches, where water would mark the stone",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t517de3e2dafd",
+      "image": "plate",
+      "x": 0,
+      "y": 0.46,
+      "w": 1,
+      "h": 0.32,
+      "what": "the grass is one even green with grit sprinkled at the same density everywhere",
+      "why": "there are no patches, wear paths or colour shifts across a large ground area; the scatter looks uniformly random",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t0f09a713152f",
+      "image": "plate",
+      "x": 0.78,
+      "y": 0.5,
+      "w": 0.22,
+      "h": 0.14,
+      "what": "long, parallel, hard shadow streaks rake across the ground on the right from one low lamp",
+      "why": "one point-like source with no soft fill",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tceceed1e6637",
+      "image": "plate",
+      "x": 0.62,
+      "y": 0.53,
+      "w": 0.18,
+      "h": 0.05,
+      "what": "small green cone trees spaced evenly in a row along the plinth",
+      "why": "identical shape, size and spacing; vegetation is never this regular",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t13ef0c180c50",
+      "image": "plate",
+      "x": 0.2,
+      "y": 0.56,
+      "w": 0.63,
+      "h": 0.085,
+      "what": "the plinth is a plain slab, one even tan colour along its whole length",
+      "why": "no chips, staining, dirt line or tonal change where it meets the grass; a real base this long picks up wear and uneven light",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.6,
+      "w": 1,
+      "h": 0.4,
+      "what": "very shallow focus: the whole lower third melts into evenly sized round bokeh discs while a thin band at the wall is sharp",
+      "why": "the blur rises smoothly with distance from one plane and turns every grass speck into an identical disc; the foreground figures become unreadable blobs, which hides that nothing there holds up close",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t5cdbfa55e34e",
+      "image": "plate",
+      "x": 0.05,
+      "y": 0.62,
+      "w": 0.9,
+      "h": 0.33,
+      "what": "the foreground is scattered with near-identical round bokeh discs, evenly spread",
+      "why": "uniform synthetic bokeh with no shape variation, onion rings or cat-eye at the frame edges",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 38,
+  "biggest": {
+    "blind-AB-plate": "B: the backdrop is flat texture panels, a tiled grid on the left and repeated dashes on the right joined at a hard vertical seam, behind pixelated ground.",
+    "blind-BA-plate": "A: the people are faceless box-and-cylinder mannequins standing in a field of cloned low-poly pebbles."
+  }
+}

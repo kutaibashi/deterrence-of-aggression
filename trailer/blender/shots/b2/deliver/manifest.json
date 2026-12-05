@@ -1,0 +1,51 @@
+[
+  {
+    "dir": "deliver/b2-the-break-plate",
+    "kind": "plate",
+    "mode": "png",
+    "frames": [
+      0,
+      119
+    ],
+    "fps": 30,
+    "size": [
+      1920,
+      1920
+    ],
+    "sha256": "630efa6bbfb27c442b927a0f92065dd22225a2d2072a061e9b2628bf2614cddd",
+    "shaOf": "sha256 of the per-frame sha256 hex digests in frame order, one per line",
+    "camera": {
+      "file": "deliver/b2-the-break-plate/camera.json",
+      "sha256": "01db25e0dbb7acecde135b96ec05e0da0a35a7d856c23dd49f58f4ff45e4c8a9"
+    },
+    "derivedFrom": {
+      "round": 7,
+      "roundDir": "rounds/r07",
+      "variant": "a",
+      "aspect": "plate",
+      "framesDir": "rounds/r07/plate/frames",
+      "settingsHash": "33102a5638117a6623ea429ad299dfa96774d1f7d94357994d477e36b9f434d0"
+    },
+    "assets": [
+      "local:board_base",
+      "local:board_gloss",
+      "local:gemini_ai_ablaq",
+      "local:gemini_ai_armour",
+      "local:gemini_ai_asphalt",
+      "local:gemini_ai_basalt",
+      "local:gemini_ai_canvas",
+      "local:gemini_ai_citadel",
+      "local:gemini_ai_concrete",
+      "local:gemini_ai_farmland",
+      "local:gemini_ai_lead",
+      "local:gemini_ai_mosaic",
+      "local:gemini_ai_mountain",
+      "local:gemini_ai_wood",
+      "local:room_props",
+      "local:room_shell",
+      "local:wash_d1s1",
+      "polyhaven:black_walnut_veneer_01",
+      "polyhaven:white_rough_plaster"
+    ]
+  }
+]

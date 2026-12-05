@@ -1,0 +1,52 @@
+[
+  {
+    "dir": "deliver/b11-damascus-plate",
+    "kind": "plate",
+    "mode": "png",
+    "frames": [
+      0,
+      0
+    ],
+    "fps": 30,
+    "size": [
+      1920,
+      1920
+    ],
+    "sha256": "f4ddf35d53274152a8facfc99354ef195d9c10c9e090906a0f4ed39f6845907a",
+    "shaOf": "sha256 of the per-frame sha256 hex digests in frame order, one per line",
+    "camera": {
+      "file": "deliver/b11-damascus-plate/camera.json",
+      "sha256": "f4ef127a2a3aea2dbf62c8667bd67e85d73fbdc2d09f86662b00f78dd0f1174a"
+    },
+    "derivedFrom": {
+      "round": 17,
+      "roundDir": "rounds/r17",
+      "variant": "a",
+      "aspect": "plate",
+      "framesDir": "rounds/r17/plate/frames",
+      "settingsHash": "8bc75d31e5e1a838da24cef7b72e7517c885783f363e1d67af5a8b7eea23f7e7"
+    },
+    "assets": [
+      "local:board_base",
+      "local:board_gloss",
+      "local:flag",
+      "local:gemini_ai_ablaq_warm",
+      "local:gemini_ai_armour",
+      "local:gemini_ai_asphalt",
+      "local:gemini_ai_basalt",
+      "local:gemini_ai_canvas",
+      "local:gemini_ai_citadel",
+      "local:gemini_ai_concrete",
+      "local:gemini_ai_farmland",
+      "local:gemini_ai_lead",
+      "local:gemini_ai_mosaic",
+      "local:gemini_ai_mountain",
+      "local:gemini_ai_wood",
+      "local:room_props",
+      "local:room_shell",
+      "local:wash_d12s3",
+      "polyhaven:black_walnut_veneer_01",
+      "polyhaven:white_rough_plaster"
+    ]
+  }
+]

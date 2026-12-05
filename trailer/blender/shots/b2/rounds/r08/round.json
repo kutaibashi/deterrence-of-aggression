@@ -1,0 +1,16 @@
+{
+  "round": "r08",
+  "axis": "quality",
+  "preset": "video-frame",
+  "settingsHash": "fc8b13005fbd6cfeddd75944c15f44adf0f920657e2f0e287e54eacc0dc98cc8",
+  "plate": {
+    "mode": "exr-temporal",
+    "frames": [
+      0,
+      38
+    ],
+    "fps": 30,
+    "seedMode": "fixed",
+    "static": false
+  }
+}

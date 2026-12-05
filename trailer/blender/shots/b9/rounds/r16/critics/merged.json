@@ -1,0 +1,268 @@
+{
+  "version": 2,
+  "round": "r16",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "7770493133b4898c686ea66a9b93c5b8f2ee878f817c7b472c0381e1a2b5ecc3"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t33c0e3caa4ee",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "what": "the grass is an even green field dotted with blurred white specks, with no blades, patches or change in density",
+      "why": "real turf varies in colour, height and wear; this is one tone with sprinkled dots",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "td9dc405ed0f5",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.32,
+      "what": "in clay the backdrop is a lumpy wall of mountains that ends at a hard dark top, and the scene sits in a black void beyond it",
+      "why": "there is no horizon, atmosphere or sky gradient, so the set is closed in by a backdrop",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "te526d56c961a",
+      "image": "plate",
+      "x": 0.24,
+      "y": 0,
+      "w": 0.76,
+      "h": 0.16,
+      "what": "the sky is a flat olive-brown rectangle with a straight vertical left edge and a hard boundary against the black at the top left and right",
+      "why": "a night sky shades off smoothly; a lit panel with straight edges reads as a backdrop card hung behind the set",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "td458b82dc024",
+      "image": "plate",
+      "x": 0.52,
+      "y": 0.14,
+      "w": 0.07,
+      "h": 0.07,
+      "what": "the moon is a dull, blurred grey disc with no glow, sitting over the dark ridge",
+      "why": "a real moon in a night exposure is the brightest thing in frame and blooms; this one is darker than the windows",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tc8d4baffb6a4",
+      "image": "plate",
+      "x": 0.04,
+      "y": 0.22,
+      "w": 0.96,
+      "h": 0.12,
+      "what": "isolated soft bright dots hang in the dark sky and over the hill (far left, centre right) with nothing around them",
+      "why": "point glows with no structure under them read as stray lights or fireflies, not as distant lamps",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t7cac096df917",
+      "image": "plate",
+      "x": 0.36,
+      "y": 0.23,
+      "w": 0.5,
+      "h": 0.17,
+      "what": "a broad orange glow lights the hillside behind the buildings, and nothing in frame is producing it",
+      "why": "a light pool needs a visible lamp or glowing source; here a dome of colour sits on the slope with nothing to explain it",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t6da0d6a754f4",
+      "image": "plate",
+      "x": 0.15,
+      "y": 0.33,
+      "w": 0.4,
+      "h": 0.06,
+      "what": "lamp heads and tower lights are soft glowing blobs that cast no light onto the poles or ground below",
+      "why": "emissive shapes that do not light their surroundings",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t34c9cc3bc9c9",
+      "image": "plate",
+      "x": 0.3,
+      "y": 0.36,
+      "w": 0.65,
+      "h": 0.12,
+      "what": "the lit windows are flat squares that clip to pure white, with no interior detail, frame shading or glow falloff",
+      "why": "real lit windows show curtains, rooms or uneven tone and bloom softly; uniform clipped tiles look like emissive patches",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "te3b4fa00ef04",
+      "image": "plate",
+      "x": 0.62,
+      "y": 0.43,
+      "w": 0.33,
+      "h": 0.1,
+      "what": "a hard-edged elliptical spotlight pool on the courtyard floor to the right of the block",
+      "why": "the pool has a clean geometric edge and no matching fixture aims at it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tf901538b3878",
+      "image": "plate",
+      "x": 0.5,
+      "y": 0.44,
+      "w": 0.05,
+      "h": 0.06,
+      "what": "a black blob sits beside the gate arch, pure black with no shading",
+      "why": "a hole of absent light next to brightly lit surfaces, with no bounce at all",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t185ff5a516d6",
+      "image": "plate",
+      "x": 0,
+      "y": 0.46,
+      "w": 1,
+      "h": 0.2,
+      "what": "the perimeter wall repeats the same panel, the same stain pattern and the same spike unit along its whole length",
+      "why": "poured concrete weathers differently panel by panel; identical repeats show a tiled module",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t01aa18e932f2",
+      "image": "plate",
+      "x": 0.08,
+      "y": 0.58,
+      "w": 0.36,
+      "h": 0.22,
+      "what": "the walkway slab stands proud of the ground with a dark slot under its far edge",
+      "why": "the slab does not sit on the soil; it reads as a board laid over the surface",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.6,
+      "w": 1,
+      "h": 0.4,
+      "what": "the foreground and background are blurred hard while a thin band of buildings stays sharp, with even round bokeh discs all over the grass",
+      "why": "a focus band this shallow at this scale makes the prison look like a tabletop model, which a real wide view of a compound would not do",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tfa0168845a71",
+      "image": "plate",
+      "x": 0.64,
+      "y": 0.64,
+      "w": 0.36,
+      "h": 0.26,
+      "what": "a large pale arc sweeps across the grass at lower right with a smooth curved boundary",
+      "why": "the edge is too even and too round for a shadow or a patch of dirt; it reads as a shaped light or a mask on a flat ground plane",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 46,
+  "biggest": {
+    "blind-AB-plate": "B: the grass ground is a blocky, pixelated low-resolution texture with moire, covered in identical tufts and floating faceted rocks.",
+    "blind-BA-plate": "A: the whole grass foreground is a stretched, pixelated low-resolution texture with visible square texels, and white low-poly polyhedra hang in mid-air above it."
+  }
+}

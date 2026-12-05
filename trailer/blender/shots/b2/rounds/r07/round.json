@@ -1,0 +1,16 @@
+{
+  "round": "r07",
+  "axis": "quality",
+  "preset": "video-frame",
+  "settingsHash": "33102a5638117a6623ea429ad299dfa96774d1f7d94357994d477e36b9f434d0",
+  "plate": {
+    "mode": "png",
+    "frames": [
+      0,
+      119
+    ],
+    "fps": 30,
+    "seedMode": "fixed",
+    "static": false
+  }
+}

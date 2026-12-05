@@ -1,0 +1,234 @@
+{
+  "version": 2,
+  "round": "r07",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "3fcf9af4e1661b360dcdaffd3d01307a5e7ddcfb07c2d90b1936e22c0d037c58"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "tc3002b250aa6",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.4,
+      "what": "the background bokeh is all perfectly round discs of one size and brightness, mixed with pinpoint-sharp specks that sit at the same apparent depth",
+      "why": "real lens bokeh turns into cat's-eye shapes toward the edges and varies with distance; sharp and fully defocused particles side by side in the same region do not fit one focal plane",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "taef316294a28",
+      "image": "plate",
+      "x": 0.58,
+      "y": 0,
+      "w": 0.42,
+      "h": 0.22,
+      "what": "large bright out-of-focus glow in the top right with no matching source or spill in B",
+      "why": "the light in the scene has no visible origin consistent with the warm wash across the table",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6a1bb7a4ee71",
+      "image": "plate",
+      "x": 0,
+      "y": 0.36,
+      "w": 1,
+      "h": 0.64,
+      "what": "the terrain is cut in two along a vertical line at x~0.47: everything left of it is desaturated grey, everything right of it is saturated orange/green, including the white shoreline which changes tone exactly at the line",
+      "why": "a real table or diorama cannot change saturation along a perfectly vertical screen-space line that follows no geometry; the split follows the frame, not the scene",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tb67801332d21",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.37,
+      "w": 0.09,
+      "h": 0.63,
+      "what": "a dark smoke smear runs straight down the frame and lines up exactly with the colour split, getting wider and more blurred toward the bottom",
+      "why": "real smoke drifts and thins out and catches light on its lit side; this is a flat, dense vertical band that stays dark from top to bottom",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t1b689cee8b69",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.4,
+      "w": 0.11,
+      "h": 0.06,
+      "what": "the quadcopter hangs in mid-air above the board with no stand, rod or wire",
+      "why": "a model drone over a tabletop terrain needs a support; nothing holds it up",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tf57826008a33",
+      "image": "plate",
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.5,
+      "h": 0.55,
+      "what": "the orange ground is one even, saturated colour across half the frame, with only faint smooth streaks",
+      "why": "real painted or flocked terrain shows brush marks, grain, dust and changes in tone; this reads as a single flat material",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t7b2662c4ab66",
+      "image": "plate",
+      "x": 0.4,
+      "y": 0.46,
+      "w": 0.16,
+      "h": 0.22,
+      "what": "no shadow from the hovering drone can be seen anywhere on the terrain below it, though the clay view shows a hard dark X-shaped shadow at this spot",
+      "why": "the lit view should show the shadow the geometry casts; without it the drone has nothing tying it to the ground",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tff1260af2868",
+      "image": "plate",
+      "x": 0.6,
+      "y": 0.49,
+      "w": 0.13,
+      "h": 0.07,
+      "what": "the right-hand tank is a low brown slab with almost no surface detail, and its edges blend into the orange ground with no contact shading",
+      "why": "a model sitting on terrain darkens the ground where they meet; here the hull and ground run into each other",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tcd22952c6b25",
+      "image": "plate",
+      "x": 0,
+      "y": 0.5,
+      "w": 0.95,
+      "h": 0.08,
+      "what": "white border strip of constant width and clean edges running across the table",
+      "why": "a hand-made or printed border would vary and show edges or wear; this is a uniform ribbon",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tbe180d11a127",
+      "image": "plate",
+      "x": 0.23,
+      "y": 0.55,
+      "w": 0.15,
+      "h": 0.18,
+      "what": "near tank is heavily defocused while specks of grit right next to it at the same depth are pin-sharp",
+      "why": "objects at the same distance share one focus plane; the blur is applied per object, not by depth",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t7b97e7172909",
+      "image": "plate",
+      "x": 0.52,
+      "y": 0.56,
+      "w": 0.45,
+      "h": 0.17,
+      "what": "small grey grit is spread over the orange ground at an even density, every speck about the same size and tone",
+      "why": "scattered debris clumps and varies in size; this is an even random spread",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tf545199e8a1b",
+      "image": "plate",
+      "x": 0.42,
+      "y": 0.57,
+      "w": 0.12,
+      "h": 0.1,
+      "what": "the drone's shadow is a crisp, nearly black X with solid rotor discs, much darker than any other shadow in the frame",
+      "why": "a drone that high above the ground under soft room light would cast a weak, blurred shadow; this looks like a hard point light",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 30,
+  "biggest": {
+    "blind-AB-plate": "B: rows of identical needle-spiked procedural mountains and faceted white icosahedron crystals floating in the air give it away at a glance, and both images share a screen-space vertical line where the terrain switches from grey to colour.",
+    "blind-BA-plate": "A: dozens of identical white low-poly faceted gems hang frozen in mid-air across the whole frame."
+  }
+}

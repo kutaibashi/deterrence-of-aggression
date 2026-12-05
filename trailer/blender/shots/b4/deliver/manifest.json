@@ -1,0 +1,52 @@
+[
+  {
+    "dir": "deliver/b4-aleppo-plate",
+    "kind": "plate",
+    "mode": "png",
+    "frames": [
+      0,
+      0
+    ],
+    "fps": 30,
+    "size": [
+      1920,
+      1920
+    ],
+    "sha256": "e886ce5dec1102c128c79b95229f79b4bc3fdcd1d613fac8b353c10887671d89",
+    "shaOf": "sha256 of the per-frame sha256 hex digests in frame order, one per line",
+    "camera": {
+      "file": "deliver/b4-aleppo-plate/camera.json",
+      "sha256": "7f9bf340204233d22adc26694058fa615496ab68c5b600193690e7494102d219"
+    },
+    "derivedFrom": {
+      "round": 7,
+      "roundDir": "rounds/r07",
+      "variant": "a",
+      "aspect": "plate",
+      "framesDir": "rounds/r07/plate/frames",
+      "settingsHash": "d6841a26a9dfb805aceb66eadd5be9a74c7da6a6457bd2154cd825d6736aa281"
+    },
+    "assets": [
+      "local:board_base",
+      "local:board_gloss",
+      "local:flag",
+      "local:gemini_ai_ablaq",
+      "local:gemini_ai_armour",
+      "local:gemini_ai_asphalt",
+      "local:gemini_ai_basalt",
+      "local:gemini_ai_canvas",
+      "local:gemini_ai_citadel",
+      "local:gemini_ai_concrete",
+      "local:gemini_ai_farmland",
+      "local:gemini_ai_lead",
+      "local:gemini_ai_mosaic",
+      "local:gemini_ai_mountain",
+      "local:gemini_ai_wood",
+      "local:room_props",
+      "local:room_shell",
+      "local:wash_d3s7",
+      "polyhaven:black_walnut_veneer_01",
+      "polyhaven:white_rough_plaster"
+    ]
+  }
+]

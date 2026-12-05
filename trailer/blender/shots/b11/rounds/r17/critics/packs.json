@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "orders": {
+    "AB": {
+      "dir": "/home/kutaibashi/.cache/blender-render/packs/d031591618cbaf84b43bb07c",
+      "verdicts": {
+        "blind-plate": "blind-plate-12339f8d.json",
+        "informed-plate": "informed-plate-336043bd.json",
+        "materials-plate": "materials-plate-e8b76fce.json"
+      }
+    },
+    "BA": {
+      "dir": "/home/kutaibashi/.cache/blender-render/packs/8fa99e0bea373c9df7a04238",
+      "verdicts": {
+        "blind-plate": "blind-plate-00c50278.json",
+        "informed-plate": "informed-plate-7e82e5f3.json",
+        "materials-plate": "materials-plate-9d714320.json"
+      }
+    }
+  }
+}

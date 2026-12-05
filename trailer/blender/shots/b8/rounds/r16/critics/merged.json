@@ -1,0 +1,268 @@
+{
+  "version": 2,
+  "round": "r16",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "756a62cf1d1e176652f649b6a487141d19365c1a54a08888e589820ceff7a0d0"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t59b7b99e1c19",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.5,
+      "what": "above the horizon the clay view is an empty black void",
+      "why": "the scene floats in nothing; no surroundings return any bounce light",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tff1f4fe6e685",
+      "image": "plate",
+      "x": 0.445,
+      "y": 0.1,
+      "w": 0.115,
+      "h": 0.56,
+      "what": "tower corners and cornices are knife-straight with no wear, and the stone texture looks the same on every panel",
+      "why": "dead-straight silhouettes and a uniform pattern on each panel point to a modelled box with a texture mapped onto it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t07ee970de22b",
+      "image": "plate",
+      "x": 0,
+      "y": 0.18,
+      "w": 0.25,
+      "h": 0.33,
+      "what": "a flat blurred panel showing a map-like image stands behind the scene as a backdrop",
+      "why": "it is a flat card with a printed image and no depth",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t6aad07ec620a",
+      "image": "plate",
+      "x": 0.448,
+      "y": 0.205,
+      "w": 0.102,
+      "h": 0.07,
+      "what": "clock faces glow as flat, nearly pure white discs with no visible source or falloff",
+      "why": "the dial is lit evenly edge to edge with no gradient, glass reflection or backlight shape",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tb710058e881c",
+      "image": "plate",
+      "x": 0.49,
+      "y": 0.22,
+      "w": 0.06,
+      "h": 0.05,
+      "what": "the clock hand is a crude block that stands proud of the face",
+      "why": "fine detail exists only in the paint layer",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t518bc4d7b4f2",
+      "image": "plate",
+      "x": 0.37,
+      "y": 0.33,
+      "w": 0.23,
+      "h": 0.17,
+      "what": "the tall rear buildings are flat rectangles with a printed pattern, like billboards",
+      "why": "they show no thickness or perspective, so they read as flat cards",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tee1335f2bcbe",
+      "image": "plate",
+      "x": 0.49,
+      "y": 0.33,
+      "w": 0.06,
+      "h": 0.17,
+      "what": "the arched window recesses show as broken L-shaped notches, not full arches",
+      "why": "geometry that does not match the arched windows in the textured view",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t71ffde9f9805",
+      "image": "plate",
+      "x": 0.13,
+      "y": 0.49,
+      "w": 0.83,
+      "h": 0.06,
+      "what": "building windows are clipped white rectangles with no interior, frame or bloom gradient",
+      "why": "emissive cards rather than lit windows; nothing inside them and no light spill onto the facades",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t3c5fc44d7651",
+      "image": "plate",
+      "x": 0,
+      "y": 0.52,
+      "w": 1,
+      "h": 0.09,
+      "what": "dozens of flags that are the same: same size, same print, same gentle wave, all held at nearly the same height in a band",
+      "why": "real flags, even miniature ones, differ in fold, droop, fading and print alignment; here they repeat like copies",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tada2bafc26aa",
+      "image": "plate",
+      "x": 0,
+      "y": 0.55,
+      "w": 1,
+      "h": 0.45,
+      "what": "very shallow foreground blur that is perfectly smooth and noise-free across the dark green ground and figures",
+      "why": "a real macro or tilt-shift shot this dark would show sensor grain in the shadows; the bokeh here is clean, like a filter",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "te5c968094c77",
+      "image": "plate",
+      "x": 0.14,
+      "y": 0.59,
+      "w": 0.83,
+      "h": 0.07,
+      "what": "bright white glows at ground level between the figures' legs with no visible light source",
+      "why": "light pools appear behind the crowd with nothing that could plausibly emit them",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t6dd559f98414",
+      "image": "plate",
+      "x": 0,
+      "y": 0.6,
+      "w": 1,
+      "h": 0.4,
+      "what": "crowd of faceless figures that all share one body: box torsos, rod arms, round heads, the same raised-fist pose repeated",
+      "why": "reads as a few figures copied many times, with no variation in build or pose",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t65020c2dfa75",
+      "image": "plate",
+      "x": 0.6,
+      "y": 0.64,
+      "w": 0.04,
+      "h": 0.03,
+      "what": "a green helmet-like dome sits on a stalk among the figures",
+      "why": "the object looks propped up rather than resting on the ground",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tdac32d86e8a8",
+      "image": "plate",
+      "x": 0,
+      "y": 0.85,
+      "w": 0.35,
+      "h": 0.15,
+      "what": "the ground is a smooth green surface with a cyan-green tint at the bottom and a soft, even gradient",
+      "why": "perfectly even colour across a large surface, with no dirt, seams or texture",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 30,
+  "biggest": {
+    "blind-AB-plate": "B: the crowd is made of the same faceless mannequins, with capsule arms ending in round knob hands, and they hold the same flags, all rendered pin-sharp with no depth of field.",
+    "blind-BA-plate": "A: dozens of identical rigid flags held by identical primitive mannequins in the same pose give away a scene of copied assets."
+  }
+}

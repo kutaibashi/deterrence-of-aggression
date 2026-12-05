@@ -1,0 +1,440 @@
+{
+  "version": 1,
+  "gate": "G3",
+  "round": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/blender/shots/b2/rounds/r07",
+  "before": null,
+  "inputs": {
+    "plate": "3fcf9af4e1661b360dcdaffd3d01307a5e7ddcfb07c2d90b1936e22c0d037c58"
+  },
+  "status": "OK",
+  "exitCode": 0,
+  "calibrated": false,
+  "thresholds": "/home/kutaibashi/Desktop/Projects/Blender - Skill/blender/core/presets/thresholds.json",
+  "blender": {
+    "version": "5.2.3",
+    "hash": "e13b728c6880",
+    "path": "/home/kutaibashi/.local/opt/blender-5.2.3-linux-x64/blender"
+  },
+  "timings": {
+    "wallS": 48.341
+  },
+  "plate": {
+    "mode": "png",
+    "frames": [
+      0,
+      119
+    ],
+    "fps": 30,
+    "seedMode": "fixed",
+    "static": false,
+    "sequenceSha": "630efa6bbfb27c442b927a0f92065dd22225a2d2072a061e9b2628bf2614cddd"
+  },
+  "checks": [
+    {
+      "id": "plate.files",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0,
+      "message": "4 files present, sha256 as rendered"
+    },
+    {
+      "id": "plate.size",
+      "gate": "G3",
+      "level": "PASS",
+      "value": {
+        "beauty.exr": [
+          1920,
+          1920
+        ],
+        "beauty.png": [
+          1920,
+          1920
+        ],
+        "effects-off.png": [
+          1920,
+          1920
+        ],
+        "grey.png": [
+          1920,
+          1920
+        ]
+      },
+      "threshold": [
+        1920,
+        1920
+      ],
+      "message": "all files 1920x1920"
+    },
+    {
+      "id": "plate.blank",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 37.68204901447079,
+      "threshold": 0.5,
+      "message": "luma std 37.68/255"
+    },
+    {
+      "id": "plate.nan_inf",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0,
+      "message": "no NaN/Inf in the EXR Combined pass"
+    },
+    {
+      "id": "plate.magenta",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0.001,
+      "message": "0.0000 % of the frame is missing-texture magenta (linear EXR max(R,B)>0.02, min/max(R,B)>0.7, G<0.2*min(R,B))"
+    },
+    {
+      "id": "plate.clip_display",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0.005,
+      "message": "0.000 % of pixels clip a display channel"
+    },
+    {
+      "id": "plate.headroom",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 1.9753820367231418,
+      "threshold": 10,
+      "message": "p99.9/median = 0.456/0.116 = 1.98 stops over 2146164 px"
+    },
+    {
+      "id": "plate.crushed",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0.0066943359375,
+      "threshold": 0.02,
+      "message": "0.669 % of pixels at Y' <= 3/255"
+    },
+    {
+      "id": "plate.fireflies",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0,
+      "message": "0 pixel(s) > 8x their 5x5 median and > 1",
+      "regions": []
+    },
+    {
+      "id": "plate.noise_sigma",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0.00017946805342907368,
+      "threshold": null,
+      "message": "Laplacian sigma (linear) centre/left/right = 0.00018/0.00016/0.00016; no baseline set, logged only"
+    },
+    {
+      "id": "plate.banding",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0,
+      "message": "0 run(s) > 32 px in smooth gradients: dithered 8-bit (1 LSB TPDF) rows 0 columns 0, master 16-bit rows 0 columns 0; undithered 18443 (rows 10133, columns 8310, reference only)"
+    },
+    {
+      "id": "plate.value_structure",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 1,
+      "threshold": 2,
+      "message": "subject cell (row 1, col 1) ranks 1 of 9 by local contrast (luma std 0.1240)",
+      "regions": [
+        {
+          "x": 0.4145,
+          "y": 0.3919,
+          "w": 0.1209,
+          "h": 0.062
+        }
+      ]
+    },
+    {
+      "id": "plate.safe_area",
+      "gate": "G3",
+      "level": "WARN",
+      "value": null,
+      "threshold": 0,
+      "message": "no safe area defined for this aspect"
+    },
+    {
+      "id": "plate.round_diff",
+      "gate": "G3",
+      "level": "PASS",
+      "value": null,
+      "threshold": [
+        0.6,
+        0.995
+      ],
+      "message": "no before round"
+    },
+    {
+      "id": "plate.seq.frame_count",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 120,
+      "threshold": 120,
+      "message": "120 frames, 0000-0119, no gaps"
+    },
+    {
+      "id": "plate.seq.decode_all",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0,
+      "message": "120 frames decode at 1920x1920"
+    },
+    {
+      "id": "plate.seq.temporal_sigma",
+      "gate": "G3",
+      "level": "WARN",
+      "value": 10.1686,
+      "threshold": 1.5,
+      "message": "temporal sigma 10.169 (8-bit codes) on static regions, worst window from 0031; 116 windows, static 96-100% > 1.500: flicker candidate"
+    },
+    {
+      "id": "plate.seq.blackdetect",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0.1,
+      "message": "no black run >= 0.1 s in 120 frames"
+    },
+    {
+      "id": "plate.seq.freezedetect",
+      "gate": "G3",
+      "level": "WARN",
+      "value": 0.6667,
+      "threshold": 0.5,
+      "message": "frozen 3.033333-3.7 s; set spec.video.static if the shot is meant to hold still"
+    },
+    {
+      "id": "plate.seq.signalstats_jump",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 4.174,
+      "threshold": 8,
+      "message": "largest YAVG step 4.174 (into 0031)"
+    },
+    {
+      "id": "plate.seq.frames_stable",
+      "gate": "G3",
+      "level": "PASS",
+      "value": "630efa6bbfb27c442b927a0f92065dd22225a2d2072a061e9b2628bf2614cddd",
+      "threshold": "630efa6bbfb27c442b927a0f92065dd22225a2d2072a061e9b2628bf2614cddd",
+      "message": "frames unchanged while checked"
+    }
+  ],
+  "aspects": {
+    "plate": {
+      "files": {
+        "id": "plate.files",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0,
+        "message": "4 files present, sha256 as rendered"
+      },
+      "size": {
+        "id": "plate.size",
+        "gate": "G3",
+        "level": "PASS",
+        "value": {
+          "beauty.exr": [
+            1920,
+            1920
+          ],
+          "beauty.png": [
+            1920,
+            1920
+          ],
+          "effects-off.png": [
+            1920,
+            1920
+          ],
+          "grey.png": [
+            1920,
+            1920
+          ]
+        },
+        "threshold": [
+          1920,
+          1920
+        ],
+        "message": "all files 1920x1920"
+      },
+      "blank": {
+        "id": "plate.blank",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 37.68204901447079,
+        "threshold": 0.5,
+        "message": "luma std 37.68/255"
+      },
+      "nan_inf": {
+        "id": "plate.nan_inf",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0,
+        "message": "no NaN/Inf in the EXR Combined pass"
+      },
+      "magenta": {
+        "id": "plate.magenta",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0.001,
+        "message": "0.0000 % of the frame is missing-texture magenta (linear EXR max(R,B)>0.02, min/max(R,B)>0.7, G<0.2*min(R,B))"
+      },
+      "clip_display": {
+        "id": "plate.clip_display",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0.005,
+        "message": "0.000 % of pixels clip a display channel"
+      },
+      "headroom": {
+        "id": "plate.headroom",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 1.9753820367231418,
+        "threshold": 10,
+        "message": "p99.9/median = 0.456/0.116 = 1.98 stops over 2146164 px"
+      },
+      "crushed": {
+        "id": "plate.crushed",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0.0066943359375,
+        "threshold": 0.02,
+        "message": "0.669 % of pixels at Y' <= 3/255"
+      },
+      "fireflies": {
+        "id": "plate.fireflies",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0,
+        "message": "0 pixel(s) > 8x their 5x5 median and > 1",
+        "regions": []
+      },
+      "noise_sigma": {
+        "id": "plate.noise_sigma",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0.00017946805342907368,
+        "threshold": null,
+        "message": "Laplacian sigma (linear) centre/left/right = 0.00018/0.00016/0.00016; no baseline set, logged only"
+      },
+      "banding": {
+        "id": "plate.banding",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0,
+        "message": "0 run(s) > 32 px in smooth gradients: dithered 8-bit (1 LSB TPDF) rows 0 columns 0, master 16-bit rows 0 columns 0; undithered 18443 (rows 10133, columns 8310, reference only)"
+      },
+      "value_structure": {
+        "id": "plate.value_structure",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 1,
+        "threshold": 2,
+        "message": "subject cell (row 1, col 1) ranks 1 of 9 by local contrast (luma std 0.1240)",
+        "regions": [
+          {
+            "x": 0.4145,
+            "y": 0.3919,
+            "w": 0.1209,
+            "h": 0.062
+          }
+        ]
+      },
+      "safe_area": {
+        "id": "plate.safe_area",
+        "gate": "G3",
+        "level": "WARN",
+        "value": null,
+        "threshold": 0,
+        "message": "no safe area defined for this aspect"
+      },
+      "round_diff": {
+        "id": "plate.round_diff",
+        "gate": "G3",
+        "level": "PASS",
+        "value": null,
+        "threshold": [
+          0.6,
+          0.995
+        ],
+        "message": "no before round"
+      },
+      "seq.frame_count": {
+        "id": "plate.seq.frame_count",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 120,
+        "threshold": 120,
+        "message": "120 frames, 0000-0119, no gaps"
+      },
+      "seq.decode_all": {
+        "id": "plate.seq.decode_all",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0,
+        "message": "120 frames decode at 1920x1920"
+      },
+      "seq.temporal_sigma": {
+        "id": "plate.seq.temporal_sigma",
+        "gate": "G3",
+        "level": "WARN",
+        "value": 10.1686,
+        "threshold": 1.5,
+        "message": "temporal sigma 10.169 (8-bit codes) on static regions, worst window from 0031; 116 windows, static 96-100% > 1.500: flicker candidate"
+      },
+      "seq.blackdetect": {
+        "id": "plate.seq.blackdetect",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0.1,
+        "message": "no black run >= 0.1 s in 120 frames"
+      },
+      "seq.freezedetect": {
+        "id": "plate.seq.freezedetect",
+        "gate": "G3",
+        "level": "WARN",
+        "value": 0.6667,
+        "threshold": 0.5,
+        "message": "frozen 3.033333-3.7 s; set spec.video.static if the shot is meant to hold still"
+      },
+      "seq.signalstats_jump": {
+        "id": "plate.seq.signalstats_jump",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 4.174,
+        "threshold": 8,
+        "message": "largest YAVG step 4.174 (into 0031)"
+      },
+      "seq.frames_stable": {
+        "id": "plate.seq.frames_stable",
+        "gate": "G3",
+        "level": "PASS",
+        "value": "630efa6bbfb27c442b927a0f92065dd22225a2d2072a061e9b2628bf2614cddd",
+        "threshold": "630efa6bbfb27c442b927a0f92065dd22225a2d2072a061e9b2628bf2614cddd",
+        "message": "frames unchanged while checked"
+      }
+    }
+  },
+  "warnings": [],
+  "errors": []
+}

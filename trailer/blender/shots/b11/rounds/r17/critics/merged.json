@@ -1,0 +1,251 @@
+{
+  "version": 2,
+  "round": "r17",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "cc642e10386f42515a4484189ab08496d5d65b8d0c2881e77b63de520271451b"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t8de79d9f5de1",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.18,
+      "what": "where B shows a room with a wall and a framed picture behind the table, the clay view shows only an empty black void",
+      "why": "the backdrop does not exist as geometry lit by the scene's light, so the room behind does not belong to the same space",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t2193c5e28fc7",
+      "image": "plate",
+      "x": 0.32,
+      "y": 0.08,
+      "w": 0.38,
+      "h": 0.3,
+      "what": "the firework streaks are razor sharp while the hills at about the same depth around them are heavily defocused",
+      "why": "the focus does not match the depth: the bursts sit in the blurred zone but render as crisp as the in-focus mosque",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t2193c5e28fc7-2",
+      "image": "plate",
+      "x": 0.32,
+      "y": 0.08,
+      "w": 0.38,
+      "h": 0.3,
+      "what": "three firework bursts clip to pure white yet throw no light on the terrain, mosque or wall around them",
+      "why": "bursts this bright would tint the hills and the wall behind them; here the terrain under them stays lit only by the warm side key, so the bursts look pasted on",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t20ecbe29d6a7",
+      "image": "plate",
+      "x": 0,
+      "y": 0.15,
+      "w": 0.14,
+      "h": 0.08,
+      "what": "at the upper left the terrain ends in a pinkish peak cut off against the room",
+      "why": "the edge of the terrain is exposed against the backdrop",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tbc1838640c49",
+      "image": "plate",
+      "x": 0.64,
+      "y": 0.29,
+      "w": 0.22,
+      "h": 0.17,
+      "what": "the mountain peaks on the right are sharp triangular spikes with flat faceted faces",
+      "why": "they look like a low-resolution heightfield pulled into points, not eroded or sculpted relief",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t48a73e9bc298",
+      "image": "plate",
+      "x": 0.62,
+      "y": 0.48,
+      "w": 0.38,
+      "h": 0.3,
+      "what": "the flat plain is covered in identical short dark dashes, all pointing the same way and evenly spaced",
+      "why": "these are copies of one pebble, scattered evenly with matching hard shadows, which reads as a procedural pattern rather than ground cover",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t354c4768ca5b",
+      "image": "plate",
+      "x": 0.22,
+      "y": 0.5,
+      "w": 0.6,
+      "h": 0.33,
+      "what": "the walls, roof edges and minaret corners are knife-sharp, and the crenellations are identical evenly spaced blocks",
+      "why": "no bevel highlights or irregularity anywhere on the building",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "td30d84865058",
+      "image": "plate",
+      "x": 0,
+      "y": 0.52,
+      "w": 0.18,
+      "h": 0.34,
+      "what": "the left-hand crowd is a jumble of flag planes and bodies that pass through each other",
+      "why": "flags are zero-thickness cards and figures overlap with no gap or contact shading between them",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t530c5b30e142",
+      "image": "plate",
+      "x": 0.43,
+      "y": 0.52,
+      "w": 0.13,
+      "h": 0.06,
+      "what": "the windows in the dome drum and on the facade clip to flat white",
+      "why": "they are pure emitters with no glass, frames or variation, and no gradient falling off around them",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tb2eb3370e4d7",
+      "image": "plate",
+      "x": 0,
+      "y": 0.53,
+      "w": 0.18,
+      "h": 0.32,
+      "what": "in clay the left crowd turns into blocky slabs and flat planks with stiff straight edges",
+      "why": "confirms the flags and props are thin rigid sheets",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t99f58ad916c3",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.6,
+      "w": 0.48,
+      "h": 0.15,
+      "what": "the courtyard floor is one perfectly even, nearly white slab with ruler-straight joint lines",
+      "why": "no dirt, no wear, no tonal change across a large surface; it reads as a flat untextured plane",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t03125de47028",
+      "image": "plate",
+      "x": 0.74,
+      "y": 0.6,
+      "w": 0.22,
+      "h": 0.09,
+      "what": "streaked, stretched grass texture in parallel horizontal smears",
+      "why": "the texture looks pulled across the slope instead of following the surface",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t90813b83b257",
+      "image": "plate",
+      "x": 0,
+      "y": 0.78,
+      "w": 1,
+      "h": 0.22,
+      "what": "the foreground blur is smooth and even across the lower frame, and the crowd dissolves into soft blobs while the mosque just behind stays sharp",
+      "why": "the strong tilt-shift-like falloff over a short distance is a synthetic depth of field, and the blurred areas are noise-free",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 33,
+  "biggest": {
+    "blind-AB-plate": "A: three blazing white firework bursts float over the model and cast no light at all on the hills, mosque or wall around them.",
+    "blind-BA-plate": "A: the shadows across the hillsides have jagged, sawtooth, polygon-faceted edges with no soft edge, which no real light on real terrain produces."
+  }
+}

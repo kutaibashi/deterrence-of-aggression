@@ -1,0 +1,51 @@
+[
+  {
+    "dir": "deliver/b9-saydnaya-plate",
+    "kind": "plate",
+    "mode": "png",
+    "frames": [
+      0,
+      0
+    ],
+    "fps": 30,
+    "size": [
+      1920,
+      1920
+    ],
+    "sha256": "ddebdba88063f62acb0331792423bf17c3249ab5d14bd8a0bf38b13416bd4f54",
+    "shaOf": "sha256 of the per-frame sha256 hex digests in frame order, one per line",
+    "camera": {
+      "file": "deliver/b9-saydnaya-plate/camera.json",
+      "sha256": "00335a34b43aef10a7147ef8cf40ee5f8fb242fa3f7837cd201933222f427b2c"
+    },
+    "derivedFrom": {
+      "round": 16,
+      "roundDir": "rounds/r16",
+      "variant": "a",
+      "aspect": "plate",
+      "framesDir": "rounds/r16/plate/frames",
+      "settingsHash": "9c2caa3ff0043ea2da33b39470842be579b91244d2ae21e8b44e71c470603739"
+    },
+    "assets": [
+      "local:board_base",
+      "local:board_gloss",
+      "local:gemini_ai_ablaq",
+      "local:gemini_ai_armour",
+      "local:gemini_ai_asphalt",
+      "local:gemini_ai_basalt",
+      "local:gemini_ai_canvas",
+      "local:gemini_ai_citadel",
+      "local:gemini_ai_concrete",
+      "local:gemini_ai_farmland",
+      "local:gemini_ai_lead",
+      "local:gemini_ai_mosaic",
+      "local:gemini_ai_mountain",
+      "local:gemini_ai_wood",
+      "local:room_props",
+      "local:room_shell",
+      "local:wash_d12s2",
+      "polyhaven:black_walnut_veneer_01",
+      "polyhaven:white_rough_plaster"
+    ]
+  }
+]

@@ -126,7 +126,9 @@
       "agxLook": "Base Contrast"
     },
     "quality": {
-      "preset": "lookdev"
+      "preset": "lookdev",
+      "r07": "video-frame plate, frames 0-119, png (per-frame denoise)",
+      "r08": "frames 0-38 (plates start at 0; the lens pass is 28-36) as exr-temporal: fixed seed + denoise across neighbouring frames, to remove the blotchy patches r07 showed on frames 28-36; spliced over r07 in the edit"
     }
   },
   "video": {

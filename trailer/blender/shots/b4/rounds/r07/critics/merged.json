@@ -1,0 +1,251 @@
+{
+  "version": 2,
+  "round": "r07",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "3be86834b1632306ff3134835eee54334cd04d359474c24a4be166ab8a733c15"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t33c0e3caa4ee",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "what": "the dark upper wall is completely clean, with no sensor grain in a very underexposed area",
+      "why": "a camera in light this dim would show noise in the shadows; this is smooth",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t835cfae05ba6",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.37,
+      "what": "in the clay view the wall, picture frames and box behind the castle are gone; above the ridge is pure black void",
+      "why": "the backdrop seen in A has no geometry that takes light the way the rest of the scene does",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "td047087c415f",
+      "image": "plate",
+      "x": 0,
+      "y": 0.13,
+      "w": 0.33,
+      "h": 0.24,
+      "what": "the blurred backdrop panel is a plain rectangle with a straight frame and an even fill",
+      "why": "even blurred, it shows no variation in colour or light across its face",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tb2a435e39984",
+      "image": "plate",
+      "x": 0,
+      "y": 0.35,
+      "w": 0.75,
+      "h": 0.07,
+      "what": "the far ridge line glows as a bright band while the room around it is dim, with no lamp visible to light it",
+      "why": "the strongest light in the frame falls on the most distant terrain from an unseen direction",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t1bc406991b58",
+      "image": "plate",
+      "x": 0.53,
+      "y": 0.39,
+      "w": 0.05,
+      "h": 0.04,
+      "what": "the castle windows are flat, evenly white rectangles with no interior and no light falling around them",
+      "why": "lit windows show depth, frames and a falloff onto the wall; these look like emissive cards",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t1945d9422663",
+      "image": "plate",
+      "x": 0.27,
+      "y": 0.43,
+      "w": 0.43,
+      "h": 0.12,
+      "what": "the castle mound is a perfect cone sitting on a perfectly circular flat disc plinth",
+      "why": "even through the blur the geometric primitive shapes show; a built or natural mound would be irregular",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t595d20b8095f",
+      "image": "plate",
+      "x": 0.88,
+      "y": 0.49,
+      "w": 0.08,
+      "h": 0.06,
+      "what": "the right fire is the same clipped white blob, with an orange spill on the ground that fades too evenly",
+      "why": "the same emissive look repeats on both sides; nothing in it reads as burning material",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t178c877a7c72",
+      "image": "plate",
+      "x": 0.09,
+      "y": 0.5,
+      "w": 0.1,
+      "h": 0.06,
+      "what": "the left fire is a lumpy blob blown out to pure white, with no flame shape, no smoke and no colour gradient",
+      "why": "real fire at this exposure keeps orange and yellow structure and flickers in shape; this reads as a flat emissive shape that clips",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t5f01fcf18662",
+      "image": "plate",
+      "x": 0,
+      "y": 0.54,
+      "w": 1,
+      "h": 0.32,
+      "what": "the terrain is sprinkled with dark shrub dots of nearly the same size, spread evenly over every slope",
+      "why": "scatter with even density and no clustering by slope or path looks procedural, not grown or hand placed",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t78f2284ff090",
+      "image": "plate",
+      "x": 0.49,
+      "y": 0.55,
+      "w": 0.21,
+      "h": 0.25,
+      "what": "a pale, evenly bright band of light runs from the castle base to the truck, behind a truck whose headlights face the camera",
+      "why": "the band has no believable source where it starts; it is evenly bright and has crisp sides like a painted strip, not a beam falling off",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tb17f8da568af",
+      "image": "plate",
+      "x": 0.49,
+      "y": 0.55,
+      "w": 0.42,
+      "h": 0.44,
+      "what": "a volumetric beam runs from near the castle down to the camera, passing straight through the vehicles and soldiers",
+      "why": "the beam has no source at its upper end and does not come from the vehicle headlights, which point toward the camera",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tc570f2315391",
+      "image": "plate",
+      "x": 0,
+      "y": 0.62,
+      "w": 0.55,
+      "h": 0.25,
+      "what": "the olive ground has a fine ripple pattern of the same scale and contrast everywhere, with no wear, tracks or colour variation",
+      "why": "a real model surface shows paint pooling, dust and handling marks; this colour is uniform over a large area",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t454068cec974",
+      "image": "plate",
+      "x": 0.74,
+      "y": 0.8,
+      "w": 0.26,
+      "h": 0.2,
+      "what": "a second solid cone of light pours from the out-of-focus foreground vehicle, a smooth grey wedge with no dust or grain in it",
+      "why": "real volumetric beams show particles and uneven density; this is a perfectly smooth gradient",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 34,
+  "biggest": {
+    "blind-AB-plate": "B: the lower-left foreground is covered in long vertical dark smears that read as stretched geometry, not rocks or shadows on terrain.",
+    "blind-BA-plate": "A: the lower-left foreground is filled with tall, stretched black streaks that hang off the rocks; they are in the geometry and do not behave like any real shadow or ground."
+  }
+}

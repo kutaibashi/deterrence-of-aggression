@@ -1,0 +1,285 @@
+{
+  "version": 2,
+  "round": "r22",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "plate": "2293d8139f41b2e39f6fa17fcc2a60ea3f817749487bd8eb46568df7a1bcd9f9"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "t7eeb34026670",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.33,
+      "what": "in clay the area behind the terrain is pure black void with bright dots floating in it",
+      "why": "no room geometry receives light; the board sits in empty darkness lit by an unseen source, and the motes are floating geometry",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t94e581adf3c4",
+      "image": "plate",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.4,
+      "what": "the whole top of the frame is a smooth, featureless blur of dark wall with one vague box shape and no visible light source",
+      "why": "the strong tilt-shift blur hides an empty backdrop; nothing in the room explains the warm key light on the board",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t2415246bf82f",
+      "image": "plate",
+      "x": 0.094,
+      "y": 0.19,
+      "w": 0.776,
+      "h": 0.3,
+      "what": "dozens of small bright dots hang in mid-air across the wall and terrain, each a perfect round disc of uniform brightness",
+      "why": "real dust drifts unevenly and catches light at different angles; these are evenly spaced, same-sized, flawless circles floating in empty space",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t5418f952ae15",
+      "image": "plate",
+      "x": 0.69,
+      "y": 0.33,
+      "w": 0.31,
+      "h": 0.32,
+      "what": "the helicopter's rotor blades are perfectly straight, zero-thickness lines and its fuselage is smooth with no seam variation",
+      "why": "edges this ruler-straight and thin, with no droop and no edge highlight, are characteristic of simple geometry",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t1c15c79c397d",
+      "image": "plate",
+      "x": 0,
+      "y": 0.38,
+      "w": 1,
+      "h": 0.14,
+      "what": "the green area is a uniform saturated green with even fuzzy noise",
+      "why": "the same micro-texture everywhere with no change in colour or density",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t62b034b59812",
+      "image": "plate",
+      "x": 0,
+      "y": 0.39,
+      "w": 1,
+      "h": 0.61,
+      "what": "the ground shading is almost perfectly even from foreground to horizon, with no falloff or pooling of light",
+      "why": "flat ambient fill; a real lamp over a table produces a visible brightness gradient across the board",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t1c15c79c397d-2",
+      "image": "plate",
+      "x": 0,
+      "y": 0.422,
+      "w": 1,
+      "h": 0.125,
+      "what": "a constant-width white ribbon divides the red and green areas, with a crisp, even edge",
+      "why": "uniform thickness and colour along its whole length; no handmade variation",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "ta082b45f187d",
+      "image": "plate",
+      "x": 0,
+      "y": 0.47,
+      "w": 1,
+      "h": 0.53,
+      "what": "the scattered pebbles are spread with the same density everywhere, the same few rounded shapes repeated across the whole board",
+      "why": "real gravel clusters, varies in size and gets pushed around by objects; this is an even random spray of copies",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t4e1d83d9a6b6",
+      "image": "plate",
+      "x": 0,
+      "y": 0.55,
+      "w": 0.3,
+      "h": 0.18,
+      "what": "pebbles are scattered evenly across the sand in a few repeated shapes and sizes",
+      "why": "uniform density with no clumping; the same clusters repeat",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tfb0d845f8c4b",
+      "image": "plate",
+      "x": 0.09,
+      "y": 0.57,
+      "w": 0.17,
+      "h": 0.06,
+      "what": "the desert is covered in rows of identical small round dimples in a regular stipple",
+      "why": "the same circular dent repeats at the same size and spacing, which reads as a stamped texture rather than terrain",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t32a8766bd05d",
+      "image": "plate",
+      "x": 0.26,
+      "y": 0.589,
+      "w": 0.28,
+      "h": 0.193,
+      "what": "the tank hulls are stacks of rectangular boxes with knife-sharp edges and no bevel highlight; the tracks are rows of identical blocks",
+      "why": "even a crude scale model has rounded moulded edges that catch a thin highlight; these corners are mathematically hard",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t370c28d2c886",
+      "image": "plate",
+      "x": 0.52,
+      "y": 0.64,
+      "w": 0.23,
+      "h": 0.1,
+      "what": "the sandbags form a near-perfect arc of identical blocks around the gun",
+      "why": "too neat and regular; each bag is the same shape at even spacing",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t9c26bb6342c9",
+      "image": "plate",
+      "x": 0,
+      "y": 0.682,
+      "w": 0.073,
+      "h": 0.135,
+      "what": "the tank cut off at the left edge is heavily blurred although it sits at about the same depth as the sharp central tanks",
+      "why": "focus falls off sideways across one plane, which a real lens at this angle would not do",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t9a12d50eef31",
+      "image": "plate",
+      "x": 0.813,
+      "y": 0.714,
+      "w": 0.083,
+      "h": 0.052,
+      "what": "a dark blurred diagonal streak floats above the sand at the lower right",
+      "why": "an unexplained shape attached to nothing and with no clear source",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tbae534a59c78",
+      "image": "plate",
+      "x": 0.87,
+      "y": 0.87,
+      "w": 0.13,
+      "h": 0.13,
+      "what": "the same repeating circular dimple pattern shows again in the bottom-right foreground",
+      "why": "texture repeat: identical dents in a grid",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "plate": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 35,
+  "biggest": {
+    "blind-AB-plate": "B: white faceted crystals hang in mid-air over a scene that is sharp from the nearest tank to the back wall, which no real camera could capture at miniature scale.",
+    "blind-BA-plate": "A: dozens of sharp, faceted white octahedra hang in mid-air across the sky and terrain with nothing holding them up."
+  }
+}

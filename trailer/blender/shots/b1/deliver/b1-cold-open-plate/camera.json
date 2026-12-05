@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "aspect": "plate",
+ "fps": 30,
+ "size": [
+  1920,
+  1920
+ ],
+ "frameStart": 0,
+ "frameEnd": 0,
+ "convention": "three.js: Y up, camera looks down -Z; position in metres; quaternion [x, y, z, w]; fovY radians (PerspectiveCamera.fov = fovY in degrees); anchors [x, y] CSS px, top-left origin, at size",
+ "frames": [
+  {
+   "frame": 0,
+   "fovY": 1.024778914,
+   "position": [
+    -0.1915,
+    0.0125,
+    -0.2135
+   ],
+   "quaternion": [
+    -0.07154271,
+    0.56345737,
+    0.049065709,
+    0.821577787
+   ],
+   "anchors": {}
+  }
+ ]
+}
