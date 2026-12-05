@@ -83,6 +83,7 @@ def build(spec, ctx):
 # dont move!"): a living diorama, frames 0-239, on top of the camera move. The dug-in armour rolls forward along its headings (the towed guns stay); the Mi-8
 # lifts and flies on along its heading, its main rotor spinning; the motes drift.
 import animate2  # noqa: E402
+import bpy  # noqa: E402
 
 _build_motion = build
 
