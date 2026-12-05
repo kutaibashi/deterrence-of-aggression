@@ -82,7 +82,9 @@ export function touredByStep(actions: Action[], s: LandmarkSite, toWorld: (lon: 
  * frustum): the whole country is about 40 units across, so a camera framing Aleppo at 25 is within reach of Hama too,
  * out of the frame below it. `toured` is a close stop the camera is at (touredByFocus), `framed` the step's framing
  * (touredByStep, known before the camera lands). The low tier counts only the close stop, once it has held
- * TOUR_DWELL_MS: a step framed on a landmark still shows the whole country on a portrait phone.
+ * TOUR_DWELL_MS: a step framed on a landmark still shows the whole country on a portrait phone. The high tier loads on
+ * the framing at once, and on a near view or a close stop once it has held NEAR_DWELL_MS (`nearMs`, `touredMs`: how
+ * long each has held), so the camera flying past one landmark on its way to another fetches nothing.
  */
 export function wantsDetail(
     mode: DetailMode,
@@ -91,13 +93,17 @@ export function wantsDetail(
         seen,
         toured,
         framed = false,
+        nearMs = Infinity,
         touredMs = Infinity,
-    }: { near: boolean; seen: boolean; toured: boolean; framed?: boolean; touredMs?: number },
+    }: { near: boolean; seen: boolean; toured: boolean; framed?: boolean; nearMs?: number; touredMs?: number },
 ): boolean {
     if (mode === 'off') return false;
     if (mode === 'toured') return toured && touredMs >= TOUR_DWELL_MS;
-    return (near && seen) || toured || framed;
+    return framed || (near && seen && nearMs >= NEAR_DWELL_MS) || (toured && touredMs >= NEAR_DWELL_MS);
 }
+
+/** How long a near view must hold on the high tier (ms): longer than the camera takes to fly past a landmark. */
+export const NEAR_DWELL_MS = 1000;
 
 /**
  * The low tier fetches a toured landmark only once the tour has held this long (ms): a step's framing or a camera stop

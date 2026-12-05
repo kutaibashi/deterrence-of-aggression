@@ -233,6 +233,7 @@ function Landmark({ stand, ground, lod, index, actions, reduced, clock, mode, fo
     const swap = useRef(swapStart());
     const faded = useRef(-1);
     const touredSince = useRef<number | null>(null);
+    const nearSince = useRef<number | null>(null);
     const gl =useThree((st) => st.gl);
     const scene = useThree((st) => st.scene);
     const camera = useThree((st) => st.camera);
@@ -277,12 +278,16 @@ function Landmark({ stand, ground, lod, index, actions, reduced, clock, mode, fo
                 _frustum.setFromProjectionMatrix(_pv.multiplyMatrices(st.camera.projectionMatrix, st.camera.matrixWorldInverse));
                 seen = _frustum.intersectsSphere(_sphere);
             }
-            // How long this tour has held (the low tier waits TOUR_DWELL_MS, so the finale's flyby fetches nothing).
+            // How long the close stop and the near view have held (a camera flying past a landmark fetches nothing).
             const at = performance.now();
-            if (tour) touredSince.current ??= at;
-            else touredSince.current = null;
-            const touredMs = touredSince.current === null ? 0 : at - touredSince.current;
-            if (wantsDetail(mode, { near, seen, toured: tour, framed: toured, touredMs })) {
+            const held = (since: { current: number | null }, on: boolean) => {
+                if (!on) since.current = null;
+                else since.current ??= at;
+                return since.current === null ? 0 : at - since.current;
+            };
+            const touredMs = held(touredSince, tour);
+            const nearMs = held(nearSince, near && seen);
+            if (wantsDetail(mode, { near, seen, toured: tour, framed: toured, nearMs, touredMs })) {
                 swap.current = swapRequest(swap.current);
                 import('./detailGltf')
                     .then((m) => m.loadLandmarkDetail(model))

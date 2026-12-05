@@ -9,6 +9,7 @@ import {
     hasDetail,
     nearLandmark,
     NEAR_DISTANCE,
+    NEAR_DWELL_MS,
     swapFailed,
     swapLoaded,
     swapMix,
@@ -109,7 +110,15 @@ describe('the distance trigger', () => {
     it("on the low tier a tour must hold TOUR_DWELL_MS first: a camera stop (6 s) loads its landmark, the finale's flyby (about 1.6 s a stop) does not", () => {
         expect(wantsDetail('toured', { near: true, seen: true, toured: true, touredMs: TOUR_DWELL_MS - 100 })).toBe(false);
         expect(wantsDetail('toured', { near: true, seen: true, toured: true, touredMs: TOUR_DWELL_MS })).toBe(true);
-        expect(wantsDetail('approach', { near: false, seen: false, toured: true, touredMs: 0 })).toBe(true);
+        expect(wantsDetail('approach', { near: false, seen: false, toured: true, touredMs: NEAR_DWELL_MS })).toBe(true);
+    });
+    it('on the high tier a near view must hold NEAR_DWELL_MS: the camera flying past a landmark on its way to another fetches nothing', () => {
+        expect(wantsDetail('approach', { near: true, seen: true, toured: false, nearMs: NEAR_DWELL_MS - 100 })).toBe(false);
+        expect(wantsDetail('approach', { near: true, seen: true, toured: false, nearMs: NEAR_DWELL_MS })).toBe(true);
+        expect(wantsDetail('approach', { near: false, seen: false, toured: true, touredMs: 0, nearMs: 0 })).toBe(false);
+        expect(wantsDetail('approach', { near: false, seen: false, toured: true, touredMs: NEAR_DWELL_MS, nearMs: 0 })).toBe(true);
+        // The step's framing is known before the flight: it fetches at once.
+        expect(wantsDetail('approach', { near: false, seen: false, toured: false, framed: true, nearMs: 0 })).toBe(true);
     });
     it("the step's framing loads ahead on the high tier only: on a portrait phone that framing still shows the whole country", () => {
         expect(wantsDetail('approach', { near: false, seen: false, toured: false, framed: true })).toBe(true);
