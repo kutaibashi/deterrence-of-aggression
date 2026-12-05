@@ -10,7 +10,7 @@ import { abandonedAt, townPiecesAt, townsLeft, type AbandonedPiece } from '../st
 import { positionState, positionTimeline, snapshotHolder, type HolderAt, type Position } from '../story/positions';
 import { groundOf, startGround } from '../story/routes';
 import type { JetPlan } from './Aircraft';
-import { fitPad, footprint, gridded, guarded, nearestOn, PAD_SCALES, padInside, penetration, placeGuard, separate, yawFacing, yawOf, type Guard, type Lines, type Placed } from './layout';
+import { fitPad, footprint, gridded, guarded, nearestOn, PAD_SCALES, padInside, penetration, placeGuard, separate, yawFacing, yawOf, type Guard, type Lines, type PadKind, type Placed } from './layout';
 import type { PositionSlot } from './Positions';
 import type { ColumnPlan } from './Columns';
 import { along, footFormation, makePath, unitDistance, UNIT_SPACING } from './fleet';
@@ -185,6 +185,7 @@ export function positionSlots({ days, index, actions, meta, control, reduced, li
             inside: insideOf(snapshot, state.actor, meta),
             home,
             quickHome: gridded(home, x, z, MAX_PAD_SHIFT + 2, 0.1),
+            plain: (hx: number, hz: number) => hillLift(hx, hz, meta) <= flank,
             origin: [x, z] as [number, number],
             guarded: retire === 'standing' && (guarded(from) || guarded(after)),
             pinned: hill !== null,
@@ -259,6 +260,8 @@ type Laid = {
         inside: (x: number, z: number) => boolean;
         home: (x: number, z: number) => boolean;
         quickHome: (x: number, z: number) => boolean;
+        /** Off the named hills' flanks (anywhere, for a hill's own camp): where a pad astride the front may stand. */
+        plain: (x: number, z: number) => boolean;
         origin: [number, number];
         guarded: boolean;
         /** On a hill's summit: never pushed aside; it only turns or shrinks there (others make way). */
@@ -269,11 +272,19 @@ type Laid = {
 /** How far up a named hill (a share of its summit's rise) a pad other than its summit camp may stand. */
 const HILL_FLANK = 0.05;
 
+/** The turns a summit camp may take on its summit (every 15 degrees). */
+const SUMMIT_YAWS = Array.from({ length: 24 }, (_, k) => (k * Math.PI) / 12);
+
+/** The largest size and a turn at which a camp stands wholly on its own ground on its summit, if any. */
+function summitFit(kind: PadKind, [x, z]: [number, number], scales: number[], home: (x: number, z: number) => boolean) {
+    for (const scale of scales) for (const yaw of SUMMIT_YAWS) if (padInside(kind, x, z, yaw, home, scale)) return { x, z, yaw, scale };
+    return null;
+}
+
 /** Farthest a pad is drawn from its true place (scene units; 1 unit is about 8 km). */
 const MAX_PAD_SHIFT = 1.75;
 /** How far a pad that stands astride the front (no room on its own ground) may move off its true place: about 8 km. */
 const ASTRIDE_SHIFT = 1.0;
-const anywhere = () => true;
 
 /**
  * Places the guards, pushes the footprints apart and moves any pad that straddles the front wholly onto its holder's
@@ -358,6 +369,8 @@ function layOut(items: Laid[], keepOff: Placed[]) {
                 (crowd ? fitPad({ ...at, scales: [slot.scale], clear: near }) : null) ??
                 fitPad({ ...at, scales: small, clear: nearClear }) ??
                 (crowd ? fitPad({ ...at, scales: small, clear: near }) : null) ??
+                // A summit camp turns as far as it must to stay on its summit (a narrow pocket of its ground, d9s1).
+                (ctx.pinned ? summitFit(slot.kind, ctx.origin, [slot.scale, ...small], ctx.home) : null) ??
                 // A hill's camp leaves its summit only when the front cuts across the summit itself (never astride it).
                 (ctx.pinned && !padInside(slot.kind, ctx.origin[0], ctx.origin[1], slot.yaw, ctx.home, PAD_SCALES[PAD_SCALES.length - 1])
                     ? (fitPad({ ...at, maxShift: MAX_PAD_SHIFT, scales: [slot.scale, ...small], clear }) ?? fitPad({ ...at, maxShift: MAX_PAD_SHIFT, scales: [slot.scale, ...small] }))
@@ -366,7 +379,7 @@ function layOut(items: Laid[], keepOff: Placed[]) {
             // its true place, astride the front, as large as its neighbours and the landmarks leave room for (they give
             // way to it: separation never moves it off its place), so the step that names it shows it.
             const astrideAt = !fit && !ctx.pinned && fitPad({ ...at, scales: [slot.scale, ...small] })
-                ? (fitPad({ ...at, x: ctx.origin[0], z: ctx.origin[1], maxShift: ASTRIDE_SHIFT, inside: anywhere, quick: anywhere, scales: PAD_SCALES, clear: (pad, scale) => near(pad) && bareClear(pad, scale) }) ??
+                ? (fitPad({ ...at, x: ctx.origin[0], z: ctx.origin[1], maxShift: ASTRIDE_SHIFT, inside: ctx.plain, quick: ctx.plain, scales: PAD_SCALES, clear: (pad, scale) => near(pad) && bareClear(pad, scale) }) ??
                   { x: ctx.origin[0], z: ctx.origin[1], yaw: slot.yaw, scale: PAD_SCALES[PAD_SCALES.length - 1] })
                 : null;
             if (astrideAt) {

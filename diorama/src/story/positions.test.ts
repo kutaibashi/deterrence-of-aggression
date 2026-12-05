@@ -106,10 +106,11 @@ describe('positionsAt', () => {
         expect(positionsAt(e, 1)).toMatchObject([{ actor: 'liberated', lit: false, burnt: false }]);
     });
 
-    it('Jabal Zayn al-Abidin (marked at d6s1, never captured in the data) is taken no later than d9s2 (Hama)', () => {
+    it('Jabal Zayn al-Abidin (marked at d6s1) is taken at 19:00 on day 9 (d9s5, episode 9), and no earlier', () => {
         const ZAYN: [number, number] = [36.767, 35.203];
         expect(one(positionsAt(days, indexOf(6, 1, days), { control }), ZAYN)).toMatchObject({ actor: 'regime', lit: true });
-        const p = one(positionsAt(days, indexOf(9, 2, days), { control }), ZAYN);
+        expect(one(positionsAt(days, indexOf(9, 4, days), { control }), ZAYN)).toMatchObject({ actor: 'regime' });
+        const p = one(positionsAt(days, indexOf(9, 5, days), { control }), ZAYN);
         expect(p).toMatchObject({ actor: 'liberated', lit: false });
         expect(one(positionsAt(days, indexOf(12, 4, days), { control }), ZAYN)).toMatchObject({ lit: false });
     });

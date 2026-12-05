@@ -89,7 +89,9 @@ describe("the regime's collapse: columns pulling back (spec 6.1 item 2)", { time
                 expect(retreats(plays[i]).some((r) => km(r.path[0], [p.lon, p.lat]) < 15), `${s.id} ${p.nameAr}`).toBe(true);
             }
         });
-        const hama = steps.findIndex((s) => s.id === 'd9s2');
+        // Episode 9: the city centre is green from 15:00, the airport (and the ground south of it) red until 19:00: the
+        // pull-back towards Homs leaves from the airport, d9s5.
+        const hama = steps.findIndex((s) => s.id === 'd9s5');
         const homs: LonLat = [36.7135, 34.7308];
         expect(retreats(plays[hama]).some((r) => km(r.path[r.path.length - 1], homs) < 0.5)).toBe(true);
     });

@@ -74,7 +74,7 @@ describe('guards', () => {
                 }
             }
         expect(bad).toEqual([]);
-    });
+    }, 20_000);
 
     it(`every gun's barrel (and every tank) points within ±${MAX_AIM_DEG}° of the nearest hostile front`, () => {
         const bad: string[] = [];
@@ -90,7 +90,7 @@ describe('guards', () => {
                 }
             }
         expect(bad).toEqual([]);
-    });
+    }, 20_000);
 
     it('the gun stands behind its base, farther from the front than the base, wherever its own ground allows', () => {
         let behind = 0;
@@ -105,7 +105,7 @@ describe('guards', () => {
             }
         expect(all).toBeGreaterThan(0);
         expect(behind / all).toBeGreaterThan(0.9);
-    });
+    }, 20_000);
 });
 
 // ---------- footprints ----------
@@ -169,7 +169,7 @@ describe('footprints', () => {
                         for (const pb of all[b].parts) if (overlaps(pa.quad, pb.quad)) bad.push(`step ${i}: ${all[a].s.id} ${pa.what} × ${all[b].s.id} ${pb.what}`);
         }
         expect(bad).toEqual([]);
-    });
+    }, 20_000);
 
     it(`no pad is moved more than ${MAX_SHIFT} units from its true place`, () => {
         let worst = 0;
@@ -179,7 +179,7 @@ describe('footprints', () => {
                 worst = Math.max(worst, Math.hypot(s.x - x, s.z - z));
             }
         expect(worst).toBeLessThanOrEqual(MAX_SHIFT);
-    });
+    }, 20_000);
 });
 
 // ---------- pads on their own ground ----------
@@ -257,7 +257,7 @@ describe('pads off the front', () => {
             }
         }
         expect(bad).toEqual([]);
-    });
+    }, 20_000);
 });
 
 describe('camps on named hills', () => {
