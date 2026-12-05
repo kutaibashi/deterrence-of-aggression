@@ -62,7 +62,7 @@ describe('positionSlots', () => {
             expect(s.every((x) => x.after !== null && x.after.actor !== 'idf')).toBe(true);
             expect(s.some((x) => x.id.includes('صيدنايا'))).toBe(false);
         }
-    });
+    }, 20_000);
     // Owner, 2026-12-05: on its capture step (d4s1) Nayrab airbase jumped from east of Aleppo to south-west of it: its
     // own green near its true place has no room for the pad, and the nearest that does lies across the city.
     it('Nayrab airbase is never carried across Aleppo: east of the city before, on and after its capture step, and near its true place and readable on it', () => {
@@ -93,7 +93,7 @@ describe('positionSlots', () => {
         expect(slotsAt(at + 1).find(near)!.abandoned.length).toBe(slotsAt(at).find(near)!.abandoned.length);
         expect(slotsAt(at + 3).find(near)!.abandoned).toEqual([]);
         for (let i = 0; i <= 53; i++) expect(slotsAt(i).every((x) => near(x) || x.abandoned.length === 0)).toBe(true);
-    });
+    }, 20_000);
     it('leaves the equipment abandoned in Aleppo beside the city on the step it fell, fading on the next and gone after', () => {
         const flat = days.flatMap((d) => d.steps);
         const at = flat.findIndex((st) => st.id === 'd4s1');

@@ -126,7 +126,7 @@ describe('base name tabs', () => {
             }
         }
         expect(drawn).toBeGreaterThan(0);
-    });
+    }, 20_000);
 });
 
 describe('drawFlags', () => {

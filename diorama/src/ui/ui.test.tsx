@@ -166,8 +166,8 @@ afterEach(() => {
 });
 
 describe('the data', () => {
-    it('has 60 steps: the episode series adds the 06:00 strike and the Kafr Jum assault on day 2, 19:00 on day 3 and 17:00 on day 7, drops 21:56 on day 6, and day 8 runs 06:00, 09:00, 15:00, 16:00 and 18:00', () => {
-        expect(STEPS.length).toBe(60);
+    it('has 62 steps: the episode series adds the 06:00 strike and the Kafr Jum assault on day 2, 19:00 on day 3 and 17:00 on day 7, drops 21:56 on day 6, day 8 runs 06:00, 09:00, 15:00, 16:00 and 18:00, and day 9 runs 11:14, 15:00, 16:00, Salamiyah at 17:41 and 19:00', () => {
+        expect(STEPS.length).toBe(62);
     });
 });
 
@@ -227,9 +227,9 @@ describe('PaperCard', () => {
 });
 
 describe('TextRecord', () => {
-    it('lists every one of the 60 steps', () => {
+    it('lists every one of the 62 steps', () => {
         render(<TextRecord days={DAYS} sources={SOURCES} visible />);
-        expect(screen.getByTestId('text-record').querySelectorAll('[data-step-id]').length).toBe(60);
+        expect(screen.getByTestId('text-record').querySelectorAll('[data-step-id]').length).toBe(62);
     });
 });
 
@@ -439,7 +439,7 @@ describe('App', () => {
     it('lists all steps as text, visually hidden while the table runs', async () => {
         await mount('?day=1&step=1');
         const record = screen.getByTestId('text-record');
-        expect(record.querySelectorAll('[data-step-id]').length).toBe(60);
+        expect(record.querySelectorAll('[data-step-id]').length).toBe(62);
         expect(record.classList.contains('sr-only')).toBe(true);
     });
 
@@ -788,11 +788,12 @@ describe('camera stops on the big moments', () => {
         advance(1700);
         expect(screen.queryByTestId('stop-caption')).toBeNull();
         expect(day()).toBe('9');
-        // Then the step's own full hold (a new day follows: 9 s).
-        advance(8800);
-        expect(day()).toBe('9');
+        // Then the step's own full hold (Salamiyah follows the same day, episode 9: 6 s).
+        advance(5800);
+        expect(step()).toBe('3');
         advance(400);
-        expect(day()).toBe('10');
+        expect(day()).toBe('9');
+        expect(step()).toBe('4');
     });
 
     it('no stop when the visitor steps onto the moment by hand', async () => {
