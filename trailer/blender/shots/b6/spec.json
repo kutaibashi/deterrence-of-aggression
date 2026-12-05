@@ -121,7 +121,7 @@
       "r04": "per-arch hood mouldings (read as V-struts) replaced by a profiled string course over the crowns and a three-tier stepped cornice under the channel",
       "r07": "owner: a room behind the board; the operations room (diorama build_room.py bake, emission-only, dim warm) and a brass bead on the frame",
       "r09": "room wall read as a lit beige backdrop (confirmed blocking in r08): room glow 0.09 -> 0.03",
-      "r12": "owner 2026-12-05 'make the norias turn and the flags wave too': the three noria wheels turn about their axles over frames 0-119 (9 deg/s on the big wheel, same rim speed on the small ones, bottoms moving west with the Orontes); bank flags wave as shape keys a tenth of a wave apart (lib animate.py); frame 0 is the r11 still"
+      "r12": "owner 2026-12-05/06 'it should be animated not only still images with camera moving': living diorama (lib animate.py + animate2.py) on top of the camera move: the noria wheels turn, the bank flags wave, the bank figures move, smoke drifts; frames 0-119 (replaces the unfinished norias/flags-only r12)"
     },
     "look": {
       "view": "AgX",

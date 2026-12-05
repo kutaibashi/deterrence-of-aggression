@@ -147,7 +147,8 @@
       "r10": "critics: bokeh discs everywhere; motes 70 -> 15",
       "r11": "owner: lawn a flat green carpet; 9000 static-grass tufts (5-9 blades each) before the gate",
       "r12": "owner: a room behind the board; the operations room (diorama build_room.py bake, emission-only, dim warm) and a brass bead on the frame",
-      "r14": "room round r12 lost in both critic passes (the lit beige wall read as a backdrop panel); room kept but glow 0.09 -> 0.03 so the wall sits near the night colour"
+      "r14": "room round r12 lost in both critic passes (the lit beige wall read as a backdrop panel); room kept but glow 0.09 -> 0.03 so the wall sits near the night colour",
+      "r18": "owner 2026-12-05/06 'it should be animated not only still images with camera moving': living diorama (lib animate.py + animate2.py) on top of the camera move: the prison gate leaves swing open between frames 15 and 135, motes drift; frames 0-179"
     },
     "look": {
       "view": "AgX",

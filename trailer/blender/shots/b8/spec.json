@@ -123,7 +123,7 @@
       "r06": "HomsSquare not seen by glossy rays: removes the out-of-focus reflection of a lit shopfront bottom-left",
       "r09": "owner: a room behind the board; the operations room (diorama build_room.py bake, emission-only, dim warm) and a brass bead on the frame",
       "r11": "owner: crowd variety: 9 more wardrobe entries (muted palette, thobes, abayas with hijab), no two neighbours share pose+wardrobe, build jitter +-6 %, turn jitter +-15 deg",
-      "r18": "owner 2026-12-05 'flags wave too': every crowd flag waves over frames 0-179 as shape keys a tenth of a wave apart (lib animate.py); frame 0 is the r17 still"
+      "r18": "owner 2026-12-05/06 'it should be animated not only still images with camera moving': living diorama (lib animate.py + animate2.py) on top of the camera move: 170 figures cheer (hops, sway, arm pumping by pose shape keys), a few walk, flags wave; frames 0-179"
     },
     "look": {
       "view": "AgX",

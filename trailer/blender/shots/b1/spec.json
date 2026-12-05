@@ -137,7 +137,8 @@
       "r10": "critics: the motes read as stars against the black room; 400 -> 60, held within 8 mm of the board",
       "r12": "owner: tanks simple and blocky; T-72 second detail pass (tyres and hub bolts, sprocket teeth, skirt panel joints, applique hull plates, tow hooks, lamp guards, drum straps, hatches, jerrycans, tarp, second whip)",
       "r15": "owner: a room behind the board; the operations room (diorama build_room.py bake, emission-only, dim warm) and a brass bead on the frame",
-      "r17": "owner: T-55 rebuilt with real detail (starfish road wheels, sprocket teeth, idler, weld seams, turret ring, DShK, snorkel, vision blocks, driver's hatch, tank straps, exhaust, tow hooks)"
+      "r17": "owner: T-55 rebuilt with real detail (starfish road wheels, sprocket teeth, idler, weld seams, turret ring, DShK, snorkel, vision blocks, driver's hatch, tank straps, exhaust, tow hooks)",
+      "r24": "owner 2026-12-05/06 'it should be animated not only still images with camera moving': living diorama (lib animate.py + animate2.py) on top of the camera move: the armour rolls forward along its headings, the Mi-8 lifts and flies on with its main rotor spinning, motes drift; frames 0-239"
     },
     "look": {
       "view": "AgX",
