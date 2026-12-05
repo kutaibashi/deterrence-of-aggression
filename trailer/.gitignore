@@ -25,3 +25,4 @@ __pycache__/
 *.blend1
 blender/build/movecheck/
 blender/build/mc-*/
+previews/camera-moves/
