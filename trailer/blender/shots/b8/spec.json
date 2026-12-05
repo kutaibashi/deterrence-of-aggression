@@ -109,6 +109,7 @@
       "r10": "owner: painted-miniature finish on every model and building: dark wash in recesses (local AO 0.35 mm), dry-brushed convex edges (Bevel 0.06 mm), matte value/roughness variation, clear coat cut to 15 %"
     },
     "camera": {
+      "r17": "owner 2026-12-05 real camera moves: constant-speed slide over frames 0-179 from the picked r16 still, forward 15 % and up 5 % of the camera-target distance (lib camera_move.py)",
       "lens": 30,
       "fStop": 80,
       "height": "4.5 mm, among the crowd",

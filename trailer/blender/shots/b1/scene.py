@@ -66,3 +66,14 @@ def build(spec, ctx):
     tw.atmosphere('Haze', (0.22, 0.14, 0.1), (-0.25, 0.225, 0.052), density=0.03)
     # r10: motes 400 -> 60 and kept low over the board (against the black room they read as a starfield)
     tw.motes('Motes', (-0.222, 0.224, 0.011), (0.04, 0.03, 0.008), 60, radius=0.00005, seed=3)
+
+
+# r-camera (owner 2026-12-05: real camera moves): a constant-speed slide from the approved still, frames 0-239.
+import camera_move  # noqa: E402
+
+_build_still = build
+
+
+def build(spec, ctx):
+    _build_still(spec, ctx)
+    camera_move.apply(spec, 239, forward=0.12, right=0.03)

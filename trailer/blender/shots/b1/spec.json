@@ -123,6 +123,7 @@
       "r19": "r18 reached hue 18 / sat 0.56 (B2: 23 / 0.79): board dust 0.12 -> 0.06, paint saturation 1.55 -> 1.85"
     },
     "camera": {
+      "r23": "owner 2026-12-05 real camera moves: constant-speed slide over frames 0-239 from the picked r22 still, forward 12 % and right 3 % of the camera-target distance (lib camera_move.py)",
       "lens": 28,
       "fStop": 56,
       "height": "4.3 mm over the relief",

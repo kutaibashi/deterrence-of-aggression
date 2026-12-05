@@ -109,6 +109,7 @@
       "r08": "owner: painted-miniature finish on every model and building: dark wash in recesses (local AO 0.35 mm), dry-brushed convex edges (Bevel 0.06 mm), matte value/roughness variation, clear coat cut to 15 %"
     },
     "camera": {
+      "r11": "owner 2026-12-05 real camera moves: constant-speed slide over frames 0-119 from the picked r10 still, right 12 % and forward 4 % of the camera-target distance (lib camera_move.py)",
       "lens": 32,
       "fStop": 22,
       "height": "5.6 mm, south bank"

@@ -132,6 +132,7 @@
       "r13": "owner: painted-miniature finish on every model and building: dark wash in recesses (local AO 0.35 mm), dry-brushed convex edges (Bevel 0.06 mm), matte value/roughness variation, clear coat cut to 15 %"
     },
     "camera": {
+      "r17": "owner 2026-12-05 real camera moves: constant-speed slide over frames 0-179 from the picked r16 still, forward 10 % of the camera-target distance (lib camera_move.py)",
       "lens": 35,
       "fStop": 128,
       "height": "3 mm over the gate, outside",

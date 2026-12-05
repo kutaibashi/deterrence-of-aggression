@@ -61,3 +61,14 @@ def build(spec, ctx):
     # r12: no flags on the third of the crowd nearest the lens (critics: a thick rigid slab over the crowd)
     td.strip_near_flags('Crowd', cam, 0.33, list(minis.objects))
     tw.atmosphere('Haze', (0.08, 0.08, 0.04), (cx, cy, 0.02), density=0.6, colour=(0.85, 0.8, 0.75))
+
+
+# r-camera (owner 2026-12-05: real camera moves): a constant-speed slide from the approved still, frames 0-179.
+import camera_move  # noqa: E402
+
+_build_still = build
+
+
+def build(spec, ctx):
+    _build_still(spec, ctx)
+    camera_move.apply(spec, 179, forward=0.15, up=0.05)

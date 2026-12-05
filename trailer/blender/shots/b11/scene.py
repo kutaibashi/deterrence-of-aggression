@@ -74,3 +74,14 @@ def build(spec, ctx):
     for k, (c, r, col) in enumerate(BURSTS):
         td.firework2('Burst_%d' % k, c, r, 110, col, strength=30.0, seed=20 + k, coll=fw, light=70.0)  # r11, r12/r13 tuned; r15: burst light 220 -> 70 (the scene went green and bright)
     tw.atmosphere('Haze', (0.12, 0.12, 0.07), (ux, uy + 0.02, 0.03), density=0.25, colour=(0.95, 0.85, 0.8))
+
+
+# r-camera (owner 2026-12-05: real camera moves): a constant-speed slide from the approved still, frames 0-149.
+import camera_move  # noqa: E402
+
+_build_still = build
+
+
+def build(spec, ctx):
+    _build_still(spec, ctx)
+    camera_move.apply(spec, 149, forward=0.06, up=0.04)

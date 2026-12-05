@@ -65,3 +65,14 @@ def build(spec, ctx):
     # r08: motes 250 -> 70 (once the prison came into focus their discs cluttered it)
     # r10: motes 70 -> 15 (critics: dozens of round bokeh discs across the frame, sky to grass)
     tw.motes('Motes', (sx_, sy_ - 0.009, gz + 0.002), (0.01, 0.01, 0.004), 15, radius=0.00003, seed=9)
+
+
+# r-camera (owner 2026-12-05: real camera moves): a constant-speed slide from the approved still, frames 0-179.
+import camera_move  # noqa: E402
+
+_build_still = build
+
+
+def build(spec, ctx):
+    _build_still(spec, ctx)
+    camera_move.apply(spec, 179, forward=0.10)

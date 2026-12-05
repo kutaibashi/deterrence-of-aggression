@@ -55,3 +55,14 @@ def build(spec, ctx):
     tw.scatter('Scrub', (hx - 0.03, hx + 0.03, hy - 0.03, hy + 0.025), 900, 2400, seed=46,
                exclude=lambda x, y: abs(x - hx) < 0.0092 and abs(y - hy) < 0.0058, coll=minis, dust=False)
     tw.atmosphere('Haze', (0.1, 0.1, 0.04), (hx, hy, 0.02), density=0.5, colour=(0.9, 0.82, 0.7))
+
+
+# r-camera (owner 2026-12-05: real camera moves): a constant-speed slide from the approved still, frames 0-119.
+import camera_move  # noqa: E402
+
+_build_still = build
+
+
+def build(spec, ctx):
+    _build_still(spec, ctx)
+    camera_move.apply(spec, 119, forward=0.04, right=0.12)

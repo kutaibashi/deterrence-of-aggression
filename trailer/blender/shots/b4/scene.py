@@ -79,3 +79,14 @@ def build(spec, ctx):
                (Vector((x, y)) - cam).length < 0.02, coll=minis)
     tw.atmosphere('Haze', (0.12, 0.12, 0.05), (ax - 0.01, ay - 0.012, 0.025), density=0.35,
                   colour=(0.75, 0.78, 0.85))
+
+
+# r-camera (owner 2026-12-05: real camera moves): a constant-speed slide from the approved still, frames 0-179.
+import camera_move  # noqa: E402
+
+_build_still = build
+
+
+def build(spec, ctx):
+    _build_still(spec, ctx)
+    camera_move.apply(spec, 179, forward=0.12, right=0.03)

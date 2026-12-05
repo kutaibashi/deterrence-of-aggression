@@ -23,3 +23,5 @@ __pycache__/
 *.log
 *.blend
 *.blend1
+blender/build/movecheck/
+blender/build/mc-*/
