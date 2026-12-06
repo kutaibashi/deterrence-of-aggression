@@ -1,0 +1,185 @@
+[
+ {
+  "name": "u1-d1",
+  "query": "day=1&step=2",
+  "t0": 0,
+  "t1": 5000,
+  "frames": 75,
+  "w": 405,
+  "h": 720,
+  "scale": 2.6666667,
+  "mobile": true,
+  "hud": true,
+  "keepTabs": true
+ },
+ {
+  "name": "u2-aleppo",
+  "query": "day=3&step=8",
+  "t0": 2500,
+  "t1": 9500,
+  "frames": 105,
+  "w": 405,
+  "h": 720,
+  "scale": 2.6666667,
+  "mobile": true,
+  "hud": true,
+  "keepTabs": true
+ },
+ {
+  "name": "u3-hama",
+  "query": "day=9&step=3",
+  "t0": 3000,
+  "t1": 8000,
+  "frames": 75,
+  "actions": [
+   {
+    "tap": [
+     189,
+     357
+    ]
+   },
+   {
+    "wait": 900
+   },
+   {
+    "snap": "slip"
+   }
+  ],
+  "w": 405,
+  "h": 720,
+  "scale": 2.6666667,
+  "mobile": true,
+  "hud": true,
+  "keepTabs": true
+ },
+ {
+  "name": "u4-search",
+  "query": "day=12&step=1",
+  "t0": 6000,
+  "t1": 6000,
+  "frames": 1,
+  "actions": [
+   {
+    "click": "button.btn--search"
+   },
+   {
+    "wait": 600
+   },
+   {
+    "snap": "s00"
+   },
+   {
+    "type": [
+     ".search__field",
+     "م"
+    ]
+   },
+   {
+    "wait": 250
+   },
+   {
+    "snap": "s01"
+   },
+   {
+    "type": [
+     ".search__field",
+     "ع"
+    ]
+   },
+   {
+    "wait": 250
+   },
+   {
+    "snap": "s02"
+   },
+   {
+    "type": [
+     ".search__field",
+     "ر"
+    ]
+   },
+   {
+    "wait": 250
+   },
+   {
+    "snap": "s03"
+   },
+   {
+    "type": [
+     ".search__field",
+     "ة"
+    ]
+   },
+   {
+    "wait": 250
+   },
+   {
+    "snap": "s04"
+   },
+   {
+    "wait": 500
+   },
+   {
+    "snap": "s05"
+   },
+   {
+    "press": "Enter"
+   },
+   {
+    "wait": 500
+   },
+   {
+    "snap": "s06"
+   },
+   {
+    "wait": 500
+   },
+   {
+    "snap": "s07"
+   },
+   {
+    "wait": 500
+   },
+   {
+    "snap": "s08"
+   },
+   {
+    "wait": 500
+   },
+   {
+    "snap": "s09"
+   },
+   {
+    "wait": 500
+   },
+   {
+    "snap": "s10"
+   },
+   {
+    "wait": 500
+   },
+   {
+    "snap": "s11"
+   }
+  ],
+  "w": 405,
+  "h": 720,
+  "scale": 2.6666667,
+  "mobile": true,
+  "hud": true,
+  "keepTabs": true
+ },
+ {
+  "name": "u5-finale",
+  "query": "day=13",
+  "t0": 0,
+  "t1": 23000,
+  "frames": 230,
+  "w": 405,
+  "h": 720,
+  "scale": 2.6666667,
+  "mobile": true,
+  "hud": true,
+  "keepTabs": true
+ }
+]

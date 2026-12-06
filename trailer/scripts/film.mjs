@@ -4,6 +4,8 @@
 // A shot: { "name": "r3-d1s2", "query": "day=1&step=2", "t0": 0, "t1": 2600, "frames": 40, "w": 2160, "h": 2160,
 //           "hud": false, "scale": 1 }   → public/board/<name>/0001.png …
 // --preview: only the first, middle and last frame of each shot, into public/board/_preview/.
+// "actions" (optional) run after the frames, in order: {"click": sel} {"tap": [x, y]} (CSS px) {"type": [sel, text]}
+// {"press": key} {"wait": ms} {"t": ms} (step the clock) {"snap": name} (→ <name>.png beside the frames).
 
 import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -54,6 +56,17 @@ for (const s of list) {
         // Two frames for React and the scene to draw at the new time, plus a moment for the wash to repaint.
         await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 60)))));
         await page.screenshot({ path: join(out, preview ? `${s.name}-${pad(i + 1)}.png` : `${pad(i + 1)}.png`) });
+    }
+    for (const a of s.actions ?? []) {
+        if (a.click) await page.click(a.click);
+        else if (a.tap) await page.mouse.click(a.tap[0], a.tap[1]);
+        else if (a.type) await page.locator(a.type[0]).pressSequentially(a.type[1], { delay: 90 });
+        else if (a.press) await page.keyboard.press(a.press);
+        else if (a.wait) await page.waitForTimeout(a.wait);
+        else if (a.t !== undefined) {
+            await page.evaluate((ms) => window.dispatchEvent(new CustomEvent('diorama:t', { detail: ms })), a.t);
+            await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 60)))));
+        } else if (a.snap) await page.screenshot({ path: join(out, `${a.snap}.png`) });
     }
     console.log(`${s.name}: ${picks.length} frames${errors.length ? '  ! ' + errors.join('; ') : ''}`);
     await ctx.close();

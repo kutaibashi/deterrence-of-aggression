@@ -13,7 +13,7 @@ export const DISPLAY = FONT.alexandria;
 export const DISPLAY_WEIGHT = 800;
 
 /** Words arrive one by one (right to left) and leave together. */
-export const Words: React.FC<{ text: string; from: number; to: number; size: number; color?: string; top?: string | number; side?: number }> = ({ text, from, to, size, color = C.ink, top = '42%', side = 100 }) => {
+export const Words: React.FC<{ text: string; from: number; to: number; size: number; color?: string; top?: string | number; side?: number; left?: number; right?: number }> = ({ text, from, to, size, color = C.ink, top = '42%', side = 100, left, right }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (f < from || f >= to) return null;
@@ -23,7 +23,7 @@ export const Words: React.FC<{ text: string; from: number; to: number; size: num
   const rule = interpolate(local, [4, 4 + dur('medium', fps)], [0, 1], { ...clamp, easing: ease.enterHero });
   return (
     <AbsoluteFill style={{ alignItems: 'center', opacity: out }}>
-      <div style={{ position: 'absolute', top, left: side, right: side, textAlign: 'center', transform: 'translateY(-50%)' }}>
+      <div style={{ position: 'absolute', top, left: left ?? side, right: right ?? side, textAlign: 'center', transform: 'translateY(-50%)' }}>
         <ArabicWords
           text={text}
           qaId={`words-${from}`}
