@@ -26,8 +26,9 @@ LAYERS = [
     # 12 s  the title lands (TITLE 360): a near blast and a far one stacked, the far one's long tail
     ('boom-far-bsb', 0.0, 12.0, 3.0, 5, 0.0, 2.2),
     ('boom-distant-city', 1.13, 12.0, 1.6, 4, 0.0, 1.0),
-    # 12.7-15 s  a far crowd swells under «غدًا»
-    ('crowd-parade-held', 4.6, 12.7, 2.3, -14, 1.4, 0.6),
+    # 12.7-15 s  under «غدًا»: the column keeps rolling on the living board, far off (owner: the crowd at the end
+    # "isn't fitting", so no crowd)
+    ('gen-apc-tracked-pass-s12', 9.0, 12.7, 2.3, -14, 0.8, 0.8),
 ]
 out = sys.argv[1]
 args = ['ffmpeg', '-nostdin', '-v', 'error', '-y']
