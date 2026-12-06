@@ -5,26 +5,26 @@
     "mode": "png",
     "frames": [
       0,
-      0
+      179
     ],
     "fps": 30,
     "size": [
       1920,
       1920
     ],
-    "sha256": "a2ebe87a78649e6c644d9f1bfa1f9b8ec66e50edb696b6c326b847a5c7d181d3",
+    "sha256": "df0e1b9bae6e61ad676240da97fb7a590f3d9bacaf4b62abda9fee164a464d77",
     "shaOf": "sha256 of the per-frame sha256 hex digests in frame order, one per line",
     "camera": {
       "file": "deliver/b8-homs-plate/camera.json",
-      "sha256": "c2a14577045a5141e6121fcfde49fd6255ec3e8c2b3c3dabf25651e393c9dd0d"
+      "sha256": "0f68824f7a6065dc591ba3de6b23e9cf1abebfdb33714a4c9d19265252ad931b"
     },
     "derivedFrom": {
-      "round": 16,
-      "roundDir": "rounds/r16",
+      "round": 18,
+      "roundDir": "rounds/r18",
       "variant": "a",
       "aspect": "plate",
-      "framesDir": "rounds/r16/plate/frames",
-      "settingsHash": "625324a3be6869b3657d46570207d1042059fd46402dad0a838bd588b085c725"
+      "framesDir": "rounds/r18/plate/frames",
+      "settingsHash": "d0e0fcadc857364206264a1cb3715175dbcd4498dccfc6ade1b56bc2d6051559"
     },
     "assets": [
       "local:board_base",
