@@ -9,6 +9,11 @@ export const FONT = {
   cairo: 'Cairo',
   noto: 'Noto Sans Arabic',
   kufi: 'Noto Kufi Arabic', // display: the board's own title face
+  reem: 'Reem Kufi', // display candidates for the teaser (OFL, Google Fonts)
+  kufam: 'Kufam',
+  messiri: 'El Messiri',
+  ruqaa: 'Aref Ruqaa',
+  amiri: 'Amiri',
   archivo: 'Archivo', // Latin display: variable width (fontStretch 62–125 %) + weight; condensed heavy for kinetic type
 } as const;
 
@@ -17,6 +22,11 @@ const faces: Array<[string, string]> = [
   [FONT.cairo, 'fonts/Cairo-VF.ttf'],
   [FONT.noto, 'fonts/NotoSansArabic-VF.ttf'],
   [FONT.kufi, 'fonts/NotoKufiArabic.woff2'],
+  [FONT.reem, 'fonts/ReemKufi-VF.ttf'],
+  [FONT.kufam, 'fonts/Kufam-VF.ttf'],
+  [FONT.messiri, 'fonts/ElMessiri-VF.ttf'],
+  [FONT.ruqaa, 'fonts/ArefRuqaa-Bold.ttf'],
+  [FONT.amiri, 'fonts/Amiri-Bold.ttf'],
 ];
 
 // Width axis: loadFont needs the stretch range so `fontStretch: '75%'` selects the condensed cut.
