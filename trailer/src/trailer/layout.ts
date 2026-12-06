@@ -5,6 +5,8 @@ import type React from 'react';
 
 export type Layout = {
   title: React.CSSProperties;
+  /** a city title kept off a tall landmark: the lower column on 9:16, the usual place elsewhere */
+  titleLow: React.CSSProperties;
   hero: React.CSSProperties;
   caption: React.CSSProperties;
   turnCaption: React.CSSProperties;
@@ -22,6 +24,7 @@ export const layoutFor = (width: number, height: number): Layout => {
     // 9:16
     return {
       title: { left: 192, right: 192, top: 320 },
+      titleLow: { left: 300, right: 300, top: 980 },
       hero: { left: 192, right: 192, top: 560 },
       // Captions in the upper column, under the city titles: the lower column (300–780) is too narrow for a line.
       caption: { left: 192, right: 192, top: 610 },
@@ -39,6 +42,7 @@ export const layoutFor = (width: number, height: number): Layout => {
     // 16:9
     return {
       title: { left: 96, right: 96, top: 90 },
+      titleLow: { left: 96, right: 96, top: 90 },
       hero: { left: 96, right: 96, top: 360 },
       caption: { left: 360, right: 360, top: 800 },
       turnCaption: { left: 96, right: 96, top: 70 },
@@ -54,6 +58,7 @@ export const layoutFor = (width: number, height: number): Layout => {
   // 1:1
   return {
     title: { left: 108, right: 108, top: 120 },
+    titleLow: { left: 108, right: 108, top: 120 },
     hero: { left: 108, right: 108, top: 380 },
     caption: { left: 140, right: 140, top: 740 },
     turnCaption: { left: 108, right: 108, top: 110 },

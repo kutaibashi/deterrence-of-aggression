@@ -5,26 +5,26 @@
     "mode": "png",
     "frames": [
       0,
-      0
+      179
     ],
     "fps": 30,
     "size": [
       1920,
       1920
     ],
-    "sha256": "ddebdba88063f62acb0331792423bf17c3249ab5d14bd8a0bf38b13416bd4f54",
+    "sha256": "e02cb4ec8f9aaf5488756c364b8d6a4ebc96a2e771086a0694b9a42426178a4b",
     "shaOf": "sha256 of the per-frame sha256 hex digests in frame order, one per line",
     "camera": {
       "file": "deliver/b9-saydnaya-plate/camera.json",
-      "sha256": "00335a34b43aef10a7147ef8cf40ee5f8fb242fa3f7837cd201933222f427b2c"
+      "sha256": "4fae9b4d60c62fe4ca90c2cc2e79eacf1d3cb3ad5ec7ff1f6dcf1db15cccd2af"
     },
     "derivedFrom": {
-      "round": 16,
-      "roundDir": "rounds/r16",
+      "round": 18,
+      "roundDir": "rounds/r18",
       "variant": "a",
       "aspect": "plate",
-      "framesDir": "rounds/r16/plate/frames",
-      "settingsHash": "9c2caa3ff0043ea2da33b39470842be579b91244d2ae21e8b44e71c470603739"
+      "framesDir": "rounds/r18/plate/frames",
+      "settingsHash": "7f9c13d771a5bcfdc79f599ade07e471195da5bea76ca6f1c496f330d9f2f821"
     },
     "assets": [
       "local:board_base",

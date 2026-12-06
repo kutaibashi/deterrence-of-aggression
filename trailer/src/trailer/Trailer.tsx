@@ -97,11 +97,11 @@ const Caption: React.FC<{ id: string; from: number; to: number; text: string; L:
   );
 };
 
-const CityTitle: React.FC<{ from: number; to: number; city: string; date: string; L: Layout }> = ({ from, to, city, date, L }) => {
+const CityTitle: React.FC<{ from: number; to: number; city: string; date: string; low?: boolean; L: Layout }> = ({ from, to, city, date, low, L }) => {
   const o = useInOut(from, to);
   if (o <= 0) return null;
   return (
-    <div style={{ position: 'absolute', ...L.title, opacity: o, textAlign: 'center' }}>
+    <div style={{ position: 'absolute', ...(low ? L.titleLow : L.title), opacity: o, textAlign: 'center' }}>
       <div data-qa-id={`title-${city}`} data-qa-role="primary" data-qa-lang="ar" dir="rtl" style={{ fontFamily: FONT.kufi, fontWeight: 700, fontSize: L.titleSize, lineHeight: 1.3, color: C.ink, textShadow: shadow, transform: `scale(${0.96 + 0.04 * o})` }}>
         {city}
       </div>

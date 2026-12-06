@@ -5,26 +5,26 @@
     "mode": "png",
     "frames": [
       0,
-      0
+      149
     ],
     "fps": 30,
     "size": [
       1920,
       1920
     ],
-    "sha256": "f4ddf35d53274152a8facfc99354ef195d9c10c9e090906a0f4ed39f6845907a",
+    "sha256": "df5ec7fbed0067541fdcf3b989b1705f4283b68445c4e44b3a7637debd9fc94e",
     "shaOf": "sha256 of the per-frame sha256 hex digests in frame order, one per line",
     "camera": {
       "file": "deliver/b11-damascus-plate/camera.json",
-      "sha256": "f4ef127a2a3aea2dbf62c8667bd67e85d73fbdc2d09f86662b00f78dd0f1174a"
+      "sha256": "1dda6b9548e066e8ff1b6553d969c8e72455f1ccd96eb27ec27c3ff3f17b640d"
     },
     "derivedFrom": {
-      "round": 17,
-      "roundDir": "rounds/r17",
+      "round": 19,
+      "roundDir": "rounds/r19",
       "variant": "a",
       "aspect": "plate",
-      "framesDir": "rounds/r17/plate/frames",
-      "settingsHash": "8bc75d31e5e1a838da24cef7b72e7517c885783f363e1d67af5a8b7eea23f7e7"
+      "framesDir": "rounds/r19/plate/frames",
+      "settingsHash": "dcf7b873d891293b9095cfd5fc9cd70509c9549aa13d2f7a753e8dd52f566196"
     },
     "assets": [
       "local:board_base",

@@ -5,26 +5,26 @@
     "mode": "png",
     "frames": [
       0,
-      0
+      119
     ],
     "fps": 30,
     "size": [
       1920,
       1920
     ],
-    "sha256": "2958b88c0152f649931c6944d614a7480ac2e3a4ea14583869f97290a6229e19",
+    "sha256": "1761f6a68b1700a629516785053a51e386a74f15acba11dbd16bb2bd4bbe82c0",
     "shaOf": "sha256 of the per-frame sha256 hex digests in frame order, one per line",
     "camera": {
       "file": "deliver/b6-hama-plate/camera.json",
-      "sha256": "0b8ac8e7edb1f385b5d811054184e352de4fe517f09b5839c65eb80a10d0a93a"
+      "sha256": "5bb06cf1a22ecd1f913fb040fb4932e6477a769459afca90766379a7b753344f"
     },
     "derivedFrom": {
-      "round": 10,
-      "roundDir": "rounds/r10",
+      "round": 13,
+      "roundDir": "rounds/r13",
       "variant": "a",
       "aspect": "plate",
-      "framesDir": "rounds/r10/plate/frames",
-      "settingsHash": "144a452d30b9913873929e0944ab5d2db7cf3d229fd5439279106ec16f1db509"
+      "framesDir": "rounds/r13/plate/frames",
+      "settingsHash": "eb9c41b7c9a92c338770bd55be05bb23c97716b289994d80f2305a67d646fdb6"
     },
     "assets": [
       "local:board_base",

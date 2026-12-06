@@ -37,16 +37,16 @@ export const SHOTS: Shot[] = [
   B('r5a-d4s3', 660, 700, 40),
   B('r5b-d6s1', 700, 740, 40),
   B('r5c-d9s1', 740, 780, 40),
-  P('b6-hama', 780, 900, { still: 'fin-hama', stillFocus: { x: 0.475, y: 0.47, zoom: 2.2 }, grade: 'none', push: [1.0, 1.08] }),
+  P('b6-hama', 780, 900, { grade: 'none', push: [1, 1] }),
   B('r7a-d9s3', 900, 940, 40),
   B('r7b-d10s1', 940, 980, 40),
   B('r7c-d11s4', 980, 1020, 40),
   P('b8-homs', 1020, 1200, { grade: 'none', push: [1, 1] }),
-  P('b9-saydnaya', 1200, 1380, { still: 'fin-saydnaya', stillFocus: { x: 0.475, y: 0.47, zoom: 2.4 }, grade: 'night', push: [1.0, 1.12] }),
+  P('b9-saydnaya', 1200, 1380, { grade: 'none', push: [1, 1] }),
   B('r10a-d12s1', 1380, 1440, 60),
   B('r10b-d12s2', 1440, 1500, 60),
   B('r10c-d12s3', 1500, 1560, 60),
-  P('b11-damascus', 1560, 1710, { still: 'fin-damascus', stillFocus: { x: 0.475, y: 0.47, zoom: 2.0 }, grade: 'dawn', push: [1.0, 1.1] }),
+  P('b11-damascus', 1560, 1710, { grade: 'none', push: [1, 1] }),
   B('r12-finale', 1710, 1800, 90, { push: [1.0, 1.05] }),
 ];
 
@@ -69,10 +69,10 @@ export const LINES: Line[] = [
 ];
 
 /** City titles on the hero shots. */
-export const TITLES: { from: number; to: number; city: string; date: string }[] = [
+export const TITLES: { from: number; to: number; city: string; date: string; low?: boolean }[] = [
   { from: 520, to: 655, city: 'حلب', date: '29 تشرين الثاني' },
   { from: 800, to: 895, city: 'حماة', date: '5 كانون الأول' },
-  { from: 1050, to: 1195, city: 'حمص', date: '8 كانون الأول' },
+  { from: 1050, to: 1195, city: 'حمص', date: '8 كانون الأول', low: true },
   { from: 1230, to: 1375, city: 'صيدنايا', date: 'فُتح السجن في 8 كانون الأول' },
   { from: 1590, to: 1705, city: 'دمشق', date: 'فجر 8 كانون الأول 2024' },
 ];
