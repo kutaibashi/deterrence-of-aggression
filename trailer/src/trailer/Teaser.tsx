@@ -8,7 +8,7 @@
 // faster and is cut on «3»; a small date line under «غدًا». 14 s.
 // v6 (owner: "how to make it more epic" -> "do all of them"): the frozen board comes alive before the title (same
 // frame 0001, now moving, the camera pulling back); the title slams in on a hit with dust and a front-line rule; a white
-// flash opens each glimpse; a quieter opening; a far crowd under «غدًا» (in the mix). Kufam for the Arabic. 15 s.
+// flash opens each glimpse; a quieter opening; a far crowd under «غدًا» (in the mix). Kufam for the Arabic, then Alexandria (owner rejected Kufam, picked A on the second sheet). 15 s.
 // Sound is mixed outside (scripts/teaser-mix.py) on the same frames.
 import React from 'react';
 import { AbsoluteFill, Easing, Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
@@ -20,7 +20,7 @@ import { layoutFor } from './layout';
 export const TEASER_FRAMES = 450;
 
 /** The display face for every Arabic line (candidates on the FontSheet composition). */
-const DISPLAY = FONT.kufam;
+const DISPLAY = FONT.alexandria;
 const DISPLAY_WEIGHT = 800;
 /** The board comes alive here; the title slams in at TITLE. */
 const ALIVE = 320;

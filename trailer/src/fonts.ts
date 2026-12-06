@@ -14,6 +14,12 @@ export const FONT = {
   messiri: 'El Messiri',
   ruqaa: 'Aref Ruqaa',
   amiri: 'Amiri',
+  alexandria: 'Alexandria', // second round of candidates (OFL, Google Fonts)
+  plex: 'IBM Plex Sans Arabic',
+  tajawal: 'Tajawal',
+  almarai: 'Almarai',
+  markazi: 'Markazi Text',
+  vazir: 'Vazirmatn',
   archivo: 'Archivo', // Latin display: variable width (fontStretch 62–125 %) + weight; condensed heavy for kinetic type
 } as const;
 
@@ -27,6 +33,12 @@ const faces: Array<[string, string]> = [
   [FONT.messiri, 'fonts/ElMessiri-VF.ttf'],
   [FONT.ruqaa, 'fonts/ArefRuqaa-Bold.ttf'],
   [FONT.amiri, 'fonts/Amiri-Bold.ttf'],
+  [FONT.alexandria, 'fonts/Alexandria-VF.ttf'],
+  [FONT.plex, 'fonts/IBMPlexSansArabic-Bold.ttf'],
+  [FONT.tajawal, 'fonts/Tajawal-Bold.ttf'],
+  [FONT.almarai, 'fonts/Almarai-Bold.ttf'],
+  [FONT.markazi, 'fonts/MarkaziText-VF.ttf'],
+  [FONT.vazir, 'fonts/Vazirmatn-VF.ttf'],
 ];
 
 // Width axis: loadFont needs the stretch range so `fontStretch: '75%'` selects the condensed cut.

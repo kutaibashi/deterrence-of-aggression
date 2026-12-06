@@ -20,7 +20,7 @@ export const Root: React.FC = () => (
     {/* The teaser (sound and effects only), 9:16 and 16:9. */}
     <Composition id="Teaser" component={Teaser} fps={FPS} width={1080} height={1920} durationInFrames={TEASER_FRAMES} defaultProps={{ qa: false }} />
     <Composition id="Teaser16x9" component={Teaser} fps={FPS} width={1920} height={1080} durationInFrames={TEASER_FRAMES} defaultProps={{ qa: false }} />
-    <Composition id="FontSheet" component={FontSheet} fps={FPS} width={1800} height={2000} durationInFrames={1} />
+    <Composition id="FontSheet" component={FontSheet} fps={FPS} width={2100} height={1500} durationInFrames={1} />
     {/* Concept boards (kept: the chosen direction, qa/concept/). */}
     <Composition id="Styleframes" component={Styleframes} fps={FPS} width={1080} height={1920} durationInFrames={900} defaultProps={{ qa: false, concept: 1, frame: 1 }} />
   </>
