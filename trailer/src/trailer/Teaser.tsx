@@ -12,25 +12,20 @@
 // Sound is mixed outside (scripts/teaser-mix.py) on the same frames.
 import React from 'react';
 import { AbsoluteFill, Easing, Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import { ArabicWords } from '../components/ArabicWords';
+import { C, clamp, DISPLAY, DISPLAY_WEIGHT, Dust, Finish, Flash, Words, shakeAt } from './fx';
 import { FONT } from '../fonts';
 import { dur, ease } from '../motion-tokens';
 import { layoutFor } from './layout';
 
 export const TEASER_FRAMES = 450;
 
-/** The display face for every Arabic line (candidates on the FontSheet composition). */
-const DISPLAY = FONT.alexandria;
-const DISPLAY_WEIGHT = 800;
 /** The board comes alive here; the title slams in at TITLE. */
 const ALIVE = 320;
 const TITLE = 360;
 /** A slow camera pull-back that keeps moving to the last frame. */
 const PULL = Easing.bezier(0.25, 0.1, 0.35, 1);
 
-const C = { night: '#0B0A08', ink: '#F3EBDC', brass: '#D9B45A' };
 const pad = (n: number) => String(n).padStart(4, '0');
-const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
 /** One living plate in real time: frame `start` at global frame `from`, with a push and a brightness curve. */
 const Plate: React.FC<{ id: string; from: number; to: number; start: number; push: [number, number]; light?: [number[], number[]]; blur?: number; easing?: (t: number) => number }> = ({ id, from, to, start, push, light, blur = 0, easing = ease.standard }) => {
@@ -50,34 +45,6 @@ const Plate: React.FC<{ id: string; from: number; to: number; start: number; pus
         data-qa-motion="internal"
         style={{ position: 'absolute', width: side, height: side, left: (width - side) / 2, top: (height - side) / 2, transform: `scale(${s})`, filter: `brightness(${b})${blur ? ` blur(${blur}px)` : ''}` }}
       />
-    </AbsoluteFill>
-  );
-};
-
-/** Words arrive one by one (right to left) and leave together. */
-const Words: React.FC<{ text: string; from: number; to: number; size: number; color?: string; top?: string }> = ({ text, from, to, size, color = C.ink, top = '42%' }) => {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  if (f < from || f >= to) return null;
-  const local = f - from;
-  const d = dur('small', fps, 'focal');
-  const out = interpolate(f, [to - 10, to], [1, 0], { ...clamp, easing: ease.exit });
-  const rule = interpolate(local, [4, 4 + dur('medium', fps)], [0, 1], { ...clamp, easing: ease.enterHero });
-  return (
-    <AbsoluteFill style={{ alignItems: 'center', opacity: out }}>
-      <div style={{ position: 'absolute', top, left: 100, right: 100, textAlign: 'center', transform: 'translateY(-50%)' }}>
-        <ArabicWords
-          text={text}
-          qaId={`words-${from}`}
-          role="primary"
-          style={{ fontFamily: DISPLAY, fontWeight: DISPLAY_WEIGHT, fontSize: size, lineHeight: 1.35, color, textWrap: 'balance', whiteSpace: 'pre-line', textShadow: '0 0 40px rgba(0,0,0,0.95), 0 4px 18px rgba(0,0,0,0.9)' }}
-          wordStyle={(w) => {
-            const t = interpolate(local, [w.index * 5, w.index * 5 + d], [0, 1], { ...clamp, easing: ease.enterHero });
-            return { opacity: t, transform: `translateY(${(1 - t) * 18}px)`, filter: `blur(${(1 - t) * 6}px)` };
-          }}
-        />
-        <div style={{ height: 3, width: 220 * rule, margin: '26px auto 0', background: C.brass, opacity: 0.85 }} />
-      </div>
     </AbsoluteFill>
   );
 };
@@ -129,69 +96,6 @@ const Title: React.FC<{ from: number }> = ({ from }) => {
       </div>
     </AbsoluteFill>
   );
-};
-
-/** A puff of dust thrown out from the title when it lands: seeded grains flying outward, slowing, fading. */
-const Dust: React.FC<{ from: number }> = ({ from }) => {
-  const f = useCurrentFrame();
-  const { width, height } = useVideoConfig();
-  const k = f - from;
-  if (k < 0 || k > 40) return null;
-  const cx = width / 2;
-  const cy = height / 2 + (height > width ? -120 : -20);
-  const t = 1 - Math.exp(-k / 9);
-  return (
-    <svg width={width} height={height} style={{ position: 'absolute', inset: 0 }} data-qa-id="title-dust" data-qa-role="decor" data-qa-motion="internal">
-      {Array.from({ length: 70 }, (_, i) => {
-        const a = random(`da${i}`) * Math.PI * 2;
-        const v = 120 + random(`dv${i}`) * 420;
-        const r = 1.5 + random(`dr${i}`) * 4;
-        const x = cx + Math.cos(a) * v * t * 1.3;
-        const y = cy + Math.sin(a) * v * t * 0.55 + k * k * 0.04;
-        const o = interpolate(k, [0, 3, 40], [0, 0.55, 0], clamp) * (0.4 + random(`do${i}`) * 0.6);
-        return <circle key={i} cx={x} cy={y} r={r} fill="#C9B79A" opacity={o} />;
-      })}
-    </svg>
-  );
-};
-
-/** A two-frame white-hot flash, as if the blast lit the room. Hits are at least 0.8 s apart (flash safety). */
-const Flash: React.FC<{ at: number[] }> = ({ at }) => {
-  const f = useCurrentFrame();
-  const h = at.find((a) => f >= a && f < a + 3);
-  if (h === undefined) return null;
-  const o = [0.85, 0.4, 0.12][f - h];
-  return <AbsoluteFill style={{ background: '#FFF4E0', opacity: o, mixBlendMode: 'screen' }} />;
-};
-
-/** Film grain, a new seed every frame, and the room's dark edges. */
-const Finish: React.FC = () => {
-  const f = useCurrentFrame();
-  const x = Math.floor(random(`gx${f}`) * 200);
-  const y = Math.floor(random(`gy${f}`) * 200);
-  return (
-    <AbsoluteFill style={{ pointerEvents: 'none' }}>
-      <AbsoluteFill style={{ background: 'radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0,0,0,0) 45%, rgba(11,10,8,0.78) 100%)' }} />
-      <svg width="100%" height="100%" style={{ position: 'absolute', inset: 0, opacity: 0.09, mixBlendMode: 'overlay' }}>
-        <filter id="grain">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={f % 97} />
-        </filter>
-        <rect x={-x} y={-y} width="120%" height="120%" filter="url(#grain)" />
-      </svg>
-    </AbsoluteFill>
-  );
-};
-
-/** A blast shakes the frame: a few frames of decaying random offset. */
-const shakeAt = (f: number, hits: number[]) => {
-  for (const h of hits) {
-    const k = f - h;
-    if (k >= 0 && k < 12) {
-      const a = 14 * Math.exp(-k / 3.5);
-      return `translate(${(random(`sx${f}`) - 0.5) * 2 * a}px, ${(random(`sy${f}`) - 0.5) * 2 * a}px)`;
-    }
-  }
-  return 'none';
 };
 
 /** The frozen board: one still frame of the front, pushed in slowly. Nothing on it moves. */

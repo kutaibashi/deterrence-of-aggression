@@ -4,6 +4,7 @@ import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoCo
 import { FONT } from '../fonts';
 import { dur, ease } from '../motion-tokens';
 import type { Layout } from './layout';
+import { DISPLAY } from './fx';
 
 const brass = '#D9B45A';
 
@@ -20,7 +21,7 @@ export const EndCard: React.FC<{ L: Layout }> = ({ L }) => {
         data-qa-role="primary"
         data-qa-lang="ar"
         dir="rtl"
-        style={{ position: 'absolute', ...L.hero, top: (L.hero.top as number) - 40, textAlign: 'center', whiteSpace: 'nowrap', fontFamily: FONT.kufi, fontWeight: 700, fontSize: L.endSize, color: '#F3EBDC', opacity: enter, textShadow: '0 4px 30px rgba(0,0,0,0.9)' }}
+        style={{ position: 'absolute', ...L.hero, top: (L.hero.top as number) - 40, textAlign: 'center', whiteSpace: 'nowrap', fontFamily: DISPLAY, fontWeight: 800, fontSize: L.endSize, color: '#F3EBDC', opacity: enter, textShadow: '0 4px 30px rgba(0,0,0,0.9)' }}
       >
         مجسّم تفاعليّ
       </div>
