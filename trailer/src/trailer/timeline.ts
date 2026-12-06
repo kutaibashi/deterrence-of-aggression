@@ -10,6 +10,7 @@ export type Shot = {
   from: number;
   dur: number;
   kind: 'plate' | 'board';
+  /** plates are 1920 px squares (Blender deliver), board frames 2160 */
   /** frames on disk (folder public/<kind>s/<id>/0001.png …) */
   frames: number;
   /** until a Blender plate exists: a still of the board standing in for it (public/grabs/<still>.png), graded */
@@ -26,12 +27,13 @@ const P = (id: string, from: number, to: number, o: Partial<Shot> = {}): Shot =>
 const B = (id: string, from: number, to: number, frames: number, o: Partial<Shot> = {}): Shot => ({ id, from, dur: to - from, kind: 'board', frames, ...o });
 
 export const SHOTS: Shot[] = [
-  P('b1-cold-open', 0, 240, { still: 'd1-wide', stillFocus: { x: 0.42, y: 0.48, zoom: 1.25 }, grade: 'frozen', push: [1.0, 1.08] }),
+  // delivered living plates (owner picks 2026-12-06): the camera moves inside the plate, so no push
+  P('b1-cold-open', 0, 240, { grade: 'none', push: [1, 1] }),
   P('b2-break', 240, 360, { still: 'd3-aleppo', stillFocus: { x: 0.5, y: 0.5, zoom: 1.1 }, grade: 'none', push: [1.04, 1.12] }),
   B('r3a-d1s2', 360, 400, 40),
   B('r3b-d2s5', 400, 440, 40),
   B('r3c-d3s7', 440, 480, 40),
-  P('b4-aleppo', 480, 660, { still: 'fin-aleppo', stillFocus: { x: 0.475, y: 0.47, zoom: 2.2 }, grade: 'dawn', push: [1.0, 1.1] }),
+  P('b4-aleppo', 480, 660, { grade: 'none', push: [1, 1] }),
   B('r5a-d4s3', 660, 700, 40),
   B('r5b-d6s1', 700, 740, 40),
   B('r5c-d9s1', 740, 780, 40),
@@ -39,7 +41,7 @@ export const SHOTS: Shot[] = [
   B('r7a-d9s3', 900, 940, 40),
   B('r7b-d10s1', 940, 980, 40),
   B('r7c-d11s4', 980, 1020, 40),
-  P('b8-homs', 1020, 1200, { still: 'fin-homs', stillFocus: { x: 0.485, y: 0.45, zoom: 2.4 }, grade: 'none', push: [1.0, 1.1] }),
+  P('b8-homs', 1020, 1200, { grade: 'none', push: [1, 1] }),
   P('b9-saydnaya', 1200, 1380, { still: 'fin-saydnaya', stillFocus: { x: 0.475, y: 0.47, zoom: 2.4 }, grade: 'night', push: [1.0, 1.12] }),
   B('r10a-d12s1', 1380, 1440, 60),
   B('r10b-d12s2', 1440, 1500, 60),

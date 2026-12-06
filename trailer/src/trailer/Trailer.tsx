@@ -34,8 +34,9 @@ const ShotView: React.FC<{ shot: Shot; plates: boolean }> = ({ shot, plates }) =
   const zoom = usePlate ? 1 : (shot.stillFocus?.zoom ?? 1);
   const f = usePlate ? (shot.focus ?? { x: 0.5, y: 0.5 }) : { x: shot.stillFocus?.x ?? 0.5, y: shot.stillFocus?.y ?? 0.5 };
   // Source size in canvas pixels: the plate covers the canvas, then the shot's zoom and push.
-  const srcW = usePlate ? 2160 : 1080;
-  const srcH = usePlate ? 2160 : 1920;
+  const side = shot.kind === 'plate' ? 1920 : 2160;
+  const srcW = usePlate ? side : 1080;
+  const srcH = usePlate ? side : 1920;
   const cover = Math.max(width / srcW, height / srcH) * zoom * push;
   const w = srcW * cover;
   const h = srcH * cover;
@@ -141,7 +142,7 @@ export const Trailer: React.FC<TrailerProps> = ({ qa, plates = false }) => {
       {SHOTS.map((s) => (
         <Sequence key={s.id} from={s.from} durationInFrames={s.dur} layout="none">
           <ShotView shot={s} plates={plates} />
-          {s.id === 'b1-cold-open' && !plates ? <Dust /> : null}
+          {s.id === 'b1-cold-open' && s.still && !plates ? <Dust /> : null}
         </Sequence>
       ))}
       <Sequence from={TURN.from} durationInFrames={TURN.to - TURN.from} layout="none">
