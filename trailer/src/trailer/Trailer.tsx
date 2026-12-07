@@ -216,8 +216,8 @@ const Label: React.FC<{ from: number; to: number; text: string }> = ({ from, to,
   const out = interpolate(f, [to - 6, to], [1, 0], clamp);
   const tall = height > width;
   return (
-    <div style={{ position: 'absolute', top: tall ? 1120 : height - 190, left: 0, right: 0, textAlign: 'center', opacity: t * out }}>
-      <span data-qa-id={`label-${from}`} data-qa-role="text" data-qa-lang="ar" dir="rtl" style={{ display: 'inline-block', padding: '12px 30px', borderTop: `3px solid ${C.brass}`, background: 'rgba(11,10,8,0.62)', fontFamily: FONT.readex, fontWeight: 600, fontSize: tall ? 50 : 44, color: C.ink, transform: `translateY(${(1 - t) * 12}px)` }}>
+    <div style={{ position: 'absolute', top: tall ? 1160 : height - 200, left: 0, right: 0, textAlign: 'center', opacity: t * out }}>
+      <span data-qa-id={`label-${from}`} data-qa-role="text" data-qa-lang="ar" dir="rtl" style={{ display: 'inline-block', padding: '12px 30px', borderTop: `3px solid ${C.brass}`, background: 'rgba(11,10,8,0.62)', fontFamily: FONT.readex, fontWeight: 600, fontSize: tall ? 60 : 50, color: C.ink, transform: `translateY(${(1 - t) * 12}px)` }}>
         {text}
       </span>
     </div>

@@ -32,7 +32,7 @@ export const SHOTS: Shot[] = [
   P('b11-damascus', 1175, 1235, { start: 75, frames: 60 }),
 ];
 
-/** Small name tags on the wow cuts. */
+/** The landmarks' names: the only words on the wow cuts (owner 2026-12-07: show only the landmarks). */
 export const LABELS: { from: number; to: number; text: string }[] = [
   { from: 999, to: 1055, text: 'نواعير حماة' },
   { from: 1059, to: 1115, text: 'ساعة حمص' },
@@ -97,9 +97,8 @@ export const CARDS: Card[] = [
   { id: 'f2a', from: 492, to: 600, text: 'اضغط على أيّ بلدة.', place: 'head' },
   { id: 'f2b', from: 606, to: 752, text: 'متى تحرّرت، وكيف،\nوبأيّ مصدر.', place: 'head' },
   { id: 'f3', from: 762, to: 992, text: 'ابحث عن بلدتك.', place: 'head' },
-  { id: 'wow', from: 1000, to: 1232, text: 'والمدن بمعالمها،\nمجسّمةً كما هي.', place: 'over' },
-  { id: 'free', from: 1245, to: 1355, text: 'على الهاتف والحاسوب،\nمجّانًا.', place: 'turn' },
-  { id: 'pick', from: 1361, to: 1472, text: 'اختر أيّ يومٍ\nمن الاثني عشر.', place: 'turn' },
+  { id: 'back', from: 1245, to: 1355, text: 'عُد إلى أيّ يوم،\nوإلى أيّ ساعةٍ فيه.', place: 'turn' },
+  { id: 'free', from: 1361, to: 1472, text: 'مجّانًا في متصفّحك،\nعلى الهاتف والحاسوب.', place: 'turn' },
 ];
 
 /** Kept for the type's other users; v4 has no city titles. */
