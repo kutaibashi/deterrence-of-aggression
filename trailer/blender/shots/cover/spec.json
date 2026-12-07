@@ -221,7 +221,8 @@
   },
   "quality": {
    "r00": "lookdev",
-   "r05": "r05 (owner: go on): final-still preset, full size (portrait 1620x2025, wide 1920x1080)"
+   "r05": "r05 (owner: go on): final-still preset, full size (portrait 1620x2025, wide 1920x1080)",
+   "r11": "r11 (owner: fix all of them, then the critics again): lookdev -> final-still (full size, 1024 samples adaptive 0.01, OIDN high) on the r10 scene"
   }
  }
 }
