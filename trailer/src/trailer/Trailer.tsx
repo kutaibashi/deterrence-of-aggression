@@ -92,7 +92,7 @@ const Phone: React.FC = () => {
   if (!s) return null;
   const src = screenSrc(s, f);
   const runStart = runStartOf(s);
-  const enter = interpolate(f, [runStart, runStart + dur('large', fps, 'hero')], [0, 1], { ...clamp, easing: ease.enterLarge });
+  const enter = interpolate(f, [runStart, runStart + (runStart === SCREENS.find((x) => !x.full)!.from ? dur('large', fps, 'hero') : dur('medium', fps))], [0, 1], { ...clamp, easing: ease.enterLarge });
   const p = phoneBox(width, height);
   const w = p.h * 0.5625;
   const k = p.h / 1920;
@@ -152,16 +152,15 @@ const Finger: React.FC<{ t: (typeof TAPS)[number]; k: number; f: number }> = ({ 
   );
 };
 
-/** The feature's number, small and brass, above its headline: «1 / 3». It changes in place from chapter to chapter. */
+/** The feature's number, small and brass, above its headline: «1 / 3». */
 const ChapterMark: React.FC<{ L: Layout }> = ({ L }) => {
   const f = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const c = CHAPTERS.find((x) => f >= x.from && f < x.to);
   if (!c) return null;
-  const first = c.n === 1;
-  const last = c.n === CHAPTERS.length;
-  const t = interpolate(f, [c.from + (first ? 4 : 0), c.from + (first ? 4 : 0) + dur('small', fps)], [0, 1], { ...clamp, easing: ease.enterHero });
-  const out = last ? interpolate(f, [c.to - 10, c.to], [1, 0], { ...clamp, easing: ease.exit }) : 1;
+  // each feature is its own chapter (a landmark plays between them), so the mark comes in and goes with it
+  const t = interpolate(f, [c.from + 4, c.from + 4 + dur('small', fps)], [0, 1], { ...clamp, easing: ease.enterHero });
+  const out = interpolate(f, [c.to - 10, c.to], [1, 0], { ...clamp, easing: ease.exit });
   const b = cardBox(L, 'head', width, height);
   const tall = height > width;
   const top = tall ? 128 : (b.top as number) - 190;
