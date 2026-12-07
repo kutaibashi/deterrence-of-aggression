@@ -1,0 +1,816 @@
+{
+  "version": 2,
+  "round": "r15",
+  "includeControl": true,
+  "hero": false,
+  "inputs": {
+    "portrait": "0fc3dbf963f25d927794428356f28c646a8cff75356c965fb858467eeda3c010",
+    "wide": "33ba33b3aa2f2bc1ed8d699e9367eab9ae13dcba9c251e9447904c56b913b1ec"
+  },
+  "rules": {
+    "critic": "role (both orders must agree)",
+    "minIou": 0.3,
+    "minG3Overlap": 0.3,
+    "maxG3TellArea": 0.015,
+    "g3": "checks.json"
+  },
+  "blocking": [],
+  "unconfirmed": [
+    {
+      "id": "tb27560712a12",
+      "image": "portrait",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.5,
+      "what": "behind the board the clay view is a pure black void with no walls, though the colour view shows a room",
+      "why": "the room in the colour view gets no light and gives no bounce in clay; the set floats in emptiness",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "td43fcb44234b",
+      "image": "portrait",
+      "x": 0,
+      "y": 0,
+      "w": 0.11,
+      "h": 0.66,
+      "what": "the smoke on the left edge is the same smooth, uniformly soft brown mass",
+      "why": "same lack of wispy breakup and varying density as the right-hand column",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t09bc6612cd09",
+      "image": "portrait",
+      "x": 0.62,
+      "y": 0,
+      "w": 0.38,
+      "h": 0.6,
+      "what": "the brown smoke column on the right is a smooth, rubbery billowing mass with rounded, evenly soft edges",
+      "why": "real smoke breaks into fine wisps and changes density; this has one smooth density, round lobes everywhere and no fine structure, even allowing for defocus",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tb84103de6032",
+      "image": "portrait",
+      "x": 0.07,
+      "y": 0.17,
+      "w": 0.17,
+      "h": 0.08,
+      "what": "the pendant bulb clips to pure white and the shade is a perfect smooth cone, but the board below shows no pool of light from it",
+      "why": "a bare bulb this bright would light the table beneath it; the bulb looks lit but lights nothing, and the shade has no dents, dust or seams",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t86760d446655",
+      "image": "portrait",
+      "x": 0.25,
+      "y": 0.2,
+      "w": 0.43,
+      "h": 0.33,
+      "what": "a warm orange glow sits on the back wall behind the castle with no lamp or window to cause it",
+      "why": "light with no plausible source; the only visible lamp hangs far to the left",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tab305d639154",
+      "image": "portrait",
+      "x": 0.3,
+      "y": 0.41,
+      "w": 0.045,
+      "h": 0.15,
+      "what": "the left standard is a stiff vertical panel with one sharp crease, standing perfectly upright",
+      "why": "it reads as a rigid board, not cloth; it has no drape or sag",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tafabacd0a0a4",
+      "image": "portrait",
+      "x": 0.33,
+      "y": 0.41,
+      "w": 0.33,
+      "h": 0.16,
+      "what": "the castle's stone pattern is the same tiled brick image on every tower and wall, at one scale, and the silhouettes stay flat",
+      "why": "a painted or sculpted miniature varies from face to face; here the same pattern repeats and adds no relief at the edges",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t38b9234cb562",
+      "image": "portrait",
+      "x": 0.46,
+      "y": 0.41,
+      "w": 0.2,
+      "h": 0.15,
+      "what": "the castle blocks are perfect boxes with knife-sharp corners and dead-straight edges, with no bevel highlight",
+      "why": "built or cast miniatures have softened edges that catch a highlight",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tbd4a19287714",
+      "image": "portrait",
+      "x": 0.515,
+      "y": 0.43,
+      "w": 0.06,
+      "h": 0.03,
+      "what": "the three arched windows are flat, evenly lit pure white",
+      "why": "they show no inner gradient or glass, just flat white cut-outs",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t0f599577daae",
+      "image": "portrait",
+      "x": 0.55,
+      "y": 0.44,
+      "w": 0.12,
+      "h": 0.105,
+      "what": "the big fire at the castle gate is made of hard faceted petal shapes with clean outlines, and its core clips to flat white",
+      "why": "real flame is a soft, flickering, semi-transparent gradient with ragged tongues; these are solid spikes with crisp edges and a flat glow, like cut card",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t428e88cad595",
+      "image": "portrait",
+      "x": 0,
+      "y": 0.46,
+      "w": 0.06,
+      "h": 0.13,
+      "what": "the small fires at the left edge are the same faceted white-cored spikes",
+      "why": "they repeat the shape of the big fire and light nothing around them",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t92b01b182817",
+      "image": "portrait",
+      "x": 0,
+      "y": 0.48,
+      "w": 0.3,
+      "h": 0.06,
+      "what": "the background hills are smooth noise-like humps with soft, even shading and a glowing rim",
+      "why": "they have no texture or sculpt marks and are evenly smooth like a displaced plane",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tb23c826f8a00",
+      "image": "portrait",
+      "x": 0.26,
+      "y": 0.5,
+      "w": 0.22,
+      "h": 0.1,
+      "what": "the castle mound is a clean sloped plinth with straight edges and no contact detail where it meets the terrain",
+      "why": "built-up ground has an irregular profile; this is a geometric frustum dropped onto the board",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tdb7898191102",
+      "image": "portrait",
+      "x": 0.29,
+      "y": 0.53,
+      "w": 0.18,
+      "h": 0.27,
+      "what": "the soldiers are identical figures with identical helmets and poses",
+      "why": "the same model copied with no variation",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t1f3f7f6c6b29",
+      "image": "portrait",
+      "x": 0.48,
+      "y": 0.53,
+      "w": 0.26,
+      "h": 0.1,
+      "what": "the fire sits right above the tank, but the tank's hull and the castle wall next to it pick up no warm light from it",
+      "why": "a fire this bright would throw orange light and flicker over the nearby surfaces; here the tank and wall keep the same flat ambient light as the rest of the board",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t9bf98996d2e4",
+      "image": "portrait",
+      "x": 0,
+      "y": 0.55,
+      "w": 1,
+      "h": 0.45,
+      "what": "in clay the whole board is evenly lit, with almost no cast shadows from the vehicles, figures or rocks",
+      "why": "flat ambient fill and no directional shadow; neither the hanging lamp nor the fires cast any visible shadows",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tc3b06fedd83b",
+      "image": "portrait",
+      "x": 0.68,
+      "y": 0.565,
+      "w": 0.06,
+      "h": 0.045,
+      "what": "the small fire behind the tank's rear is a glowing faceted blob with no light falling on the hull next to it",
+      "why": "emission with no matching illumination on what touches it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t61c4955db7d3",
+      "image": "portrait",
+      "x": 0,
+      "y": 0.6,
+      "w": 0.26,
+      "h": 0.4,
+      "what": "the green pickups are boxy primitives with one even plastic sheen on every panel, sharp corners, and no scuffs or seam lines",
+      "why": "roughness is the same everywhere, and nothing shows moulding, paint or handling",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t6edccd4be75e",
+      "image": "portrait",
+      "x": 0,
+      "y": 0.6,
+      "w": 0.45,
+      "h": 0.4,
+      "what": "pickups and riders are uniform clean green with a plastic sheen; no chipped edges or dark wash",
+      "why": "contract: painted miniatures, matte enamel, worn edges, dark wash in recesses",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "informed"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tbfc57ed73ba3",
+      "image": "portrait",
+      "x": 0.3,
+      "y": 0.6,
+      "w": 0.7,
+      "h": 0.33,
+      "what": "the scattered rocks and bushes are the same few clustered-sphere shapes repeated across the whole field at an even density",
+      "why": "instanced copies spread evenly; real scenic scatter varies in shape, size and how it clumps",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t0b036ec0ea9d",
+      "image": "portrait",
+      "x": 0.24,
+      "y": 0.62,
+      "w": 0.26,
+      "h": 0.38,
+      "what": "the dark road has a knife-sharp, perfectly clean edge against the green and a uniform wood-grain fill",
+      "why": "a real road or painted strip shows feathering, overlap or a raised edge where it meets the ground",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t878255388702",
+      "image": "portrait",
+      "x": 0.24,
+      "y": 0.63,
+      "w": 0.26,
+      "h": 0.37,
+      "what": "the road is a flat dark strip with a perfectly crisp, smooth edge against the grass",
+      "why": "a road on a model or in reality has ragged shoulders; this looks painted on",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tc94f8e9cb5b8",
+      "image": "portrait",
+      "x": 0.3,
+      "y": 0.66,
+      "w": 0.7,
+      "h": 0.34,
+      "what": "the green ground is one flat, even matte colour with faint drawn lines, with no flocking, dust or wear",
+      "why": "a colour this even across a large surface, with no micro-variation, gives away a shader",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t9f26f1ecdd65",
+      "image": "wide",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.55,
+      "what": "two big brown smoke columns rise as soft, smeared shapes that glow warm brown with no darker core or sharp billow edges",
+      "why": "real smoke has crisp billow edges, a dense dark core and lighter thin wisps; these read as soft, evenly lit haze shapes with no source at the base",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tc56d7c36dd0a",
+      "image": "wide",
+      "x": 0.06,
+      "y": 0,
+      "w": 0.2,
+      "h": 0.56,
+      "what": "the left smoke is a soft vertical column painted onto the dark wall, with no source fire below it and no change in depth",
+      "why": "it doesn't rise from any of the fires; it sits behind the hills like a backdrop texture with blurry, face-like lumps",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t3e8c9325abfa",
+      "image": "wide",
+      "x": 0.16,
+      "y": 0,
+      "w": 0.13,
+      "h": 0.04,
+      "what": "a grey disc (a lamp shade) hangs in from the top edge with no visible cord or fixture, and has a smooth, uniform plastic sheen",
+      "why": "an object cut by the frame and lit like a clean primitive, with no support in view, reads as floating",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "te6bb63baf2e8",
+      "image": "wide",
+      "x": 0.3,
+      "y": 0,
+      "w": 0.4,
+      "h": 0.45,
+      "what": "the backdrop behind the castle is a smooth warm brown glow that fades evenly into dark, with no texture or features",
+      "why": "the subject is centred and symmetrical in front of an empty, featureless glow, which looks like a staged void rather than a real place",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tb212769ecd3d",
+      "image": "wide",
+      "x": 0.62,
+      "y": 0,
+      "w": 0.38,
+      "h": 0.56,
+      "what": "the right smoke is another large blurred mass that starts behind the hills, with no fire beneath it",
+      "why": "smoke has to come from something; this hangs as a flat, soft-edged shape on the backdrop",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t3a6b8a66eadd",
+      "image": "wide",
+      "x": 0.46,
+      "y": 0.17,
+      "w": 0.07,
+      "h": 0.09,
+      "what": "the flag on the castle is printed in flat, fully saturated colours with clean edges, and its folds shade evenly with no fabric weave",
+      "why": "real cloth shows weave, frayed edges and colour loss in the shaded folds; this is a smooth surface with a clean texture on it",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tde45917565cc",
+      "image": "wide",
+      "x": 0.37,
+      "y": 0.34,
+      "w": 0.25,
+      "h": 0.27,
+      "what": "the castle's stone blocks repeat as a regular tiled pattern on every wall, and the tower corners and crenellations are knife-sharp with no chipping",
+      "why": "carved or cast stone shows wear, rounded corners and uneven block sizes; this is one stone pattern repeated on clean box shapes",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tde2ee6871bfb",
+      "image": "wide",
+      "x": 0.51,
+      "y": 0.39,
+      "w": 0.05,
+      "h": 0.03,
+      "what": "the three arched castle windows glow as flat, even white shapes with no interior detail",
+      "why": "lit windows show falloff and some detail inside; uniform white cut-outs look like a self-lit surface",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t0fcd6884085f",
+      "image": "wide",
+      "x": 0.54,
+      "y": 0.41,
+      "w": 0.09,
+      "h": 0.21,
+      "what": "the fire beside the castle gate is a cluster of smooth, symmetric glowing cone petals whose cores clip to flat white",
+      "why": "real flame is ragged, flickers into thin tongues and has a dark-red to yellow gradient with soot; these are clean geometric spikes with no wisps, no smoke at their tips and no detail where they clip",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t3c64177504c4",
+      "image": "wide",
+      "x": 0.345,
+      "y": 0.45,
+      "w": 0.025,
+      "h": 0.15,
+      "what": "the hanging flag beside the rider is a stiff slab with straight sides and no cloth folds",
+      "why": "fabric drapes and sags; this is a rigid block with knife-sharp edges",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "t093a64f1990a",
+      "image": "wide",
+      "x": 0,
+      "y": 0.47,
+      "w": 0.35,
+      "h": 0.1,
+      "what": "the distant hills on the left are lit bright warm orange while the foreground in front of them is plain grey",
+      "why": "a backlight that strikes only the far hills and not the near ground has no plausible single source",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t2106f3b4ad24",
+      "image": "wide",
+      "x": 0.31,
+      "y": 0.49,
+      "w": 0.38,
+      "h": 0.19,
+      "what": "the sloped plinth under the castle carries the same flat block texture stretched across perfectly straight diagonal faces",
+      "why": "on a real slope the stone pattern would follow the surface and show seams; here it reads as a flat image wrapped over a clean wedge",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "tc33b6de60ee7",
+      "image": "wide",
+      "x": 0.32,
+      "y": 0.5,
+      "w": 0.16,
+      "h": 0.18,
+      "what": "the mound's slope uses the same masonry texture, stretched over a flat, sloped plane",
+      "why": "the block courses run at the same scale on a slanted face with no change in perspective or joints",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tf4883f4914c9",
+      "image": "wide",
+      "x": 0.08,
+      "y": 0.54,
+      "w": 0.07,
+      "h": 0.12,
+      "what": "the small fire on the left field is the same cone-petal shape, glowing white, and barely lights the ground under it",
+      "why": "a fire that bright should throw warm light and flicker shadows onto the earth and rocks around it; the red soil next to it keeps the same flat tone",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "te7d43475bd43",
+      "image": "wide",
+      "x": 0.48,
+      "y": 0.57,
+      "w": 0.21,
+      "h": 0.16,
+      "what": "the tank is built from plain cylinders and boxes with one even satin red-brown and a plastic-like sheen, with no dirt, weathering or paint wear",
+      "why": "real painted metal or a painted model shows chipping, dust in the recesses and changes in sheen; this surface is identical everywhere",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tc22696599741",
+      "image": "wide",
+      "x": 0.96,
+      "y": 0.57,
+      "w": 0.04,
+      "h": 0.1,
+      "what": "the fire at the right frame edge is another copy of the same white-cored cone cluster",
+      "why": "fires that repeat one shape and one glow level look like the same object copied around; real fires each have their own shape and colour",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t2c19b4b655d2",
+      "image": "wide",
+      "x": 0.04,
+      "y": 0.6,
+      "w": 0.4,
+      "h": 0.4,
+      "what": "the soldiers are blocky figures with identical proportions and the same smooth, even green finish, with no seams, mould lines or paint edges",
+      "why": "real miniatures show mould seams, brush strokes and paint pooling; these surfaces are perfectly clean and uniform",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t6e156d0311d8",
+      "image": "wide",
+      "x": 0,
+      "y": 0.62,
+      "w": 1,
+      "h": 0.38,
+      "what": "the green field is covered with rock clusters that all share the same rounded pebble shape, size and grey-green colour, spread at an even density",
+      "why": "a real scatter of stones or scrub varies in shape, size, colour and clumping; this looks like one object copied across the whole ground",
+      "severity": "blocking",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t7d4277cf04c4",
+      "image": "wide",
+      "x": 0.64,
+      "y": 0.64,
+      "w": 0.05,
+      "h": 0.07,
+      "what": "the fire against the tank's rear track glows but leaves the tank's red hull right beside it unlit",
+      "why": "flame touching a vehicle should throw a strong warm hot spot and specular glints onto the nearby metal; the hull keeps the same even tone",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t0cb620914552",
+      "image": "wide",
+      "x": 0.39,
+      "y": 0.68,
+      "w": 0.1,
+      "h": 0.32,
+      "what": "the edge of the road shows only as a single thin hairline in the clay, with no step, kerb or thickness",
+      "why": "a real road or path strip has thickness and casts a small shadow at its edge; here it is a zero-height boundary drawn on the ground",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    },
+    {
+      "id": "t96f1adbf41f0",
+      "image": "wide",
+      "x": 0.5,
+      "y": 0.68,
+      "w": 0.5,
+      "h": 0.32,
+      "what": "the clay shows the pebbles as the same three-lobed blob repeated across the ground",
+      "why": "identical repeated geometry instead of individual stones",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tf60e78b560e0",
+      "image": "wide",
+      "x": 0.4,
+      "y": 0.7,
+      "w": 0.1,
+      "h": 0.3,
+      "what": "the road exists only as a single hairline in clay, with no thickness or edge",
+      "why": "the road is a surface colour, not a physical layer sitting on the board",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": false
+    },
+    {
+      "id": "tc9e9937454cb",
+      "image": "wide",
+      "x": 0.5,
+      "y": 0.7,
+      "w": 0.5,
+      "h": 0.3,
+      "what": "the green ground is one even colour and roughness with faint smooth swirl lines across it, and has no dirt, dust or wear",
+      "why": "a real painted or flocked surface shows dust, brush marks, colour drift and specks; this one is uniform from front to back",
+      "severity": "minor",
+      "confirmed": false,
+      "roles": [
+        "blind"
+      ],
+      "metrics": [],
+      "bothOrders": true
+    }
+  ],
+  "preferred": "after",
+  "preferredByAspect": {
+    "portrait": "after",
+    "wide": "after"
+  },
+  "discarded": [],
+  "tie": false,
+  "droppedOtherImage": 56,
+  "biggest": {
+    "blind-AB-portrait": "A: the gate fire is made of solid, faceted, white-cored spikes that throw no warm light onto the tank directly beneath them.",
+    "blind-AB-wide": "B: the big fire is a stack of glowing white cone petals whose bottom is cut off by a ruler-straight horizontal edge floating above the tank.",
+    "blind-BA-portrait": "A: the main fire is a cluster of faceted, translucent cones with a ruler-flat bottom edge, hanging over the tank and glowing like a lampshade.",
+    "blind-BA-wide": "A: the main fire is a cluster of clean, clipped-white translucent cones with a ruler-straight base, and it leaves the castle wall right beside it almost black."
+  }
+}

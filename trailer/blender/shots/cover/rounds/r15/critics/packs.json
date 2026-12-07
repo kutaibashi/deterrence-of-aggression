@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "orders": {
+    "AB": {
+      "dir": "/home/kutaibashi/.cache/blender-render/packs/724a6742b90e100ba90009f2",
+      "verdicts": {
+        "blind-portrait": "blind-portrait-8e63b3fa.json",
+        "blind-wide": "blind-wide-992ee788.json",
+        "informed-portrait": "informed-portrait-b05b34bf.json",
+        "informed-wide": "informed-wide-9e89b3b2.json",
+        "materials-portrait": "materials-portrait-a019079d.json",
+        "materials-wide": "materials-wide-88753615.json"
+      }
+    },
+    "BA": {
+      "dir": "/home/kutaibashi/.cache/blender-render/packs/e0a6c5cc9bc9199f672450a4",
+      "verdicts": {
+        "blind-portrait": "blind-portrait-1720200d.json",
+        "blind-wide": "blind-wide-a52b49d2.json",
+        "informed-portrait": "informed-portrait-c033ddfc.json",
+        "informed-wide": "informed-wide-87bf7ef4.json",
+        "materials-portrait": "materials-portrait-3b909a43.json",
+        "materials-wide": "materials-wide-e616a04e.json"
+      }
+    }
+  }
+}
