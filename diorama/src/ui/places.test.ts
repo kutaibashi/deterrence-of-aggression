@@ -58,13 +58,13 @@ describe('slipData', () => {
     it('assembles the name, day, date, hour, label, how and holder', () => {
         const s = slipData(findPlace(ENTRIES, 'السلمية')!, INDEX);
         expect(s.name).toBe('السلمية');
-        expect(s.day).toBe(9);
-        expect(s.date).toBe('5 كانون الأول 2024');
-        expect(s.hour).toBe('17:41');
-        expect(s.label).toBe('دخول السلمية دون قتال');
+        expect(s.day).toBe(10);
+        expect(s.date).toBe('6 كانون الأول 2024');
+        expect(s.hour).toBe('14:30');
+        expect(s.label).toBe('السيطرة على السلمية والقرى المحيطة بها');
         expect(s.how).toBe('دون قتال');
         expect(s.holder).toBe('محرّر');
-        expect(s.textHref).toBe('?text=1#d9s3');
+        expect(s.textHref).toBe('?text=1#d10s5');
     });
     it('gives «خلال اليوم» for a step with no hour, never a made-up one', () => {
         const step = DAYS.flatMap((d) => d.steps).find((x) => x.time === null && x.places.some((p) => p.capture !== false))!;
