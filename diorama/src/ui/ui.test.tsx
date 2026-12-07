@@ -166,8 +166,8 @@ afterEach(() => {
 });
 
 describe('the data', () => {
-    it('has 63 steps: the episode series adds the 06:00 strike and the Kafr Jum assault on day 2, 19:00 on day 3 and 17:00 on day 7, drops 21:56 on day 6, day 8 runs 06:00, 09:00, 15:00, 16:00 and 18:00, day 9 runs 11:14, 15:00, 16:00 and 19:00, and day 10 adds Salamiyah at 14:30 and Mhardeh at 20:00', () => {
-        expect(STEPS.length).toBe(63);
+    it('has 65 steps: the episode series adds the 06:00 strike and the Kafr Jum assault on day 2, 19:00 on day 3 and 17:00 on day 7, drops 21:56 on day 6, day 8 runs 06:00, 09:00, 15:00, 16:00 and 18:00, day 9 runs 11:14, 15:00, 16:00 and 19:00, day 10 adds Salamiyah at 14:30 and Mhardeh at 20:00, and day 11 adds al-Sanamayn at 13:00 and Sa\'sa\' at 15:00', () => {
+        expect(STEPS.length).toBe(65);
     });
 });
 
@@ -227,9 +227,9 @@ describe('PaperCard', () => {
 });
 
 describe('TextRecord', () => {
-    it('lists every one of the 63 steps', () => {
+    it('lists every one of the 65 steps', () => {
         render(<TextRecord days={DAYS} sources={SOURCES} visible />);
-        expect(screen.getByTestId('text-record').querySelectorAll('[data-step-id]').length).toBe(63);
+        expect(screen.getByTestId('text-record').querySelectorAll('[data-step-id]').length).toBe(65);
     });
 });
 
@@ -439,7 +439,7 @@ describe('App', () => {
     it('lists all steps as text, visually hidden while the table runs', async () => {
         await mount('?day=1&step=1');
         const record = screen.getByTestId('text-record');
-        expect(record.querySelectorAll('[data-step-id]').length).toBe(63);
+        expect(record.querySelectorAll('[data-step-id]').length).toBe(65);
         expect(record.classList.contains('sr-only')).toBe(true);
     });
 

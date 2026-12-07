@@ -24,10 +24,10 @@ describe('unpackControl', () => {
     it('refuses another format', () => {
         expect(() => unpackControl({ d1s1: {} } as unknown as PackedControl)).toThrow(/control-pack-1/);
     });
-    it('decodes the shipped file: 62 snapshots, closed rings, the liberated ground in each', () => {
+    it('decodes the shipped file: 64 snapshots, closed rings, the liberated ground in each', () => {
         const control = unpackControl(JSON.parse(readFileSync('public/data/control.json', 'utf8')));
         const keys = Object.keys(control);
-        expect(keys.length).toBe(62);
+        expect(keys.length).toBe(64);
         for (const k of keys) {
             expect(control[k].liberated?.length).toBeGreaterThan(0);
             for (const poly of control[k].liberated!)

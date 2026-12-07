@@ -514,12 +514,12 @@
   {
     "day": 11, "date": "2024-12-07", "weekdayAr": "السبت",
     "headlineAr": "الطريق إلى دمشق",
-    "narrativeAr": "دخلت القوات حمص من الشمال والشرق، وتساقطت مواقع النظام السابق في القنيطرة وريف دمشق حتى صارت الفصائل على بعد عشرة كيلومترات من العاصمة. وفي ساعة متأخرة من الليل غادر بشار الأسد دمشق.",
+    "narrativeAr": "عند الظهر أعلنت إدارة العمليات العسكرية السيطرة على أرياف محافظة درعا، وبعد ساعة دخلت قواتها مدينة الصنمين وأعلنتها محررة. وانسحب النظام السابق من بلدات ريف دمشق، فسيطرت القوات عند الثالثة على فرع سعسع، ثم بدأت المرحلة الأخيرة بتطويق العاصمة. وفي السادسة مساءً أنهت تمشيط مراكز مدن درعا والسويداء والقنيطرة وتأمينها، وبعد السابعة دخلت قواتها الفرقة 26 وبلدة المشرفة و13 قرية وبلدة على تخوم حمص. وفي ساعة متأخرة من الليل غادر بشار الأسد دمشق.",
+    "stats": [{ "labelAr": "كم² دخلت السيطرة", "value": 8996 }],
     "steps": [
-      { "id": "d11s1", "time": "11:50", "labelAr": "تحرير القنيطرة والصنمين",
+      { "id": "d11s1", "time": "11:50", "labelAr": "تحرير القنيطرة",
         "places": [
-          { "nameAr": "القنيطرة", "lat": 33.125, "lon": 35.825, "actor": "liberated", "kind": "city", "how": "withdrawal", "retreatTo": [36.039, 33.302], "sources": ["stv-day11-recap", "stv-live-1207"] },
-          { "nameAr": "الصنمين", "lat": 33.072, "lon": 36.184, "actor": "liberated", "kind": "town", "radiusKm": 5, "how": "entered", "sources": ["stv-day11-recap"] }
+          { "nameAr": "القنيطرة", "lat": 33.125, "lon": 35.825, "actor": "liberated", "kind": "city", "how": "withdrawal", "retreatTo": [36.039, 33.302], "sources": ["stv-day11-recap", "stv-live-1207"] }
         ],
         "flips": [{ "adm1": "Quneitra", "from": "regime", "actor": "liberated" }],
         "arrows": [], "sources": ["wp-damascus", "wp-south"] },
@@ -530,6 +530,11 @@
           { "nameAr": "القريتين", "lat": 34.228, "lon": 37.239, "actor": "sfa", "kind": "town", "radiusKm": 15, "how": "entered", "sources": ["stv-live-1207"] }
         ],
         "arrows": [{ "from": [38.6, 33.6], "to": [38.3, 34.5] }], "sources": ["wp-damascus", "isw-1208"] },
+      { "id": "d11s5", "time": "13:00", "labelAr": "دخول مدينة الصنمين شمال درعا وإعلانها محررة",
+        "places": [
+          { "nameAr": "الصنمين", "lat": 33.072, "lon": 36.184, "actor": "liberated", "kind": "town", "radiusKm": 5, "how": "entered", "sources": ["series-d11", "stv-day11-recap"] }
+        ],
+        "arrows": [{ "from": [36.15, 32.9], "to": [36.18, 33.06] }], "sources": ["series-d11", "wp-south"] },
       { "id": "d11s2", "time": "13:51", "labelAr": "انسحاب قوات النظام السابق من بلدات ريف دمشق",
         "places": [
           { "nameAr": "داريا", "lat": 33.459, "lon": 36.2405, "actor": "liberated", "kind": "town", "radiusKm": 4, "how": "withdrawal", "sources": ["stv-live-1207"] },
@@ -542,10 +547,18 @@
         ],
         "arrows": [{ "from": [36.2, 33.1], "to": [36.235, 33.34] }],
         "sources": ["wp-damascus", "isw-1207"] },
-      { "id": "d11s3", "time": null, "labelAr": "دخول حمص من الشمال والشرق",
-        "places": [{ "nameAr": "أحياء حمص الشمالية", "lat": 34.755, "lon": 36.725, "actor": "liberated", "kind": "area", "radiusKm": 3, "approx": true, "how": "fought" }],
-        "arrows": [{ "from": [36.73, 34.84], "to": [36.725, 34.765] }],
-        "sources": ["wp-homs", "isw-1207"] }
+      { "id": "d11s6", "time": "15:00", "labelAr": "السيطرة على فرع سعسع في ريف دمشق",
+        "places": [
+          { "nameAr": "سعسع", "lat": 33.28, "lon": 36.018, "actor": "liberated", "kind": "base", "radiusKm": 4, "how": "entered", "sources": ["series-d11"] }
+        ],
+        "arrows": [{ "from": [35.95, 33.15], "to": [36.01, 33.27] }], "sources": ["series-d11"] },
+      { "id": "d11s3", "time": "19:01", "labelAr": "دخول الفرقة 26 وبلدة المشرفة و13 قرية على تخوم حمص",
+        "places": [
+          { "nameAr": "الفرقة 26 دفاع جوي", "lat": 34.778, "lon": 36.722, "actor": "liberated", "kind": "base", "radiusKm": 2, "approx": true, "how": "entered", "sources": ["series-d11"] },
+          { "nameAr": "المشرفة", "lat": 34.833, "lon": 36.854, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "entered", "sources": ["series-d11"] }
+        ],
+        "arrows": [{ "from": [36.73, 34.84], "to": [36.722, 34.785] }, { "from": [36.8, 34.88], "to": [36.85, 34.838] }],
+        "sources": ["series-d11", "wp-homs"] }
     ]
   },
   {

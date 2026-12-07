@@ -73,11 +73,11 @@ describe('dayTicks on the real data', () => {
             });
         }
     });
-    it('puts day 11\'s last step (no hour) after 13:51, between its neighbour and midnight', () => {
-        const ticks = dayTicks(DAYS[10].steps, 0.05);
+    it('puts day 10\'s last step (no hour) after 23:20, between its neighbour and midnight', () => {
+        const ticks = dayTicks(DAYS[9].steps, 0.05);
         const last = ticks[ticks.length - 1];
         expect(last.timed).toBe(false);
-        expect(last.at).toBeGreaterThan(minutesOf('13:51') / 1440);
+        expect(last.at).toBeGreaterThan(minutesOf('23:20') / 1440);
         expect(last.at).toBeLessThan(1);
     });
 });
