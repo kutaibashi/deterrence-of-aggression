@@ -119,16 +119,38 @@ def tower_sq(b, x, y, w, z0, h, ang, tint, slits=True):
                     b.box((0.006, 0.003, 0.022), (px, py, z0 + h * zz), rot=(0, 0, ang), mat='stone', tint=DARK)
 
 
+CITADEL_FOOT = {'on': False}   # cover r06 geometry: no machined town disc; the glacis flares at its foot
+
+
+def _glacis_r(f):
+    """Radial fraction (0 at the foot, 1 at the top) at height fraction f: straight, or flared at the foot."""
+    return 1 - (1 - f) ** 1.7 if CITADEL_FOOT['on'] else f
+
+
 def build_citadel2(b):
     # the town round the moat, the dry moat, its counterscarp
-    frustum(b, 1.0, 0.88, 0.98, 0.86, -0.16, 0.02, tint=TOWN, seg=56, bev=0.006)
+    if CITADEL_FOOT['on']:
+        # cover: the town disc sinks under the ground (its top 0.02 below it), so the relief meets the moat
+        frustum(b, 1.0, 0.88, 0.98, 0.86, -0.16, -0.02, tint=TOWN, seg=56)
+    else:
+        frustum(b, 1.0, 0.88, 0.98, 0.86, -0.16, 0.02, tint=TOWN, seg=56, bev=0.006)
     frustum(b, 0.92, 0.80, 0.90, 0.78, -0.03, 0.022, tint=SOIL_DK, seg=56)
     # the glacis: a steep paved slope (the stone set's courses), proud bands every few courses
     z0g, z1g = 0.022, 0.40
-    frustum(b, 0.82, 0.68, 0.50, 0.39, z0g, z1g, tint=LIME, seg=64)
+    if CITADEL_FOOT['on']:
+        # a concave profile in six stacked frusta: a shallow apron at the foot rising to the steep upper slope
+        nseg = 6
+        for k in range(nseg):
+            f0, f1 = k / nseg, (k + 1) / nseg
+            a0, a1 = _glacis_r(f0), _glacis_r(f1)
+            frustum(b, 0.82 + (0.50 - 0.82) * a0, 0.68 + (0.39 - 0.68) * a0,
+                    0.82 + (0.50 - 0.82) * a1, 0.68 + (0.39 - 0.68) * a1,
+                    z0g + (z1g - z0g) * f0, z0g + (z1g - z0g) * f1, tint=LIME, seg=64)
+    else:
+        frustum(b, 0.82, 0.68, 0.50, 0.39, z0g, z1g, tint=LIME, seg=64)
     for k in range(8):
         z = z0g + (z1g - z0g) * (k + 0.6) / 8.6
-        f = (z - z0g) / (z1g - z0g)
+        f = _glacis_r((z - z0g) / (z1g - z0g))
         rx, ry = 0.82 + (0.50 - 0.82) * f, 0.68 + (0.39 - 0.68) * f
         frustum(b, rx + 0.003, ry + 0.003, rx - 0.0015, ry - 0.0015, z - 0.0035, z + 0.0035, seg=64,
                 tint=LIME_DK if k % 2 == 0 else LIME_LT)

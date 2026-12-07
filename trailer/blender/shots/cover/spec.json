@@ -191,7 +191,8 @@
    "r01": "r01 (owner reject of r00: Citadel lost, flag cut, background too blurry): pulled back ~2.2 cm (1.8 m at 1:80) behind the lead along the column, 6.5 mm above the board, 35 mm, aimed at the Citadel's body; f/400 so the Citadel is sharp"
   },
   "geometry": {
-   "r00": "r00: B4's set; the wreck moved ahead onto the near side, smoke leaning off the Citadel; a flag on the lead pickup"
+   "r00": "r00: B4's set; the wreck moved ahead onto the near side, smoke leaning off the Citadel; a flag on the lead pickup",
+   "r06": "r06 (owner on the r05 critics: fix all of them): flames as 22 thin bent tongues up to 4 mm tall on the wreck's deck (were 60 white egg blobs on the ground), the far fires the same; the Citadel's glacis flares at its foot in six stacked frusta and the machined town disc sinks under the ground; shemagh head wraps (brow band, crown, knot, tail, neck scarf) on every rider and gunner; the relief softened by eight 3x3 passes so the far ranges stop reading as faceted spikes"
   },
   "quality": {
    "r00": "lookdev",

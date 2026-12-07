@@ -345,6 +345,7 @@ def hemisphere(n):
 
 SKIN = (1.0, 0.70, 0.50)
 WRAP = (0.13, 0.12, 0.11)     # dark head wrap / cap
+HEADWRAP = {'on': False, 'tints': [(0.5, 0.17, 0.14), (0.62, 0.56, 0.42), (0.2, 0.19, 0.17), (0.55, 0.5, 0.4)]}
 BOOT = (0.08, 0.07, 0.065)
 WOOD = (0.62, 0.36, 0.18)
 BEARD = (0.16, 0.13, 0.11)
@@ -427,6 +428,20 @@ def figure(b, J):
     ball(b, 0.135, head, mat='cloth', tint=SKIN, seg=14, squash=1.1)
     b.dome(0.145, 0.15, 0.13, head + Vector((0, -0.01, 0.02)), seg=14, mat='cloth', tint=WRAP)
     look = Vector(J.get('look', (0, 1, 0))).normalized()
+    if HEADWRAP['on']:
+        # cover r06 geometry: a shemagh, not a ball: a wound band round the brow, a knot and a tail down the
+        # back, a scarf at the neck (a cloth tint of its own so the head reads against the green)
+        cl = HEADWRAP['tints'][int(sum(head) * 1000) % len(HEADWRAP['tints'])]
+        back = Vector((-look.x, -look.y, 0)).normalized() if look.xy.length > 1e-6 else Vector((0, -1, 0))
+        b.cyl(0.158, 0.05, head + Vector((0, 0, 0.035)), seg=14, mat='cloth', tint=cl, bev=0.012)   # brow band
+        b.cyl(0.15, 0.04, head + Vector((0, 0, 0.085)), seg=14, r2=0.12, mat='cloth', tint=cl, bev=0.01)
+        b.dome(0.125, 0.13, 0.07, head + Vector((0, 0, 0.1)), seg=14, mat='cloth', tint=cl)          # crown
+        knot = head + back * 0.14 + Vector((0, 0, 0.0))
+        ball(b, 0.045, knot, mat='cloth', tint=cl, seg=8)
+        tail_top, tail_end = knot + Vector((0, 0, -0.02)), knot + back * 0.06 + Vector((0, 0, -0.26))
+        limb(b, tail_top, tail_end, 0.065, 0.045, mat='cloth', tint=cl, seg=6)                        # tail
+        neck = chest + (head - chest) * 0.35
+        b.cyl(0.1, 0.07, neck, seg=12, r2=0.085, mat='cloth', tint=cl, bev=0.015)                   # scarf
     chin = head + look * 0.07 + Vector((0, 0, -0.075))
     b.push(along_z(chin - look * 0.04, chin + look * 0.05, hint=(0, 0, 1)))
     b.box((0.15, 0.09, 0.08), (0, 0, 0.04), mat='cloth', tint=BEARD, bev=0.02, lod=(0,))  # beard

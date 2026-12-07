@@ -1,0 +1,864 @@
+{
+  "version": 1,
+  "gate": "G3",
+  "round": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/blender/shots/cover/rounds/r06",
+  "before": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/blender/shots/cover/rounds/r04",
+  "inputs": {
+    "portrait": "40ecc79e9c762ab67da2bbfbca8dc3085f540ea38c1de3d653edb510f3e4409e",
+    "wide": "e0e474b8d47c3f4cb22a3c8ec2576f7b038be1f4a89f32a52bf3119b8cff02f2"
+  },
+  "status": "OK",
+  "exitCode": 0,
+  "calibrated": false,
+  "thresholds": "/home/kutaibashi/Desktop/Projects/Blender - Skill/blender/core/presets/thresholds.json",
+  "blender": {
+    "version": "5.2.3",
+    "hash": "e13b728c6880",
+    "path": "/home/kutaibashi/.local/opt/blender-5.2.3-linux-x64/blender"
+  },
+  "timings": {
+    "wallS": 1.14
+  },
+  "checks": [
+    {
+      "id": "portrait.files",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0,
+      "message": "4 files present, sha256 as rendered"
+    },
+    {
+      "id": "portrait.size",
+      "gate": "G3",
+      "level": "PASS",
+      "value": {
+        "beauty.exr": [
+          720,
+          900
+        ],
+        "beauty.png": [
+          720,
+          900
+        ],
+        "effects-off.png": [
+          720,
+          900
+        ],
+        "grey.png": [
+          720,
+          900
+        ]
+      },
+      "threshold": [
+        720,
+        900
+      ],
+      "message": "all files 720x900"
+    },
+    {
+      "id": "portrait.blank",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 40.96335361186084,
+      "threshold": 0.5,
+      "message": "luma std 40.96/255"
+    },
+    {
+      "id": "portrait.nan_inf",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0,
+      "message": "no NaN/Inf in the EXR Combined pass"
+    },
+    {
+      "id": "portrait.magenta",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0.001,
+      "message": "0.0000 % of the frame is missing-texture magenta (linear EXR max(R,B)>0.02, min/max(R,B)>0.7, G<0.2*min(R,B))"
+    },
+    {
+      "id": "portrait.clip_display",
+      "gate": "G3",
+      "level": "WARN",
+      "value": 0.009478395061728396,
+      "threshold": 0.005,
+      "message": "0.948 % of pixels clip a display channel"
+    },
+    {
+      "id": "portrait.headroom",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 6.354543372036545,
+      "threshold": 10,
+      "message": "p99.9/median = 7.27/0.0889 = 6.35 stops over 292088 px"
+    },
+    {
+      "id": "portrait.crushed",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0.00011574074074074075,
+      "threshold": 0.02,
+      "message": "0.012 % of pixels at Y' <= 3/255"
+    },
+    {
+      "id": "portrait.fireflies",
+      "gate": "G3",
+      "level": "WARN",
+      "value": 23,
+      "threshold": 0,
+      "message": "23 pixel(s) > 8x their 5x5 median and > 1",
+      "regions": [
+        {
+          "x": 0.4306,
+          "y": 0.6178,
+          "w": 0.0056,
+          "h": 0.0022,
+          "count": 5
+        },
+        {
+          "x": 0.3597,
+          "y": 0.4389,
+          "w": 0.0028,
+          "h": 0.0044,
+          "count": 4
+        },
+        {
+          "x": 0.5319,
+          "y": 0.5756,
+          "w": 0.0028,
+          "h": 0.0022,
+          "count": 3
+        },
+        {
+          "x": 0.55,
+          "y": 0.4544,
+          "w": 0.0028,
+          "h": 0.0022,
+          "count": 2
+        },
+        {
+          "x": 0.6292,
+          "y": 0.4933,
+          "w": 0.0028,
+          "h": 0.0011,
+          "count": 2
+        },
+        {
+          "x": 0.0278,
+          "y": 0.5333,
+          "w": 0.0028,
+          "h": 0.0011,
+          "count": 2
+        },
+        {
+          "x": 0.5458,
+          "y": 0.5411,
+          "w": 0.0028,
+          "h": 0.0011,
+          "count": 2
+        },
+        {
+          "x": 0.3139,
+          "y": 0.6922,
+          "w": 0.0083,
+          "h": 0.0011,
+          "count": 2
+        },
+        {
+          "x": 0.6125,
+          "y": 0.4722,
+          "w": 0.0014,
+          "h": 0.0011,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "portrait.noise_sigma",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0.003172011494315402,
+      "threshold": null,
+      "message": "Laplacian sigma (linear) centre/left/right = 0.00280/0.00317/0.00279; no baseline set, logged only"
+    },
+    {
+      "id": "portrait.banding",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0,
+      "message": "0 run(s) > 32 px in smooth gradients: dithered 8-bit (1 LSB TPDF) rows 0 columns 0, master 16-bit rows 0 columns 0; undithered 349 (rows 280, columns 69, reference only)"
+    },
+    {
+      "id": "portrait.value_structure",
+      "gate": "G3",
+      "level": "WARN",
+      "value": 3,
+      "threshold": 2,
+      "message": "subject cell (row 1, col 0) ranks 3 of 9 by local contrast (luma std 0.1776)",
+      "regions": [
+        {
+          "x": 0.2485,
+          "y": 0.5711,
+          "w": 0.1602,
+          "h": 0.1497
+        }
+      ]
+    },
+    {
+      "id": "portrait.safe_area",
+      "gate": "G3",
+      "level": "WARN",
+      "value": null,
+      "threshold": 0,
+      "message": "no safe area defined for this aspect"
+    },
+    {
+      "id": "portrait.round_diff",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0.8456514080425506,
+      "threshold": [
+        0.6,
+        0.995
+      ],
+      "message": "SSIM 0.8457 vs before round"
+    },
+    {
+      "id": "wide.files",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0,
+      "message": "4 files present, sha256 as rendered"
+    },
+    {
+      "id": "wide.size",
+      "gate": "G3",
+      "level": "PASS",
+      "value": {
+        "beauty.exr": [
+          852,
+          480
+        ],
+        "beauty.png": [
+          852,
+          480
+        ],
+        "effects-off.png": [
+          852,
+          480
+        ],
+        "grey.png": [
+          852,
+          480
+        ]
+      },
+      "threshold": [
+        852,
+        480
+      ],
+      "message": "all files 852x480"
+    },
+    {
+      "id": "wide.blank",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 43.487238828011144,
+      "threshold": 0.5,
+      "message": "luma std 43.49/255"
+    },
+    {
+      "id": "wide.nan_inf",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0,
+      "message": "no NaN/Inf in the EXR Combined pass"
+    },
+    {
+      "id": "wide.magenta",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0.001,
+      "message": "0.0000 % of the frame is missing-texture magenta (linear EXR max(R,B)>0.02, min/max(R,B)>0.7, G<0.2*min(R,B))"
+    },
+    {
+      "id": "wide.clip_display",
+      "gate": "G3",
+      "level": "WARN",
+      "value": 0.016798708920187793,
+      "threshold": 0.005,
+      "message": "1.680 % of pixels clip a display channel"
+    },
+    {
+      "id": "wide.headroom",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 6.4579221956462804,
+      "threshold": 10,
+      "message": "p99.9/median = 7.35/0.0836 = 6.46 stops over 171704 px"
+    },
+    {
+      "id": "wide.crushed",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0.0002396322378716745,
+      "threshold": 0.02,
+      "message": "0.024 % of pixels at Y' <= 3/255"
+    },
+    {
+      "id": "wide.fireflies",
+      "gate": "G3",
+      "level": "WARN",
+      "value": 25,
+      "threshold": 0,
+      "message": "25 pixel(s) > 8x their 5x5 median and > 1",
+      "regions": [
+        {
+          "x": 0.3873,
+          "y": 0.3917,
+          "w": 0.0035,
+          "h": 0.0083,
+          "count": 8
+        },
+        {
+          "x": 0.5904,
+          "y": 0.45,
+          "w": 0.0153,
+          "h": 0.0396,
+          "count": 3
+        },
+        {
+          "x": 0.5364,
+          "y": 0.5708,
+          "w": 0.0023,
+          "h": 0.0042,
+          "count": 3
+        },
+        {
+          "x": 0.4448,
+          "y": 0.7104,
+          "w": 0.0035,
+          "h": 0.0021,
+          "count": 3
+        },
+        {
+          "x": 0.9707,
+          "y": 0.5333,
+          "w": 0.0246,
+          "h": 0.0271,
+          "count": 2
+        },
+        {
+          "x": 0.1221,
+          "y": 0.5604,
+          "w": 0.0023,
+          "h": 0.0021,
+          "count": 2
+        },
+        {
+          "x": 0.3509,
+          "y": 0.8417,
+          "w": 0.007,
+          "h": 0.0021,
+          "count": 2
+        },
+        {
+          "x": 0.5399,
+          "y": 0.4208,
+          "w": 0.0012,
+          "h": 0.0021,
+          "count": 1
+        },
+        {
+          "x": 0.5258,
+          "y": 0.6354,
+          "w": 0.0012,
+          "h": 0.0021,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "wide.noise_sigma",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0.003188583504666942,
+      "threshold": null,
+      "message": "Laplacian sigma (linear) centre/left/right = 0.00290/0.00287/0.00319; no baseline set, logged only"
+    },
+    {
+      "id": "wide.banding",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0,
+      "threshold": 0,
+      "message": "0 run(s) > 32 px in smooth gradients: dithered 8-bit (1 LSB TPDF) rows 0 columns 0, master 16-bit rows 0 columns 0; undithered 109 (rows 2, columns 107, reference only)"
+    },
+    {
+      "id": "wide.value_structure",
+      "gate": "G3",
+      "level": "WARN",
+      "value": 5,
+      "threshold": 2,
+      "message": "subject cell (row 2, col 1) ranks 5 of 9 by local contrast (luma std 0.1113)",
+      "regions": [
+        {
+          "x": 0.2988,
+          "y": 0.6262,
+          "w": 0.1281,
+          "h": 0.2658
+        }
+      ]
+    },
+    {
+      "id": "wide.safe_area",
+      "gate": "G3",
+      "level": "WARN",
+      "value": null,
+      "threshold": 0,
+      "message": "no safe area defined for this aspect"
+    },
+    {
+      "id": "wide.round_diff",
+      "gate": "G3",
+      "level": "PASS",
+      "value": 0.8138705317105565,
+      "threshold": [
+        0.6,
+        0.995
+      ],
+      "message": "SSIM 0.8139 vs before round"
+    }
+  ],
+  "aspects": {
+    "portrait": {
+      "files": {
+        "id": "portrait.files",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0,
+        "message": "4 files present, sha256 as rendered"
+      },
+      "size": {
+        "id": "portrait.size",
+        "gate": "G3",
+        "level": "PASS",
+        "value": {
+          "beauty.exr": [
+            720,
+            900
+          ],
+          "beauty.png": [
+            720,
+            900
+          ],
+          "effects-off.png": [
+            720,
+            900
+          ],
+          "grey.png": [
+            720,
+            900
+          ]
+        },
+        "threshold": [
+          720,
+          900
+        ],
+        "message": "all files 720x900"
+      },
+      "blank": {
+        "id": "portrait.blank",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 40.96335361186084,
+        "threshold": 0.5,
+        "message": "luma std 40.96/255"
+      },
+      "nan_inf": {
+        "id": "portrait.nan_inf",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0,
+        "message": "no NaN/Inf in the EXR Combined pass"
+      },
+      "magenta": {
+        "id": "portrait.magenta",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0.001,
+        "message": "0.0000 % of the frame is missing-texture magenta (linear EXR max(R,B)>0.02, min/max(R,B)>0.7, G<0.2*min(R,B))"
+      },
+      "clip_display": {
+        "id": "portrait.clip_display",
+        "gate": "G3",
+        "level": "WARN",
+        "value": 0.009478395061728396,
+        "threshold": 0.005,
+        "message": "0.948 % of pixels clip a display channel"
+      },
+      "headroom": {
+        "id": "portrait.headroom",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 6.354543372036545,
+        "threshold": 10,
+        "message": "p99.9/median = 7.27/0.0889 = 6.35 stops over 292088 px"
+      },
+      "crushed": {
+        "id": "portrait.crushed",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0.00011574074074074075,
+        "threshold": 0.02,
+        "message": "0.012 % of pixels at Y' <= 3/255"
+      },
+      "fireflies": {
+        "id": "portrait.fireflies",
+        "gate": "G3",
+        "level": "WARN",
+        "value": 23,
+        "threshold": 0,
+        "message": "23 pixel(s) > 8x their 5x5 median and > 1",
+        "regions": [
+          {
+            "x": 0.4306,
+            "y": 0.6178,
+            "w": 0.0056,
+            "h": 0.0022,
+            "count": 5
+          },
+          {
+            "x": 0.3597,
+            "y": 0.4389,
+            "w": 0.0028,
+            "h": 0.0044,
+            "count": 4
+          },
+          {
+            "x": 0.5319,
+            "y": 0.5756,
+            "w": 0.0028,
+            "h": 0.0022,
+            "count": 3
+          },
+          {
+            "x": 0.55,
+            "y": 0.4544,
+            "w": 0.0028,
+            "h": 0.0022,
+            "count": 2
+          },
+          {
+            "x": 0.6292,
+            "y": 0.4933,
+            "w": 0.0028,
+            "h": 0.0011,
+            "count": 2
+          },
+          {
+            "x": 0.0278,
+            "y": 0.5333,
+            "w": 0.0028,
+            "h": 0.0011,
+            "count": 2
+          },
+          {
+            "x": 0.5458,
+            "y": 0.5411,
+            "w": 0.0028,
+            "h": 0.0011,
+            "count": 2
+          },
+          {
+            "x": 0.3139,
+            "y": 0.6922,
+            "w": 0.0083,
+            "h": 0.0011,
+            "count": 2
+          },
+          {
+            "x": 0.6125,
+            "y": 0.4722,
+            "w": 0.0014,
+            "h": 0.0011,
+            "count": 1
+          }
+        ]
+      },
+      "noise_sigma": {
+        "id": "portrait.noise_sigma",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0.003172011494315402,
+        "threshold": null,
+        "message": "Laplacian sigma (linear) centre/left/right = 0.00280/0.00317/0.00279; no baseline set, logged only"
+      },
+      "banding": {
+        "id": "portrait.banding",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0,
+        "message": "0 run(s) > 32 px in smooth gradients: dithered 8-bit (1 LSB TPDF) rows 0 columns 0, master 16-bit rows 0 columns 0; undithered 349 (rows 280, columns 69, reference only)"
+      },
+      "value_structure": {
+        "id": "portrait.value_structure",
+        "gate": "G3",
+        "level": "WARN",
+        "value": 3,
+        "threshold": 2,
+        "message": "subject cell (row 1, col 0) ranks 3 of 9 by local contrast (luma std 0.1776)",
+        "regions": [
+          {
+            "x": 0.2485,
+            "y": 0.5711,
+            "w": 0.1602,
+            "h": 0.1497
+          }
+        ]
+      },
+      "safe_area": {
+        "id": "portrait.safe_area",
+        "gate": "G3",
+        "level": "WARN",
+        "value": null,
+        "threshold": 0,
+        "message": "no safe area defined for this aspect"
+      },
+      "round_diff": {
+        "id": "portrait.round_diff",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0.8456514080425506,
+        "threshold": [
+          0.6,
+          0.995
+        ],
+        "message": "SSIM 0.8457 vs before round"
+      }
+    },
+    "wide": {
+      "files": {
+        "id": "wide.files",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0,
+        "message": "4 files present, sha256 as rendered"
+      },
+      "size": {
+        "id": "wide.size",
+        "gate": "G3",
+        "level": "PASS",
+        "value": {
+          "beauty.exr": [
+            852,
+            480
+          ],
+          "beauty.png": [
+            852,
+            480
+          ],
+          "effects-off.png": [
+            852,
+            480
+          ],
+          "grey.png": [
+            852,
+            480
+          ]
+        },
+        "threshold": [
+          852,
+          480
+        ],
+        "message": "all files 852x480"
+      },
+      "blank": {
+        "id": "wide.blank",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 43.487238828011144,
+        "threshold": 0.5,
+        "message": "luma std 43.49/255"
+      },
+      "nan_inf": {
+        "id": "wide.nan_inf",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0,
+        "message": "no NaN/Inf in the EXR Combined pass"
+      },
+      "magenta": {
+        "id": "wide.magenta",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0.001,
+        "message": "0.0000 % of the frame is missing-texture magenta (linear EXR max(R,B)>0.02, min/max(R,B)>0.7, G<0.2*min(R,B))"
+      },
+      "clip_display": {
+        "id": "wide.clip_display",
+        "gate": "G3",
+        "level": "WARN",
+        "value": 0.016798708920187793,
+        "threshold": 0.005,
+        "message": "1.680 % of pixels clip a display channel"
+      },
+      "headroom": {
+        "id": "wide.headroom",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 6.4579221956462804,
+        "threshold": 10,
+        "message": "p99.9/median = 7.35/0.0836 = 6.46 stops over 171704 px"
+      },
+      "crushed": {
+        "id": "wide.crushed",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0.0002396322378716745,
+        "threshold": 0.02,
+        "message": "0.024 % of pixels at Y' <= 3/255"
+      },
+      "fireflies": {
+        "id": "wide.fireflies",
+        "gate": "G3",
+        "level": "WARN",
+        "value": 25,
+        "threshold": 0,
+        "message": "25 pixel(s) > 8x their 5x5 median and > 1",
+        "regions": [
+          {
+            "x": 0.3873,
+            "y": 0.3917,
+            "w": 0.0035,
+            "h": 0.0083,
+            "count": 8
+          },
+          {
+            "x": 0.5904,
+            "y": 0.45,
+            "w": 0.0153,
+            "h": 0.0396,
+            "count": 3
+          },
+          {
+            "x": 0.5364,
+            "y": 0.5708,
+            "w": 0.0023,
+            "h": 0.0042,
+            "count": 3
+          },
+          {
+            "x": 0.4448,
+            "y": 0.7104,
+            "w": 0.0035,
+            "h": 0.0021,
+            "count": 3
+          },
+          {
+            "x": 0.9707,
+            "y": 0.5333,
+            "w": 0.0246,
+            "h": 0.0271,
+            "count": 2
+          },
+          {
+            "x": 0.1221,
+            "y": 0.5604,
+            "w": 0.0023,
+            "h": 0.0021,
+            "count": 2
+          },
+          {
+            "x": 0.3509,
+            "y": 0.8417,
+            "w": 0.007,
+            "h": 0.0021,
+            "count": 2
+          },
+          {
+            "x": 0.5399,
+            "y": 0.4208,
+            "w": 0.0012,
+            "h": 0.0021,
+            "count": 1
+          },
+          {
+            "x": 0.5258,
+            "y": 0.6354,
+            "w": 0.0012,
+            "h": 0.0021,
+            "count": 1
+          }
+        ]
+      },
+      "noise_sigma": {
+        "id": "wide.noise_sigma",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0.003188583504666942,
+        "threshold": null,
+        "message": "Laplacian sigma (linear) centre/left/right = 0.00290/0.00287/0.00319; no baseline set, logged only"
+      },
+      "banding": {
+        "id": "wide.banding",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0,
+        "threshold": 0,
+        "message": "0 run(s) > 32 px in smooth gradients: dithered 8-bit (1 LSB TPDF) rows 0 columns 0, master 16-bit rows 0 columns 0; undithered 109 (rows 2, columns 107, reference only)"
+      },
+      "value_structure": {
+        "id": "wide.value_structure",
+        "gate": "G3",
+        "level": "WARN",
+        "value": 5,
+        "threshold": 2,
+        "message": "subject cell (row 2, col 1) ranks 5 of 9 by local contrast (luma std 0.1113)",
+        "regions": [
+          {
+            "x": 0.2988,
+            "y": 0.6262,
+            "w": 0.1281,
+            "h": 0.2658
+          }
+        ]
+      },
+      "safe_area": {
+        "id": "wide.safe_area",
+        "gate": "G3",
+        "level": "WARN",
+        "value": null,
+        "threshold": 0,
+        "message": "no safe area defined for this aspect"
+      },
+      "round_diff": {
+        "id": "wide.round_diff",
+        "gate": "G3",
+        "level": "PASS",
+        "value": 0.8138705317105565,
+        "threshold": [
+          0.6,
+          0.995
+        ],
+        "message": "SSIM 0.8139 vs before round"
+      }
+    }
+  },
+  "warnings": [],
+  "errors": []
+}

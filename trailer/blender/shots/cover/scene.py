@@ -19,17 +19,75 @@ from mathutils import Vector
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'lib'))
 import twlib as tw  # noqa: E402
 import twdetail as td  # noqa: E402
+import build_models as bmod  # noqa: E402
+import bmesh  # noqa: E402
+import random  # noqa: E402
+import numpy as np  # noqa: E402
 
 TEXTURED = True
 
 ALEPPO = (37.13, 36.2)
 ROAD_SW = (36.98, 36.05)
+
+
+def soften_relief(passes=8):
+    """cover r06 geometry: the far ranges read as faceted spikes at this lens; a few 3x3 box passes round the
+    peaks off (the heightmap is shared and cached, so this runs once, before the board and any seat)."""
+    h = tw.heights()
+    for _ in range(passes):
+        p = np.pad(h, 1, mode='edge')
+        h[:] = sum(p[1 + dy:p.shape[0] - 1 + dy, 1 + dx:p.shape[1] - 1 + dx]
+                   for dy in (-1, 0, 1) for dx in (-1, 0, 1)) / 9.0
+
+
+def flame_tongues(name, x, y, r, n, height, strength, seed, coll, z_lift=0.0):
+    """cover r06 geometry: flames as thin bent tongues of different heights in a clump (not a row of eggs),
+    each a 6-sided cone whose rings sway sideways as they rise."""
+    rng = random.Random(seed)
+    z0 = tw.ground_z(x, y) + z_lift
+    bm_ = bmesh.new()
+    for i in range(n):
+        a = rng.random() * 6.283
+        rr = r * rng.random() ** 0.6
+        cx, cy = x + rr * math.cos(a), y + rr * math.sin(a)
+        h = height * rng.uniform(0.35, 1.0) * (1.25 - rr / r * 0.6)
+        w = h * rng.uniform(0.16, 0.26)
+        sway = (rng.uniform(-1, 1), rng.uniform(-1, 1))
+        rings, seg = 7, 6
+        vs = []
+        for k in range(rings):
+            t = k / (rings - 1)
+            rad = w * (1 - t) ** 0.9 * (0.75 + 0.5 * math.sin(math.pi * min(t * 1.6, 1.0)))
+            off = (sway[0] * h * 0.35 * t * t, sway[1] * h * 0.35 * t * t)
+            ring = [bm_.verts.new((cx + off[0] + rad * math.cos(2 * math.pi * j / seg + i),
+                                   cy + off[1] + rad * math.sin(2 * math.pi * j / seg + i), z0 + h * t))
+                    for j in range(seg)]
+            vs.append(ring)
+        for k in range(rings - 1):
+            for j in range(seg):
+                bm_.faces.new((vs[k][j], vs[k][(j + 1) % seg], vs[k + 1][(j + 1) % seg], vs[k + 1][j]))
+        bm_.faces.new(list(reversed(vs[0])))
+    me = bpy.data.meshes.new(name)
+    bm_.to_mesh(me)
+    bm_.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    me.materials.append(tw.emissive_material('Flame', (1.0, 0.42, 0.12), strength))
+    ob = tw.link(bpy.data.objects.new(name, me), coll)
+    ob.visible_shadow = False
+    return ob
+
+
 COLUMN = ['motorcycle', 'technical', 'motorcycle', 'technical', 'rocket-pickup', 'motorcycle', 'technical',
           'motorcycle', 'technical', 'technical', 'motorcycle', 'technical']
 
 
 def build(spec, ctx):
     td.enable(detail=True, textures=TEXTURED, terrain=TEXTURED)
+    # cover r06 geometry: a flared glacis with no town disc, shemagh head wraps on the riders, softer far ranges
+    td.CITADEL_FOOT['on'] = True
+    bmod.HEADWRAP['on'] = True
+    soften_relief()
     # r06 materials (owner: no flat satin plastic): the painted-miniature finish (wash, edge wear, matte)
     tw.PAINT['on'] = True
     tw.DUST.update(amount=0.0, cut=None)
@@ -72,12 +130,13 @@ def build(spec, ctx):
     nv = Vector((dv.y, -dv.x))
     bx, by = (p0 + nv * 0.0045 + dv * 0.006)[:]
     tw.place(tw.model_mesh('t72', 'regime'), 'Wreck', bx, by, 80, coll=minis, sink=0.0003)
-    tw.fire_blobs('Fire', bx, by, 0.0022, 60, strength=14.0, seed=4, coll=minis, height=0.0011)
+    # cover r06 geometry: flame tongues on the wreck's engine deck and beside it (were 60 egg blobs on the ground)
+    flame_tongues('Fire', bx, by, 0.0018, 22, 0.0042, 14.0, 4, minis, z_lift=0.0004)
     tw.smoke_column('Smoke', bx, by, 0.05, 0.0065, density=900.0, colour=(0.2, 0.18, 0.16), fire=20.0, seed=2,
                     coll=minis).rotation_euler = (math.radians(10), math.radians(16), 0)   # cover: leans off the Citadel
     for k, (dx, dy) in enumerate([(-0.018, 0.006), (0.012, -0.02)]):
         sx, sy = ax + dx, ay + dy
-        tw.fire_blobs('FarFire_%d' % k, sx, sy, 0.0016, 30, strength=12.0, seed=10 + k, coll=minis, height=0.0009)
+        flame_tongues('FarFire_%d' % k, sx, sy, 0.0014, 12, 0.003, 12.0, 10 + k, minis)
         tw.smoke_column('FarSmoke_%d' % k, sx, sy, 0.04, 0.005, density=600.0, colour=(0.2, 0.18, 0.16),
                         fire=15.0, seed=7 + k, coll=minis)
     near = [Vector((x, y)) for x, y, _ in tw.along(road, road[0], 0.0012, 2000, towards=road[-1])
