@@ -180,6 +180,103 @@ def matte_paint(rough=0.85):
                 nd.inputs['Coat Weight'].default_value = 0.0
 
 
+def smoke_material(name, density, fire, seed, colour=(0.045, 0.04, 0.036)):
+    """cover r08 materials: the smoke columns read as amber light shafts: even, straight-edged cylinders of a
+    fairly bright smoke, lit from inside by the flames. This smoke is dark (absorbing, low albedo), its outline
+    broken by domain-warped billows, its edges soft, narrow at the root and spreading as it rises, and it glows
+    only low down, over the fire."""
+    m = bpy.data.materials.new(name)
+    nt = m.node_tree
+    for nd in list(nt.nodes):
+        nt.nodes.remove(nd)
+    L = nt.links.new
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    warp = nt.nodes.new('ShaderNodeTexNoise')
+    warp.noise_dimensions = '4D'
+    warp.inputs['W'].default_value = seed * 3.1 + 0.5
+    warp.inputs['Scale'].default_value = 2.2
+    warp.inputs['Detail'].default_value = 3.0
+    L(tc.outputs['Object'], warp.inputs['Vector'])
+    wsub = nt.nodes.new('ShaderNodeVectorMath')
+    wsub.operation = 'SUBTRACT'
+    L(warp.outputs['Color'], wsub.inputs[0])
+    wsub.inputs[1].default_value = (0.5, 0.5, 0.5)
+    wsc = nt.nodes.new('ShaderNodeVectorMath')
+    wsc.operation = 'SCALE'
+    wsc.inputs['Scale'].default_value = 0.7
+    L(wsub.outputs['Vector'], wsc.inputs[0])
+    p = nt.nodes.new('ShaderNodeVectorMath')
+    L(tc.outputs['Object'], p.inputs[0])
+    L(wsc.outputs['Vector'], p.inputs[1])
+    sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+    L(p.outputs['Vector'], sep.inputs['Vector'])
+    sep0 = nt.nodes.new('ShaderNodeSeparateXYZ')
+    L(tc.outputs['Object'], sep0.inputs['Vector'])
+    cmb = nt.nodes.new('ShaderNodeCombineXYZ')
+    L(sep.outputs['X'], cmb.inputs['X'])
+    L(sep.outputs['Y'], cmb.inputs['Y'])
+    ln = nt.nodes.new('ShaderNodeVectorMath')
+    ln.operation = 'LENGTH'
+    L(cmb.outputs['Vector'], ln.inputs[0])
+    widen = nt.nodes.new('ShaderNodeMapRange')
+    widen.inputs['To Min'].default_value = 0.18
+    widen.inputs['To Max'].default_value = 0.95
+    L(sep0.outputs['Z'], widen.inputs['Value'])
+    div = nt.nodes.new('ShaderNodeMath')
+    div.operation = 'DIVIDE'
+    L(ln.outputs['Value'], div.inputs[0])
+    L(widen.outputs['Result'], div.inputs[1])
+    radial = tw.smoothstep_nodes(nt, div.outputs['Value'], 1.0, 0.1)
+    bil = nt.nodes.new('ShaderNodeTexNoise')
+    bil.noise_dimensions = '4D'
+    bil.inputs['W'].default_value = seed * 1.7
+    bil.inputs['Scale'].default_value = 5.5
+    bil.inputs['Detail'].default_value = 6.0
+    bil.inputs['Roughness'].default_value = 0.55
+    L(p.outputs['Vector'], bil.inputs['Vector'])
+    billow = tw.smoothstep_nodes(nt, bil.outputs['Fac'], 0.45, 0.68)
+    fade = tw.smoothstep_nodes(nt, sep0.outputs['Z'], 1.0, 0.45)
+    m1 = nt.nodes.new('ShaderNodeMath')
+    m1.operation = 'MULTIPLY'
+    L(radial, m1.inputs[0])
+    L(billow, m1.inputs[1])
+    m2 = nt.nodes.new('ShaderNodeMath')
+    m2.operation = 'MULTIPLY'
+    L(m1.outputs['Value'], m2.inputs[0])
+    L(fade, m2.inputs[1])
+    dens = nt.nodes.new('ShaderNodeMath')
+    dens.operation = 'MULTIPLY'
+    dens.inputs[1].default_value = density
+    L(m2.outputs['Value'], dens.inputs[0])
+    vol = nt.nodes.new('ShaderNodeVolumePrincipled')
+    vol.inputs['Color'].default_value = (*colour, 1)
+    vol.inputs['Absorption Color'].default_value = (0.02, 0.018, 0.016, 1)
+    vol.inputs['Anisotropy'].default_value = 0.15
+    L(dens.outputs['Value'], vol.inputs['Density'])
+    low = tw.smoothstep_nodes(nt, sep0.outputs['Z'], 0.1, 0.0)
+    f1 = nt.nodes.new('ShaderNodeMath')
+    f1.operation = 'MULTIPLY'
+    L(low, f1.inputs[0])
+    L(m1.outputs['Value'], f1.inputs[1])
+    f2 = nt.nodes.new('ShaderNodeMath')
+    f2.operation = 'MULTIPLY'
+    f2.inputs[1].default_value = fire
+    L(f1.outputs['Value'], f2.inputs[0])
+    L(f2.outputs['Value'], vol.inputs['Blackbody Intensity'])
+    vol.inputs['Temperature'].default_value = 1400.0
+    L(vol.outputs['Volume'], out.inputs['Volume'])
+    return m
+
+
+def dark_smoke():
+    """cover r08 materials: give every smoke column the dark billowing smoke above (same density and seed)."""
+    for ob, density, fire, seed in [('Smoke', 900.0, 20.0, 2), ('FarSmoke_0', 600.0, 15.0, 7),
+                                    ('FarSmoke_1', 600.0, 15.0, 8)]:
+        me = bpy.data.objects[ob].data
+        me.materials[0] = smoke_material(ob + 'Dark', density, fire, seed)
+
+
 COLUMN = ['motorcycle', 'technical', 'motorcycle', 'technical', 'rocket-pickup', 'motorcycle', 'technical',
           'motorcycle', 'technical', 'technical', 'motorcycle', 'technical']
 
@@ -260,3 +357,4 @@ def build(spec, ctx):
     tw.flagpole(ctx, 'LeadFlag', lead.location.x, lead.location.y, 0.0042, 0.0024, phase=0.35, heading=230,
                 coll=minis, z=lz + 0.0009)
     matte_paint()
+    dark_smoke()
