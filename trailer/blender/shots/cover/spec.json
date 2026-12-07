@@ -1,0 +1,145 @@
+{
+ "name": "cover-aleppo",
+ "description": "Social cover key visual (owner 2026-12-07): the march on Aleppo at miniature height, war-game-cover framing; Arabic title set in Remotion over it.",
+ "units": "m",
+ "subject": "Lead",
+ "objects": [
+  {
+   "name": "Lead",
+   "expectedSizeM": 0.0045,
+   "restsOn": "Relief"
+  },
+  {
+   "name": "Citadel",
+   "expectedSizeM": 0.022
+  },
+  {
+   "name": "Relief",
+   "expectedSizeM": 1.25
+  }
+ ],
+ "look": {
+  "engine": "CYCLES",
+  "view": "AgX",
+  "agxLook": "Base Contrast",
+  "exposure": 0.0,
+  "gamma": 1.0
+ },
+ "world": {
+  "color": [
+   0.0007,
+   0.0009,
+   0.0016
+  ],
+  "strength": 1.0
+ },
+ "lights": [
+  {
+   "name": "FirstLight",
+   "type": "AREA",
+   "shape": "RECTANGLE",
+   "sizeM": [
+    0.6,
+    0.12
+   ],
+   "powerW": 1.2,
+   "temperatureK": 3600,
+   "location": [
+    0.0,
+    0.62,
+    0.04
+   ],
+   "target": [
+    -0.19,
+    0.286,
+    0.006
+   ]
+  },
+  {
+   "name": "Moon",
+   "type": "SUN",
+   "strength": 0.015,
+   "angleDeg": 1.0,
+   "temperatureK": 8000,
+   "location": [
+    0,
+    0,
+    1
+   ],
+   "target": [
+    0.3,
+    -0.4,
+    0.0
+   ]
+  }
+ ],
+ "cameras": {
+  "portrait": {
+   "widthPx": 1620,
+   "heightPx": 2025,
+   "lensMm": 24,
+   "fStop": 64,
+   "focusObject": "Lead",
+   "sensorFit": "VERTICAL",
+   "location": [
+    -0.20951,
+    0.25759,
+    0.0041
+   ],
+   "target": [
+    -0.1985,
+    0.278,
+    0.0055
+   ],
+   "clipStartM": 0.0003,
+   "clipEndM": 5.0
+  },
+  "wide": {
+   "widthPx": 1920,
+   "heightPx": 1080,
+   "lensMm": 24,
+   "fStop": 64,
+   "focusObject": "Lead",
+   "sensorFit": "HORIZONTAL",
+   "location": [
+    -0.20951,
+    0.25759,
+    0.0041
+   ],
+   "target": [
+    -0.1985,
+    0.278,
+    0.0055
+   ],
+   "clipStartM": 0.0003,
+   "clipEndM": 5.0
+  }
+ },
+ "materials": {
+  "Walnut": {
+   "kind": "scanned",
+   "asset": "polyhaven:black_walnut_veneer_01",
+   "roughness": 0.55
+  }
+ },
+ "axes": {
+  "look": {
+   "r00": "AgX Base Contrast, exposure 0 (as B4)"
+  },
+  "lighting": {
+   "r00": "as B4: FirstLight area 3600K behind the Citadel, faint 8000K moon; practicals: headlights, the wreck's fire, far fires"
+  },
+  "materials": {
+   "r00": "as B4: board paint d3s7, walnut frame, Gemini sets, painted-miniature finish"
+  },
+  "camera": {
+   "r00": "r00: low beside the column (4.1 mm above the board, ~33 cm at 1:80) just behind the lead pickup, 24 mm, looking up the M5 to the Citadel; portrait 4:5 and wide 16:9 from one position"
+  },
+  "geometry": {
+   "r00": "r00: B4's set; the wreck moved ahead onto the near side, smoke leaning off the Citadel; a flag on the lead pickup"
+  },
+  "quality": {
+   "r00": "lookdev"
+  }
+ }
+}

@@ -6,8 +6,8 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 B="/home/kutaibashi/Desktop/Projects/Blender - Skill/blender/core/bin/blender.mjs"
 T="$HERE/build/textures"
-declare -A WASH=( [b1]=d1s1 [b2]=d1s1 [b4]=d3s7 [b6]=d9s2 [b8]=d12s1 [b9]=d12s2 [b11]=d12s3 )
-for shot in b1 b2 b4 b6 b8 b9 b11; do
+declare -A WASH=( [b1]=d1s1 [b2]=d1s1 [b4]=d3s7 [b6]=d9s2 [b8]=d12s1 [b9]=d12s2 [b11]=d12s3 [cover]=d3s7 )
+for shot in ${ONLY:-b1 b2 b4 b6 b8 b9 b11 cover}; do
   P="$HERE/shots/$shot"
   mkdir -p "$P/rounds"
   [ -f "$P/blender.project.json" ] || echo '{"credits_shown": false}' > "$P/blender.project.json"
