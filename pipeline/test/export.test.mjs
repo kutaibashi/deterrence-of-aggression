@@ -1,5 +1,6 @@
-// buildSnapshots (lib/snapshots.mjs) is shared by assemble.mjs and export-diorama.mjs. Its shares must match what the
-// first board shipped, step for step: the guard that moving the snapshot loop out of assemble.mjs changed nothing.
+// buildSnapshots (lib/snapshots.mjs) builds every step's control snapshot. Its shares must match what the first board
+// shipped, step for step (test/fixtures/days-first-board-shipped.json, a copy of that board's days.json): the guard
+// that the snapshot code has not drifted since.
 // It reads the content as it stood when the first board shipped (test/fixtures/days-first-board.json): the diorama's
 // content has since been corrected against the army's episode maps, and this test guards the code, not the content.
 import { test } from 'node:test';
@@ -11,7 +12,7 @@ const read = async (p) => JSON.parse(await readFile(new URL(`../${p}`, import.me
 
 test('buildSnapshots gives the shipped share for every step', async () => {
     const days = await read('test/fixtures/days-first-board.json');
-    const shipped = await read('../syrianzone/resources/data/war-room/days.json');
+    const shipped = await read('test/fixtures/days-first-board-shipped.json');
     // Steps were later reordered within their day to follow their real local times; the first board keeps the order
     // it shipped with, so rebuild in that order (same ids, same days) before comparing.
     // Facts corrected since (d4s9 split out of d4s8 for Nubl and al-Zahraa) are not on the first board either, so each
@@ -31,7 +32,7 @@ test('buildSnapshots gives the shipped share for every step', async () => {
             .sort((a, b) => rank.get(a.id) - rank.get(b.id))
             .map((s) => ({ ...s, places: shippedStep.get(s.id).places.map((p) => ({ ...((s.places.length && where(s, p.nameAr)) || whereIs.get(p.nameAr)), ...p })) })),
     }));
-    // npm run assemble builds the first board with --overview (the Wikipedia overview module as baseline points).
+    // The first board was built with --overview (the Wikipedia overview module as baseline points).
     const snaps = buildSnapshots(inShippedOrder, await loadContext('raw/module-baseline.lua'));
     const expected = shipped.flatMap((d) => d.steps.map((s) => [s.id, s.share, s.control]));
     assert.deepEqual(snaps.map((s) => [s.stepId, s.share, s.control]), expected);

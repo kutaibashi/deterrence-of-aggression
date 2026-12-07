@@ -1,6 +1,6 @@
 // Diorama-only control overlays (content/control-diorama.json). The control data comes from the Wikipedia module and
 // feeds the first board too, which must not change; an overlay corrects the diorama's snapshots only, the way
-// sources-diorama.json adds sources only the diorama cites. assemble.mjs never reads it.
+// sources-diorama.json adds sources only the diorama cites. Step sources come from sources.json alone.
 //
 // An overlay is { id, actor, until, area, sources, note? }: from the first snapshot up to (not including) the snapshot
 // made by step `until`, the ground inside `area` (a lon/lat MultiPolygon) that another non-liberated actor holds goes to

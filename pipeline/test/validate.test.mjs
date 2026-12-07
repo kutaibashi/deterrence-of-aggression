@@ -160,7 +160,7 @@ test('rejects an event without a string nameAr', () => {
     assert.match(validate(withEvents([event({ nameAr: 42 })]), sources).join('\n'), /event 1: nameAr missing/);
 });
 
-// Diorama-only sources (content/sources-diorama.json) are passed as a third argument; assemble.mjs never reads them.
+// Diorama-only sources (content/sources-diorama.json) are passed as a third argument.
 const dioramaSources = [{ id: 'aa-minnigh', title: 't', publisher: 'Anadolu', url: 'https://aa.com.tr/x', date: '2024-12-01' }];
 
 test('accepts an event citing an id only in the diorama list', () => {
@@ -188,7 +188,7 @@ test('place sources: ids from either list, unknown ids rejected', () => {
     assert.match(validate(withPlace({ sources: [] }), sources, dioramaSources).join('\n'), /d1s1 قبتان الجبل: sources must be a non-empty list/);
 });
 
-test('without the diorama list (assemble path) event and place ids are not resolved', () => {
+test('without the diorama list, event and place ids are not resolved', () => {
     assert.deepEqual(validate(withEvents([event({ sources: ['aa-minnigh'] })]), sources), []);
     assert.deepEqual(validate(withPlace({ sources: ['aa-minnigh'] }), sources), []);
 });

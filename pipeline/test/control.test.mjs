@@ -173,7 +173,7 @@ test('a stamp only takes the holder\'s points: another actor inside the subdistr
 });
 
 test('stamps survive nearly coincident edges (snapped to a 1e-5 grid before clipping)', () => {
-    // A stamp whose edge runs a hair (1e-9°) inside the country edge: the shape that broke polygon-clipping in assemble.
+    // A stamp whose edge runs a hair (1e-9°) inside the country edge: the shape that broke polygon-clipping in the first board's build.
     const edge = { type: 'Polygon', coordinates: [[[36.0 + 1e-9, 33.0 + 1e-9], [36.3, 33.0 + 1e-9], [36.3, 33.3], [36.0 + 1e-9, 33.3], [36.0 + 1e-9, 33.0 + 1e-9]]] };
     const flips = [{ stamp: edge, lat: 33.15, lon: 36.15, actor: 'sdf' }, { stamp: sub, lat: 33.8, lon: 37.4, actor: 'liberated' }];
     const areas = controlAreas(applyFlips(points, flips), adm0);

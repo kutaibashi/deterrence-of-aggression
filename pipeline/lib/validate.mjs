@@ -37,9 +37,9 @@ function checkArea(polys, where, errs) {
 }
 
 /**
- * @param dioramaSources optional list from content/sources-diorama.json (diorama-only sources; assemble.mjs never
- *   reads it). When given, event and place source ids must exist in sources ∪ dioramaSources. When omitted (the
- *   assemble path), event and place ids are not resolved; step sources always come from sources.json alone.
+ * @param dioramaSources optional list from content/sources-diorama.json (diorama-only sources, never used as
+ *   step sources). When given, event and place source ids must exist in sources ∪ dioramaSources. When omitted,
+ *   event and place ids are not resolved; step sources always come from sources.json alone.
  */
 export function validate(days, sources, dioramaSources) {
     const errs = [];

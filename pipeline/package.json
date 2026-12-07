@@ -6,7 +6,6 @@
     "test": "node --test test/*.test.mjs",
     "fetch": "node fetch.mjs",
     "basemap": "node build-basemap.mjs",
-    "assemble": "node assemble.mjs --overview",
     "diorama": "node export-diorama.mjs --overview",
     "terrain": "node build-terrain.mjs"
   },

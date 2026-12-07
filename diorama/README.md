@@ -175,7 +175,6 @@ npm test
 ```
 
 The story itself (12 days, 53 steps) is authored in `pipeline/content/days.json` and `sources.json`.
-`npm run assemble` builds the first board in `syrianzone/`, a separate project: its data must stay byte-identical.
 
 ## Credits
 

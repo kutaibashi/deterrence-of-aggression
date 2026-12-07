@@ -1,5 +1,5 @@
 // One control snapshot per step: baseline control points plus the cumulative authored flips, as lon/lat areas.
-// Shared by assemble.mjs (the first board, projected to SVG paths) and export-diorama.mjs (lon/lat for the 3D page).
+// Used by export-diorama.mjs (lon/lat for the 3D page).
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';

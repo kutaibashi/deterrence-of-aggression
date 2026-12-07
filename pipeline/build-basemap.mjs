@@ -16,7 +16,7 @@ const countries = await read('raw/ne_countries.geojson');
 const cities = await read('content/cities.json');
 const proj = makeProjection(adm0);
 
-// The same simplified outline clips the control areas in assemble.mjs, so fills meet the border exactly.
+// The same simplified outline clips the control areas in export-diorama.mjs, so fills meet the border exactly.
 const outline = toPath(outlineOf(adm0), proj);
 const governorates = governoratesOf(adm1).map((m) => toPath(m, proj)).join('');
 const euphratesLines = euphratesOf(rivers, adm0);
