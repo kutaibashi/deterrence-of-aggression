@@ -14,7 +14,7 @@ import os
 import sys
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'lib'))
 import twlib as tw  # noqa: E402
@@ -31,7 +31,7 @@ ALEPPO = (37.13, 36.2)
 ROAD_SW = (36.98, 36.05)
 
 
-def soften_relief(passes=8):
+def soften_relief(passes=16):
     """cover r06 geometry: the far ranges read as faceted spikes at this lens; a few 3x3 box passes round the
     peaks off (the heightmap is shared and cached, so this runs once, before the board and any seat)."""
     h = tw.heights()
@@ -277,6 +277,52 @@ def dark_smoke():
         me.materials[0] = smoke_material(ob + 'Dark', density, fire, seed)
 
 
+def soften_minis(width=0.00003):
+    """cover r12 geometry: knife-sharp box edges on the vehicles and figures get a small two-segment bevel,
+    like cast and filed resin."""
+    for ob in bpy.data.objects:
+        if ob.type == 'MESH' and (ob.name == 'Lead' or ob.name.startswith('Col_') or ob.name == 'Wreck'):
+            mod = ob.modifiers.new('soft', 'BEVEL')
+            mod.width = width
+            mod.segments = 2
+            mod.limit_method = 'ANGLE'
+            mod.harden_normals = False
+
+
+def hanging_lamp(loc=(-0.095, 0.6, 0.128), r=0.024):
+    """cover r12 geometry: the room's one lamp, seen: a dark enamel shade on a cord over the far end of the table,
+    its bulb glowing under it (out of focus at the top of the frame)."""
+    x, y, z = loc
+    bm_ = bmesh.new()
+    bmesh.ops.create_cone(bm_, cap_ends=False, segments=32, radius1=r, radius2=r * 0.28, depth=r * 0.75,
+                          matrix=Matrix.Translation((x, y, z + r * 0.375)))
+    bmesh.ops.create_cone(bm_, cap_ends=True, segments=12, radius1=r * 0.02, radius2=r * 0.02, depth=0.5,
+                          matrix=Matrix.Translation((x, y, z + r * 0.75 + 0.25)))
+    me = bpy.data.meshes.new('LampShade')
+    bm_.to_mesh(me)
+    bm_.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    m = bpy.data.materials.new('LampEnamel')
+    b = tw.principled(m.node_tree)
+    b.inputs['Base Color'].default_value = (0.03, 0.035, 0.03, 1)
+    b.inputs['Roughness'].default_value = 0.35
+    me.materials.append(m)
+    shade = tw.link(bpy.data.objects.new('LampShade', me))
+    sh = shade.modifiers.new('thick', 'SOLIDIFY')
+    sh.thickness = r * 0.03
+    bm2 = bmesh.new()
+    bmesh.ops.create_uvsphere(bm2, u_segments=16, v_segments=10, radius=r * 0.22,
+                              matrix=Matrix.Translation((x, y, z + r * 0.3)))
+    me2 = bpy.data.meshes.new('LampBulb')
+    bm2.to_mesh(me2)
+    bm2.free()
+    me2.materials.append(tw.emissive_material('LampBulbGlow', (1.0, 0.78, 0.5), 6.0))
+    bulb = tw.link(bpy.data.objects.new('LampBulb', me2))
+    bulb.visible_shadow = False
+    return shade, bulb
+
+
 COLUMN = ['motorcycle', 'technical', 'motorcycle', 'technical', 'rocket-pickup', 'motorcycle', 'technical',
           'motorcycle', 'technical', 'technical', 'motorcycle', 'technical']
 
@@ -295,7 +341,7 @@ def build(spec, ctx):
     tw.TERRAIN_DETAIL.update(k=0.35, bump=0.1)
     tw.DUST.update(amount=0.0, cut=None)
     ax, ay = tw.ll(*ALEPPO)
-    tw.seat('citadel', ax, ay, 200, margin=0.006)
+    tw.seat('citadel', ax, ay, 200, margin=0.012)   # cover r12 geometry: a wider blend (was 0.006)
     frame = ctx.material('Walnut')
     tw.build_board(ctx, 'local:wash_d3s7', stride=1, frame_mat=frame, table_mat=frame)
     # r05 geometry (owner: a room behind the board, no black void): the operations room, dim, and a brass bead
@@ -303,12 +349,14 @@ def build(spec, ctx):
     tw.room(ctx, glow=float(spec['materials'].get('RoomGlow', {}).get('emissionStrength', 0.09)))
     tw.brass_trim()
     room_quiet()
+    hanging_lamp()
     minis = tw.collection('Minis')
     ax, ay = tw.ll(*ALEPPO)
     tw.place(tw.landmark_mesh('citadel', light=0.06), 'Citadel', ax, ay, 200, coll=minis)
     gz = tw.ground_z(ax, ay)
-    tw.flagpole(ctx, 'CitadelFlag', ax + 0.0005, ay - 0.002, 0.0062, 0.0034, phase=0.2, heading=150,
-                raise_frac=0.78, coll=minis, z=gz + 0.41 * tw.S)
+    # cover r12 geometry (owner: the flag on the Citadel higher): pole 6.2 -> 9.5 mm, the flag near its top
+    tw.flagpole(ctx, 'CitadelFlag', ax + 0.0005, ay - 0.002, 0.0095, 0.0036, phase=0.2, heading=150,
+                raise_frac=0.93, coll=minis, z=gz + 0.41 * tw.S)
     # the column on the M5, headlights on, coming up from the south-west towards the city
     m5 = next(h['line'] for h in tw.basemap()['highways'] if h['id'] == 'M5')
     road = tw.polyline_xy(m5)
@@ -335,7 +383,16 @@ def build(spec, ctx):
     bx, by = (p0 + nv * 0.0045 + dv * 0.006)[:]
     tw.place(tw.model_mesh('t72', 'regime'), 'Wreck', bx, by, 80, coll=minis, sink=0.0003)
     # cover r06 geometry: flame tongues on the wreck's engine deck and beside it (were 60 egg blobs on the ground)
-    flame_tongues('Fire', bx, by, 0.0018, 22, 0.0042, 14.0, 4, minis, z_lift=0.0004)
+    # cover r12 geometry: the tongues root on the hull's top (they came up through it), within its footprint,
+    # and a smaller clump burns on the ground beside the tracks
+    wreck = bpy.data.objects['Wreck']
+    bpy.context.view_layer.update()
+    wz = [(wreck.matrix_world @ Vector(c)).z for c in wreck.bound_box]
+    top = max(wz) - tw.ground_z(bx, by)
+    foot = min(wreck.dimensions.x, wreck.dimensions.y) * 0.32
+    flame_tongues('Fire', bx, by, foot, 18, 0.0036, 14.0, 4, minis, z_lift=top * 0.92)
+    gx, gy = bx + nv.x * 0.0026, by + nv.y * 0.0026
+    flame_tongues('FireGround', gx, gy, 0.0009, 8, 0.0016, 14.0, 5, minis)
     tw.smoke_column('Smoke', bx, by, 0.05, 0.0065, density=900.0, colour=(0.2, 0.18, 0.16), fire=20.0, seed=2,
                     coll=minis).rotation_euler = (math.radians(10), math.radians(16), 0)   # cover: leans off the Citadel
     for k, (dx, dy) in enumerate([(-0.018, 0.006), (0.012, -0.02)]):
@@ -345,7 +402,9 @@ def build(spec, ctx):
                         fire=15.0, seed=7 + k, coll=minis)
     near = [Vector((x, y)) for x, y, _ in tw.along(road, road[0], 0.0012, 2000, towards=road[-1])
             if (Vector((x, y)) - cam).length < 0.12]
-    tw.scatter('Scrub', (cam.x - 0.02, cam.x + 0.08, cam.y - 0.02, cam.y + 0.07), 1500, 2200, seed=44,
+    # cover r12 geometry: fewer rocks with a much wider spread of sizes (were one size, evenly spread)
+    tw.scatter('Scrub', (cam.x - 0.02, cam.x + 0.08, cam.y - 0.02, cam.y + 0.07), 800, 2600, seed=44,
+               rock_r=(0.00002, 0.00016),
                exclude=lambda x, y: any((Vector((x, y)) - p).length < 0.0024 for p in near) or
                (Vector((x, y)) - Vector((ax, ay))).length < 0.016 or
                (Vector((x, y)) - cam).length < 0.02, coll=minis)
@@ -358,3 +417,4 @@ def build(spec, ctx):
                 coll=minis, z=lz + 0.0009)
     matte_paint()
     dark_smoke()
+    soften_minis()

@@ -134,9 +134,15 @@ def build_citadel2(b):
         frustum(b, 1.0, 0.88, 0.98, 0.86, -0.16, -0.02, tint=TOWN, seg=56)
     else:
         frustum(b, 1.0, 0.88, 0.98, 0.86, -0.16, 0.02, tint=TOWN, seg=56, bev=0.006)
-    frustum(b, 0.92, 0.80, 0.90, 0.78, -0.03, 0.022, tint=SOIL_DK, seg=56)
+    if CITADEL_FOOT['on']:
+        # cover r12 geometry: the moat ring sinks too, and the glacis carries on down into the ground (its foot
+        # 0.03 below), so no ring or rim shows round the mound
+        frustum(b, 0.92, 0.80, 0.90, 0.78, -0.08, -0.012, tint=SOIL_DK, seg=56)
+        z0g, z1g = -0.03, 0.40
+    else:
+        frustum(b, 0.92, 0.80, 0.90, 0.78, -0.03, 0.022, tint=SOIL_DK, seg=56)
+        z0g, z1g = 0.022, 0.40
     # the glacis: a steep paved slope (the stone set's courses), proud bands every few courses
-    z0g, z1g = 0.022, 0.40
     if CITADEL_FOOT['on']:
         # a concave profile in six stacked frusta: a shallow apron at the foot rising to the steep upper slope
         nseg = 6
