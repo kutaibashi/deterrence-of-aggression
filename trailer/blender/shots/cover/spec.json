@@ -21,7 +21,7 @@
  "look": {
   "engine": "CYCLES",
   "view": "AgX",
-  "agxLook": "Base Contrast",
+  "agxLook": "Medium High Contrast",
   "exposure": 0.0,
   "gamma": 1.0
  },
@@ -175,7 +175,8 @@
  },
  "axes": {
   "look": {
-   "r00": "AgX Base Contrast, exposure 0 (as B4)"
+   "r00": "AgX Base Contrast, exposure 0 (as B4)",
+   "r04": "r04 (owner: go on): AgX Base Contrast -> Medium High Contrast for punch and deeper shadows; exposure 0"
   },
   "lighting": {
    "r00": "as B4: FirstLight area 3600K behind the Citadel, faint 8000K moon; practicals: headlights, the wreck's fire, far fires",
