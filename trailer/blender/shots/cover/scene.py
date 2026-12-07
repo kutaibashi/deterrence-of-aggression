@@ -38,7 +38,8 @@ def build(spec, ctx):
     frame = ctx.material('Walnut')
     tw.build_board(ctx, 'local:wash_d3s7', stride=1, frame_mat=frame, table_mat=frame)
     # r05 geometry (owner: a room behind the board, no black void): the operations room, dim, and a brass bead
-    tw.room(ctx)
+    # cover r03 materials: the room's glow comes from spec.materials.RoomGlow (dimmer than the trailer's 0.09)
+    tw.room(ctx, glow=float(spec['materials'].get('RoomGlow', {}).get('emissionStrength', 0.09)))
     tw.brass_trim()
     minis = tw.collection('Minis')
     ax, ay = tw.ll(*ALEPPO)
@@ -85,7 +86,7 @@ def build(spec, ctx):
                exclude=lambda x, y: any((Vector((x, y)) - p).length < 0.0024 for p in near) or
                (Vector((x, y)) - Vector((ax, ay))).length < 0.016 or
                (Vector((x, y)) - cam).length < 0.02, coll=minis)
-    tw.atmosphere('Haze', (0.12, 0.12, 0.05), (ax - 0.01, ay - 0.012, 0.025), density=0.35,
+    tw.atmosphere('Haze', (0.12, 0.12, 0.05), (ax - 0.01, ay - 0.012, 0.025), density=0.12,  # cover r03 materials: thinner haze (was 0.35) so the backlit Citadel stands clear
                   colour=(0.75, 0.78, 0.85))
     # cover: the flag on the lead pickup's bed
     lead = bpy.data.objects['Lead']

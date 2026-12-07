@@ -162,6 +162,15 @@
    "kind": "scanned",
    "asset": "polyhaven:black_walnut_veneer_01",
    "roughness": 0.55
+  },
+  "RoomGlow": {
+   "kind": "emissive",
+   "baseColor": [
+    1.0,
+    0.82,
+    0.62
+   ],
+   "emissionStrength": 0.035
   }
  },
  "axes": {
@@ -173,7 +182,8 @@
    "r02": "r02 (owner: move to lighting): + CitadelRim, a small 3000K area 6 cm behind the Citadel (0.07 W) for a warm backlit silhouette; + ColdFill, an 8000K area behind the camera on the lead (0.02 W) so the column reads in cold light; FirstLight and Moon as r01 (a stronger moon lit the whole room haze)"
   },
   "materials": {
-   "r00": "as B4: board paint d3s7, walnut frame, Gemini sets, painted-miniature finish"
+   "r00": "as B4: board paint d3s7, walnut frame, Gemini sets, painted-miniature finish",
+   "r03": "r03 (owner: go on): the haze volume around the Citadel 0.35 -> 0.12 density (it, lit from behind, was the glow over the room), and the room's own glow 0.09 -> 0.035 (spec.materials.RoomGlow); the room stays visible (owner wanted no black void)"
   },
   "camera": {
    "r00": "r00: low beside the column (4.1 mm above the board, ~33 cm at 1:80) just behind the lead pickup, 24 mm, looking up the M5 to the Citadel; portrait 4:5 and wide 16:9 from one position",
