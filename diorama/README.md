@@ -181,8 +181,8 @@ The story itself (12 days, 53 steps) is authored in `pipeline/content/days.json`
 From the page's About panel («عن البيانات والمصادر»):
 
 - **Events.** The primary source for events and their times is the Syrian Arab Army series
-  [#هكذا_تحررت_سوريا](https://t.me/SyrArArmy), with Wikipedia, ISW / CTP, Al Jazeera Net, CNN, Anadolu, Shafaq News
-  (citing SOHR) and Rudaw. Disputed dates are marked on the step's card. The miniatures are illustrative: they show
+  [#هكذا_تحررت_سوريا](https://t.me/SyrArArmy), with Syria TV, Wikipedia, ISW / CTP, Al Jazeera Net, Al Jazeera, CNN,
+  Anadolu, Shaam Network, Al-Modon, Enab Baladi, Al-Monitor and Swissinfo (citing AFP). Disputed dates are marked on the step's card. The miniatures are illustrative: they show
   the kinds of forces and equipment in the battle, not every unit.
 - **Map.** Control data from the Wikipedia
   [Syrian Civil War overview map module](https://en.wikipedia.org/wiki/Module:Syrian_Civil_War_overview_map)
