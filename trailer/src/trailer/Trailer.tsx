@@ -1,9 +1,9 @@
 // The trailer: one edit, three canvases (9:16 master, 16:9, 1:1).
-// v3 (owner 2026-12-06: v2 "didnt do its intended job of marketing for the map"; the intro must differ from the
-// teaser's; "a story plus the map features"): a product trailer. Hook on Damascus at dawn; then the board's real phone
-// interface, a feature per story beat (hours, celebrations, tap a town, search, the finale), between the Blender plates
-// as close-ups; the phone and the laptop; the address. Words in Alexandria, one by one; titles slam; grain. No music, no
-// voice; sound from the approved library (scripts/trailer-mix.py).
+// v4 (owner 2026-12-07: v3's "ideas are all over the place", "showing the last celebration as feature?", "how the
+// programs and product advertise their features?"): built the way product videos are. The payoff first (the board's own
+// replay: the whole country turning green), the name, three numbered features shown the same way each time (number and
+// headline above, the real phone interface below, a finger doing the one thing), the miniatures up close, the devices,
+// the address. Words in Alexandria; grain. No music, no voice; sound from the approved library (scripts/trailer-mix.py).
 // Time comes only from useCurrentFrame(); every move uses a token (motion-tokens.ts).
 import React from 'react';
 import { AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
@@ -13,7 +13,7 @@ import { dur, ease } from '../motion-tokens';
 import { EndCard } from './EndCard';
 import { DISPLAY, Dust as Puff, Finish, Words, clamp, shakeAt } from './fx';
 import { layoutFor, type Layout } from './layout';
-import { CARDS, END, FREE, RINGS, SCREENS, SHOTS, TAPS, TITLES, TURN, type Card, type Screen, type Shot } from './timeline';
+import { BRAND, CARDS, CHAPTERS, END, LABELS, RINGS, SCREENS, SHOTS, TAPS, TURN, type Card, type Screen, type Shot } from './timeline';
 import { Turn } from './Turn';
 
 export type TrailerProps = { qa: boolean; plates?: boolean };
@@ -47,7 +47,7 @@ const ShotView: React.FC<{ shot: Shot }> = ({ shot }) => {
 
 /** Where the phone sits on each canvas (9:16: under the headline; wide and square: beside the words). */
 const phoneBox = (width: number, height: number) => {
-  if (height > width) return { h: 1400, left: (1080 - 1400 * 0.5625) / 2, top: 440 };
+  if (height > width) return { h: 1400, left: (1080 - 1400 * 0.5625) / 2, top: 470 };
   if (width > height) return { h: 960, left: 250, top: 60 };
   return { h: 900, left: 70, top: 90 };
 };
@@ -57,20 +57,38 @@ const cardBox = (L: Layout, place: Card['place'], width: number, height: number)
   const tall = height > width;
   const wide = width > height;
   if (place === 'turn') return { top: (L.turnCaption.top as number) + (tall ? 90 : 60), left: tall ? 90 : 96, right: tall ? 90 : 96 };
+  if (place === 'top') return { top: tall ? 330 : wide ? 190 : 200, left: 80, right: 80 };
   if (place === 'head') {
-    if (tall) return { top: 250, left: 80, right: 80 };
+    if (tall) return { top: 300, left: 70, right: 70 };
     const p = phoneBox(width, height);
     // beside the phone: the column right of it (Arabic reads from the right, so the words come first)
     return { top: height / 2, left: p.left + p.h * 0.5625 + (wide ? 80 : 40), right: wide ? 96 : 50 };
   }
-  return { top: tall ? 780 : wide ? 600 : 560, left: tall ? 90 : wide ? 300 : 110, right: tall ? 90 : wide ? 300 : 110 };
+  return { top: tall ? 400 : wide ? 220 : 230, left: tall ? 80 : 200, right: tall ? 80 : 200 };
+};
+
+/** The full-screen board (the hook): the replay, darkened at the top where the words sit. */
+const FullScreen: React.FC = () => {
+  const f = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const s = SCREENS.find((x) => x.full && f >= x.from && f < x.to);
+  if (!s) return null;
+  const k = (f - s.from) / (s.to - s.from);
+  const push = 1.04 + 0.06 * k;
+  const out = interpolate(f, [s.to - 6, s.to], [1, 0], clamp);
+  return (
+    <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: C.night, opacity: out }}>
+      <Img src={screenSrc(s, f)} data-qa-id={`screen-${s.id}`} data-qa-role="decor" data-qa-motion="internal" style={{ position: 'absolute', inset: 0, width, height, objectFit: 'cover', transform: `scale(${push})` }} />
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,10,8,0.82) 0%, rgba(11,10,8,0.35) 32%, rgba(11,10,8,0) 50%)' }} />
+    </AbsoluteFill>
+  );
 };
 
 /** The board's interface on a phone, the room behind it blurred; it rises in when a run of screens begins. */
 const Phone: React.FC = () => {
   const f = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
-  const s = SCREENS.find((x) => f >= x.from && f < x.to);
+  const s = SCREENS.find((x) => !x.full && f >= x.from && f < x.to);
   if (!s) return null;
   const src = screenSrc(s, f);
   const runStart = runStartOf(s);
@@ -82,7 +100,7 @@ const Phone: React.FC = () => {
   const ring = RINGS.find((r) => f >= r.from && f < r.to);
   return (
     <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: C.night }}>
-      <Img src={src} style={{ position: 'absolute', inset: -60, width: width + 120, height: height + 120, objectFit: 'cover', filter: 'blur(28px) brightness(0.3) saturate(0.8)' }} />
+      <Img src={src} style={{ position: 'absolute', inset: -60, width: width + 120, height: height + 120, objectFit: 'cover', filter: 'blur(28px) brightness(0.28) saturate(0.8)' }} />
       <div style={{ position: 'absolute', left: p.left, top: p.top, width: w, height: p.h, opacity: enter, transform: `translateY(${(1 - enter) * 60}px) scale(${0.96 + 0.04 * enter})` }}>
         <div style={{ position: 'absolute', inset: -16, borderRadius: 64, background: 'linear-gradient(150deg,#3a3732,#141310 60%,#2a2824)', boxShadow: '0 50px 110px rgba(0,0,0,0.8), inset 0 0 0 2px rgba(255,255,255,0.08)' }} />
         <div style={{ position: 'absolute', inset: 0, borderRadius: 50, overflow: 'hidden', background: '#000' }}>
@@ -95,11 +113,11 @@ const Phone: React.FC = () => {
   );
 };
 
-/** The first frame of the run of back-to-back screens this one belongs to (the phone rises only there). */
+/** The first frame of the run of back-to-back phone screens this one belongs to (the phone rises only there). */
 const runStartOf = (s: Screen) => {
   let start = s.from;
   for (;;) {
-    const prev = SCREENS.find((x) => x.to === start);
+    const prev = SCREENS.find((x) => !x.full && x.to === start);
     if (!prev) return start;
     start = prev.from;
   }
@@ -122,10 +140,10 @@ const Ring: React.FC<{ r: (typeof RINGS)[number]; k: number; f: number }> = ({ r
 
 /** A fingertip: comes in, presses at `at` (a ripple), lifts. */
 const Finger: React.FC<{ t: (typeof TAPS)[number]; k: number; f: number }> = ({ t, k, f }) => {
-  const inP = interpolate(f, [t.from, t.from + 8], [0, 1], { ...clamp, easing: ease.enterHero });
-  const out = interpolate(f, [t.to - 6, t.to], [1, 0], clamp);
+  const inP = interpolate(f, [t.from, t.from + 6], [0, 1], { ...clamp, easing: ease.enterHero });
+  const out = interpolate(f, [t.to - 5, t.to], [1, 0], clamp);
   const press = interpolate(f, [t.at - 3, t.at, t.at + 4], [1, 0.82, 1], clamp);
-  const ripple = interpolate(f, [t.at, t.at + 16], [0, 1], clamp);
+  const ripple = interpolate(f, [t.at, t.at + 14], [0, 1], clamp);
   return (
     <>
       {f >= t.at ? <div style={{ position: 'absolute', left: t.x * k - 60, top: t.y * k - 60, width: 120, height: 120, borderRadius: '50%', border: '4px solid rgba(255,255,255,0.9)', opacity: 1 - ripple, transform: `scale(${0.4 + ripple})` }} /> : null}
@@ -134,62 +152,91 @@ const Finger: React.FC<{ t: (typeof TAPS)[number]; k: number; f: number }> = ({ 
   );
 };
 
-/** A city's name slams in (Saydnaya's lands like a gate shutting: no dust), a brass rule draws out, then the date. */
-const CityTitle: React.FC<{ from: number; to: number; city: string; date: string; low?: boolean; gate?: boolean; L: Layout }> = ({ from, to, city, date, low, gate, L }) => {
+/** The feature's number, small and brass, above its headline: «1 / 3». It changes in place from chapter to chapter. */
+const ChapterMark: React.FC<{ L: Layout }> = ({ L }) => {
   const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  if (f < from || f >= to) return null;
-  const k = f - from;
-  const slam = interpolate(k, [0, gate ? 3 : 5], [0, 1], { ...clamp, easing: ease.enterHero });
-  const rule = interpolate(k, [6, 6 + dur('large', fps, 'hero')], [0, 1], { ...clamp, easing: ease.enterHero });
-  const d = interpolate(k, [16, 16 + dur('medium', fps)], [0, 1], { ...clamp, easing: ease.enterHero });
-  const out = interpolate(f, [to - 10, to], [1, 0], { ...clamp, easing: ease.exit });
-  const box = low ? L.titleLow : L.title;
-  return (
-    <>
-      {gate ? null : <Puff from={from} cy={(box.top as number) + L.titleSize * 0.65} />}
-      <div style={{ position: 'absolute', ...box, opacity: out, textAlign: 'center' }}>
-        <div data-qa-id={`title-${city}`} data-qa-role="primary" data-qa-lang="ar" dir="rtl" style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: L.titleSize, lineHeight: 1.3, color: C.ink, opacity: slam, textShadow: shadow, transform: `scale(${(gate ? 1.12 : 1.35) - (gate ? 0.12 : 0.35) * slam})` }}>
-          {city}
-        </div>
-        <div style={{ height: 4, width: 300 * rule, margin: '8px auto 0', background: C.brass, boxShadow: `0 0 ${14 * rule}px rgba(217,180,90,0.55)` }} />
-        <div data-qa-id={`date-${city}`} data-qa-role="text" data-qa-lang="ar" dir="rtl" style={{ fontFamily: FONT.readex, fontWeight: 500, fontSize: L.dateSize, color: C.brass, textShadow: shadow, marginTop: 14, opacity: d, transform: `translateY(${(1 - d) * 10}px)` }}>
-          {date}
-        </div>
-      </div>
-    </>
-  );
-};
-
-/** «سوريا حرّة» slams in where the headlines sit, as the board's own closing card rises in the phone. */
-const Free: React.FC<{ L: Layout }> = ({ L }) => {
-  const f = useCurrentFrame();
-  const { width, height } = useVideoConfig();
-  if (f < FREE.from || f >= FREE.to) return null;
-  const k = f - FREE.from;
-  const slam = interpolate(k, [0, 5], [0, 1], { ...clamp, easing: ease.enterHero });
-  const out = interpolate(f, [FREE.to - 8, FREE.to], [1, 0], { ...clamp, easing: ease.exit });
+  const { width, height, fps } = useVideoConfig();
+  const c = CHAPTERS.find((x) => f >= x.from && f < x.to);
+  if (!c) return null;
+  const first = c.n === 1;
+  const last = c.n === CHAPTERS.length;
+  const t = interpolate(f, [c.from + (first ? 4 : 0), c.from + (first ? 4 : 0) + dur('small', fps)], [0, 1], { ...clamp, easing: ease.enterHero });
+  const out = last ? interpolate(f, [c.to - 10, c.to], [1, 0], { ...clamp, easing: ease.exit }) : 1;
   const b = cardBox(L, 'head', width, height);
+  const tall = height > width;
+  const top = tall ? 128 : (b.top as number) - 190;
+  return (
+    <div style={{ position: 'absolute', top, left: b.left, right: b.right, textAlign: 'center', opacity: out }}>
+      <div data-qa-id={`chapter-${c.n}`} data-qa-role="text" style={{ display: 'inline-flex', alignItems: 'center', gap: 18, fontFamily: FONT.readex, fontWeight: 600, fontSize: tall ? 46 : 40, color: C.brass, textShadow: shadow, direction: 'ltr', opacity: t, transform: `translateY(${(1 - t) * 14}px)` }}>
+        <span style={{ display: 'inline-block', width: 54, height: 3, background: C.brass, opacity: 0.8 }} />
+        <span>
+          {c.n}
+          <span style={{ color: C.mute, fontWeight: 400 }}> / {CHAPTERS.length}</span>
+        </span>
+        <span style={{ display: 'inline-block', width: 54, height: 3, background: C.brass, opacity: 0.8 }} />
+      </div>
+    </div>
+  );
+};
+
+/** The name slams in over the Citadel, a brass rule draws out, then what it is. */
+const Brand: React.FC<{ L: Layout }> = ({ L }) => {
+  const f = useCurrentFrame();
+  const { width, height, fps } = useVideoConfig();
+  if (f < BRAND.from || f >= BRAND.to) return null;
+  const k = f - BRAND.from;
+  const tall = height > width;
+  const slam = interpolate(k, [0, 5], [0, 1], { ...clamp, easing: ease.enterHero });
+  const rule = interpolate(k, [6, 6 + dur('large', fps, 'hero')], [0, 1], { ...clamp, easing: ease.enterHero });
+  const sub = interpolate(k, [18, 18 + dur('medium', fps)], [0, 1], { ...clamp, easing: ease.enterHero });
+  const out = interpolate(f, [BRAND.to - 10, BRAND.to], [1, 0], { ...clamp, easing: ease.exit });
+  const top = tall ? 640 : height * 0.36;
   return (
     <>
-      <Puff from={FREE.from} cy={b.top} />
-      <div data-qa-id="free" data-qa-role="primary" data-qa-lang="ar" dir="rtl" style={{ position: 'absolute', top: b.top, left: b.left, right: b.right, opacity: slam * out, textAlign: 'center', fontFamily: DISPLAY, fontWeight: 900, fontSize: L.heroSize, lineHeight: 1.3, whiteSpace: 'nowrap', color: C.ink, textShadow: shadow, transform: `translateY(-50%) scale(${1.35 - 0.35 * slam})` }}>
-        سوريا حرّة
+      <Puff from={BRAND.from} cy={top + L.heroSize * 0.6} />
+      <div style={{ position: 'absolute', top, left: 40, right: 40, textAlign: 'center', opacity: out }}>
+        <div data-qa-id="brand" data-qa-role="primary" data-qa-lang="ar" dir="rtl" style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: L.heroSize * 1.05, lineHeight: 1.3, whiteSpace: 'nowrap', color: C.ink, opacity: slam, textShadow: shadow, transform: `scale(${1.35 - 0.35 * slam})` }}>
+          ردع العدوان
+        </div>
+        <div style={{ height: 4, width: 360 * rule, margin: '10px auto 0', background: C.brass, boxShadow: `0 0 ${14 * rule}px rgba(217,180,90,0.55)` }} />
+        <div data-qa-id="brand-sub" data-qa-role="text" data-qa-lang="ar" dir="rtl" style={{ fontFamily: FONT.readex, fontWeight: 500, fontSize: tall ? 60 : 52, color: C.brass, textShadow: shadow, marginTop: 22, opacity: sub, transform: `translateY(${(1 - sub) * 12}px)` }}>
+          مجسّمٌ تفاعليّ للمعركة
+        </div>
       </div>
     </>
   );
 };
 
-const SHAKES = [...TITLES.filter((t) => !t.gate).map((t) => t.from), FREE.from];
+/** A small name tag on a landmark cut. */
+const Label: React.FC<{ from: number; to: number; text: string }> = ({ from, to, text }) => {
+  const f = useCurrentFrame();
+  const { width, height, fps } = useVideoConfig();
+  if (f < from || f >= to) return null;
+  const t = interpolate(f, [from, from + dur('small', fps)], [0, 1], { ...clamp, easing: ease.enterHero });
+  const out = interpolate(f, [to - 6, to], [1, 0], clamp);
+  const tall = height > width;
+  return (
+    <div style={{ position: 'absolute', top: tall ? 1120 : height - 190, left: 0, right: 0, textAlign: 'center', opacity: t * out }}>
+      <span data-qa-id={`label-${from}`} data-qa-role="text" data-qa-lang="ar" dir="rtl" style={{ display: 'inline-block', padding: '12px 30px', borderTop: `3px solid ${C.brass}`, background: 'rgba(11,10,8,0.62)', fontFamily: FONT.readex, fontWeight: 600, fontSize: tall ? 50 : 44, color: C.ink, transform: `translateY(${(1 - t) * 12}px)` }}>
+        {text}
+      </span>
+    </div>
+  );
+};
+
+const SHAKES = [BRAND.from];
 
 export const Trailer: React.FC<TrailerProps> = ({ qa }) => {
   const f = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const L = layoutFor(width, height);
-  const size = { over: height > width ? 72 : width > height ? 76 : 64, head: height > width ? 70 : width > height ? 68 : 54, turn: height > width ? 68 : width > height ? 64 : 56 };
+  const tall = height > width;
+  const wide = width > height;
+  const size: Record<Card['place'], number> = { top: tall ? 96 : wide ? 88 : 76, over: tall ? 84 : wide ? 76 : 64, head: tall ? 84 : wide ? 68 : 54, turn: tall ? 68 : wide ? 64 : 56 };
   return (
     <AbsoluteFill style={{ backgroundColor: C.night }}>
       <AbsoluteFill style={{ transform: shakeAt(f, SHAKES) }}>
+        <FullScreen />
         {SHOTS.map((s) => (
           <Sequence key={`${s.id}-${s.from}`} from={s.from} durationInFrames={s.dur} layout="none">
             <ShotView shot={s} />
@@ -202,11 +249,12 @@ export const Trailer: React.FC<TrailerProps> = ({ qa }) => {
         <Sequence from={END.from} durationInFrames={END.to - END.from} layout="none">
           <EndCard L={L} />
         </Sequence>
-        {TITLES.map((t) => (
-          <CityTitle key={t.city} {...t} L={L} />
+        <Brand L={L} />
+        {LABELS.map((l) => (
+          <Label key={l.from} {...l} />
         ))}
-        <Free L={L} />
       </AbsoluteFill>
+      <ChapterMark L={L} />
       {CARDS.map((c) => {
         const b = cardBox(L, c.place, width, height);
         return <Words key={c.id} text={c.text} from={c.from} to={c.to} size={size[c.place]} top={b.top} left={b.left} right={b.right} />;

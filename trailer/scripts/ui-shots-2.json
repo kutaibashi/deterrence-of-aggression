@@ -1,0 +1,105 @@
+[
+ {
+  "name": "h1-wash",
+  "query": "day=13",
+  "t0": 900,
+  "t1": 4800,
+  "frames": 120,
+  "w": 405,
+  "h": 720,
+  "scale": 2.6666667,
+  "mobile": true,
+  "hud": false,
+  "keepTabs": true
+ },
+ {
+  "name": "u6-steps",
+  "query": "day=2&step=1",
+  "t0": 3500,
+  "t1": 3500,
+  "frames": 1,
+  "actions": [
+   {
+    "snap": "n00"
+   },
+   {
+    "click": "button[aria-label='التالي']"
+   },
+   {
+    "wait": 2200
+   },
+   {
+    "snap": "n01"
+   },
+   {
+    "click": "button[aria-label='التالي']"
+   },
+   {
+    "wait": 2200
+   },
+   {
+    "snap": "n02"
+   },
+   {
+    "click": "button[aria-label='التالي']"
+   },
+   {
+    "wait": 2200
+   },
+   {
+    "snap": "n03"
+   },
+   {
+    "click": "button[aria-label='التالي']"
+   },
+   {
+    "wait": 2200
+   },
+   {
+    "snap": "n04"
+   },
+   {
+    "click": "button[aria-label='التالي']"
+   },
+   {
+    "wait": 2200
+   },
+   {
+    "snap": "n05"
+   },
+   {
+    "click": "button[aria-label='التالي']"
+   },
+   {
+    "wait": 2200
+   },
+   {
+    "snap": "n06"
+   },
+   {
+    "click": "button[aria-label='التالي']"
+   },
+   {
+    "wait": 2200
+   },
+   {
+    "snap": "n07"
+   },
+   {
+    "click": "button[aria-label='التالي']"
+   },
+   {
+    "wait": 2200
+   },
+   {
+    "snap": "n08"
+   }
+  ],
+  "w": 405,
+  "h": 720,
+  "scale": 2.6666667,
+  "mobile": true,
+  "hud": true,
+  "keepTabs": true
+ }
+]

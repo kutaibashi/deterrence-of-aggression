@@ -1,11 +1,11 @@
-// The trailer's edit, in frames at 30 fps. v3 (owner 2026-12-06: v2 "didnt do its intended job of marketing for the
-// map"; "the intro shouldnt be the same as the teaser"; "make it a story plus the map features"): a product trailer.
-// The story of the twelve days is the thread; each beat shows a thing the visitor can do, on the board's real phone
-// interface (public/board/u*, filmed by scripts/film.mjs from scripts/ui-shots.json); the Blender plates are the
-// cinematic close-ups between them. No music, no voice.
+// The trailer's edit, in frames at 30 fps. v4 (owner 2026-12-07: v3's "ideas are all over the place", "showing the last
+// celebration as feature?", "how the programs and product advertise their features?"; "think again, search online").
+// Built like a product video: the payoff in the first seconds (the whole country turning green, the board's own
+// replay), the name, three numbered features each shown the same way (number and headline above, the real phone
+// interface below, one thing demonstrated), the wow (the miniatures up close), one call to action. No music, no voice.
 
 export const FPS = 30;
-export const DURATION = 2100; // 70 s
+export const DURATION = 1620; // 54 s
 
 export type Shot = {
   id: string;
@@ -16,84 +16,92 @@ export type Shot = {
   frames: number;
   /** first frame on disk to play (0-based) */
   start?: number;
-  still?: string;
-  stillFocus?: { x: number; y: number; zoom: number };
-  grade?: 'frozen' | 'night' | 'dawn' | 'none';
   focus?: { x: number; y: number };
   push?: [number, number];
 };
 
-const P = (id: string, from: number, to: number, o: Partial<Shot> = {}): Shot => ({ id, from, dur: to - from, kind: 'plate', frames: to - from, grade: 'none', push: [1, 1], ...o });
+const P = (id: string, from: number, to: number, o: Partial<Shot> = {}): Shot => ({ id, from, dur: to - from, kind: 'plate', frames: to - from, push: [1, 1], ...o });
 
-/** Full-screen Blender plates (the miniatures up close). */
+/** Full-screen Blender plates. */
 export const SHOTS: Shot[] = [
-  P('b11-damascus', 0, 90, { frames: 75 }), // the hook: Damascus at dawn, fireworks (frames 0-74)
-  P('b4-aleppo', 240, 420),
-  P('b6-hama', 570, 690),
-  P('b8-homs', 1020, 1200),
-  P('b9-saydnaya', 1200, 1380),
-  P('b11-damascus', 1380, 1455, { start: 75, frames: 75 }), // the rest of the Damascus plate, never repeated
+  P('b4-aleppo', 120, 215, { frames: 95 }), // the name, over the Citadel
+  // the wow: the cities' landmarks, a cut on each hit
+  P('b6-hama', 995, 1055, { start: 30, frames: 60 }),
+  P('b8-homs', 1055, 1115, { start: 60, frames: 60 }),
+  P('b9-saydnaya', 1115, 1175, { start: 60, frames: 60 }),
+  P('b11-damascus', 1175, 1235, { start: 75, frames: 60 }),
+];
+
+/** Small name tags on the wow cuts. */
+export const LABELS: { from: number; to: number; text: string }[] = [
+  { from: 999, to: 1055, text: 'نواعير حماة' },
+  { from: 1059, to: 1115, text: 'ساعة حمص' },
+  { from: 1119, to: 1175, text: 'سجن صيدنايا' },
+  { from: 1179, to: 1235, text: 'الجامع الأموي' },
 ];
 
 /**
- * The board's interface in a phone. Each segment plays a filmed shot (public/board/<dir>/): `frames` numbered
- * frames stretched over the segment, or a list of named snapshots (`snaps`), each held `hold` frames.
+ * The board's interface (public/board/<dir>/, filmed by scripts/film.mjs). `frames`: numbered frames stretched over
+ * the segment; `snaps`: named snapshots, each held `hold` frames. `full`: full screen (the hook), else in the phone.
  */
-export type Screen = { id: string; from: number; to: number; dir: string; frames?: number; snaps?: string[]; hold?: number };
+export type Screen = { id: string; from: number; to: number; dir: string; frames?: number; snaps?: string[]; hold?: number; full?: boolean };
+const snaps = (p: string, n: number) => Array.from({ length: n }, (_, i) => `${p}${String(i).padStart(2, '0')}`);
 export const SCREENS: Screen[] = [
-  { id: 'day1', from: 90, to: 240, dir: 'u1-d1', frames: 75 },
-  { id: 'aleppo', from: 420, to: 570, dir: 'u2-aleppo', frames: 105 },
-  { id: 'hama', from: 690, to: 770, dir: 'u3-hama', frames: 75 },
-  { id: 'hama-slip', from: 770, to: 840, dir: 'u3-hama', snaps: ['slip'], hold: 70 },
-  { id: 'search', from: 840, to: 1020, dir: 'u4-search', snaps: ['s00', 's01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09', 's10', 's11'], hold: 15 },
-  { id: 'finale', from: 1455, to: 1695, dir: 'u5-finale', frames: 230 },
+  { id: 'wash', from: 0, to: 120, dir: 'h1-wash', frames: 120, full: true },
+  { id: 'play', from: 215, to: 305, dir: 'u1-d1', frames: 75 },
+  { id: 'steps', from: 305, to: 485, dir: 'u6-steps', snaps: snaps('n', 9), hold: 20 },
+  { id: 'hama', from: 485, to: 565, dir: 'u3-hama', frames: 75 },
+  { id: 'slip', from: 565, to: 755, dir: 'u3-hama', snaps: ['slip'], hold: 190 },
+  { id: 'search', from: 755, to: 995, dir: 'u4-search', snaps: snaps('s', 12), hold: 20 },
 ];
 
-/** A finger on the phone (screen coordinates of the 1080 × 1920 shot): a tap at `at`. */
+/** A fingertip on the phone (shot coordinates, 1080 × 1920): it presses at `at`. */
 export const TAPS: { from: number; at: number; to: number; x: number; y: number }[] = [
-  { from: 750, at: 768, to: 790, x: 505, y: 952 }, // Hama's name on the board
+  // «التالي», once per step (the next snapshot lands a frame after each press)
+  ...Array.from({ length: 8 }, (_, k) => {
+    const at = 305 + 20 * (k + 1) - 2;
+    return { from: at - 10, at, to: at + 10, x: 300, y: 1448 };
+  }),
+  { from: 545, at: 563, to: 580, x: 505, y: 952 }, // Hama's name on the board
 ];
 
-/** A brass ring drawn round a part of the interface (shot coordinates). */
+/** A brass ring round a part of the interface (shot coordinates). */
 export const RINGS: { from: number; to: number; x: number; y: number; w: number; h: number }[] = [
-  { from: 170, to: 238, x: 40, y: 1500, w: 1000, h: 270 }, // the day buttons and the hour strip
-  { from: 846, to: 930, x: 8, y: 8, w: 1064, h: 92 }, // the search field
+  { from: 232, to: 300, x: 24, y: 1100, w: 1032, h: 265 }, // the step card: what happened, with its sources
+  { from: 640, to: 752, x: 24, y: 1640, w: 1032, h: 180 }, // the place card's sources
+  { from: 762, to: 860, x: 8, y: 8, w: 1064, h: 92 }, // the search field
 ];
 
-/** The turn (the board on a phone and a laptop) and the end card are drawn by Turn.tsx and EndCard.tsx. */
-export const TURN = { from: 1695, to: 1935 };
-export const END = { from: 1935, to: 2100 };
+/** The three features: a brass number above the headline while the chapter runs. */
+export const CHAPTERS: { n: number; from: number; to: number }[] = [
+  { n: 1, from: 215, to: 485 },
+  { n: 2, from: 485, to: 755 },
+  { n: 3, from: 755, to: 995 },
+];
+
+/** The name: «ردع العدوان» slams in over the Citadel, the line under it follows. */
+export const BRAND = { from: 124, to: 213 };
+
+/** The board on a phone and a laptop (Turn.tsx), then the end card (EndCard.tsx). */
+export const TURN = { from: 1235, to: 1475 };
+export const END = { from: 1475, to: 1620 };
 
 /**
- * Words. `place`: 'over' (on a full-screen plate, upper half), 'head' (above the phone), 'turn' (over the devices).
+ * Words. `place`: 'top' (the hook, over the map), 'head' (above the phone), 'over' (on a plate), 'turn' (over the devices).
  * Each stays up at least as long as it takes to read (13 Arabic characters a second).
  */
-export type Card = { id: string; from: number; to: number; text: string; place: 'over' | 'head' | 'turn' };
+export type Card = { id: string; from: number; to: number; text: string; place: 'top' | 'over' | 'head' | 'turn' };
 export const CARDS: Card[] = [
-  { id: 'hook', from: -20, to: 88, text: 'اثنا عشرَ يومًا\nغيّرت سوريا.', place: 'over' },
-  { id: 'what', from: 96, to: 166, text: 'عِشها خطوةً خطوة،\nعلى مجسّمٍ تفاعليّ.', place: 'head' },
-  { id: 'hours', from: 170, to: 238, text: 'كلّ خطوةٍ\nفي ساعتها الحقيقيّة.', place: 'head' },
-  { id: 'aleppo', from: 330, to: 418, text: 'في ثلاثةِ أيّامٍ،\nعادت حلب.', place: 'over' },
-  { id: 'cities', from: 426, to: 568, text: 'كلّ مدينةٍ\nتحتفل يوم تحرّرها.', place: 'head' },
-  { id: 'tap', from: 696, to: 776, text: 'اضغط على أيّ بلدة...', place: 'head' },
-  { id: 'slip', from: 780, to: 838, text: 'متى تحرّرت،\nومن أين نعرف.', place: 'head' },
-  { id: 'search', from: 846, to: 1018, text: 'وابحث عن بلدتك.', place: 'head' },
-  { id: 'homs', from: 1104, to: 1196, text: 'عاصمةُ الثورة.', place: 'over' },
-  { id: 'gates', from: 1264, to: 1306, text: 'انفتحت أبوابٌ', place: 'over' },
-  { id: 'never', from: 1308, to: 1378, text: 'ظنّ السوريّون\nأنّها لن تُفتح أبدًا.', place: 'over' },
-  { id: 'finale', from: 1462, to: 1640, text: 'وفي الختام،\nالمعركةُ كلّها\nفي مشهدٍ واحد.', place: 'head' },
-  { id: 'devices', from: 1705, to: 1815, text: 'على الهاتف والحاسوب.', place: 'turn' },
-  { id: 'pick', from: 1821, to: 1932, text: 'اختر اليوم والمدينة،\nوتابع المعركة بنفسك.', place: 'turn' },
+  { id: 'hook', from: -20, to: 118, text: 'اثنا عشرَ يومًا\nحرّرت سوريا.', place: 'top' },
+  { id: 'f1', from: 222, to: 482, text: 'تابِع المعركة\nخطوةً بخطوة.', place: 'head' },
+  { id: 'f2a', from: 492, to: 600, text: 'اضغط على أيّ بلدة.', place: 'head' },
+  { id: 'f2b', from: 606, to: 752, text: 'متى تحرّرت، وكيف،\nوبأيّ مصدر.', place: 'head' },
+  { id: 'f3', from: 762, to: 992, text: 'ابحث عن بلدتك.', place: 'head' },
+  { id: 'wow', from: 1000, to: 1232, text: 'والمدن بمعالمها،\nمجسّمةً كما هي.', place: 'over' },
+  { id: 'free', from: 1245, to: 1355, text: 'على الهاتف والحاسوب،\nمجّانًا.', place: 'turn' },
+  { id: 'pick', from: 1361, to: 1472, text: 'اختر أيّ يومٍ\nمن الاثني عشر.', place: 'turn' },
 ];
 
-/** City titles on the plates: each slams in alone, then its words follow. Saydnaya lands like a gate (no dust). */
-export const TITLES: { from: number; to: number; city: string; date: string; low?: boolean; gate?: boolean }[] = [
-  { from: 250, to: 326, city: 'حلب', date: '29 تشرين الثاني' },
-  { from: 580, to: 688, city: 'حماة', date: '5 كانون الأول' },
-  { from: 1030, to: 1102, city: 'حمص', date: '8 كانون الأول', low: true },
-  { from: 1210, to: 1262, city: 'صيدنايا', date: 'فُتح السجن في 8 كانون الأول', gate: true },
-  { from: 1385, to: 1455, city: 'دمشق', date: 'فجر 8 كانون الأول 2024' },
-];
-
-/** «سوريا حرّة» slams in above the phone as the board's own closing card rises. */
-export const FREE = { from: 1655, to: 1695 };
+/** Kept for the type's other users; v4 has no city titles. */
+export const TITLES: { from: number; to: number; city: string; date: string; low?: boolean; gate?: boolean }[] = [];
+export const FREE = { from: -1, to: -1 };
