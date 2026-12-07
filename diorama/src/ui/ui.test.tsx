@@ -166,8 +166,8 @@ afterEach(() => {
 });
 
 describe('the data', () => {
-    it('has 62 steps: the episode series adds the 06:00 strike and the Kafr Jum assault on day 2, 19:00 on day 3 and 17:00 on day 7, drops 21:56 on day 6, day 8 runs 06:00, 09:00, 15:00, 16:00 and 18:00, and day 9 runs 11:14, 15:00, 16:00, Salamiyah at 17:41 and 19:00', () => {
-        expect(STEPS.length).toBe(62);
+    it('has 63 steps: the episode series adds the 06:00 strike and the Kafr Jum assault on day 2, 19:00 on day 3 and 17:00 on day 7, drops 21:56 on day 6, day 8 runs 06:00, 09:00, 15:00, 16:00 and 18:00, day 9 runs 11:14, 15:00, 16:00 and 19:00, and day 10 adds Salamiyah at 14:30 and Mhardeh at 20:00', () => {
+        expect(STEPS.length).toBe(63);
     });
 });
 
@@ -227,9 +227,9 @@ describe('PaperCard', () => {
 });
 
 describe('TextRecord', () => {
-    it('lists every one of the 62 steps', () => {
+    it('lists every one of the 63 steps', () => {
         render(<TextRecord days={DAYS} sources={SOURCES} visible />);
-        expect(screen.getByTestId('text-record').querySelectorAll('[data-step-id]').length).toBe(62);
+        expect(screen.getByTestId('text-record').querySelectorAll('[data-step-id]').length).toBe(63);
     });
 });
 
@@ -439,7 +439,7 @@ describe('App', () => {
     it('lists all steps as text, visually hidden while the table runs', async () => {
         await mount('?day=1&step=1');
         const record = screen.getByTestId('text-record');
-        expect(record.querySelectorAll('[data-step-id]').length).toBe(62);
+        expect(record.querySelectorAll('[data-step-id]').length).toBe(63);
         expect(record.classList.contains('sr-only')).toBe(true);
     });
 
@@ -908,8 +908,8 @@ describe('the place slip', () => {
         await mount('?day=1&step=1');
         pick('السلمية');
         const slip = screen.getByRole('dialog', { name: 'السلمية' });
-        expect(slip.textContent).toContain('دخول السلمية دون قتال');
-        expect(slip.textContent).toContain('17:41');
+        expect(slip.textContent).toContain('السيطرة على السلمية والقرى المحيطة بها');
+        expect(slip.textContent).toContain('14:30');
         expect(slip.textContent).toContain('دون قتال');
         // Most places end with the liberating forces: the holder row shows only when someone else took the place.
         expect(slip.textContent).not.toContain('السيطرة بعدها');
@@ -919,7 +919,7 @@ describe('the place slip', () => {
         fireEvent.keyDown(window, { key: 'Escape' });
         pick('السلمية');
         const again = screen.getByRole('dialog', { name: 'السلمية' });
-        expect(within(again).getByRole('link', { name: 'في النص الكامل' }).getAttribute('href')).toBe('?text=1#d9s3');
+        expect(within(again).getByRole('link', { name: 'في النص الكامل' }).getAttribute('href')).toBe('?text=1#d10s5');
         expect(within(again).getAllByRole('link').length).toBeGreaterThan(1);
         // The slip is about the place: the step on show does not move.
         expect(day()).toBe('1');
