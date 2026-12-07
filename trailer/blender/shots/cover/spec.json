@@ -42,12 +42,12 @@
     0.6,
     0.12
    ],
-   "powerW": 0.9,
+   "powerW": 0.45,
    "temperatureK": 7500,
    "location": [
     0.0,
     0.62,
-    0.04
+    0.1
    ],
    "target": [
     -0.19,
@@ -98,10 +98,10 @@
    "type": "AREA",
    "shape": "RECTANGLE",
    "sizeM": [
-    0.05,
-    0.05
+    0.08,
+    0.08
    ],
-   "powerW": 0.02,
+   "powerW": 0.12,
    "temperatureK": 8000,
    "location": [
     -0.235,
@@ -109,30 +109,27 @@
     0.03
    ],
    "target": [
-    -0.2087,
-    0.2641,
-    0.004
+    -0.198,
+    0.276,
+    0.006
    ]
   },
   {
    "name": "Lamp",
-   "type": "AREA",
-   "shape": "DISK",
-   "sizeM": [
-    0.04,
-    0.04
-   ],
-   "powerW": 0.12,
+   "type": "SPOT",
+   "powerW": 1.2,
    "temperatureK": 3000,
    "location": [
-    -0.25,
-    0.29,
-    0.14
+    -0.095,
+    0.6,
+    0.133
    ],
+   "spotSizeDeg": 130,
+   "spotBlend": 0.6,
    "target": [
-    -0.205,
-    0.27,
-    0.004
+    -0.15,
+    0.42,
+    0.0
    ]
   }
  ],
@@ -202,7 +199,8 @@
   "lighting": {
    "r00": "as B4: FirstLight area 3600K behind the Citadel, faint 8000K moon; practicals: headlights, the wreck's fire, far fires",
    "r02": "r02 (owner: move to lighting): + CitadelRim, a small 3000K area 6 cm behind the Citadel (0.07 W) for a warm backlit silhouette; + ColdFill, an 8000K area behind the camera on the lead (0.02 W) so the column reads in cold light; FirstLight and Moon as r01 (a stronger moon lit the whole room haze)",
-   "r09": "r09 (owner on the r05 critics: fix all of them; contract: dark warm room, one lamp, cool dawn light): FirstLight behind the Citadel turned to dawn, 3600K -> 7500K, 1.2 -> 0.9 W, so the Citadel, the flag and the dark smoke get a cold rim against the warm fires; one small lamp over the column (Lamp: 4 cm disc, 3000K, 0.12 W, high above and behind the lead) makes the warm pool the eye starts in; Moon, CitadelRim, ColdFill unchanged"
+   "r09": "r09 (owner on the r05 critics: fix all of them; contract: dark warm room, one lamp, cool dawn light): FirstLight behind the Citadel turned to dawn, 3600K -> 7500K, 1.2 -> 0.9 W, so the Citadel, the flag and the dark smoke get a cold rim against the warm fires; one small lamp over the column (Lamp: 4 cm disc, 3000K, 0.12 W, high above and behind the lead) makes the warm pool the eye starts in; Moon, CitadelRim, ColdFill unchanged",
+   "r14": "r14 (owner on r11: fix all of them): the one lamp is now the visible pendant: Lamp moved from over the column into its bulb (spot under the shade, 130 degrees, aimed down the table towards the Citadel, 3000K, 1.2 W), lighting the table from the far end; FirstLight (dawn) 0.9 -> 0.45 W and raised 4 -> 10 cm, so it no longer shines straight through the haze into a round glow behind the Citadel; ColdFill 0.02 -> 0.12 W, 5 -> 8 cm, aimed between the lead and the Citadel so the Citadel's front keeps a cold dawn light against the lamp behind it; Moon, CitadelRim unchanged"
   },
   "materials": {
    "r00": "as B4: board paint d3s7, walnut frame, Gemini sets, painted-miniature finish",
