@@ -5,6 +5,7 @@
 //           "hud": false, "scale": 1 }   → public/board/<name>/0001.png …
 // --preview: only the first, middle and last frame of each shot, into public/board/_preview/.
 // "actions" (optional) run after the frames, in order: {"click": sel} {"tap": [x, y]} (CSS px) {"type": [sel, text]}
+// (hud:false also hides .hud by CSS: the board's own ?hud=0 leaves the phone layout's panels showing)
 // {"press": key} {"wait": ms} {"t": ms} (step the clock) {"snap": name} (→ <name>.png beside the frames).
 
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -46,7 +47,7 @@ for (const s of list) {
     } catch {
         errors.push('scene not ready');
     }
-    await page.addStyleTag({ content: `.stop-caption{display:none!important}${s.keepTabs ? '' : '.city-tab{visibility:hidden!important}'}` });
+    await page.addStyleTag({ content: `.stop-caption{display:none!important}${s.keepTabs ? '' : '.city-tab{visibility:hidden!important}'}${s.hud ? '' : '.hud{display:none!important}'}` });
     await page.waitForTimeout(2500);
     const n = s.frames;
     const picks = preview ? [0, Math.floor((n - 1) / 2), n - 1] : [...Array(n).keys()];

@@ -17,7 +17,7 @@ LAYERS = [
     ('boom-distant-city', 1.13, F(124), 2.8, 2, 0.0, 1.8),
     ('wind-strong-gust', 2.0, F(126), 3.0, -22, 0.3, 0.8),
     # 7-41 s  the three features on the phone on a quiet room, a landmark after each with its own hit:
-    # Homs (485) after the steps, Hama (815) after the tap on Hama, Saydnaya (1115, a prison gate), Damascus (1175)
+    # Homs (485) after the steps, Hama (815) after the tap on Hama, Saydnaya (1115, a prison gate), Damascus (1195, after the board on the last day)
     ('wind-gusts-atacama', 0.0, F(215), 30.0, -23, 0.8, 0.8),
     ('gen-apc-tracked-idle-s13', 0.0, F(220), 8.5, -24, 1.0, 1.2),
     ('boom-far-bsb', 0.0, F(215), 2.0, -6, 0.0, 1.4),
@@ -27,11 +27,12 @@ LAYERS = [
     ('tank-idle', 0.0, F(818), 1.9, -17, 0.3, 0.4),
     ('wind-strong-gust', 2.0, F(1115), 2.0, -20, 0.2, 0.5),
     ('gate-lock-a', 1.05, F(1115) - 0.03, 2.0, -2, 0.0, 0.9),
-    ('boom-distant-city', 1.13, F(1175), 2.2, 1, 0.0, 1.4),
-    # 41-49 s  the phone and the laptop: quiet
-    ('wind-gusts-atacama', 18.0, F(1235), 8.0, -23, 1.0, 1.5),
-    # 49-54 s  the address (1475): one far blast, its tail
-    ('boom-far-bsb', 0.0, F(1475), 2.0, -1, 0.0, 1.6),
+    ('fireworks-distant', 0.0, F(1165), 1.6, -18, 0.2, 0.6),
+    ('boom-distant-city', 1.13, F(1195), 2.2, 1, 0.0, 1.4),
+    # 41.5-49.5 s  the phone and the laptop: quiet
+    ('wind-gusts-atacama', 18.0, F(1245), 8.0, -23, 1.0, 1.5),
+    # 49.5-54.3 s  the address (1485): one far blast, its tail
+    ('boom-far-bsb', 0.0, F(1485), 2.0, -1, 0.0, 1.6),
 ]
 # a lower limiter ceiling than the teaser's: denser mixes overshoot between samples (true peak) at 0.76
-mix(LAYERS, sys.argv[1], 54, limit=0.66, rounds=6)
+mix(LAYERS, sys.argv[1], 1630 / 30, limit=0.66, rounds=6)

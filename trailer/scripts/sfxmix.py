@@ -14,8 +14,10 @@ def mix(LAYERS, out, length, limit=0.76, rounds=3):
         fl.append('[%d:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=%.3f:%.3f,asetpts=PTS-STARTPTS,'
                   'afade=t=in:d=%.3f,afade=t=out:st=%.3f:d=%.3f,volume=%ddB,adelay=%d|%d[l%d]'
                   % (i, ss, ss + ln, max(fi, 0.005), ln - fo, fo, g, at * 1000, at * 1000, i))
-    fl.append(''.join('[l%d]' % i for i in range(len(LAYERS))) + 'amix=inputs=%d:normalize=0:duration=longest,'
-              'apad=whole_len=%d,atrim=0:%g[m]' % (len(LAYERS), length * 48000, length))
+    # an exact-length silent bed fixes the mix's length (apad stopped at the last sound for some lengths)
+    args += ['-f', 'lavfi', '-t', '%g' % length, '-i', 'anullsrc=r=48000:cl=stereo']
+    fl.append(''.join('[l%d]' % i for i in range(len(LAYERS))) + '[%d:a]amix=inputs=%d:normalize=0:duration=longest,'
+              'atrim=0:%g[m]' % (len(LAYERS), len(LAYERS) + 1, length))
     raw = out + '.raw.wav'
     subprocess.run(args + ['-filter_complex', ';'.join(fl), '-map', '[m]', '-ar', '48000', '-c:a', 'pcm_f32le', raw], check=True)
 

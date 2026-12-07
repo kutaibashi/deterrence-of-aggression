@@ -1,0 +1,277 @@
+[
+ {
+  "name": "u7-steps",
+  "query": "day=10&step=1",
+  "t0": 3500,
+  "t1": 3500,
+  "frames": 1,
+  "actions": [
+   {
+    "snap": "m00"
+   },
+   {
+    "click": "button[aria-label='التالي']"
+   },
+   {
+    "wait": 2200
+   },
+   {
+    "snap": "m01"
+   },
+   {
+    "click": "button[aria-label='التالي']"
+   },
+   {
+    "wait": 2200
+   },
+   {
+    "snap": "m02"
+   },
+   {
+    "click": "button[aria-label='التالي']"
+   },
+   {
+    "wait": 2200
+   },
+   {
+    "snap": "m03"
+   },
+   {
+    "click": "button[aria-label='التالي']"
+   },
+   {
+    "wait": 2200
+   },
+   {
+    "snap": "m04"
+   },
+   {
+    "click": "button[aria-label='التالي']"
+   },
+   {
+    "wait": 2200
+   },
+   {
+    "snap": "m05"
+   },
+   {
+    "click": "button[aria-label='التالي']"
+   },
+   {
+    "wait": 2200
+   },
+   {
+    "snap": "m06"
+   },
+   {
+    "click": "button[aria-label='التالي']"
+   },
+   {
+    "wait": 2200
+   },
+   {
+    "snap": "m07"
+   },
+   {
+    "click": "button[aria-label='التالي']"
+   },
+   {
+    "wait": 2200
+   },
+   {
+    "snap": "m08"
+   }
+  ],
+  "w": 405,
+  "h": 720,
+  "scale": 2.6666667,
+  "mobile": true,
+  "hud": true,
+  "keepTabs": true
+ },
+ {
+  "name": "u7-homs",
+  "query": "day=12&step=1",
+  "t0": 2500,
+  "t1": 6500,
+  "frames": 60,
+  "w": 405,
+  "h": 720,
+  "scale": 2.6666667,
+  "mobile": true,
+  "hud": true,
+  "keepTabs": true
+ },
+ {
+  "name": "u8-search",
+  "query": "day=6&step=1",
+  "t0": 6000,
+  "t1": 6000,
+  "frames": 1,
+  "actions": [
+   {
+    "click": "button.btn--search"
+   },
+   {
+    "wait": 600
+   },
+   {
+    "snap": "q00"
+   },
+   {
+    "type": [
+     ".search__field",
+     "ص"
+    ]
+   },
+   {
+    "wait": 200
+   },
+   {
+    "snap": "q01"
+   },
+   {
+    "type": [
+     ".search__field",
+     "ي"
+    ]
+   },
+   {
+    "wait": 200
+   },
+   {
+    "snap": "q02"
+   },
+   {
+    "type": [
+     ".search__field",
+     "د"
+    ]
+   },
+   {
+    "wait": 200
+   },
+   {
+    "snap": "q03"
+   },
+   {
+    "type": [
+     ".search__field",
+     "ن"
+    ]
+   },
+   {
+    "wait": 200
+   },
+   {
+    "snap": "q04"
+   },
+   {
+    "type": [
+     ".search__field",
+     "ا"
+    ]
+   },
+   {
+    "wait": 200
+   },
+   {
+    "snap": "q05"
+   },
+   {
+    "type": [
+     ".search__field",
+     "ي"
+    ]
+   },
+   {
+    "wait": 200
+   },
+   {
+    "snap": "q06"
+   },
+   {
+    "type": [
+     ".search__field",
+     "ا"
+    ]
+   },
+   {
+    "wait": 200
+   },
+   {
+    "snap": "q07"
+   },
+   {
+    "wait": 500
+   },
+   {
+    "snap": "q08"
+   },
+   {
+    "press": "Enter"
+   },
+   {
+    "wait": 450
+   },
+   {
+    "snap": "q09"
+   },
+   {
+    "wait": 450
+   },
+   {
+    "snap": "q10"
+   },
+   {
+    "wait": 450
+   },
+   {
+    "snap": "q11"
+   },
+   {
+    "wait": 450
+   },
+   {
+    "snap": "q12"
+   },
+   {
+    "wait": 450
+   },
+   {
+    "snap": "q13"
+   },
+   {
+    "wait": 450
+   },
+   {
+    "snap": "q14"
+   },
+   {
+    "wait": 450
+   },
+   {
+    "snap": "q15"
+   }
+  ],
+  "w": 405,
+  "h": 720,
+  "scale": 2.6666667,
+  "mobile": true,
+  "hud": true,
+  "keepTabs": true
+ },
+ {
+  "name": "u9-damascus",
+  "query": "day=12&step=2",
+  "t0": 2500,
+  "t1": 6500,
+  "frames": 40,
+  "w": 405,
+  "h": 720,
+  "scale": 2.6666667,
+  "mobile": true,
+  "hud": false,
+  "keepTabs": true
+ }
+]

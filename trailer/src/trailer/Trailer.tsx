@@ -13,7 +13,7 @@ import { dur, ease } from '../motion-tokens';
 import { EndCard } from './EndCard';
 import { DISPLAY, Dust as Puff, Finish, Words, clamp, shakeAt } from './fx';
 import { layoutFor, type Layout } from './layout';
-import { BRAND, CARDS, CHAPTERS, END, LABELS, RINGS, SCREENS, SHOTS, TAPS, TURN, type Card, type Screen, type Shot } from './timeline';
+import { BRAND, CARDS, CHAPTERS, DIVES, END, LABELS, RINGS, SCREENS, SHOTS, TAPS, TURN, type Card, type Screen, type Shot } from './timeline';
 import { Turn } from './Turn';
 
 export type TrailerProps = { qa: boolean; plates?: boolean };
@@ -29,7 +29,9 @@ const ShotView: React.FC<{ shot: Shot }> = ({ shot }) => {
   const { width, height } = useVideoConfig();
   const t = shot.dur <= 1 ? 0 : frame / (shot.dur - 1);
   const [s0, s1] = shot.push ?? [1, 1];
-  const push = interpolate(t, [0, 1], [s0, s1], { easing: ease.standard });
+  // after a dive the plate starts pushed in and settles, so the push into the board carries on into the miniature
+  const settle = shot.dive ? interpolate(frame, [0, 22], [1.3, 1], { ...clamp, easing: ease.enterHero }) : 1;
+  const push = interpolate(t, [0, 1], [s0, s1], { easing: ease.standard }) * settle;
   const f = shot.focus ?? { x: 0.5, y: 0.5 };
   const side = shot.kind === 'plate' ? 1920 : 2160;
   const cover = Math.max(width / side, height / side) * push;
@@ -67,19 +69,36 @@ const cardBox = (L: Layout, place: Card['place'], width: number, height: number)
   return { top: tall ? 400 : wide ? 220 : 230, left: tall ? 80 : 200, right: tall ? 80 : 200 };
 };
 
-/** The full-screen board (the hook): the replay, darkened at the top where the words sit. */
+/** A dive into a city: the 15 frames before `at` push in on it (gathering speed), then it fades over the plate. */
+const DIVE_IN = 15;
+const DIVE_OUT = 8;
+const diveAt = (f: number) => {
+  const d = DIVES.find((x) => f >= x.at - DIVE_IN && f < x.at + DIVE_OUT);
+  if (!d) return null;
+  const p = interpolate(f, [d.at - DIVE_IN, d.at + DIVE_OUT], [0, 1], { ...clamp, easing: ease.standard });
+  return { d, p, scale: 1 + 3.2 * p * p, fade: interpolate(f, [d.at - 2, d.at + DIVE_OUT], [1, 0], clamp) };
+};
+
+/** The full-screen board (the hook; Damascus before the mosque): the replay, darkened at the top under the words. */
 const FullScreen: React.FC = () => {
   const f = useCurrentFrame();
   const { width, height } = useVideoConfig();
-  const s = SCREENS.find((x) => x.full && f >= x.from && f < x.to);
+  const dive = diveAt(f);
+  const s = SCREENS.find((x) => x.full && f >= x.from && f < x.to) ?? (dive && f >= dive.d.at ? SCREENS.find((x) => x.full && x.to === dive.d.at) : undefined);
   if (!s) return null;
   const k = (f - s.from) / (s.to - s.from);
-  const push = 1.04 + 0.06 * k;
-  const out = interpolate(f, [s.to - 6, s.to], [1, 0], clamp);
+  const push = 1.04 + 0.06 * Math.min(1, k);
+  const diving = dive && dive.d.at === s.to ? dive : null;
+  const out = diving ? diving.fade : interpolate(f, [s.to - 6, s.to], [1, 0], clamp);
+  const tx = diving ? (diving.d.x / 1080) * width : width / 2;
+  const ty = diving ? (diving.d.y / 1920) * height : height / 2;
+  const origin = `${tx}px ${ty}px`;
+  // the city slides to the middle as it grows
+  const slide = diving ? `translate(${(width / 2 - tx) * diving.p}px, ${(height / 2 - ty) * diving.p}px) ` : '';
   return (
     <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: C.night, opacity: out }}>
-      <Img src={screenSrc(s, f)} data-qa-id={`screen-${s.id}`} data-qa-role="decor" data-qa-motion="internal" style={{ position: 'absolute', inset: 0, width, height, objectFit: 'cover', transform: `scale(${push})` }} />
-      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,10,8,0.82) 0%, rgba(11,10,8,0.35) 32%, rgba(11,10,8,0) 50%)' }} />
+      <Img src={screenSrc(s, Math.min(f, s.to - 1))} data-qa-id={`screen-${s.id}`} data-qa-role="decor" data-qa-motion="internal" style={{ position: 'absolute', inset: 0, width, height, objectFit: 'cover', transformOrigin: origin, transform: `${slide}scale(${push * (diving ? diving.scale : 1)})` }} />
+      {s.id === 'wash' ? <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,10,8,0.82) 0%, rgba(11,10,8,0.35) 32%, rgba(11,10,8,0) 50%)' }} /> : null}
     </AbsoluteFill>
   );
 };
@@ -88,9 +107,11 @@ const FullScreen: React.FC = () => {
 const Phone: React.FC = () => {
   const f = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
-  const s = SCREENS.find((x) => !x.full && f >= x.from && f < x.to);
+  const dive = diveAt(f);
+  // past `at` the phone keeps its last screen while it fades over the plate
+  const s = SCREENS.find((x) => !x.full && f >= x.from && f < x.to) ?? (dive && f >= dive.d.at ? SCREENS.find((x) => !x.full && x.to === dive.d.at) : undefined);
   if (!s) return null;
-  const src = screenSrc(s, f);
+  const src = screenSrc(s, Math.min(f, s.to - 1));
   const runStart = runStartOf(s);
   const enter = interpolate(f, [runStart, runStart + (runStart === SCREENS.find((x) => !x.full)!.from ? dur('large', fps, 'hero') : dur('medium', fps))], [0, 1], { ...clamp, easing: ease.enterLarge });
   const p = phoneBox(width, height);
@@ -98,8 +119,13 @@ const Phone: React.FC = () => {
   const k = p.h / 1920;
   const tap = TAPS.find((t) => f >= t.from && f < t.to);
   const ring = RINGS.find((r) => f >= r.from && f < r.to);
+  const diving = dive && dive.d.at === s.to ? dive : null;
+  const ox = p.left + (diving?.d.x ?? 0) * k;
+  const oy = p.top + (diving?.d.y ?? 0) * k;
+  // the city slides to the middle of the canvas as the phone grows round it
+  const dv = diving ? { transformOrigin: `${ox}px ${oy}px`, transform: `translate(${(width / 2 - ox) * diving.p}px, ${(height / 2 - oy) * diving.p}px) scale(${diving.scale})`, opacity: diving.fade } : {};
   return (
-    <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: C.night }}>
+    <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: C.night, ...dv }}>
       <Img src={src} style={{ position: 'absolute', inset: -60, width: width + 120, height: height + 120, objectFit: 'cover', filter: 'blur(28px) brightness(0.28) saturate(0.8)' }} />
       <div style={{ position: 'absolute', left: p.left, top: p.top, width: w, height: p.h, opacity: enter, transform: `translateY(${(1 - enter) * 60}px) scale(${0.96 + 0.04 * enter})` }}>
         <div style={{ position: 'absolute', inset: -16, borderRadius: 64, background: 'linear-gradient(150deg,#3a3732,#141310 60%,#2a2824)', boxShadow: '0 50px 110px rgba(0,0,0,0.8), inset 0 0 0 2px rgba(255,255,255,0.08)' }} />
@@ -125,9 +151,15 @@ const runStartOf = (s: Screen) => {
 
 const screenSrc = (s: Screen, f: number) => {
   const k = f - s.from;
-  if (s.snaps) return staticFile(`board/${s.dir}/${s.snaps[Math.min(s.snaps.length - 1, Math.floor(k / (s.hold ?? 15)))]}.png`);
+  if (s.snaps) {
+    let i = 0;
+    if (s.holds) {
+      for (let acc = s.holds[0]; i < s.snaps.length - 1 && k >= acc; ) acc += s.holds[++i];
+    } else i = Math.min(s.snaps.length - 1, Math.floor(k / (s.hold ?? 15)));
+    return staticFile(`board/${s.dir}/${s.snaps[i]}.png`);
+  }
   const n = s.frames ?? 1;
-  return staticFile(`board/${s.dir}/${pad(Math.min(n - 1, Math.floor((k / (s.to - s.from)) * n)) + 1)}.png`);
+  return staticFile(`board/${s.dir}/${pad((s.start ?? 0) + Math.min(n - 1, Math.floor((k / (s.to - s.from)) * n)) + 1)}.png`);
 };
 
 /** A brass ring round a part of the interface, drawing on and breathing. */
@@ -235,12 +267,12 @@ export const Trailer: React.FC<TrailerProps> = ({ qa }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: C.night }}>
       <AbsoluteFill style={{ transform: shakeAt(f, SHAKES) }}>
-        <FullScreen />
         {SHOTS.map((s) => (
           <Sequence key={`${s.id}-${s.from}`} from={s.from} durationInFrames={s.dur} layout="none">
             <ShotView shot={s} />
           </Sequence>
         ))}
+        <FullScreen />
         <Phone />
         <Sequence from={TURN.from} durationInFrames={TURN.to - TURN.from} layout="none">
           <Turn L={L} />
