@@ -42,8 +42,8 @@
     0.6,
     0.12
    ],
-   "powerW": 1.2,
-   "temperatureK": 3600,
+   "powerW": 0.9,
+   "temperatureK": 7500,
    "location": [
     0.0,
     0.62,
@@ -113,6 +113,27 @@
     0.2641,
     0.004
    ]
+  },
+  {
+   "name": "Lamp",
+   "type": "AREA",
+   "shape": "DISK",
+   "sizeM": [
+    0.04,
+    0.04
+   ],
+   "powerW": 0.12,
+   "temperatureK": 3000,
+   "location": [
+    -0.25,
+    0.29,
+    0.14
+   ],
+   "target": [
+    -0.205,
+    0.27,
+    0.004
+   ]
   }
  ],
  "cameras": {
@@ -180,7 +201,8 @@
   },
   "lighting": {
    "r00": "as B4: FirstLight area 3600K behind the Citadel, faint 8000K moon; practicals: headlights, the wreck's fire, far fires",
-   "r02": "r02 (owner: move to lighting): + CitadelRim, a small 3000K area 6 cm behind the Citadel (0.07 W) for a warm backlit silhouette; + ColdFill, an 8000K area behind the camera on the lead (0.02 W) so the column reads in cold light; FirstLight and Moon as r01 (a stronger moon lit the whole room haze)"
+   "r02": "r02 (owner: move to lighting): + CitadelRim, a small 3000K area 6 cm behind the Citadel (0.07 W) for a warm backlit silhouette; + ColdFill, an 8000K area behind the camera on the lead (0.02 W) so the column reads in cold light; FirstLight and Moon as r01 (a stronger moon lit the whole room haze)",
+   "r09": "r09 (owner on the r05 critics: fix all of them; contract: dark warm room, one lamp, cool dawn light): FirstLight behind the Citadel turned to dawn, 3600K -> 7500K, 1.2 -> 0.9 W, so the Citadel, the flag and the dark smoke get a cold rim against the warm fires; one small lamp over the column (Lamp: 4 cm disc, 3000K, 0.12 W, high above and behind the lead) makes the warm pool the eye starts in; Moon, CitadelRim, ColdFill unchanged"
   },
   "materials": {
    "r00": "as B4: board paint d3s7, walnut frame, Gemini sets, painted-miniature finish",
