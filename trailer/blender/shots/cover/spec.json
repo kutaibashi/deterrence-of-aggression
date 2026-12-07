@@ -71,6 +71,48 @@
     -0.4,
     0.0
    ]
+  },
+  {
+   "name": "CitadelRim",
+   "type": "AREA",
+   "shape": "RECTANGLE",
+   "sizeM": [
+    0.03,
+    0.015
+   ],
+   "powerW": 0.07,
+   "temperatureK": 3000,
+   "location": [
+    -0.16,
+    0.33,
+    0.028
+   ],
+   "target": [
+    -0.1903,
+    0.2865,
+    0.012
+   ]
+  },
+  {
+   "name": "ColdFill",
+   "type": "AREA",
+   "shape": "RECTANGLE",
+   "sizeM": [
+    0.05,
+    0.05
+   ],
+   "powerW": 0.02,
+   "temperatureK": 8000,
+   "location": [
+    -0.235,
+    0.225,
+    0.03
+   ],
+   "target": [
+    -0.2087,
+    0.2641,
+    0.004
+   ]
   }
  ],
  "cameras": {
@@ -127,7 +169,8 @@
    "r00": "AgX Base Contrast, exposure 0 (as B4)"
   },
   "lighting": {
-   "r00": "as B4: FirstLight area 3600K behind the Citadel, faint 8000K moon; practicals: headlights, the wreck's fire, far fires"
+   "r00": "as B4: FirstLight area 3600K behind the Citadel, faint 8000K moon; practicals: headlights, the wreck's fire, far fires",
+   "r02": "r02 (owner: move to lighting): + CitadelRim, a small 3000K area 6 cm behind the Citadel (0.07 W) for a warm backlit silhouette; + ColdFill, an 8000K area behind the camera on the lead (0.02 W) so the column reads in cold light; FirstLight and Moon as r01 (a stronger moon lit the whole room haze)"
   },
   "materials": {
    "r00": "as B4: board paint d3s7, walnut frame, Gemini sets, painted-miniature finish"
