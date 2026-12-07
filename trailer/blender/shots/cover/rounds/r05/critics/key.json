@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "round": "r05",
+  "includeControl": true,
+  "before": null,
+  "after": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/blender/shots/cover/rounds/r05",
+  "control": "/home/kutaibashi/Desktop/Projects/Operation deterrence aggression/trailer/blender/shots/cover/rounds/r05/control",
+  "orders": {
+    "AB": {
+      "A": "after",
+      "B": "control"
+    },
+    "BA": {
+      "A": "control",
+      "B": "after"
+    }
+  },
+  "inputs": {
+    "portrait": "7b68885ef9902ea62d74386b92d23784af8aad33d809e1d7fb134a245757f014",
+    "wide": "e58791fc2801c4576276c863c68c915623007f3296eecb6a10cfa4c345308955"
+  },
+  "hero": false,
+  "aspects": [
+    "portrait",
+    "wide"
+  ],
+  "clay": {
+    "portrait": true,
+    "wide": true
+  }
+}

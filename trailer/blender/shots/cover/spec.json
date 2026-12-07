@@ -194,7 +194,8 @@
    "r00": "r00: B4's set; the wreck moved ahead onto the near side, smoke leaning off the Citadel; a flag on the lead pickup"
   },
   "quality": {
-   "r00": "lookdev"
+   "r00": "lookdev",
+   "r05": "r05 (owner: go on): final-still preset, full size (portrait 1620x2025, wide 1920x1080)"
   }
  }
 }
