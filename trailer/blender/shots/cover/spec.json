@@ -184,7 +184,8 @@
   },
   "materials": {
    "r00": "as B4: board paint d3s7, walnut frame, Gemini sets, painted-miniature finish",
-   "r03": "r03 (owner: go on): the haze volume around the Citadel 0.35 -> 0.12 density (it, lit from behind, was the glow over the room), and the room's own glow 0.09 -> 0.035 (spec.materials.RoomGlow); the room stays visible (owner wanted no black void)"
+   "r03": "r03 (owner: go on): the haze volume around the Citadel 0.35 -> 0.12 density (it, lit from behind, was the glow over the room), and the room's own glow 0.09 -> 0.035 (spec.materials.RoomGlow); the room stays visible (owner wanted no black void)",
+   "r07": "r07 (owner on the r05 critics: fix all of them): the room's baked texture capped per channel at 0.05 and softly jittered (its bright streaks read as sourceless light shafts, a pale board of dash rows read as text, a round emblem), glow x3 to keep the room visible; the flames ramp from a white-yellow root through orange to a dull red tip, edges and tips transparent (9 -> 1.5); the enamel matte (roughness 0.85, no coat) with a heavier wash (0.85), more edge wear (0.75) and value variation (0.12); the terrain set's modulation 0.55 -> 0.35 and bump 0.35 -> 0.1 (the even dimples); the Citadel's windows 0.15 -> 0.06"
   },
   "camera": {
    "r00": "r00: low beside the column (4.1 mm above the board, ~33 cm at 1:80) just behind the lead pickup, 24 mm, looking up the M5 to the Citadel; portrait 4:5 and wide 16:9 from one position",

@@ -25,6 +25,7 @@ import random  # noqa: E402
 import numpy as np  # noqa: E402
 
 TEXTURED = True
+FLAME_GRAD = True   # cover r07 materials
 
 ALEPPO = (37.13, 36.2)
 ROAD_SW = (36.98, 36.05)
@@ -72,10 +73,111 @@ def flame_tongues(name, x, y, r, n, height, strength, seed, coll, z_lift=0.0):
     bm_.free()
     for p in me.polygons:
         p.use_smooth = True
-    me.materials.append(tw.emissive_material('Flame', (1.0, 0.42, 0.12), strength))
+    # cover r07 materials: each vertex's height fraction up its tongue, for the flame's colour ramp
+    zs = [v.co.z for v in me.vertices]
+    tongue_h = {}
+    per = 7 * 6
+    for i in range(0, len(zs), per):
+        lo, hi = zs[i], zs[i + per - 1]
+        for j in range(i, i + per):
+            tongue_h[j] = (zs[j] - lo) / max(hi - lo, 1e-9)
+    at = me.attributes.new('t', 'FLOAT', 'POINT')
+    at.data.foreach_set('value', [tongue_h[j] for j in range(len(zs))])
+    me.materials.append(flame_material() if FLAME_GRAD else tw.emissive_material('Flame', (1.0, 0.42, 0.12), strength))
     ob = tw.link(bpy.data.objects.new(name, me), coll)
     ob.visible_shadow = False
     return ob
+
+
+def room_quiet(cap=0.05, jitter=0.006, glow_mul=3.0):
+    """cover r07 materials: the room's baked texture carries bright streaks (read as light shafts with no
+    source), a pale board of dash rows (reads as text) and a round emblem. Each channel is capped at `cap` and
+    the lookup jittered by noise (a soft blur), so every pale area settles to one dim warm plaster and the dash
+    rows and the emblem lose their contrast; the dark gaps (furniture, doorways) keep the room's shape."""
+    for m in bpy.data.materials:
+        if not m.name.startswith('RoomGlow_'):
+            continue
+        nt = m.node_tree
+        tex = next(nd for nd in nt.nodes if nd.type == 'TEX_IMAGE')
+        em = next(nd for nd in nt.nodes if nd.type == 'EMISSION')
+        uv = nt.nodes.new('ShaderNodeTexCoord')
+        noise = nt.nodes.new('ShaderNodeTexNoise')
+        noise.inputs['Scale'].default_value = 400.0
+        nt.links.new(uv.outputs['UV'], noise.inputs['Vector'])
+        sub = nt.nodes.new('ShaderNodeVectorMath')
+        sub.operation = 'SUBTRACT'
+        nt.links.new(noise.outputs['Color'], sub.inputs[0])
+        sub.inputs[1].default_value = (0.5, 0.5, 0.5)
+        sc = nt.nodes.new('ShaderNodeVectorMath')
+        sc.operation = 'SCALE'
+        nt.links.new(sub.outputs['Vector'], sc.inputs[0])
+        sc.inputs['Scale'].default_value = jitter
+        add = nt.nodes.new('ShaderNodeVectorMath')
+        nt.links.new(uv.outputs['UV'], add.inputs[0])
+        nt.links.new(sc.outputs['Vector'], add.inputs[1])
+        nt.links.new(add.outputs['Vector'], tex.inputs['Vector'])
+        mn = nt.nodes.new('ShaderNodeVectorMath')
+        mn.operation = 'MINIMUM'
+        mn.inputs[1].default_value = (cap, cap * 0.92, cap * 0.8)
+        mul = next(nd for nd in nt.nodes if nd.type == 'MIX')
+        nt.links.new(tex.outputs['Color'], mn.inputs[0])
+        nt.links.new(mn.outputs['Vector'], mul.inputs['A'])
+        em.inputs['Strength'].default_value *= glow_mul
+
+
+def flame_material(name='FlameGrad', base=9.0, tip=1.5):
+    """cover r07 materials: a flame that is hot white-yellow at its root, orange through the body and a dull red
+    at the tip, its edges and tips going transparent (the tongues carry their height fraction as 't')."""
+    m = bpy.data.materials.new(name)
+    nt = m.node_tree
+    for nd in list(nt.nodes):
+        nt.nodes.remove(nd)
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    attr = nt.nodes.new('ShaderNodeAttribute')
+    attr.attribute_name = 't'
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    el = ramp.color_ramp.elements
+    el[0].position, el[0].color = 0.0, (1.0, 0.82, 0.45, 1)
+    el[1].position, el[1].color = 1.0, (0.45, 0.05, 0.01, 1)
+    mid = el.new(0.35)
+    mid.color = (1.0, 0.38, 0.06, 1)
+    nt.links.new(attr.outputs['Fac'], ramp.inputs['Fac'])
+    strength = nt.nodes.new('ShaderNodeMapRange')
+    strength.inputs['To Min'].default_value = base
+    strength.inputs['To Max'].default_value = tip
+    nt.links.new(attr.outputs['Fac'], strength.inputs['Value'])
+    em = nt.nodes.new('ShaderNodeEmission')
+    nt.links.new(ramp.outputs['Color'], em.inputs['Color'])
+    nt.links.new(strength.outputs['Result'], em.inputs['Strength'])
+    lw = nt.nodes.new('ShaderNodeLayerWeight')
+    lw.inputs['Blend'].default_value = 0.45
+    tipfade = nt.nodes.new('ShaderNodeMapRange')
+    tipfade.inputs['From Min'].default_value = 0.55
+    tipfade.inputs['From Max'].default_value = 1.0
+    nt.links.new(attr.outputs['Fac'], tipfade.inputs['Value'])
+    edge = nt.nodes.new('ShaderNodeMath')
+    edge.operation = 'MAXIMUM'
+    nt.links.new(lw.outputs['Facing'], edge.inputs[0])
+    nt.links.new(tipfade.outputs['Result'], edge.inputs[1])
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+    mix = nt.nodes.new('ShaderNodeMixShader')
+    nt.links.new(edge.outputs['Value'], mix.inputs['Fac'])
+    nt.links.new(em.outputs['Emission'], mix.inputs[1])
+    nt.links.new(tr.outputs['BSDF'], mix.inputs[2])
+    nt.links.new(mix.outputs['Shader'], out.inputs['Surface'])
+    return m
+
+
+def matte_paint(rough=0.85):
+    """cover r07 materials: the faction enamel was satin (coat 0.12, roughness 0.6): flat matte, no coat."""
+    for m in bpy.data.materials:
+        if not m.name.startswith('paint_') or not m.node_tree:
+            continue
+        for nd in m.node_tree.nodes:
+            if nd.type == 'BSDF_PRINCIPLED':
+                if not nd.inputs['Roughness'].is_linked:
+                    nd.inputs['Roughness'].default_value = rough
+                nd.inputs['Coat Weight'].default_value = 0.0
 
 
 COLUMN = ['motorcycle', 'technical', 'motorcycle', 'technical', 'rocket-pickup', 'motorcycle', 'technical',
@@ -90,6 +192,10 @@ def build(spec, ctx):
     soften_relief()
     # r06 materials (owner: no flat satin plastic): the painted-miniature finish (wash, edge wear, matte)
     tw.PAINT['on'] = True
+    # cover r07 materials (r05 critics: satin plastic, no wear or wash; a dimpled ground): heavier wash and edge
+    # wear, more value variation, no clear coat; the terrain set's modulation and bump cut back
+    tw.PAINT.update(wash=0.85, edge=0.75, var=0.12, coat=0.0)
+    tw.TERRAIN_DETAIL.update(k=0.35, bump=0.1)
     tw.DUST.update(amount=0.0, cut=None)
     ax, ay = tw.ll(*ALEPPO)
     tw.seat('citadel', ax, ay, 200, margin=0.006)
@@ -99,9 +205,10 @@ def build(spec, ctx):
     # cover r03 materials: the room's glow comes from spec.materials.RoomGlow (dimmer than the trailer's 0.09)
     tw.room(ctx, glow=float(spec['materials'].get('RoomGlow', {}).get('emissionStrength', 0.09)))
     tw.brass_trim()
+    room_quiet()
     minis = tw.collection('Minis')
     ax, ay = tw.ll(*ALEPPO)
-    tw.place(tw.landmark_mesh('citadel', light=0.15), 'Citadel', ax, ay, 200, coll=minis)
+    tw.place(tw.landmark_mesh('citadel', light=0.06), 'Citadel', ax, ay, 200, coll=minis)
     gz = tw.ground_z(ax, ay)
     tw.flagpole(ctx, 'CitadelFlag', ax + 0.0005, ay - 0.002, 0.0062, 0.0034, phase=0.2, heading=150,
                 raise_frac=0.78, coll=minis, z=gz + 0.41 * tw.S)
@@ -152,3 +259,4 @@ def build(spec, ctx):
     lz = tw.ground_z(lead.location.x, lead.location.y)
     tw.flagpole(ctx, 'LeadFlag', lead.location.x, lead.location.y, 0.0042, 0.0024, phase=0.35, heading=230,
                 coll=minis, z=lz + 0.0009)
+    matte_paint()
