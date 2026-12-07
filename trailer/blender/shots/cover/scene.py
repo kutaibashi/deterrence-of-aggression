@@ -180,7 +180,7 @@ def matte_paint(rough=0.85):
                 nd.inputs['Coat Weight'].default_value = 0.0
 
 
-def smoke_material(name, density, fire, seed, colour=(0.045, 0.04, 0.036)):
+def smoke_material(name, density, fire, seed, colour=(0.13, 0.125, 0.12)):
     """cover r08 materials: the smoke columns read as amber light shafts: even, straight-edged cylinders of a
     fairly bright smoke, lit from inside by the flames. This smoke is dark (absorbing, low albedo), its outline
     broken by domain-warped billows, its edges soft, narrow at the root and spreading as it rises, and it glows
@@ -252,7 +252,7 @@ def smoke_material(name, density, fire, seed, colour=(0.045, 0.04, 0.036)):
     vol = nt.nodes.new('ShaderNodeVolumePrincipled')
     vol.inputs['Color'].default_value = (*colour, 1)
     vol.inputs['Absorption Color'].default_value = (0.02, 0.018, 0.016, 1)
-    vol.inputs['Anisotropy'].default_value = 0.15
+    vol.inputs['Anisotropy'].default_value = 0.55   # cover r10 materials: forward scatter catches the dawn backlight
     L(dens.outputs['Value'], vol.inputs['Density'])
     low = tw.smoothstep_nodes(nt, sep0.outputs['Z'], 0.1, 0.0)
     f1 = nt.nodes.new('ShaderNodeMath')
