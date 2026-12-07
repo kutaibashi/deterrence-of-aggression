@@ -1,9 +1,0 @@
-{
-  "name": "war-room-preview",
-  "private": true,
-  "type": "module",
-  "description": "Standalone single-file preview of the /liberation war room. Uses syrianzone's node_modules through a symlink: ln -sfn ../syrianzone/node_modules node_modules",
-  "scripts": {
-    "build": "vite build"
-  }
-}

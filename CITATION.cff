@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this map, its data or its code, please cite it as below."
+title: "ردع العدوان: a 3D war-room map of the Deterrence of Aggression offensive (27 November to 8 December 2024)"
+type: software
+authors:
+  - given-names: Kutaiba
+    family-names: Shikhani
+    website: "https://kutaibashikhani.com/"
+url: "https://kutaibashikhani.com/deterrence-of-aggression/"
+license:
+  - Apache-2.0
+  - CC-BY-SA-4.0
+  - CC-BY-4.0
+keywords:
+  - Syria
+  - Deterrence of Aggression
+  - ردع العدوان
+  - map
+  - three.js
+  - territorial control

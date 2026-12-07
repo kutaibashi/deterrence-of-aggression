@@ -1,0 +1,44 @@
+Data, text and own media licence
+================================
+
+Copyright 2026 Kutaiba Shikhani
+
+The code in this repository is under the Apache License 2.0 (see LICENSE). Everything below is not code and
+is licensed separately.
+
+1. Data and text: CC BY-SA 4.0
+
+   The authored story and its data (pipeline/content/, the generated files in diorama/public/data/ and
+   pipeline/out/), the Arabic copy on the page, and the research notes (research/) are licensed under the
+   Creative Commons Attribution-ShareAlike 4.0 International licence:
+   https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+   The control data derives from the Wikipedia module "Syrian Civil War overview map" (CC BY-SA 4.0), so
+   this licence is required for it, and for anything you derive from it.
+
+2. Own media: CC BY 4.0
+
+   The miniatures, landmarks, the operations room and the renders made for this project in Blender
+   (diorama/blender/, diorama/public/models/, diorama/public/landmarks/, diorama/public/room/,
+   diorama/public/still*.webp, trailer/blender/) are licensed under the Creative Commons Attribution 4.0
+   International licence: https://creativecommons.org/licenses/by/4.0/legalcode
+
+   This does not cover sound (diorama/public/sound/, the trailer's music, sound effects and voice) or the
+   scanned textures: each keeps its own licence.
+
+3. Third-party material keeps its own licence
+
+   - Country outline (pipeline/raw/syria-adm0.geojson and the outline it yields in basemap.json):
+     geoBoundaries gbOpen, from OpenStreetMap, ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/).
+   - Governorate and district borders: geoBoundaries gbOpen, from UNCS / UN OCHA, CC BY 3.0 IGO.
+   - Rivers, neighbouring countries and the sea: Natural Earth, public domain.
+   - Terrain: Mapzen terrain tiles on AWS Open Data, with the attribution listed in NOTICE.
+   - Table wood and room scans: Poly Haven, CC0.
+   - Page sounds (diorama/public/sound/): CC0 recordings, each listed in diorama/public/sound/PROVENANCE.json.
+   - Fonts: Noto Kufi Arabic and Almarai, SIL Open Font License 1.1 (licence files in diorama/public/fonts/).
+   - syrianzone/ is not part of this repository.
+
+Attribution
+
+When you reuse anything under sections 1 or 2, credit it as shown in NOTICE, link the licence, and say what
+you changed. CITATION.cff gives the citation for academic use.

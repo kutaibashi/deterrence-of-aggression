@@ -1,0 +1,32 @@
+«ردع العدوان»: a 3D war-room map of the Deterrence of Aggression offensive (27 November to 8 December 2024)
+Copyright 2026 Kutaiba Shikhani
+https://kutaibashikhani.com/deterrence-of-aggression/
+
+Code: Apache License 2.0 (LICENSE). Data, text and own media: CC BY-SA 4.0 and CC BY 4.0 (LICENSE-DATA).
+
+Credit line for reuse (keep it in any copy, fork or derived work, with a link where the medium allows):
+
+    «ردع العدوان» by Kutaiba Shikhani, https://kutaibashikhani.com/deterrence-of-aggression/
+
+This product includes third-party data:
+
+- Control data derived from the Wikipedia module "Syrian Civil War overview map"
+  (https://en.wikipedia.org/wiki/Module:Syrian_Civil_War_overview_map), CC BY-SA 4.0. The revisions used are
+  listed in pipeline/sources.manifest.json.
+- Borders from geoBoundaries (https://www.geoboundaries.org/): the country outline from OpenStreetMap
+  contributors, ODbL 1.0; governorate and district borders from UNCS / UN OCHA, CC BY 3.0 IGO.
+- Rivers and neighbouring countries from Natural Earth (https://www.naturalearthdata.com/), public domain.
+- Terrain from Mapzen terrain tiles on AWS Open Data (https://registry.opendata.aws/terrain-tiles/).
+  Required attribution: Mapzen; ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and
+  funded under National Science Foundation awards 1043681, 1559691, and 1542736; Australia terrain data
+  © Commonwealth of Australia (Geoscience Australia) 2017; Austria terrain data © offene Daten Österreichs –
+  Digitales Geländemodell (DGM) Österreich; Canada terrain data contains information licensed under the Open
+  Government Licence – Canada; Europe terrain data produced using Copernicus data and information funded by the
+  European Union - EU-DEM layers; Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration;
+  Mexico terrain data source: INEGI, Continental relief, 2016; New Zealand terrain data Copyright 2011 Crown
+  copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved); Norway terrain
+  data © Kartverket; United Kingdom terrain data © Environment Agency copyright and/or database right 2015. All
+  rights reserved; United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the
+  U.S. Geological Survey.
+- Table wood and room scans from Poly Haven (https://polyhaven.com/), CC0.
+- Fonts Noto Kufi Arabic and Almarai, SIL Open Font License 1.1.
