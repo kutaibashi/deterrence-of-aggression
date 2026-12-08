@@ -34,7 +34,16 @@ test('the shipped control.json is packed and small', () => {
     const body = readFileSync(fileURLToPath(new URL('../../diorama/public/data/control.json', import.meta.url)), 'utf8');
     const packed = JSON.parse(body);
     const control = unpackControl(packed);
-    assert.equal(Object.keys(control).length, 62);
+    // Counted from the data, not hard-coded: every snapshot belongs to a step, and every step that changes
+    // ground (a captured place or a flip) has one. A strike-only step (capture: false) has none.
+    const days = JSON.parse(readFileSync(fileURLToPath(new URL('../content/days.json', import.meta.url)), 'utf8'));
+    const steps = days.flatMap((d) => d.steps);
+    const ids = new Set(steps.map((s) => s.id));
+    for (const k of Object.keys(control)) assert.ok(ids.has(k), `snapshot ${k} has no step`);
+    for (const s of steps) {
+        const changes = (s.flips?.length ?? 0) > 0 || (s.places ?? []).some((p) => p.capture !== false);
+        if (changes) assert.ok(s.id in control, `step ${s.id} changes ground but has no snapshot`);
+    }
     assert.deepEqual(packControl(control), packed);
     // The ground traced off the episode maps (holds and paint stamps) adds outline detail: 150 KB raw, still under 40 KB sent.
     assert.ok(body.length < 150 * 1024, `control.json ${body.length} bytes`);

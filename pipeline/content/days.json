@@ -564,14 +564,15 @@
   {
     "day": 12, "date": "2024-12-08", "weekdayAr": "الأحد",
     "headlineAr": "دمشق حرّة",
-    "narrativeAr": "اكتملت السيطرة على حمص بعد منتصف الليل، ودخلت الفصائل دمشق وفتحت سجن صيدنايا. وفي الصباح أُعلن على التلفزيون الرسمي سقوط النظام، ثم دخلت القوات مدن الساحل، فيما توغّل الجيش الإسرائيلي في المنطقة العازلة وجبل الشيخ.",
+    "narrativeAr": "بعد منتصف الليل بدقائق دخلت قوات إدارة العمليات العسكرية مدينة حمص، وأعلنت تحريرها بالكامل بعد الواحدة بقليل، لتصبح رابع مدينة تتحرر خلال 24 ساعة بعد درعا والقنيطرة والسويداء. وقبل الفجر بدأت قواتها دخول دمشق وفتحت سجن صيدنايا، وبعد السادسة أعلنت هروب بشار الأسد وسقوط النظام. ثم دخلت القوات مدن الساحل، فيما توغّل الجيش الإسرائيلي في المنطقة العازلة وجبل الشيخ.",
+    "stats": [{ "labelAr": "كم² دخلت السيطرة", "value": 82298 }],
     "steps": [
-      { "id": "d12s1", "time": "01:15", "labelAr": "اكتمال السيطرة على حمص والقصير",
+      { "id": "d12s1", "time": "01:13", "labelAr": "اكتمال السيطرة على حمص والقصير",
         "places": [
           { "nameAr": "حمص", "lat": 34.727, "lon": 36.724, "actor": "liberated", "kind": "city", "radiusKm": 9, "how": "withdrawal", "retreatTo": [35.8867, 34.889], "sources": ["stv-day12-recap"] },
           { "nameAr": "القصير", "lat": 34.509, "lon": 36.577, "actor": "liberated", "kind": "town", "radiusKm": 6, "approx": true, "how": "withdrawal", "retreatTo": [36.385, 34.394], "sources": ["stv-day12-recap"] }
         ],
-        "arrows": [], "sources": ["wp-homs", "isw-1208"] },
+        "arrows": [], "sources": ["series-d12", "wp-homs", "isw-1208"] },
       { "id": "d12s2", "time": "04:45", "labelAr": "دخول دمشق وفتح سجن صيدنايا",
         "places": [
           { "nameAr": "دمشق", "lat": 33.509, "lon": 36.2906, "actor": "liberated", "kind": "city", "radiusKm": 14, "how": "withdrawal", "sources": ["stv-day12-recap", "stv-live-1207"] },
@@ -579,8 +580,8 @@
           { "nameAr": "السيدة زينب", "lat": 33.444, "lon": 36.341, "actor": "liberated", "kind": "town", "radiusKm": 3, "how": "withdrawal", "sources": ["almonitor-sayyida-zeinab-rebel-hands", "swi-afp-sayyida-zaynab-factions"] }
         ],
         "arrows": [{ "from": [36.24, 33.36], "to": [36.285, 33.49] }, { "from": [36.7, 34.6], "to": [36.35, 33.6] }],
-        "sources": ["wp-damascus", "aj-damascus-1208", "isw-1208"] },
-      { "id": "d12s3", "time": "05:08", "labelAr": "إعلان سقوط النظام، ودخول مدن الساحل",
+        "sources": ["series-d12", "wp-damascus", "aj-damascus-1208", "isw-1208"] },
+      { "id": "d12s3", "time": "06:16", "labelAr": "إعلان هروب بشار الأسد وسقوط النظام، ودخول مدن الساحل",
         "places": [
           { "nameAr": "اللاذقية", "lat": 35.525, "lon": 35.793, "actor": "liberated", "kind": "city", "how": "entered" },
           { "nameAr": "طرطوس", "lat": 34.893, "lon": 35.887, "actor": "liberated", "kind": "city", "how": "entered" },
@@ -588,7 +589,7 @@
           { "nameAr": "قلعة المضيق", "lat": 35.413, "lon": 36.385, "actor": "liberated", "kind": "town", "scope": "radius", "sources": ["wp-madiq"] }
         ],
         "flips": [{ "all": "regime", "actor": "liberated" }],
-        "arrows": [], "sources": ["wp-damascus", "isw-1208"] },
+        "arrows": [], "sources": ["series-d12", "wp-damascus", "isw-1208"] },
       { "id": "d12s4", "time": "16:02", "labelAr": "توغّل إسرائيلي في المنطقة العازلة وجبل الشيخ",
         "places": [{ "nameAr": "جبل الشيخ", "lat": 33.36, "lon": 35.88, "actor": "idf", "kind": "area", "radiusKm": 6, "approx": true, "how": "entered", "sources": ["aj-ar-hermon", "stv-live-1207"] }],
         "arrows": [], "sources": ["wp-damascus", "aj-damascus-1208"] }
